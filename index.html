@@ -26,6 +26,19 @@ header p{margin:4px 0 0;opacity:.8;font-size:14px}
 .seg button b,.seg button small{display:block}.seg button small{font-size:12px;font-weight:400;opacity:.8}#points button{min-height:56px}
 .seg button.on{background:var(--red);border-color:var(--red);color:#fff}
 .mode button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mode{grid-template-columns:repeat(3,1fr)}
+.mode button{font-size:14px}
+.memo h3{margin:18px 0 6px;font-size:17px}
+.memo details{background:var(--card);border-radius:12px;margin:10px 0;padding:4px 12px}
+.memo summary{font-weight:700;font-size:16px;padding:12px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.memo summary::after{content:"▾";opacity:.6}.memo details[open] summary::after{content:"▴"}
+.memo .it{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+.memo .it b{flex:0 0 40%;color:var(--red);font-weight:700;text-align:right;font-size:14px}
+.memo .it small{display:block;color:var(--mute);font-size:12.5px}
+.memo .rule{background:var(--card);border-radius:12px;padding:12px;margin:10px 0;font-size:15px;line-height:1.45}
+.memo .top{background:#111;color:#fff;border-radius:14px;padding:14px;margin-top:12px}
+.memo .top b{display:block;font-size:18px}.memo .top span{opacity:.8;font-size:13px}
+.late{color:var(--red);font-weight:700}
 .lbl{font-size:13px;color:var(--mute);margin:14px 0 -6px}
 .warn{color:var(--red);font-size:14px;margin:8px 0 0;font-weight:500}
 h2{font-size:15px;margin:22px 0 4px;font-weight:700;text-transform:none;background:var(--card);padding:8px 10px;border-radius:8px;display:flex;justify-content:space-between}
@@ -102,6 +115,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;min-height:44px;d
     <button data-m="left">📦 Остатки</button>
     <button data-m="shift">🕘 Смена</button>
     <button data-m="tabel">📊 Табель</button>
+    <button data-m="rules">📋 Памятка</button>
   </div>
 
   <section id="listView">
@@ -158,6 +172,8 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;min-height:44px;d
     </div>
     <p class="warn" id="tabelErr"></p>
   </section>
+
+  <section id="rulesView" class="hide memo"></section>
 </main>
 
 <div class="bar" id="bar"><div class="wrap">
@@ -217,8 +233,9 @@ function renderTop(){
   $("listView").classList.toggle("hide", !isList);
   $("shiftView").classList.toggle("hide", S.mode !== "shift");
   $("tabelView").classList.toggle("hide", S.mode !== "tabel");
+  $("rulesView").classList.toggle("hide", S.mode !== "rules");
   $("bar").classList.toggle("hide", !isList);
-  $("noPoint").classList.toggle("hide", !!S.point || S.mode === "tabel");
+  $("noPoint").classList.toggle("hide", !!S.point || S.mode === "tabel" || S.mode === "rules");
   $("hint").textContent = S.mode === "buy"
     ? "Отметь, что нужно купить. Плюсом или цифрой укажи, сколько."
     : "Вечером: укажи, сколько осталось. Если закончилось — поставь галочку с нулём.";
@@ -275,12 +292,16 @@ function update(){
   save();
 }
 
+const SHIFT_START = "09:30";
+function lateNow(){ const d = new Date(); const [h, m] = SHIFT_START.split(":").map(Number); return Math.max(0, d.getHours()*60 + d.getMinutes() - (h*60 + m)); }
+function lateOf(hhmm){ const [a, b] = String(hhmm).split(":").map(Number); const [h, m] = SHIFT_START.split(":").map(Number); return Math.max(0, a*60 + b - (h*60 + m)); }
 function updateShift(){
   $("clock").textContent = now();
   const ok = S.point && S.who.trim();
   const base = name => (txt) => txt + ": " + name + "\nТочка: " + S.point + "\nВремя: " + now() + ", " + new Date().toLocaleDateString("ru-RU");
   const b = base(S.who.trim());
-  $("inBtn").href = ok ? wa(b("✅ *Пришёл на смену*")) : "#";
+  const lm = lateNow();
+  $("inBtn").href = ok ? wa(b("✅ *Пришёл на смену*") + (lm > 0 ? "\n⏰ Опоздание: " + lm + " мин (начало смены " + SHIFT_START + ")" : "")) : "#";
   $("outBtn").href = "#";
   $("outGo").href = ok ? wa(b("🏁 *Ушёл со смены*") + "\n✅ Кола-аппарат и электричество выключены") : "#";
   $("inBtn").classList.toggle("off", !ok);
@@ -295,7 +316,7 @@ function setQty(i, q){
 }
 
 $("points").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.point = b.dataset.p; renderTop(); renderList(); updateShift(); });
-$("modes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.mode = b.dataset.m; renderTop(); if (S.mode === "buy" || S.mode === "left") renderList(); else if (S.mode === "shift") updateShift(); else openTabel(); save(); });
+$("modes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.mode = b.dataset.m; renderTop(); if (S.mode === "buy" || S.mode === "left") renderList(); else if (S.mode === "shift") updateShift(); else if (S.mode === "rules") renderRules(); else openTabel(); save(); });
 
 $("list").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -345,7 +366,8 @@ async function ask(data){
 function mark(type){
   if (!S.point || !S.who.trim()) return;
   const ok = post({action:"mark", type, name:S.who.trim(), point:S.point});
-  $("markStatus").textContent = ok ? "✓ Отметка записана в табель (" + now() + ")" : "";
+  const lm = type === "in" ? lateNow() : 0;
+  $("markStatus").innerHTML = ok ? "✓ Отметка записана в табель (" + now() + ")" + (type === "in" ? (lm > 0 ? '<br><span class="late">⏰ Опоздание ' + lm + ' мин</span>' : "<br>Вовремя 👍") : "") : "";
 }
 $("inBtn").addEventListener("click", () => mark("in"));
 const ocs = [...document.querySelectorAll(".oc")];
@@ -393,6 +415,11 @@ function renderTabel(){
   const months = Array.from(new Set([T.month].concat(T.months))).sort().reverse();
   $("month").innerHTML = months.map(m => `<option value="${m}" ${m === T.month ? "selected" : ""}>${monthName(m)}</option>`).join("");
   const rows = T.rows;
+  const lates = {};
+  T.shifts.concat(T.problems.filter(p => /Ушёл/.test(p.issue)).map(p => ({name:p.name, point:p.point, date:p.date, from:p.time})))
+    .forEach(x => { const m = lateOf(x.from); if (m > 0) { const k = x.name.toLowerCase() + "|" + x.point; const L = lates[k] = lates[k] || {n:0, min:0, list:[]}; L.n++; L.min += m; L.list.push(x.date + " — " + x.from + " (" + m + " мин)"); } });
+  const LT = r => lates[r.name.toLowerCase() + "|" + r.point];
+  T.lates = lates;
   const tot = rows.reduce((a, r) => ({h:a.h + r.hours, s:a.s + r.sum, c:a.c + r.shifts}), {h:0, s:0, c:0});
   const byPoint = {};
   rows.forEach(r => { const p = byPoint[r.point] = byPoint[r.point] || {h:0, s:0}; p.h += r.hours; p.s += r.sum; });
@@ -401,11 +428,13 @@ function renderTabel(){
     <div><b>${hfmt(tot.h)}</b><span>Всего часов, ${tot.c} смен</span></div>
   </div>`;
   if (!rows.length) html += '<p class="mute" style="margin-top:14px">За этот месяц завершённых смен нет.</p>';
-  else html += `<div class="scroll"><table class="tbl"><thead><tr><th>Сотрудник</th><th>Точка</th><th class="n">Смен</th><th class="n">Часы</th><th class="n">Ставка ₸/ч</th><th class="n">К оплате</th></tr></thead><tbody>
-    ${rows.map((r, i) => `<tr><td>${esc(r.name)}</td><td>${esc(r.point.split(" — ")[0])}</td><td class="n">${r.shifts}</td><td class="n">${hfmt(r.hours)}</td><td class="n"><input data-r="${i}" inputmode="numeric" value="${r.rate || ""}" placeholder="0"></td><td class="n">${nf(r.sum)} ₸</td></tr>`).join("")}
-    ${Object.keys(byPoint).map(p => `<tr><td colspan="3" class="mute">Итого ${esc(p.split(" — ")[0])}</td><td class="n mute">${hfmt(byPoint[p].h)}</td><td></td><td class="n mute">${nf(byPoint[p].s)} ₸</td></tr>`).join("")}
-    <tr class="tot"><td colspan="3">Итого</td><td class="n">${hfmt(tot.h)}</td><td></td><td class="n">${nf(tot.s)} ₸</td></tr>
+  else html += `<div class="scroll"><table class="tbl"><thead><tr><th>Сотрудник</th><th>Точка</th><th class="n">Смен</th><th class="n">Часы</th><th class="n">Опоздания</th><th class="n">Ставка ₸/ч</th><th class="n">К оплате</th></tr></thead><tbody>
+    ${rows.map((r, i) => `<tr><td>${esc(r.name)}</td><td>${esc(r.point.split(" — ")[0])}</td><td class="n">${r.shifts}</td><td class="n">${hfmt(r.hours)}</td><td class="n">${LT(r) ? '<span class="late">' + LT(r).n + ' раз · ' + LT(r).min + ' мин</span>' : "✅ нет"}</td><td class="n"><input data-r="${i}" inputmode="numeric" value="${r.rate || ""}" placeholder="0"></td><td class="n">${nf(r.sum)} ₸</td></tr>`).join("")}
+    ${Object.keys(byPoint).map(p => `<tr><td colspan="3" class="mute">Итого ${esc(p.split(" — ")[0])}</td><td class="n mute">${hfmt(byPoint[p].h)}</td><td></td><td></td><td class="n mute">${nf(byPoint[p].s)} ₸</td></tr>`).join("")}
+    <tr class="tot"><td colspan="3">Итого</td><td class="n">${hfmt(tot.h)}</td><td></td><td></td><td class="n">${nf(tot.s)} ₸</td></tr>
   </tbody></table></div>`;
+  const lk = Object.keys(lates);
+  if (lk.length) html += `<details><summary>Опоздания после ${SHIFT_START} (${lk.reduce((a, k) => a + lates[k].n, 0)})</summary><div class="rule">${lk.map(k => { const r = rows.find(x => x.name.toLowerCase() + "|" + x.point === k) || {name:k.split("|")[0], point:k.split("|")[1]}; return "<b>" + esc(r.name) + "</b>, " + esc(r.point.split(" — ")[0]) + ":<br>" + lates[k].list.join("<br>"); }).join("<br><br>")}</div></details>`;
   if (T.problems.length) html += `<div class="prob"><b>Проверь вручную (${T.problems.length}):</b><br>${T.problems.map(p => `${p.date} ${p.time} — ${esc(p.name)}, ${esc(p.point.split(" — ")[0])}: ${esc(p.issue)}`).join("<br>")}<br><span class="mute">Эти дни не попали в часы.</span></div>`;
   if (T.shifts.length) html += `<details><summary>Все смены по дням (${T.shifts.length})</summary><div class="scroll"><table class="tbl"><thead><tr><th>Дата</th><th>Сотрудник</th><th>Точка</th><th class="n">Приход</th><th class="n">Уход</th><th class="n">Часы</th></tr></thead><tbody>${T.shifts.map(s => `<tr><td>${s.date}</td><td>${esc(s.name)}</td><td>${esc(s.point.split(" — ")[0])}</td><td class="n">${s.from}</td><td class="n">${s.to}</td><td class="n">${hfmt(s.hours)}</td></tr>`).join("")}</tbody></table></div></details>`;
   $("tabelOut").innerHTML = html;
@@ -424,8 +453,8 @@ $("tabelOut").addEventListener("change", async e => {
 $("csvBtn").addEventListener("click", () => {
   if (!T) return;
   const q = v => '"' + String(v).replace(/"/g, '""') + '"';
-  const lines = [["Табель", monthName(T.month)], [], ["Сотрудник", "Точка", "Смен", "Часы", "Ставка ₸/ч", "К оплате ₸"]];
-  T.rows.forEach(r => lines.push([r.name, r.point, r.shifts, String(r.hours).replace(".", ","), r.rate, r.sum]));
+  const lines = [["Табель", monthName(T.month)], [], ["Сотрудник", "Точка", "Смен", "Часы", "Опозданий", "Минут опозданий", "Ставка ₸/ч", "К оплате ₸"]];
+  T.rows.forEach(r => { const L = (T.lates || {})[r.name.toLowerCase() + "|" + r.point] || {n:0, min:0}; lines.push([r.name, r.point, r.shifts, String(r.hours).replace(".", ","), L.n, L.min, r.rate, r.sum]); });
   const tot = T.rows.reduce((a, r) => ({h:a.h + r.hours, s:a.s + r.sum}), {h:0, s:0});
   lines.push(["Итого", "", "", String(Math.round(tot.h * 100) / 100).replace(".", ","), "", tot.s]);
   lines.push([], ["Смены по дням"], ["Дата", "Сотрудник", "Точка", "Приход", "Уход", "Часы"]);
@@ -437,7 +466,58 @@ $("csvBtn").addEventListener("click", () => {
   a.download = "Табель_" + T.month + ".csv";
   document.body.appendChild(a); a.click(); a.remove();
 });
+
+/* ---- памятка (регламент) ---- */
+const MEMO = [
+  ["⏰ Опоздания и прогулы", true, [
+    ["Опоздание до 15 минут", "Предупреждение / 1 000 ₸", "Смена начинается в 9:30"],
+    ["Опоздание 15–30 минут", "2 000 ₸", ""],
+    ["Опоздание больше 30 минут без предупреждения", "5 000 ₸ + отработка", ""],
+    ["Невыход на смену без уважительной причины", "15 000–20 000 ₸ + оплата замене", "Повторно — увольнение"]]],
+  ["👕 Внешний вид и поведение (для всех)", true, [
+    ["Без головного убора, грязная форма, без фартука", "2 000 ₸", "Проверка при входе"],
+    ["Украшения, несобранные волосы на кухне", "1 000 ₸", "Требование СанПиН"],
+    ["Личный телефон в рабочей или кассовой зоне", "2 000 ₸", "Телефон — только в перерыв"],
+    ["Курение не в перерыв или в рабочей форме", "3 000 ₸", ""],
+    ["Грубость, конфликт с гостем или коллегой", "5 000 ₸", "Разбор по камерам и жалобам"],
+    ["Работа в состоянии опьянения", "Увольнение + 20 000 ₸", "Без оплаты за день"]]],
+  ["👨‍🍳 Повар / кухня", false, [
+    ["Без одноразовых перчаток, где они нужны", "2 000 ₸", ""],
+    ["Заготовки без маркировки (даты)", "2 000 ₸", "Контроль сроков годности"],
+    ["Просроченные или списанные продукты", "5 000 ₸ + стоимость", ""],
+    ["Грязное рабочее место или инвентарь", "3 000 ₸", ""],
+    ["Не по техкарте: недовес, перевес, замена", "2 000 ₸", "Соблюдай рецептуру"],
+    ["Подгоревшее или некачественное блюдо гостю", "3 000 ₸ + переделка", ""],
+    ["Нарушение товарного соседства в холодильнике", "3 000 ₸", "Требование СанПиН"]]],
+  ["💵 Кассир", false, [
+    ["Не выдал чек гостю", "5 000 ₸", ""],
+    ["Недостача в кассе по итогам смены", "Погашение + 2 000 ₸", "Повторно — увольнение"],
+    ["Излишек в кассе (непроведённые продажи)", "3 000 ₸", "Излишек изымается"],
+    ["Открыл денежный ящик без операции", "2 000 ₸", "Контроль по камерам"],
+    ["Не поздоровался, не предложил доп. продажу", "1 000 ₸", "Стандарт сервиса"],
+    ["Не знаешь меню или стоп-лист", "1 500 ₸", ""],
+    ["Ошибка в заказе, из-за которой списали блюдо", "Стоимость блюда", ""],
+    ["Грязно в кассовой зоне и зале", "2 000 ₸", "Уборка по чек-листу"]]],
+  ["🧑‍💼 Администратор", false, [
+    ["Точка не готова к открытию вовремя", "5 000 ₸", ""],
+    ["Неверный или поздний заказ продуктов", "5 000 ₸", "Стоп-лист или списание"],
+    ["Не проведена или плохо проведена инвентаризация", "10 000 ₸", "Каждый месяц"],
+    ["Сотрудник на смене без медкнижки или формы", "5 000 ₸", ""],
+    ["Нет контроля чистоты и СанПиН", "5 000 ₸", "Ежедневная проверка"],
+    ["Не вовремя сданы инкассация или отчёты", "5 000 ₸", ""],
+    ["Жалоба гостя не разобрана за 24 часа", "3 000 ₸", ""]]]
+];
+function renderRules(){
+  $("rulesView").innerHTML = `<div class="top"><b>📋 Памятка сотрудника</b><span>Регламент дисциплины и стандартов работы. Прочитай один раз — и работай спокойно.</span></div>
+  <div class="rule">✅ <b>Главное:</b> приходи к <b>${SHIFT_START}</b>, в чистой форме и головном уборе, телефон — только в перерыв, с гостями вежливо.</div>` +
+  MEMO.map(([t, open, items]) => `<details ${open ? "open" : ""}><summary>${t}</summary>${items.map(([n, m, note]) => `<div class="it"><span>${esc(n)}${note ? `<small>${esc(note)}</small>` : ""}</span><b>${esc(m)}</b></div>`).join("")}</details>`).join("") +
+  `<h3>📌 Как применяются меры</h3>
+  <div class="rule">1️⃣ Первое нарушение — предупреждение или минимальная мера.<br>2️⃣ Второе — мера в полном объёме.<br>3️⃣ Третье — расторжение трудовых отношений.</div>
+  <div class="rule">🎁 <b>Месяц без нарушений — премия</b> за соблюдение стандартов.</div>
+  <div class="rule">📝 Все нарушения записываются в журнал с датой и причиной.</div>`;
+}
 if (S.mode === "tabel") openTabel();
+if (S.mode === "rules") renderRules();
 
 renderTop();
 renderList();
