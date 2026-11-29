@@ -39,6 +39,14 @@ header p{margin:4px 0 0;opacity:.8;font-size:14px}
 .memo .top{background:#111;color:#fff;border-radius:14px;padding:14px;margin-top:12px}
 .memo .top b{display:block;font-size:18px}.memo .top span{opacity:.8;font-size:13px}
 .late{color:var(--red);font-weight:700}
+.gate{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.gate .wrap{padding:16px 16px 40px;max-width:720px;margin:0 auto}
+.gate .ack{background:#111;color:#fff;border-radius:14px;padding:16px;margin-top:16px;display:grid;gap:12px}
+.gate .ack input.field{background:#fff;color:#111}
+.gate .ack label{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600}
+.gate .ack label input{width:28px;height:28px;accent-color:var(--wa);flex:none}
+.gate .ack a{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:14px;background:var(--wa);color:#fff;font-size:18px;font-weight:700;text-decoration:none}
+.gate .ack a.off{background:#555;pointer-events:none;opacity:.7}
 .lbl{font-size:13px;color:var(--mute);margin:14px 0 -6px}
 .warn{color:var(--red);font-size:14px;margin:8px 0 0;font-weight:500}
 h2{font-size:15px;margin:22px 0 4px;font-weight:700;text-transform:none;background:var(--card);padding:8px 10px;border-radius:8px;display:flex;justify-content:space-between}
@@ -174,6 +182,16 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;min-height:44px;d
   </section>
 
   <section id="rulesView" class="hide memo"></section>
+  <div class="gate memo hide" id="gate" role="dialog" aria-modal="true" aria-label="Памятка сотрудника"><div class="wrap">
+    <div id="gateMemo"></div>
+    <div class="ack">
+      <b style="font-size:17px">Подтверди, что прочитал(а)</b>
+      <input class="field" id="gateName" placeholder="Твоё имя и фамилия" autocomplete="name">
+      <label><input type="checkbox" id="gateChk"> Я прочитал(а) и понял(а) правила</label>
+      <a id="gateGo" class="off" href="#" target="_blank" rel="noopener">Ознакомлен(а) ✅</a>
+      <span style="font-size:12.5px;opacity:.75">Откроется WhatsApp — отправь сообщение в общую группу. Это вместо подписи в листе ознакомления.</span>
+    </div>
+  </div></div>
 </main>
 
 <div class="bar" id="bar"><div class="wrap">
@@ -507,8 +525,8 @@ const MEMO = [
     ["Не вовремя сданы инкассация или отчёты", "5 000 ₸", ""],
     ["Жалоба гостя не разобрана за 24 часа", "3 000 ₸", ""]]]
 ];
-function renderRules(){
-  $("rulesView").innerHTML = `<div class="top"><b>📋 Памятка сотрудника</b><span>Регламент дисциплины и стандартов работы. Прочитай один раз — и работай спокойно.</span></div>
+function memoHTML(){
+  return `<div class="top"><b>📋 Памятка сотрудника</b><span>Регламент дисциплины и стандартов работы. Прочитай один раз — и работай спокойно.</span></div>
   <div class="rule">✅ <b>Главное:</b> приходи к <b>${SHIFT_START}</b>, в чистой форме и головном уборе, телефон — только в перерыв, с гостями вежливо.</div>` +
   MEMO.map(([t, open, items]) => `<details ${open ? "open" : ""}><summary>${t}</summary>${items.map(([n, m, note]) => `<div class="it"><span>${esc(n)}${note ? `<small>${esc(note)}</small>` : ""}</span><b>${esc(m)}</b></div>`).join("")}</details>`).join("") +
   `<h3>📌 Как применяются меры</h3>
@@ -516,8 +534,32 @@ function renderRules(){
   <div class="rule">🎁 <b>Месяц без нарушений — премия</b> за соблюдение стандартов.</div>
   <div class="rule">📝 Все нарушения записываются в журнал с датой и причиной.</div>`;
 }
+function renderRules(){ $("rulesView").innerHTML = memoHTML(); }
+const MEMO_VER = "memo-ok-v1";
+function memoOk(){ try { return !!localStorage.getItem(MEMO_VER); } catch(e) { return true; } }
+function gateUpdate(){
+  const n = $("gateName").value.trim(), ok = n.length >= 2 && $("gateChk").checked;
+  $("gateGo").classList.toggle("off", !ok);
+  $("gateGo").href = ok ? wa("📋 *Ознакомлен(а) с памяткой*: " + n + "\nДата: " + new Date().toLocaleDateString("ru-RU") + ", " + now() + (S.point ? "\nТочка: " + S.point : "")) : "#";
+}
+function showGate(){
+  if (memoOk()) return;
+  $("gateMemo").innerHTML = memoHTML();
+  $("gateName").value = S.who || "";
+  $("gate").classList.remove("hide"); document.body.style.overflow = "hidden"; gateUpdate();
+}
+$("gateName").addEventListener("input", gateUpdate);
+$("gateChk").addEventListener("change", gateUpdate);
+$("gateGo").addEventListener("click", e => {
+  if ($("gateGo").classList.contains("off")) { e.preventDefault(); return; }
+  gateUpdate();
+  try { localStorage.setItem(MEMO_VER, $("gateName").value.trim() + " · " + new Date().toISOString()); } catch(err) {}
+  if (!S.who) { S.who = $("gateName").value.trim(); $("who").value = S.who; save(); }
+  $("gate").classList.add("hide"); document.body.style.overflow = "";
+});
 if (S.mode === "tabel") openTabel();
 if (S.mode === "rules") renderRules();
+showGate();
 
 renderTop();
 renderList();
