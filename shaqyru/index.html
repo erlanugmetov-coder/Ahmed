@@ -92,7 +92,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .badges span{font-size:12px;border:1px solid rgba(229,195,112,.4);border-radius:20px;padding:6px 12px;color:#f3e7c9}
 .phone{width:280px;height:570px;margin:0 auto;border-radius:44px;background:#111;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 2px #333 inset;position:relative}
 .phone:before{content:"";position:absolute;top:18px;left:50%;width:90px;height:22px;margin-left:-45px;background:#111;border-radius:12px;z-index:3}
-.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.phone iframe{pointer-events:none;width:100%;height:100%;border:0;border-radius:34px;background:#fff}
 .lsec{max-width:1000px;margin:0 auto;padding:44px 20px}
 .lsec h2{font-family:"Cormorant Garamond",serif;font-size:36px;text-align:center;line-height:1.1;margin-bottom:8px}
 .lsec .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:24px}
@@ -485,7 +485,7 @@ function renderLanding(){
   $("#feats").innerHTML=T.feats.map(x=>`<div class="ft"><div class="i">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
   $("#faq").innerHTML=`<h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;text-align:center;margin:20px 0 14px">FAQ</h2>`+T.faq.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("");
   $("#landPat").style.backgroundImage=PAT("#e5c370",.12);
-  const f=$("#demoFrame");if(f.dataset.lang!==LANG){f.dataset.lang=LANG;f.src=demoLink({...SAMPLES[0],il:LANG})}
+  const f=$("#demoFrame");if(f.dataset.lang!==LANG){f.dataset.lang=LANG;f.src=demoLink({...SAMPLES[0],il:LANG}).replace("?demo=1","?demo=view")}
 }
 /* ======== Праздники ======== */
 const EVENTS = {
@@ -818,10 +818,14 @@ function renderInvite(D,paid,assets){
   <div class="paybar"><p>${UI[LANG].payText} <b>${CONFIG.PRICES[prem?"prem":"base"]} ₸</b> (${UI[LANG][prem?"prem":"base"]})<br>Kaspi: <b>${CONFIG.KASPI_PHONE}</b></p>
    <a class="btn gold" id="sendBtn" target="_blank">${UI[LANG].send}</a></div>`}`;
   setTimeout(()=>document.querySelectorAll("[data-demo]").forEach(a=>a.onclick=e=>{e.preventDefault();toast(IT[l].demoNote)}),0);
-  $("#invite").innerHTML=html+(isDemo?`<div class="pickbar"><button id="pickBtn">${IT[l].pick}</button></div>`:"");
+  const isView=new URLSearchParams(location.search).get("demo")==="view";
+  $("#invite").innerHTML=html+(isDemo&&!isView?`<div class="pickbar"><button id="pickBtn">${IT[l].pick}</button></div>`:"");
   $("#builder").classList.add("hidden");$("#invite").classList.remove("hidden");
   window.scrollTo(0,0);
-  if(isDemo){$("#pickBtn").onclick=()=>{
+  if(isView){document.documentElement.style.scrollbarWidth="none";const st=document.createElement("style");st.textContent="::-webkit-scrollbar{display:none}";document.head.appendChild(st);
+    let y=0,dir=1,pause=0;const step=()=>{const H=document.documentElement.scrollHeight-innerHeight;if(pause>0){pause--}else{y+=dir*0.6;if(y>=H){y=H;dir=-1;pause=120}if(y<=0){y=0;dir=1;pause=160}scrollTo(0,y)}requestAnimationFrame(step)};
+    setTimeout(()=>requestAnimationFrame(step),3200)}
+  if(isDemo&&!isView){$("#pickBtn").onclick=()=>{
     Object.assign(S,{ev:D.ev,design:des,il:D.il||"kk",tier:ev.memo?"base":"prem",n1ru:"",t2:"",v2:"",a2:"",n1:"",n2:"",age:"",date:"",venue:"",addr:"",hosts:"",prog:"",dress:"",geo:"",txt:""});
     LANG=D.il==="ru"?"ru":"kk";try{sessionStorage.setItem("lang",LANG)}catch(e){}
     history.pushState("",document.title,BASE+"#make");showBuilder();setTimeout(()=>{const f=document.getElementById("designs");f&&f.scrollIntoView({block:"start"});scrollBy(0,-70)},150)}}
