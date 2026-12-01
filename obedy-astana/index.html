@@ -202,5 +202,12 @@ $("send").addEventListener("click",e=>{if(!Object.keys(cart).length){e.preventDe
 $("clear").addEventListener("click",()=>{cart={};save();render();bar();drawCart()});
 fetch("products.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{P=d;for(const id in cart)if(!P.some(p=>p.id==id))delete cart[id];chips();render();bar()});
 </script>
+<script>{/* счётчик DIGITAL FLOW: открытия и нажатия «Отправить заказ» (без личных данных) */
+const NS="dflow-kz",SL="obedy-astana",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+const hit=k=>{if(me)return;try{fetch("https://api.counterapi.dev/v1/"+NS+"/"+SL+"-"+k+"/up",{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(e){}};
+hit("open");hit("open-"+D);
+const s=document.getElementById("send");if(s)s.addEventListener("click",e=>{if(!e.defaultPrevented){hit("order");hit("order-"+D)}});
+}</script>
 </body>
 </html>
