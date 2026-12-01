@@ -36,6 +36,12 @@ button,input,select,textarea{font:inherit}
 .design{border:2px solid var(--line);border-radius:12px;height:92px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:11px;font-weight:700;position:relative;overflow:hidden;gap:4px}
 .design i{font-family:"Great Vibes",cursive;font-style:normal;font-size:24px;font-weight:400}
 .design.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dthumb{border-radius:14px;overflow:hidden;cursor:pointer;border:2px solid var(--line);background:#fff}
+.dthumb .im{aspect-ratio:3/4;background:center top/cover}
+.dthumb span{display:block;text-align:center;font-size:12px;font-weight:700;padding:7px 4px}
+.dthumb.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.dthumb.on span{background:var(--brand);color:#fff}
 label.f{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
 label.f .pr{color:#b8860b;font-weight:700}
 input.t,textarea.t{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;background:#fff;outline:none}
@@ -316,7 +322,12 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
     </div>
 
     <div class="step">
-      <h2><b>2</b><span id="t-s2"></span></h2>
+      <h2><b>2</b><span id="t-s3"></span></h2>
+      <div class="dgrid" id="designs"></div>
+    </div>
+
+    <div class="step">
+      <h2><b>3</b><span id="t-s2"></span></h2>
       <div id="fields"></div>
 
       <div id="mapHold"><div id="mapBlock">
@@ -346,14 +357,13 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
     </div>
 
     <div class="step">
-      <h2><b>3</b><span id="t-s3"></span></h2>
-      <div class="grid3" id="designs"></div>
-      <label class="f" id="t-invLang"></label>
+      <h2><b>4</b><span id="t-s3b"></span></h2>
+      <label class="f" id="t-invLang" style="margin-top:0"></label>
       <div class="grid3" id="invLang"></div>
     </div>
 
     <div class="step">
-      <h2><b>4</b><span id="t-s4"></span></h2>
+      <h2><b>5</b><span id="t-s4"></span></h2>
       <div class="tiers" id="tiers"></div>
       <p class="note" id="t-howPay"></p>
     </div>
@@ -382,7 +392,7 @@ const ALMATY = [43.2389, 76.8897];
 
 /* ======== Тексты интерфейса ======== */
 const UI = {
-  kk:{sub:"Тойға шақыруды 5 минутта өзіңіз жасаңыз",s1:"Қандай той?",s2:"Мәліметтер",s3:"Дизайн",s4:"Тариф",
+  kk:{sub:"Тойға шақыруды 5 минутта өзіңіз жасаңыз",s1:"Қандай той?",s2:"Мәліметтер",s3:"Дизайнды таңдаңыз",s3b:"Тіл",s4:"Тариф",
       photo:"Басты фото (міндетті емес)",photoHint:"📷 Фото қосу",gal:"Қосымша фотолар (3-ке дейін)",
       txt:"Өз мәтініңіз (бос қалдырсаңыз — дайын мәтін)",txtPh:"мысалы: Қымбатты достар! Біздің қуанышымызды бөлісуге шақырамыз...",
       mapL:"Тойхананың орны — картадан нүкте қойыңыз",geo:"📍 Мен қазір осы жердемін",geoOk:"✓ Нүкте қойылды",gisPh:"немесе 2ГИС сілтемесін қойыңыз (міндетті емес)",
@@ -394,7 +404,7 @@ const UI = {
       req:"Қызыл өрістерді толтырыңыз",edit:"← Өзгерту",big:"Фото тым көп/үлкен — біреуін алып тастаңыз",
       prog:"Той бағдарламасы (әр жол — уақыт және іс-шара)",progPh:"мысалы:\n18:00 Қонақтарды қарсы алу\n19:00 Беташар\n20:00 Той басталады",dress:"Дресс-код (міндетті емес)",dressPh:"мысалы: ақ және беж түстер",
       payText:"Бұл — үлгі. Белгісіз нұсқа үшін төлеңіз:",send:"Төледім → сілтеме алу",geoErr:"Орынды анықтау мүмкін болмады"},
-  ru:{sub:"Создайте приглашение на той за 5 минут",s1:"Какое событие?",s2:"Данные",s3:"Дизайн",s4:"Тариф",
+  ru:{sub:"Создайте приглашение на той за 5 минут",s1:"Какое событие?",s2:"Данные",s3:"Выберите дизайн",s3b:"Язык",s4:"Тариф",
       photo:"Главное фото (необязательно)",photoHint:"📷 Добавить фото",gal:"Доп. фото (до 3)",
       txt:"Свой текст (если пусто — готовый текст)",txtPh:"например: Дорогие друзья! Приглашаем разделить нашу радость...",
       mapL:"Где проходит той — поставьте точку на карте",geo:"📍 Я сейчас на месте",geoOk:"✓ Точка поставлена",gisPh:"или вставьте ссылку 2ГИС (необязательно)",
@@ -441,7 +451,7 @@ function renderLanding(){
   document.querySelectorAll("[data-t]").forEach(el=>{const v=T[el.dataset.t];if(typeof v==="string")el.innerHTML=v});
   $("#badges").innerHTML=T.badges.map(b=>`<span>${b}</span>`).join("");
   $("#sampleList").innerHTML=SAMPLES.map(o=>{const D=DESIGNS[o.design],E=EVENTS[o.ev];
-    return `<a class="smp2" href="${demoLink(o)}" target="_blank"><div class="im" style="background-image:url(art/${o.design}_w.jpg)"><span class="tag">${D[LANG].toUpperCase()}</span></div>
+    return `<a class="smp2" href="${demoLink(o)}"><div class="im" style="background-image:url(art/${o.design}_w.jpg)"><span class="tag">${D[LANG].toUpperCase()}</span></div>
       <div class="tx"><small>${E.title[LANG]||E.title.kk}</small><b>${o.n1}${o.n2?" & "+o.n2:""}</b><span class="go">${LANG==="kk"?"Көру":"Посмотреть"}</span></div></a>`}).join("");
   $("#steps3").innerHTML=T.steps.map((x,i)=>`<div class="st"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
   $("#feats").innerHTML=T.feats.map(x=>`<div class="ft"><div class="i">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
@@ -497,10 +507,10 @@ const WDAYS = {kk:["жексенбі","дүйсенбі","сейсенбі","с�
                ru:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"]};
 const IT = {
   kk:{inv:"Шақыру",days:"күн",hours:"сағат",min:"минут",sec:"секунд",map:"📍 2ГИС-те бағыт",rsvp:"✅ Келемін",
-      hosts:"Той иелері",made:"✨ Өз шақыруыңызды жасаңыз →",pick:"✓ Осы үлгіні таңдау",back:"← Шақыру жасауға оралу",like:"Осындай шақыру ұнады ма?",at:"сағат",age:"жас",open:"Ашу үшін басыңыз",scroll:"төмен қарай ↓",
+      hosts:"Той иелері",made:"✨ Өз шақыруыңызды жасаңыз →",pick:"✓ Осы үлгіні таңдау",demoNote:"Бұл — үлгі. Сіздің шақыруыңызда батырма жұмыс істейді 👍",back:"← Шақыру жасауға оралу",like:"Осындай шақыру ұнады ма?",at:"сағат",age:"жас",open:"Ашу үшін басыңыз",scroll:"төмен қарай ↓",
       rsvpMsg:"Сәлеметсіз бе! Шақыруға рахмет, келемін.",today:"Той басталды! 🎉",when:"Қашан",where:"Қайда",prog:"Той бағдарламасы",dress:"Дресс-код",dear:"Құрметті"},
   ru:{inv:"Приглашение",days:"дней",hours:"часов",min:"минут",sec:"секунд",map:"📍 Маршрут в 2ГИС",rsvp:"✅ Я приду",
-      hosts:"С уважением",made:"✨ Создать своё приглашение →",pick:"✓ Выбрать этот шаблон",back:"← Вернуться и создать своё",like:"Понравилось такое приглашение?",at:"в",age:"лет",open:"Нажмите, чтобы открыть",scroll:"листайте вниз ↓",
+      hosts:"С уважением",made:"✨ Создать своё приглашение →",pick:"✓ Выбрать этот шаблон",demoNote:"Это пример. В вашем приглашении кнопка будет работать 👍",back:"← Вернуться и создать своё",like:"Понравилось такое приглашение?",at:"в",age:"лет",open:"Нажмите, чтобы открыть",scroll:"листайте вниз ↓",
       rsvpMsg:"Здравствуйте! Спасибо за приглашение, я приду.",today:"Торжество началось! 🎉",when:"Когда",where:"Где",prog:"Программа",dress:"Дресс-код",dear:"Дорогой гость"}
 };
 
@@ -534,7 +544,7 @@ var pmap,pmark;
 function renderUI(){
   const u=UI[LANG];
   renderLanding();
-  ["sub","s1","s2","s3","s4","photo","photoHint","invLang","howPay","gal","txt","mapL","prog","dress"].forEach(k=>{const el=$("#t-"+k);if(el)el.textContent=u[k]});
+  ["sub","s1","s2","s3","s3b","s4","photo","photoHint","invLang","howPay","gal","txt","mapL","prog","dress"].forEach(k=>{const el=$("#t-"+k);if(el)el.textContent=u[k]});
   $("#txtInput").placeholder=u.txtPh;$("#txtInput").value=S.txt;
   $("#gisInput").placeholder=u.gisPh;$("#gisInput").value=S.gis;
   $("#progInput").placeholder=u.progPh;$("#progInput").value=S.prog;$("#dressInput").placeholder=u.dressPh;$("#dressInput").value=S.dress;
@@ -543,7 +553,7 @@ function renderUI(){
   $("#galRow").innerHTML=S.gal.map((g,i)=>`<div class="g" style="background-image:url(${g})"><b data-rm="${i}">×</b></div>`).join("")+(S.gal.length<3?`<div class="g add" id="galAdd">+</div>`:"");
   $("#previewBtn").textContent=u.preview;
   $("#events").innerHTML=Object.entries(EVENTS).map(([k,v])=>`<div class="chip ${S.ev===k?"on":""}" data-ev="${k}"><span class="e">${v.e}</span>${v[LANG]}</div>`).join("");
-  $("#designs").innerHTML=Object.entries(DESIGNS).map(([k,v])=>`<div class="design ${S.design===k?"on":""}" data-d="${k}" style="background:${v.bg};color:${v.fg}"><i>Aa</i>${v[LANG]}</div>`).join("");
+  $("#designs").innerHTML=Object.entries(DESIGNS).map(([k,v])=>`<div class="dthumb ${S.design===k?"on":""}" data-d="${k}"><div class="im" style="background-image:url(art/${k}.jpg)"></div><span>${S.design===k?"✓ ":""}${v[LANG]}</span></div>`).join("");
   $("#invLang").innerHTML=[["kk","Қазақша"],["ru","Русский"],["both","Екі тілде"]].map(([k,t])=>`<div class="chip ${S.il===k?"on":""}" data-il="${k}">${t}</div>`).join("");
   $("#tiers").innerHTML=`<div class="tier ${S.tier==="base"?"on":""}" data-tier="base"><h3>${u.base}</h3><div class="p">${CONFIG.PRICES.base} ₸</div><ul>${u.fBase.map(x=>"<li>✓ "+x+"</li>").join("")}</ul></div>
     <div class="tier ${S.tier==="prem"?"on":""}" data-tier="prem"><span class="badge">${u.best}</span><h3>⭐ ${u.prem}</h3><div class="p">${CONFIG.PRICES.prem} ₸</div><ul>${u.fPrem.map(x=>"<li>✓ "+x+"</li>").join("")}</ul></div>`;
@@ -684,11 +694,11 @@ function renderInvite(D,paid,assets){
       ${(D.venue||D.addr||D.geo||D.gis)?`<div class="sec rv"><h4>${langs.map(x=>IT[x].where).join(" · ")}</h4>
         ${D.venue?`<div class="venue">${esc(D.venue)}</div>`:""}${D.addr?`<div class="addr">${esc(D.addr)}</div>`:""}
         ${D.geo?`<div class="minimap" id="miniMap"></div>`:""}
-        <a class="ibtn b" href="${esc(mapUrl)}" target="_blank">${langs.map(x=>IT[x].map).join(" / ")}</a></div>`:""}
+        <a class="ibtn b" ${isDemo?'data-demo="1"':`href="${esc(mapUrl)}" target="_blank"`}>${langs.map(x=>IT[x].map).join(" / ")}</a></div>`:""}
       ${prem&&D.prog?`<div class="sec rv"><h4>${langs.map(x=>IT[x].prog).join(" · ")}</h4><ul class="prog">${D.prog.split("\n").filter(x=>x.trim()).map(x=>{const m=x.trim().match(/^(\d{1,2}[:.]\d{2})\s*[-–—]?\s*(.*)$/);return m?`<li><b>${esc(m[1].replace(".",":"))}</b><span>${esc(m[2])}</span></li>`:`<li><span>${esc(x)}</span></li>`}).join("")}</ul></div>`:""}
       ${D.dress?`<div class="sec rv"><h4>${langs.map(x=>IT[x].dress).join(" · ")}</h4><div style="font-weight:500">${esc(D.dress)}</div></div>`:""}
       ${ODIV(col)}
-      ${rsvp?`<a class="ibtn a rv" href="${rsvp}" target="_blank">${langs.map(x=>IT[x].rsvp).join(" / ")}</a>`:""}
+      ${rsvp?`<a class="ibtn a rv" ${isDemo?'data-demo="1"':`href="${rsvp}" target="_blank"`}>${langs.map(x=>IT[x].rsvp).join(" / ")}</a>`:""}
       ${D.hosts?`<div class="hosts rv">${langs.map(x=>IT[x].hosts).join(" / ")}<b>${esc(D.hosts)}</b></div>`:""}
       ${isDemo?`<div style="height:90px"></div>`:`<div class="made"><small>${langs.map(x=>IT[x].like).join(" · ")}</small><a href="${BASE.replace(/t\/[^/]+\/?$/,"")}">${IT[l].made}</a></div>`}
       ${paid?"":'<div style="height:130px"></div>'}
@@ -697,6 +707,7 @@ function renderInvite(D,paid,assets){
   ${paid?"":`<div class="wm"><span>ҮЛГІ · ОБРАЗЕЦ</span></div>
   <div class="paybar"><p>${UI[LANG].payText} <b>${CONFIG.PRICES[prem?"prem":"base"]} ₸</b> (${UI[LANG][prem?"prem":"base"]})<br>Kaspi: <b>${CONFIG.KASPI_PHONE}</b></p>
    <a class="btn gold" id="sendBtn" target="_blank">${UI[LANG].send}</a></div>`}`;
+  setTimeout(()=>document.querySelectorAll("[data-demo]").forEach(a=>a.onclick=e=>{e.preventDefault();toast(IT[l].demoNote)}),0);
   $("#invite").innerHTML=html+(isDemo?`<div class="pickbar"><button id="pickBtn">${IT[l].pick}</button></div>`:"");
   $("#builder").classList.add("hidden");$("#invite").classList.remove("hidden");
   window.scrollTo(0,0);
@@ -712,7 +723,7 @@ function renderInvite(D,paid,assets){
   const reveal=()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".rv").forEach(el=>io.observe(el))};
   const go=()=>{reveal();if(prem)startFx(DS.fx,col);
     if(D.geo&&window.L){const mm=L.map("miniMap",{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,touchZoom:false,doubleClickZoom:false}).setView([+lat,+lng],16);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(mm);L.marker([+lat,+lng]).addTo(mm);mm.on("click",()=>window.open(mapUrl,"_blank"))}};
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(mm);L.marker([+lat,+lng]).addTo(mm);if(!isDemo)mm.on("click",()=>window.open(mapUrl,"_blank"))}};
   if(prem){$("#envBox").onclick=$("#env").onclick=()=>{$("#env").classList.add("open");setTimeout(()=>{const e=$("#env");e&&e.remove()},1800);setTimeout(go,900)}}
   else go();
   const target=new Date(D.date+"T"+(D.time||"18:00")).getTime();
