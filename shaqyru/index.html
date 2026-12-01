@@ -38,6 +38,9 @@ label.f{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
 input.t,select.t,textarea.t{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;background:#fff;outline:none}
 input.t:focus,textarea.t:focus{border-color:var(--brand)}
 textarea.t{min-height:80px;resize:vertical}
+input.t::placeholder{color:#c4c0b8;font-style:italic}
+input.t.err{border-color:#d33;background:#fff5f5}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#d33;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;z-index:50;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .photo-box{border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;color:var(--muted);font-size:13px}
 .photo-box img{max-width:120px;border-radius:10px;display:block;margin:0 auto 6px}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
@@ -195,13 +198,13 @@ const UI = {
       photo:"Фото (міндетті емес)",photoHint:"📷 Фото қосу",invLang:"Шақыру тілі",preview:"Көру →",
       howPay:"Алдымен шақыруды тегін көресіз. Ұнаса — Kaspi арқылы төлейсіз, белгісіз дайын сілтеме аласыз.",
       pSite:"Сайт-шақыру (карта, кері санақ, «Келемін» батырмасы)",pMusic:"+ Әуенмен (авторлық музыка)",soon:"жақында",
-      req:"Атын және күнін толтырыңыз",edit:"← Өзгерту",
+      req:"Қызыл өрістерді толтырыңыз",edit:"← Өзгерту",
       payText:"Бұл — үлгі. Белгісіз нұсқа үшін төлеңіз:",pay:"Kaspi арқылы төлеу",send:"Төледім → сілтеме алу"},
   ru:{sub:"Создайте приглашение на той за 5 минут",s1:"Какое событие?",s2:"Данные",s3:"Дизайн",s4:"Цена",
       photo:"Фото (необязательно)",photoHint:"📷 Добавить фото",invLang:"Язык приглашения",preview:"Посмотреть →",
       howPay:"Сначала смотрите приглашение бесплатно. Нравится — оплачиваете через Kaspi и получаете готовую ссылку без надписи «образец».",
       pSite:"Сайт-приглашение (карта, обратный отсчёт, кнопка «Приду»)",pMusic:"+ С музыкой (авторская)",soon:"скоро",
-      req:"Заполните имя и дату",edit:"← Изменить",
+      req:"Заполните поля, отмеченные красным",edit:"← Изменить",
       payText:"Это образец. Чтобы получить чистую ссылку, оплатите:",pay:"Оплатить через Kaspi",send:"Оплатил(а) → получить ссылку"}
 };
 
@@ -287,7 +290,8 @@ function renderFields(){
   F.push(["addr",kk?"Мекенжайы":"Адрес","Алматы, Құлжа тас жолы, 25"]);
   F.push(["hosts",kk?"Той иелері":"Хозяева торжества","Нұрлан – Гүлмира"]);
   F.push(["phone",kk?"«Келемін» хабарламасы келетін WhatsApp нөмірі":"WhatsApp для ответов «Приду»","+7 777 123 45 67","tel"]);
-  $("#fields").innerHTML=F.map(([k,l,p,t])=>`<label class="f">${l}</label><input class="t" data-k="${k}" type="${t||"text"}" placeholder="${esc(p)}" value="${esc(S[k])}">`).join("");
+  const ex=kk?"мысалы: ":"например: ";
+  $("#fields").innerHTML=F.map(([k,l,p,t])=>`<label class="f">${l}</label><input class="t" data-k="${k}" type="${t||"text"}" placeholder="${p?esc(ex+p):""}" value="${esc(S[k])}">`).join("");
 }
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-ev],[data-d],[data-il],#uiLang button");
@@ -298,7 +302,8 @@ document.addEventListener("click",e=>{
   if(c.dataset.l){L=c.dataset.l;S.il=L;document.querySelectorAll("#uiLang button").forEach(b=>b.classList.toggle("on",b===c))}
   renderUI();
 });
-document.addEventListener("input",e=>{if(e.target.dataset.k)S[e.target.dataset.k]=e.target.value});
+["input","change"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.dataset.k){S[e.target.dataset.k]=e.target.value;e.target.classList.remove("err")}}));
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 $("#photoBox").onclick=()=>$("#photoInput").click();
 $("#photoInput").onchange=e=>{
   const f=e.target.files[0];if(!f)return;
@@ -310,7 +315,12 @@ $("#photoInput").onchange=e=>{
   };img.src=URL.createObjectURL(f);
 };
 $("#previewBtn").onclick=()=>{
-  if(!S.n1||!S.date){alert(UI[L].req);return}
+  const need=["n1"].concat(EVENTS[S.ev].two?["n2"]:[]).concat(["date"]);
+  const miss=need.filter(k=>!S[k]);
+  if(miss.length){
+    miss.forEach(k=>{const el=document.querySelector(`[data-k="${k}"]`);if(el)el.classList.add("err")});
+    const first=document.querySelector(`[data-k="${miss[0]}"]`);if(first){first.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>first.focus(),400)}
+    toast(UI[L].req);return}
   location.hash=pack();
 };
 
