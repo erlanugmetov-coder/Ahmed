@@ -176,7 +176,35 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .th-mer .divider{background:#e8c27a}.th-mer .cd div{background:rgba(232,194,122,.12)}
 .th-mer .ibtn.a{background:#e8c27a;color:#3a0f1a}.th-mer .ibtn.b{background:transparent;color:#e8c27a;border:1.5px solid #e8c27a}
 .th-mer .ph{border:3px solid #e8c27a}
-.big-age{font-family:"Cormorant Garamond",serif;font-size:110px;line-height:.9;margin-top:6px}
+.big-age{font-family:"Cormorant Garamond",serif;font-size:120px;line-height:.9;margin-top:6px;font-weight:700}
+/* v3 design */
+.card{font-size:16px}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid var(--ac);border-radius:4px;opacity:.55;pointer-events:none;z-index:3}
+.card:after{content:"";position:absolute;inset:18px;border:1px solid var(--ac);border-radius:2px;opacity:.3;pointer-events:none;z-index:3}
+.patl{position:absolute;inset:0;background-image:var(--pat);z-index:-1;pointer-events:none}
+.text{font-size:16.5px;font-weight:500;line-height:1.8}
+.names{font-size:62px}
+.title{font-weight:700;letter-spacing:.5px}
+.kicker{font-weight:700}
+.ph{width:230px;height:290px;border-radius:115px 115px 18px 18px;border-width:4px!important}
+.orn-div{display:block;width:180px;height:26px;margin:26px auto}
+.sec{margin:22px auto 0;max-width:380px;padding:22px 18px;border-radius:20px;background:var(--cardbg);border:1px solid var(--cardline);position:relative}
+.sec h4{font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:12px;opacity:.85}
+.sec .ic{font-size:22px;display:block;margin-bottom:4px}
+.prog{list-style:none;text-align:left}
+.prog li{display:flex;gap:14px;padding:9px 0;border-bottom:1px dashed var(--cardline);font-size:15px;font-weight:500}
+.prog li:last-child{border:0}
+.prog li b{min-width:52px;font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.1}
+.guest{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;margin-top:6px}
+.hero .names{font-size:66px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero .title{text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.th-ult{--ac:#e5c370;--cardbg:rgba(229,195,112,.07);--cardline:rgba(229,195,112,.35)}
+.th-mer{--ac:#e8c27a;--cardbg:rgba(232,194,122,.07);--cardline:rgba(232,194,122,.35)}
+.th-naz{--ac:#b0707e;--cardbg:rgba(255,255,255,.7);--cardline:rgba(176,112,126,.25)}
+.th-ak{--ac:#c9a24a;--cardbg:#fff;--cardline:#eadfc3}
+.th-bal{--ac:#ff6f61;--cardbg:rgba(255,255,255,.8);--cardline:rgba(255,111,97,.25)}
+.th-mod{--ac:#111;--cardbg:#f6f6f6;--cardline:#e3e3e3}
+.th-ak .card{box-shadow:none}
 </style>
 </head>
 <body>
@@ -217,6 +245,12 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 
       <label class="f"><span id="t-txt"></span> <span class="pr">⭐ Premium</span></label>
       <textarea class="t" data-k="txt" id="txtInput"></textarea>
+
+      <label class="f"><span id="t-prog"></span> <span class="pr">⭐ Premium</span></label>
+      <textarea class="t" data-k="prog" id="progInput"></textarea>
+
+      <label class="f" id="t-dress"></label>
+      <input class="t" data-k="dress" id="dressInput">
     </div>
 
     <div class="step">
@@ -265,6 +299,7 @@ const UI = {
       fBase:["Карта, кері санақ","«Келемін» батырмасы","Екі тілде"],
       fPrem:["Ашылатын конверт ✉️","Толық экранды фото","Фотогалерея","Анимация ✨","Өз мәтініңіз"],
       req:"Қызыл өрістерді толтырыңыз",edit:"← Өзгерту",big:"Фото тым көп/үлкен — біреуін алып тастаңыз",
+      prog:"Той бағдарламасы (әр жол — уақыт және іс-шара)",progPh:"мысалы:\n18:00 Қонақтарды қарсы алу\n19:00 Беташар\n20:00 Той басталады",dress:"Дресс-код (міндетті емес)",dressPh:"мысалы: ақ және бежевый түстер",
       payText:"Бұл — үлгі. Белгісіз нұсқа үшін төлеңіз:",send:"Төледім → сілтеме алу",geoErr:"Орынды анықтау мүмкін болмады"},
   ru:{sub:"Создайте приглашение на той за 5 минут",s1:"Какое событие?",s2:"Данные",s3:"Дизайн",s4:"Тариф",
       photo:"Главное фото (необязательно)",photoHint:"📷 Добавить фото",gal:"Доп. фото (до 3)",
@@ -276,6 +311,7 @@ const UI = {
       fBase:["Карта, отсчёт","Кнопка «Приду»","Два языка"],
       fPrem:["Конверт, который открывается ✉️","Фото на весь экран","Фотогалерея","Анимация ✨","Свой текст"],
       req:"Заполните поля, отмеченные красным",edit:"← Изменить",big:"Слишком много/тяжёлые фото — уберите одно",
+      prog:"Программа вечера (каждая строка — время и событие)",progPh:"например:\n18:00 Сбор гостей\n19:00 Беташар\n20:00 Начало тоя",dress:"Дресс-код (необязательно)",dressPh:"например: белые и бежевые тона",
       payText:"Это образец. Чтобы получить чистую ссылку, оплатите:",send:"Оплатил(а) → получить ссылку",geoErr:"Не удалось определить место"}
 };
 
@@ -321,15 +357,15 @@ const WDAYS = {kk:["жексенбі","дүйсенбі","сейсенбі","с�
 const IT = {
   kk:{inv:"Шақыру",days:"күн",hours:"сағат",min:"минут",sec:"секунд",map:"📍 2ГИС-те бағыт",rsvp:"✅ Келемін",
       hosts:"Той иелері",made:"Өз шақыруыңызды жасаңыз →",at:"сағат",age:"жас",open:"Ашу үшін басыңыз",scroll:"төмен қарай ↓",
-      rsvpMsg:"Сәлеметсіз бе! Шақыруға рахмет, келемін.",today:"Той басталды! 🎉"},
+      rsvpMsg:"Сәлеметсіз бе! Шақыруға рахмет, келемін.",today:"Той басталды! 🎉",when:"Қашан",where:"Қайда",prog:"Той бағдарламасы",dress:"Дресс-код",dear:"Құрметті"},
   ru:{inv:"Приглашение",days:"дней",hours:"часов",min:"минут",sec:"секунд",map:"📍 Маршрут в 2ГИС",rsvp:"✅ Я приду",
       hosts:"С уважением",made:"Создать своё приглашение →",at:"в",age:"лет",open:"Нажмите, чтобы открыть",scroll:"листайте вниз ↓",
-      rsvpMsg:"Здравствуйте! Спасибо за приглашение, я приду.",today:"Торжество началось! 🎉"}
+      rsvpMsg:"Здравствуйте! Спасибо за приглашение, я приду.",today:"Торжество началось! 🎉",when:"Когда",where:"Где",prog:"Программа",dress:"Дресс-код",dear:"Дорогой гость"}
 };
 
 /* ======== Состояние ======== */
 let L = "kk";
-const S = {ev:"uylenu",design:"naz",il:"kk",tier:"prem",n1:"",n2:"",age:"",date:"",time:"18:00",venue:"",addr:"",hosts:"",phone:"",photo:"",gal:[],txt:"",geo:"",gis:""};
+const S = {ev:"uylenu",design:"naz",il:"kk",tier:"prem",n1:"",n2:"",age:"",date:"",time:"18:00",venue:"",addr:"",hosts:"",phone:"",photo:"",gal:[],txt:"",geo:"",gis:"",prog:"",dress:""};
 const SRC = {photo:null,gal:[]};
 
 /* ======== Утилиты ======== */
@@ -356,9 +392,10 @@ function recompress(){
 let pmap,pmark;
 function renderUI(){
   const u=UI[L];
-  ["sub","s1","s2","s3","s4","photo","photoHint","invLang","howPay","gal","txt","mapL"].forEach(k=>{const el=$("#t-"+k);if(el)el.textContent=u[k]});
+  ["sub","s1","s2","s3","s4","photo","photoHint","invLang","howPay","gal","txt","mapL","prog","dress"].forEach(k=>{const el=$("#t-"+k);if(el)el.textContent=u[k]});
   $("#txtInput").placeholder=u.txtPh;$("#txtInput").value=S.txt;
   $("#gisInput").placeholder=u.gisPh;$("#gisInput").value=S.gis;
+  $("#progInput").placeholder=u.progPh;$("#progInput").value=S.prog;$("#dressInput").placeholder=u.dressPh;$("#dressInput").value=S.dress;
   $("#geoBtn").textContent=u.geo;$("#geoOk").textContent=u.geoOk;$("#geoOk").classList.toggle("hidden",!S.geo);
   if(S.photo)$("#photoBox").innerHTML=`<img src="${S.photo}"><span>${L==="kk"?"Ауыстыру":"Заменить"}</span>`;
   $("#galRow").innerHTML=S.gal.map((g,i)=>`<div class="g" style="background-image:url(${g})"><b data-rm="${i}">×</b></div>`).join("")+(S.gal.length<3?`<div class="g add" id="galAdd">+</div>`:"");
@@ -448,6 +485,8 @@ function startFx(kind,color){
 
 /* ======== Приглашение ======== */
 const ORN=c=>`<svg viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="2"><path d="M10 110 V40 Q10 10 40 10 H110"/><path d="M22 110 V48 Q22 22 48 22 H110" opacity=".5"/><path d="M40 40 q-14 0-14 14 q0 10 10 10 q7 0 7-7 q0-5-5-5"/><path d="M40 40 q0-14 14-14 q10 0 10 10 q0 7-7 7 q-5 0-5-5"/><circle cx="40" cy="40" r="3" fill="${c}"/></svg>`;
+const ODIV=c=>`<svg class="orn-div" viewBox="0 0 180 26" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round"><path d="M4 14H64M116 14H176"/><path d="M90 21c-5-9-17-10-17-2c0 4 5 4 5 0"/><path d="M90 21c5-9 17-10 17-2c0 4-5 4-5 0"/><path d="M90 6v9"/><circle cx="90" cy="4" r="2" fill="${c}"/><circle cx="68" cy="14" r="1.8" fill="${c}"/><circle cx="112" cy="14" r="1.8" fill="${c}"/></svg>`;
+const PAT=(c,o)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' fill='none' stroke='${c}' stroke-opacity='${o}' stroke-width='1.2'><path d='M40 52c-6-11-20-12-20-3c0 5 6 5 6 0'/><path d='M40 52c6-11 20-12 20-3c0 5-6 5-6 0'/><path d='M40 30v14'/><circle cx='40' cy='27' r='2'/><path d='M0 0l6 6M80 0l-6 6M0 80l6-6M80 80l-6-6'/></svg>`)}")`;
 function fmtDate(d,l){const x=new Date(d+"T00:00");return {day:x.getDate(),mon:MONTHS[l][x.getMonth()],wd:WDAYS[l][x.getDay()],y:x.getFullYear()}}
 
 function renderInvite(D,paid,assets){
@@ -465,6 +504,7 @@ function renderInvite(D,paid,assets){
   const rsvp=ph?`https://wa.me/${ph}?text=${encodeURIComponent(t.rsvpMsg+" ("+ev.title[l]+", "+D.n1+")")}`:"";
   const orn=(des==="ult"||des==="mer")?["tl","tr","bl","br"].map(p=>`<div class="orn ${p}">${ORN(col)}</div>`).join(""):"";
   const hero=prem&&D.photo;
+  const guest=new URLSearchParams(location.search).get("g")||"";
   const ageBlock=ev.age&&D.age?`<div class="big-age rv">${esc(D.age)}</div><div class="rv" style="letter-spacing:3px;text-transform:uppercase;font-size:13px">${langs.map(x=>IT[x].age).join(" · ")}</div>`:"";
   const head=hero?`<div class="hero"><img src="${A(D.photo)}" alt=""><div class="kicker">${langs.map(x=>IT[x].inv).join(" · ")}</div><div class="title">${titles}</div><div class="names">${names}</div><div class="scroll">${t.scroll}</div></div>${ageBlock}`
     :`<div class="kicker rv">${langs.map(x=>IT[x].inv).join(" · ")}</div><div class="title rv">${titles}</div>${ageBlock}
@@ -477,20 +517,25 @@ function renderInvite(D,paid,assets){
       <div class="seal" style="background:${des==="mod"?"#222":des==="bal"?"#ff6f61":des==="naz"?"#b0707e":"#9c1f2e"}">${esc(initials)}</div></div>
       <div class="hint" style="color:${DS.fg}">${langs.map(x=>IT[x].open).join(" · ")}</div></div>`:"";
   const html=`${env}
-  <div class="inv th-${des}">
+  <div class="inv th-${des}" style="--pat:${PAT(col,des==="mod"?.05:.09)}">
     ${paid?"":`<button class="back" id="backBtn">${UI[L].edit}</button>`}
-    <div class="card">
+    <div class="card"><div class="patl"></div>
       ${orn}
       ${head}
+      ${guest?`<div class="guest rv">${langs.map(x=>IT[x].dear).join(" / ")}, ${esc(guest)}!</div>`:""}
       <div class="rv">${texts}</div>
       ${gal}
-      <div class="divider" style="background:${col}"></div>
-      <div class="when rv"><div class="s">${dt.mon}<br>${dt.y}</div><div class="d">${dt.day}</div><div class="s">${dt.wd}<br>${t.at} ${esc(D.time||"")}</div></div>
-      <div class="cd rv" id="cd"></div>
-      ${D.venue?`<div class="venue rv">${esc(D.venue)}</div>`:""}
-      ${D.addr?`<div class="addr rv">${esc(D.addr)}</div>`:""}
-      ${D.geo?`<div class="minimap rv" id="miniMap"></div>`:""}
-      ${(D.venue||D.addr||D.geo||D.gis)?`<a class="ibtn b rv" href="${esc(mapUrl)}" target="_blank">${langs.map(x=>IT[x].map).join(" / ")}</a>`:""}
+      ${ODIV(col)}
+      <div class="sec rv"><h4>${langs.map(x=>IT[x].when).join(" · ")}</h4>
+        <div class="when"><div class="s">${dt.mon}<br>${dt.y}</div><div class="d">${dt.day}</div><div class="s">${dt.wd}<br>${t.at} ${esc(D.time||"")}</div></div>
+        <div class="cd" id="cd" style="margin-bottom:0"></div></div>
+      ${(D.venue||D.addr||D.geo||D.gis)?`<div class="sec rv"><h4>${langs.map(x=>IT[x].where).join(" · ")}</h4>
+        ${D.venue?`<div class="venue">${esc(D.venue)}</div>`:""}${D.addr?`<div class="addr">${esc(D.addr)}</div>`:""}
+        ${D.geo?`<div class="minimap" id="miniMap"></div>`:""}
+        <a class="ibtn b" href="${esc(mapUrl)}" target="_blank">${langs.map(x=>IT[x].map).join(" / ")}</a></div>`:""}
+      ${prem&&D.prog?`<div class="sec rv"><h4>${langs.map(x=>IT[x].prog).join(" · ")}</h4><ul class="prog">${D.prog.split("\n").filter(x=>x.trim()).map(x=>{const m=x.trim().match(/^(\d{1,2}[:.]\d{2})\s*[-–—]?\s*(.*)$/);return m?`<li><b>${esc(m[1].replace(".",":"))}</b><span>${esc(m[2])}</span></li>`:`<li><span>${esc(x)}</span></li>`}).join("")}</ul></div>`:""}
+      ${D.dress?`<div class="sec rv"><h4>${langs.map(x=>IT[x].dress).join(" · ")}</h4><div style="font-weight:500">${esc(D.dress)}</div></div>`:""}
+      ${ODIV(col)}
       ${rsvp?`<a class="ibtn a rv" href="${rsvp}" target="_blank">${langs.map(x=>IT[x].rsvp).join(" / ")}</a>`:""}
       ${D.hosts?`<div class="hosts rv">${langs.map(x=>IT[x].hosts).join(" / ")}<b>${esc(D.hosts)}</b></div>`:""}
       <div class="made"><a href="${BASE.replace(/t\/[^/]+\/?$/,"")}">${IT[l].made}</a></div>
