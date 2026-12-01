@@ -81,7 +81,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .land{background:radial-gradient(ellipse at 70% 0%,#2a2418 0%,#0f0e12 60%);color:#f3e7c9;position:relative;overflow:hidden}
 .land .pat{position:absolute;inset:0;opacity:.5;pointer-events:none}
 .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:relative;z-index:2;max-width:1000px;margin:0 auto}
-.logo{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;color:#e5c370;letter-spacing:.5px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;color:#e5c370;letter-spacing:.5px;line-height:1}.logo small{display:block;font-family:Montserrat,sans-serif;font-size:10.5px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(229,195,112,.75);margin-top:5px}
 .nav .lang-switch{margin:0}
 .heroL{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:18px 20px 40px;display:grid;gap:26px;align-items:center}
 @media(min-width:820px){.heroL{grid-template-columns:1.1fr .9fr;padding-top:40px}}
@@ -323,7 +323,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 <div id="builder">
   <section class="land">
     <div class="pat" id="landPat"></div>
-    <div class="nav"><div class="logo">Шақыру</div>
+    <div class="nav"><div class="logo">Шақыру<small data-t="logoSub"></small></div>
       <div class="lang-switch" id="uiLang"><button data-l="kk" class="on">ҚАЗ</button><button data-l="ru">РУС</button></div></div>
     <div class="heroL">
       <div>
@@ -457,6 +457,7 @@ const LAND={
    sTitle:"Дизайн үлгілері",sSub:"Басыңыз — толық шақыруды көресіз",
    hTitle:"Қалай жұмыс істейді?",hSub:"Дизайнерді күтудің қажеті жоқ",
    steps:[["Толтырыңыз","Той түрі, есімдер, күні, мекенжайы және фото"],["Көріңіз","Дайын шақыруды бірден тегін көресіз"],["Жіберіңіз","Kaspi арқылы төлеп, қысқа сілтемені қонақтарға жіберіңіз"]],
+   logoSub:"онлайн шақырулар",
    xTitle:"Қосымша қызметтер",xSub:"Тойыңыз толық болу үшін — бәрін бір жерден",
    xs:[["🎵","Есімдеріңізбен той әні","Жас жұбайларға, мерейтой иесіне арналған жеке ән"],["🎬","Видео-шақыру","Сторис пен WhatsApp-қа арналған әдемі ролик"],["🖨","Қағаз шақыру + QR","Басып шығаруға дайын дизайн, QR арқылы сайт ашылады"],["🎞","Слайд-шоу","Тойда экранда көрсетілетін фото-тарих"]],
    xBtn:"Тапсырыс беру",xMsg:"Сәлеметсіз бе! Мен қызметке тапсырыс бергім келеді: ",df:"Бизнеске жарнама керек пе? DIGITAL FLOW →",
@@ -469,6 +470,7 @@ const LAND={
    sTitle:"Примеры дизайнов",sSub:"Нажмите — откроется полное приглашение",
    hTitle:"Как это работает?",hSub:"Не нужно ждать дизайнера 2–3 дня",
    steps:[["Заполните","Мероприятие, имена, дата, адрес и фото"],["Посмотрите","Готовое приглашение сразу и бесплатно"],["Отправьте","Оплатите через Kaspi и отправьте гостям короткую ссылку"]],
+   logoSub:"онлайн-приглашения",
    xTitle:"Дополнительные услуги",xSub:"Всё для вашего мероприятия — в одном месте",
    xs:[["🎵","Песня с вашими именами","Личная песня для молодожёнов или юбиляра"],["🎬","Видео-приглашение","Красивый ролик для сторис и WhatsApp"],["🖨","Бумажное приглашение + QR","Дизайн для печати, по QR открывается сайт"],["🎞","Слайд-шоу","Фото-история для показа на экране"]],
    xBtn:"Заказать",xMsg:"Здравствуйте! Хочу заказать услугу: ",df:"Нужна реклама для бизнеса? DIGITAL FLOW →",
