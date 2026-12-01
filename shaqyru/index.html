@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://erlanugmetov-coder.github.io/Ahmed/shaqyru/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;700&display=swap&subset=cyrillic-ext" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
 <style>
 :root{--ink:#1d1d1f;--muted:#6b6b70;--line:#e4e1da;--brand:#0f5a5c;--gold:#c9a24a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,7 +49,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .gal-row .g{width:72px;height:72px;border-radius:10px;background:#f2efe9 center/cover;position:relative}
 .gal-row .g b{position:absolute;top:-6px;right:-6px;background:#d33;color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;display:grid;place-items:center;cursor:pointer}
 .gal-row .add{border:1.5px dashed var(--line);display:grid;place-items:center;font-size:26px;color:var(--muted);cursor:pointer}
-#pickMap{height:220px;border-radius:12px;margin-top:6px;border:1.5px solid var(--line);z-index:0}
+#pickMap{height:240px;background:#eef3f2;border-radius:12px;margin-top:6px;border:1.5px solid var(--line);z-index:0}
 .maprow{display:flex;gap:8px;margin-top:8px}
 .maprow button{flex:1;border:1.5px solid var(--brand);background:#fff;color:var(--brand);border-radius:10px;padding:9px;font-size:13px;font-weight:700;cursor:pointer}
 .geo-ok{font-size:12px;color:#1a7f37;margin-top:6px}
@@ -314,11 +314,13 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
       <h2><b>2</b><span id="t-s2"></span></h2>
       <div id="fields"></div>
 
+      <div id="mapBlock">
       <label class="f" id="t-mapL"></label>
+      <div class="maprow" style="margin:0 0 8px"><button id="geoBtn"></button></div>
       <div id="pickMap"></div>
-      <div class="maprow"><button id="geoBtn"></button></div>
       <div class="geo-ok hidden" id="geoOk"></div>
       <input class="t" data-k="gis" id="gisInput" style="margin-top:8px">
+      </div>
 
       <label class="f" id="t-photo"></label>
       <div class="photo-box" id="photoBox"><span id="t-photoHint"></span></div>
@@ -360,7 +362,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 <!-- ================= INVITATION ================= -->
 <div id="invite" class="hidden"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="lib/leaflet/leaflet.js"></script>
 <script>
 /* ======== НАСТРОЙКИ ======== */
 const CONFIG = {
@@ -430,12 +432,12 @@ const SAMPLES=[
  {ev:"tugan",design:"mod",n1:"Дана",age:"30",il:"ru",date:"2027-02-14"}];
 function demoLink(o){const d={tier:"prem",time:"18:00",venue:"«Алтын Орда» мейрамханасы",addr:"Алматы, Құлжа тас жолы, 25",hosts:"Нұрлан – Гүлмира",geo:"43.27350,76.98890",prog:"18:00 Қонақтарды қарсы алу\n19:00 Беташар\n20:00 Той басталады",...o};const p=b64e(JSON.stringify(d));return BASE+"?demo=1#"+p+"."+code(p)}
 function renderLanding(){
-  const T=LAND[L];
+  const T=LAND[LANG];
   document.querySelectorAll("[data-t]").forEach(el=>{const v=T[el.dataset.t];if(typeof v==="string")el.innerHTML=v});
   $("#badges").innerHTML=T.badges.map(b=>`<span>${b}</span>`).join("");
   $("#sampleList").innerHTML=SAMPLES.map(o=>{const D=DESIGNS[o.design],E=EVENTS[o.ev];
-    return `<a class="smp2" href="${demoLink(o)}" target="_blank"><div class="im" style="background-image:url(art/${o.design}_w.jpg)"><span class="tag">${D[L].toUpperCase()}</span></div>
-      <div class="tx"><small>${E.title[L]||E.title.kk}</small><b>${o.n1}${o.n2?" & "+o.n2:""}</b><span class="go">${L==="kk"?"Көру":"Посмотреть"}</span></div></a>`}).join("");
+    return `<a class="smp2" href="${demoLink(o)}" target="_blank"><div class="im" style="background-image:url(art/${o.design}_w.jpg)"><span class="tag">${D[LANG].toUpperCase()}</span></div>
+      <div class="tx"><small>${E.title[LANG]||E.title.kk}</small><b>${o.n1}${o.n2?" & "+o.n2:""}</b><span class="go">${LANG==="kk"?"Көру":"Посмотреть"}</span></div></a>`}).join("");
   $("#steps3").innerHTML=T.steps.map((x,i)=>`<div class="st"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
   $("#feats").innerHTML=T.feats.map(x=>`<div class="ft"><div class="i">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
   $("#faq").innerHTML=`<h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;text-align:center;margin:20px 0 14px">FAQ</h2>`+T.faq.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("");
@@ -498,7 +500,7 @@ const IT = {
 };
 
 /* ======== Состояние ======== */
-let L = "kk";
+let LANG = "kk";
 const S = {ev:"uylenu",design:"ak",il:"kk",tier:"prem",n1:"",n2:"",age:"",date:"",time:"18:00",venue:"",addr:"",hosts:"",phone:"",photo:"",gal:[],txt:"",geo:"",gis:"",prog:"",dress:""};
 const SRC = {photo:null,gal:[]};
 
@@ -523,27 +525,27 @@ function recompress(){
 }
 
 /* ======== Конструктор ======== */
-let pmap,pmark;
+var pmap,pmark;
 function renderUI(){
-  const u=UI[L];
+  const u=UI[LANG];
   renderLanding();
   ["sub","s1","s2","s3","s4","photo","photoHint","invLang","howPay","gal","txt","mapL","prog","dress"].forEach(k=>{const el=$("#t-"+k);if(el)el.textContent=u[k]});
   $("#txtInput").placeholder=u.txtPh;$("#txtInput").value=S.txt;
   $("#gisInput").placeholder=u.gisPh;$("#gisInput").value=S.gis;
   $("#progInput").placeholder=u.progPh;$("#progInput").value=S.prog;$("#dressInput").placeholder=u.dressPh;$("#dressInput").value=S.dress;
   $("#geoBtn").textContent=u.geo;$("#geoOk").textContent=u.geoOk;$("#geoOk").classList.toggle("hidden",!S.geo);
-  if(S.photo)$("#photoBox").innerHTML=`<img src="${S.photo}"><span>${L==="kk"?"Ауыстыру":"Заменить"}</span>`;
+  if(S.photo)$("#photoBox").innerHTML=`<img src="${S.photo}"><span>${LANG==="kk"?"Ауыстыру":"Заменить"}</span>`;
   $("#galRow").innerHTML=S.gal.map((g,i)=>`<div class="g" style="background-image:url(${g})"><b data-rm="${i}">×</b></div>`).join("")+(S.gal.length<3?`<div class="g add" id="galAdd">+</div>`:"");
   $("#previewBtn").textContent=u.preview;
-  $("#events").innerHTML=Object.entries(EVENTS).map(([k,v])=>`<div class="chip ${S.ev===k?"on":""}" data-ev="${k}"><span class="e">${v.e}</span>${v[L]}</div>`).join("");
-  $("#designs").innerHTML=Object.entries(DESIGNS).map(([k,v])=>`<div class="design ${S.design===k?"on":""}" data-d="${k}" style="background:${v.bg};color:${v.fg}"><i>Aa</i>${v[L]}</div>`).join("");
+  $("#events").innerHTML=Object.entries(EVENTS).map(([k,v])=>`<div class="chip ${S.ev===k?"on":""}" data-ev="${k}"><span class="e">${v.e}</span>${v[LANG]}</div>`).join("");
+  $("#designs").innerHTML=Object.entries(DESIGNS).map(([k,v])=>`<div class="design ${S.design===k?"on":""}" data-d="${k}" style="background:${v.bg};color:${v.fg}"><i>Aa</i>${v[LANG]}</div>`).join("");
   $("#invLang").innerHTML=[["kk","Қазақша"],["ru","Русский"],["both","Екі тілде"]].map(([k,t])=>`<div class="chip ${S.il===k?"on":""}" data-il="${k}">${t}</div>`).join("");
   $("#tiers").innerHTML=`<div class="tier ${S.tier==="base"?"on":""}" data-tier="base"><h3>${u.base}</h3><div class="p">${CONFIG.PRICES.base} ₸</div><ul>${u.fBase.map(x=>"<li>✓ "+x+"</li>").join("")}</ul></div>
     <div class="tier ${S.tier==="prem"?"on":""}" data-tier="prem"><span class="badge">${u.best}</span><h3>⭐ ${u.prem}</h3><div class="p">${CONFIG.PRICES.prem} ₸</div><ul>${u.fPrem.map(x=>"<li>✓ "+x+"</li>").join("")}</ul></div>`;
   renderFields();
 }
 function renderFields(){
-  const ev=EVENTS[S.ev], kk=L==="kk", ex=kk?"мысалы: ":"например: ";
+  const ev=EVENTS[S.ev], kk=LANG==="kk", ex=kk?"мысалы: ":"например: ";
   const F=[];
   if(ev.two){F.push(["n1",kk?"Күйеу жігіттің аты":"Имя жениха","Ерлан"]);F.push(["n2",kk?"Қалыңдықтың аты":"Имя невесты","Айгерім"])}
   else F.push(["n1",kk?(S.ev==="uzatu"?"Қыздың аты":S.ev==="tusau"||S.ev==="sundet"?"Баланың аты":"Аты-жөні"):(S.ev==="uzatu"?"Имя дочери":S.ev==="tusau"||S.ev==="sundet"?"Имя ребёнка":"Имя"),"Алтай"]);
@@ -555,6 +557,8 @@ function renderFields(){
   F.push(["hosts",kk?"Той иелері":"Хозяева торжества","Нұрлан – Гүлмира"]);
   F.push(["phone",kk?"«Келемін» хабарламасы келетін WhatsApp нөмірі":"WhatsApp для ответов «Приду»","+7 777 123 45 67","tel"]);
   $("#fields").innerHTML=F.map(([k,l,p,t])=>`<label class="f">${l}</label><input class="t" data-k="${k}" type="${t||"text"}" placeholder="${p?esc(ex+p):""}" value="${esc(S[k])}">`).join("");
+  const ad=document.querySelector('[data-k=addr]');if(ad)ad.after($("#mapBlock"));
+  if(window.pmap)setTimeout(()=>pmap.invalidateSize(),50);
 }
 function initMap(){
   if(pmap||!window.L)return;
@@ -570,8 +574,8 @@ function setGeo(lat,lng){
   $("#geoOk").classList.remove("hidden");
 }
 $("#geoBtn").onclick=()=>{
-  if(!navigator.geolocation){toast(UI[L].geoErr);return}
-  navigator.geolocation.getCurrentPosition(p=>{setGeo(p.coords.latitude,p.coords.longitude);pmap.setView([p.coords.latitude,p.coords.longitude],17)},()=>toast(UI[L].geoErr),{enableHighAccuracy:true,timeout:10000});
+  if(!navigator.geolocation){toast(UI[LANG].geoErr);return}
+  navigator.geolocation.getCurrentPosition(p=>{setGeo(p.coords.latitude,p.coords.longitude);pmap.setView([p.coords.latitude,p.coords.longitude],17)},()=>toast(UI[LANG].geoErr),{enableHighAccuracy:true,timeout:10000});
 };
 document.addEventListener("click",e=>{
   if(e.target.closest("#galAdd")){$("#galInput").click();return}
@@ -582,20 +586,20 @@ document.addEventListener("click",e=>{
   if(c.dataset.d)S.design=c.dataset.d;
   if(c.dataset.il)S.il=c.dataset.il;
   if(c.dataset.tier)S.tier=c.dataset.tier;
-  if(c.dataset.l){L=c.dataset.l;S.il=L;document.querySelectorAll("#uiLang button").forEach(b=>b.classList.toggle("on",b===c))}
+  if(c.dataset.l){LANG=c.dataset.l;S.il=LANG;document.querySelectorAll("#uiLang button").forEach(b=>b.classList.toggle("on",b===c))}
   renderUI();
 });
 ["input","change"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.dataset&&e.target.dataset.k){S[e.target.dataset.k]=e.target.value;e.target.classList.remove("err")}}));
 $("#photoBox").onclick=()=>$("#photoInput").click();
-$("#photoInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;SRC.photo=await loadImg(f);if(!recompress())toast(UI[L].big);renderUI()};
-$("#galInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;SRC.gal.push(await loadImg(f));if(!recompress()){SRC.gal.pop();recompress();toast(UI[L].big)}e.target.value="";renderUI()};
+$("#photoInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;SRC.photo=await loadImg(f);if(!recompress())toast(UI[LANG].big);renderUI()};
+$("#galInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;SRC.gal.push(await loadImg(f));if(!recompress()){SRC.gal.pop();recompress();toast(UI[LANG].big)}e.target.value="";renderUI()};
 $("#previewBtn").onclick=()=>{
   const need=["n1"].concat(EVENTS[S.ev].two?["n2"]:[]).concat(["date"]);
   const miss=need.filter(k=>!S[k]);
   if(miss.length){
     miss.forEach(k=>{const el=document.querySelector(`[data-k="${k}"]`);if(el)el.classList.add("err")});
     const first=document.querySelector(`[data-k="${miss[0]}"]`);if(first){first.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>first.focus(),400)}
-    toast(UI[L].req);return}
+    toast(UI[LANG].req);return}
   location.hash=pack();
 };
 
@@ -660,7 +664,7 @@ function renderInvite(D,paid,assets){
       <div class="hint" style="color:${DS.fg}">${langs.map(x=>IT[x].open).join(" · ")}</div></div>`:"";
   const html=`${env}
   <div class="inv th-${des}" style="--pat:${PAT(col,des==="mod"?.05:.09)}">
-    ${paid?"":`<button class="back" id="backBtn">${UI[L].edit}</button>`}
+    ${paid?"":`<button class="back" id="backBtn">${UI[LANG].edit}</button>`}
     <div class="card"><div class="patl"></div>
       ${head}
       ${guest?`<div class="guest rv">${langs.map(x=>IT[x].dear).join(" / ")}, ${esc(guest)}!</div>`:""}
@@ -684,14 +688,14 @@ function renderInvite(D,paid,assets){
     </div>
   </div>
   ${paid?"":`<div class="wm"><span>ҮЛГІ · ОБРАЗЕЦ</span></div>
-  <div class="paybar"><p>${UI[L].payText} <b>${CONFIG.PRICES[prem?"prem":"base"]} ₸</b> (${UI[L][prem?"prem":"base"]})<br>Kaspi: <b>${CONFIG.KASPI_PHONE}</b></p>
-   <a class="btn gold" id="sendBtn" target="_blank">${UI[L].send}</a></div>`}`;
+  <div class="paybar"><p>${UI[LANG].payText} <b>${CONFIG.PRICES[prem?"prem":"base"]} ₸</b> (${UI[LANG][prem?"prem":"base"]})<br>Kaspi: <b>${CONFIG.KASPI_PHONE}</b></p>
+   <a class="btn gold" id="sendBtn" target="_blank">${UI[LANG].send}</a></div>`}`;
   $("#invite").innerHTML=html;
   $("#builder").classList.add("hidden");$("#invite").classList.remove("hidden");
   window.scrollTo(0,0);
   if(!paid){
     $("#backBtn").onclick=()=>{history.pushState("",document.title,BASE);showBuilder()};
-    const msg=(L==="kk"?`Сәлеметсіз бе! «${UI.kk[prem?"prem":"base"]}» шақыру үшін Kaspi арқылы төледім. Менің шақыруым:\n`:`Здравствуйте! Оплатил(а) приглашение «${UI.ru[prem?"prem":"base"]}» через Kaspi. Моё приглашение:\n`)+location.href;
+    const msg=(LANG==="kk"?`Сәлеметсіз бе! «${UI.kk[prem?"prem":"base"]}» шақыру үшін Kaspi арқылы төледім. Менің шақыруым:\n`:`Здравствуйте! Оплатил(а) приглашение «${UI.ru[prem?"prem":"base"]}» через Kaspi. Моё приглашение:\n`)+location.href;
     $("#sendBtn").href=`https://wa.me/${CONFIG.ORDER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
   }
   const reveal=()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".rv").forEach(el=>io.observe(el))};
