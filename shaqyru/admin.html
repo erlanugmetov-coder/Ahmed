@@ -7,38 +7,108 @@
 <title>Шақыру — открыть оплаченное</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#f6f3ee;margin:0;padding:20px;color:#1d1d1f}
-.box{max-width:480px;margin:0 auto;background:#fff;border-radius:16px;padding:18px}
-h1{font-size:20px;margin:0 0 6px}p{font-size:14px;color:#555;line-height:1.5}
-textarea{width:100%;box-sizing:border-box;min-height:110px;border:1.5px solid #ddd;border-radius:10px;padding:10px;font-size:13px}
+.box{max-width:480px;margin:0 auto 14px;background:#fff;border-radius:16px;padding:18px}
+h1{font-size:20px;margin:0 0 6px}h2{font-size:16px;margin:0 0 6px}p{font-size:14px;color:#555;line-height:1.5}
+textarea,input{width:100%;box-sizing:border-box;border:1.5px solid #ddd;border-radius:10px;padding:10px;font-size:13px}
+textarea{min-height:110px}
 button,a.b{display:block;width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;margin-top:10px;cursor:pointer;text-align:center;text-decoration:none}
-.g{background:#0f5a5c;color:#fff}.w{background:#25d366;color:#fff}
-#out{word-break:break-all;font-size:12px;background:#f2f2f2;border-radius:10px;padding:10px;margin-top:10px;display:none}
+.g{background:#0f5a5c;color:#fff}.w{background:#25d366;color:#fff}.s{background:#eee;color:#333;font-size:14px;padding:10px}
+#out{word-break:break-all;font-size:14px;background:#f2f2f2;border-radius:10px;padding:12px;margin-top:10px;display:none;font-weight:700}
+#log{font-size:12px;color:#666;margin-top:8px;white-space:pre-line}
+details summary{cursor:pointer;font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
 <div class="box">
   <h1>Открыть оплаченное приглашение</h1>
-  <p>1. Проверьте, что деньги пришли на Kaspi.<br>2. Вставьте ссылку из сообщения клиента.<br>3. Нажмите «Открыть» и отправьте клиенту готовую ссылку.</p>
+  <p>1. Проверьте, что деньги пришли на Kaspi.<br>2. Вставьте сообщение клиента.<br>3. Нажмите «Открыть» → отправьте клиенту короткую ссылку.</p>
   <textarea id="inp" placeholder="Вставьте сообщение или ссылку клиента"></textarea>
   <button class="g" id="go">Открыть</button>
+  <div id="log"></div>
   <div id="out"></div>
   <button class="g" id="copy" style="display:none">Скопировать ссылку</button>
   <a class="b w" id="wa" style="display:none" target="_blank">Отправить клиенту в WhatsApp</a>
 </div>
+
+<div class="box">
+  <details id="setBox">
+    <summary>⚙️ Настройка (один раз)</summary>
+    <p>Ключ GitHub нужен, чтобы сохранять приглашения с короткой ссылкой. Хранится только в этом телефоне.</p>
+    <input id="tok" type="password" placeholder="github_pat_...">
+    <button class="s" id="saveTok">Сохранить ключ</button>
+    <p id="tokState"></p>
+  </details>
+</div>
+
 <script>
-const SALT="df-shaqyru-2026"; // должен совпадать с index.html
+const SALT="df-shaqyru-2026";
+const REPO="erlanugmetov-coder/Ahmed", DIR="shaqyru/t";
+const SITE="https://erlanugmetov-coder.github.io/Ahmed/shaqyru/";
+const $=s=>document.getElementById(s);
 function code(p){let h=2166136261;const t=p+SALT;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return String(h%1000000).padStart(6,"0")}
+function b64d(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)))}
+function u8b64(str){return btoa(unescape(encodeURIComponent(str)))}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const tok=()=>localStorage.getItem("gh_tok")||"";
+function showTok(){$("tokState").textContent=tok()?"✓ Ключ сохранён":"Ключ не задан — будет длинная ссылка";if(!tok())$("setBox").open=true}
+$("saveTok").onclick=()=>{localStorage.setItem("gh_tok",$("tok").value.trim());$("tok").value="";showTok()};
+showTok();
+const log=m=>{$("log").textContent+=m+"\n"};
+
+async function gh(path,method="GET",body){
+  const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`,{method,headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
+  return r;
+}
+async function put(path,b64,msg){const r=await gh(path,"PUT",{message:msg,content:b64});if(!r.ok)throw new Error(path+": "+r.status+" "+(await r.text()).slice(0,120));}
+async function freeId(){
+  for(let i=0;i<8;i++){const id=Math.random().toString(36).slice(2,7);const r=await gh(`${DIR}/${id}/data.json`);if(r.status===404)return id}
+  throw new Error("не удалось подобрать адрес");
+}
+const EV={uylenu:["Үйлену той","Свадьба"],tugan:["Туған күн","День рождения"],uzatu:["Қыз ұзату","Қыз ұзату"],merey:["Мерейтой","Юбилей"],tusau:["Тұсаукесер","Тусаукесер"],sundet:["Сүндет той","Сундет той"]};
+const MON=["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+
+async function publish(D){
+  const id=await freeId(); log("Адрес: "+id);
+  const base=`${DIR}/${id}/`;
+  const files={};
+  if(D.photo&&D.photo.startsWith("data:")){await put(base+"p0.jpg",D.photo.split(",")[1],"shaqyru "+id+" photo");D.photo="p0.jpg";log("Фото ✓")}
+  if(D.gal&&D.gal.length){for(let i=0;i<D.gal.length;i++){await put(base+`g${i}.jpg`,D.gal[i].split(",")[1],"shaqyru "+id+" gal");D.gal[i]=`g${i}.jpg`}log("Галерея ✓")}
+  await put(base+"data.json",u8b64(JSON.stringify(D)),"shaqyru "+id+" data");
+  const ev=EV[D.ev]||EV.uylenu, lang=D.il==="ru"?1:0;
+  const who=D.n2?`${D.n1} & ${D.n2}`:D.n1;
+  const d=new Date(D.date+"T00:00");
+  const title=`${ev[lang]} — ${who}`;
+  const desc=(lang?`${d.getDate()}.${String(d.getMonth()+1).padStart(2,"0")}.${d.getFullYear()} в ${D.time||""}`:`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}, сағат ${D.time||""}`)+(D.venue?" · "+D.venue:"");
+  const img=D.photo?SITE+`t/${id}/p0.jpg`:SITE+"og.png";
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${img}"><meta property="og:type" content="website"><meta name="robots" content="noindex">
+<script>location.replace("../../?id=${id}")<\/script></head><body style="font-family:sans-serif;text-align:center;padding:40px">
+<a href="../../?id=${id}">${esc(title)}</a></body></html>`;
+  await put(base+"index.html",u8b64(html),"shaqyru "+id+" page");
+  log("Страница ✓");
+  return SITE+"t/"+id+"/";
+}
+
 let link="";
-document.getElementById("go").onclick=()=>{
-  const m=document.getElementById("inp").value.match(/(https?:\/\/\S+?)#([A-Za-z0-9_-]+)/);
+$("go").onclick=async()=>{
+  $("log").textContent="";
+  const m=$("inp").value.match(/(https?:\/\/\S+?)#([A-Za-z0-9_-]+)/);
   if(!m){alert("Не нашёл ссылку на приглашение");return}
-  link=m[1]+"#"+m[2]+"."+code(m[2]);
-  const o=document.getElementById("out");o.style.display="block";o.textContent=link;
-  document.getElementById("copy").style.display="block";
-  const w=document.getElementById("wa");w.style.display="block";
+  if(tok()){
+    try{$("go").disabled=true;log("Сохраняю…");
+      const D=JSON.parse(b64d(m[2]));
+      link=await publish(D);
+      log("Готово! Ссылка заработает через 1–2 минуты.");
+    }catch(e){log("Ошибка: "+e.message+"\nДаю запасную (длинную) ссылку.");link=m[1]+"#"+m[2]+"."+code(m[2])}
+    finally{$("go").disabled=false}
+  } else link=m[1]+"#"+m[2]+"."+code(m[2]);
+  $("out").style.display="block";$("out").textContent=link;
+  $("copy").style.display="block";
+  const w=$("wa");w.style.display="block";
   w.href="https://wa.me/?text="+encodeURIComponent("Рахмет! Дайын шақыруыңыз / Ваше готовое приглашение:\n"+link);
 };
-document.getElementById("copy").onclick=()=>{navigator.clipboard.writeText(link).then(()=>alert("Скопировано"))};
+$("copy").onclick=()=>{navigator.clipboard.writeText(link).then(()=>alert("Скопировано"))};
 </script>
 </body>
 </html>
