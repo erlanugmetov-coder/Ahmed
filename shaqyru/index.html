@@ -173,8 +173,11 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .ibtn{display:block;width:100%;max-width:320px;margin:10px auto 0;padding:14px;border-radius:30px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer}
 .hosts{margin-top:26px;font-size:14px;line-height:1.6}
 .hosts b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700}
-.made{margin-top:34px;font-size:12px;opacity:.7}
-.made a{color:inherit}
+.made{margin:38px auto 10px;max-width:262px}
+.made a{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:linear-gradient(135deg,#f0d58c,#c9a24a 55%,#a8832f);color:#2a1f08;font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;padding:16px 14px;border-radius:40px;box-shadow:0 8px 22px rgba(169,131,47,.35),inset 0 1px 0 rgba(255,255,255,.5);position:relative}
+.made a:before,.made a:after{content:"";position:absolute;top:50%;width:18px;height:2px;background:#c9a24a}
+.made a:before{left:-24px}.made a:after{right:-24px}
+.made small{display:block;font-size:12px;margin-bottom:10px;opacity:.75;letter-spacing:1px}
 .wm{position:fixed;inset:0;pointer-events:none;z-index:30;display:grid;place-items:center;overflow:hidden}
 .wm span{font-size:64px;font-weight:700;color:rgba(200,0,0,.13);transform:rotate(-30deg);white-space:nowrap;letter-spacing:6px}
 .paybar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.12);padding:14px 16px calc(14px + env(safe-area-inset-bottom));text-align:center}
@@ -430,7 +433,7 @@ const SAMPLES=[
  {ev:"sundet",design:"ult",n1:"Алтай",il:"kk",date:"2027-08-01"},
  {ev:"tusau",design:"bal",n1:"Айлин",il:"ru",date:"2027-03-08"},
  {ev:"tugan",design:"mod",n1:"Дана",age:"30",il:"ru",date:"2027-02-14"}];
-function demoLink(o){const d={tier:"prem",time:"18:00",venue:"«Алтын Орда» мейрамханасы",addr:"Алматы, Құлжа тас жолы, 25",hosts:"Нұрлан – Гүлмира",geo:"43.27350,76.98890",prog:"18:00 Қонақтарды қарсы алу\n19:00 Беташар\n20:00 Той басталады",...o};const p=b64e(JSON.stringify(d));return BASE+"?demo=1#"+p+"."+code(p)}
+function demoLink(o){const ru=o.il==="ru";const d={tier:"prem",time:"18:00",venue:ru?"Ресторан «Алтын Орда»":"«Алтын Орда» мейрамханасы",addr:ru?"Алматы, Кульджинский тракт, 25":"Алматы, Құлжа тас жолы, 25",hosts:"Нұрлан – Гүлмира",geo:"43.27350,76.98890",prog:ru?"18:00 Сбор гостей\n19:00 Поздравления\n20:00 Праздничный ужин":"18:00 Қонақтарды қарсы алу\n19:00 Беташар\n20:00 Той басталады",...o};const p=b64e(JSON.stringify(d));return BASE+"?demo=1#"+p+"."+code(p)}
 function renderLanding(){
   const T=LAND[LANG];
   document.querySelectorAll("[data-t]").forEach(el=>{const v=T[el.dataset.t];if(typeof v==="string")el.innerHTML=v});
@@ -492,10 +495,10 @@ const WDAYS = {kk:["жексенбі","дүйсенбі","сейсенбі","с�
                ru:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"]};
 const IT = {
   kk:{inv:"Шақыру",days:"күн",hours:"сағат",min:"минут",sec:"секунд",map:"📍 2ГИС-те бағыт",rsvp:"✅ Келемін",
-      hosts:"Той иелері",made:"Өз шақыруыңызды жасаңыз →",at:"сағат",age:"жас",open:"Ашу үшін басыңыз",scroll:"төмен қарай ↓",
+      hosts:"Той иелері",made:"✨ Өз шақыруыңызды жасаңыз →",back:"← Шақыру жасауға оралу",like:"Осындай шақыру ұнады ма?",at:"сағат",age:"жас",open:"Ашу үшін басыңыз",scroll:"төмен қарай ↓",
       rsvpMsg:"Сәлеметсіз бе! Шақыруға рахмет, келемін.",today:"Той басталды! 🎉",when:"Қашан",where:"Қайда",prog:"Той бағдарламасы",dress:"Дресс-код",dear:"Құрметті"},
   ru:{inv:"Приглашение",days:"дней",hours:"часов",min:"минут",sec:"секунд",map:"📍 Маршрут в 2ГИС",rsvp:"✅ Я приду",
-      hosts:"С уважением",made:"Создать своё приглашение →",at:"в",age:"лет",open:"Нажмите, чтобы открыть",scroll:"листайте вниз ↓",
+      hosts:"С уважением",made:"✨ Создать своё приглашение →",back:"← Вернуться и создать своё",like:"Понравилось такое приглашение?",at:"в",age:"лет",open:"Нажмите, чтобы открыть",scroll:"листайте вниз ↓",
       rsvpMsg:"Здравствуйте! Спасибо за приглашение, я приду.",today:"Торжество началось! 🎉",when:"Когда",where:"Где",prog:"Программа",dress:"Дресс-код",dear:"Дорогой гость"}
 };
 
@@ -644,6 +647,7 @@ function renderInvite(D,paid,assets){
   const rsvp=ph?`https://wa.me/${ph}?text=${encodeURIComponent(t.rsvpMsg+" ("+ev.title[l]+", "+D.n1+")")}`:"";
   const orn=(des==="ult"||des==="mer")?["tl","tr","bl","br"].map(p=>`<div class="orn ${p}">${ORN(col)}</div>`).join(""):"";
   const hero=prem&&D.photo;
+  const isDemo=!!new URLSearchParams(location.search).get("demo");
   const guest=new URLSearchParams(location.search).get("g")||"";
   const ageBlock=ev.age&&D.age?`<div class="big-age rv">${esc(D.age)}</div><div class="rv" style="letter-spacing:3px;text-transform:uppercase;font-size:13px">${langs.map(x=>IT[x].age).join(" · ")}</div>`:"";
   const AR=ART[des], bx=AR.box, ddd=new Date(D.date+"T00:00");
@@ -684,7 +688,7 @@ function renderInvite(D,paid,assets){
       ${ODIV(col)}
       ${rsvp?`<a class="ibtn a rv" href="${rsvp}" target="_blank">${langs.map(x=>IT[x].rsvp).join(" / ")}</a>`:""}
       ${D.hosts?`<div class="hosts rv">${langs.map(x=>IT[x].hosts).join(" / ")}<b>${esc(D.hosts)}</b></div>`:""}
-      <div class="made"><a href="${BASE.replace(/t\/[^/]+\/?$/,"")}">${IT[l].made}</a></div>
+      <div class="made">${isDemo?"":`<small>${langs.map(x=>IT[x].like).join(" · ")}</small>`}<a href="${BASE.replace(/t\/[^/]+\/?$/,"")}${isDemo?"#make":""}">${isDemo?IT[l].back:IT[l].made}</a></div>
       ${paid?"":'<div style="height:130px"></div>'}
     </div>
   </div>
@@ -722,6 +726,7 @@ async function route(){
   }
   const h=location.hash.slice(1);
   if(!h){showBuilder();return}
+  if(h==="make"){showBuilder();setTimeout(()=>{const m=document.getElementById("make");m&&m.scrollIntoView()},120);return}
   try{
     const [payload,k]=h.split(".");
     const D=JSON.parse(b64d(payload));
