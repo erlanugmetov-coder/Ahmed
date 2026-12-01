@@ -116,6 +116,8 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 @media(min-width:720px){.feats{grid-template-columns:repeat(3,1fr)}}
 .ft{background:#fff;border-radius:18px;padding:18px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .ft .i{font-size:26px}.ft h3{font-size:14px;margin:6px 0 4px}.ft p{font-size:12px;color:var(--muted);line-height:1.45}
+.ft.x{display:flex;flex-direction:column}.ft.x p{flex:1}.ft.x .pr{font-weight:800;font-size:16px;color:#a8842f;margin:8px 0}.ft.x a{display:block;text-align:center;background:linear-gradient(135deg,#e5c370,#b8902f);color:#1a1a1a;font-weight:700;font-size:13px;padding:9px;border-radius:12px;text-decoration:none}
+.foot a{color:inherit;font-weight:700}
 .faq details{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px}
 .faq summary{font-weight:700;font-size:14px;cursor:pointer}
 .faq p{font-size:13px;color:#555;line-height:1.55;margin-top:8px}
@@ -341,6 +343,8 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 
   <section class="lsec" style="padding-top:10px"><h2 data-t="fTitle"></h2><p class="sub"></p><div class="feats" id="feats"></div></section>
 
+  <section class="lsec" style="padding-top:10px" id="extras"><h2 data-t="xTitle"></h2><p class="sub" data-t="xSub"></p><div class="feats" id="xList"></div></section>
+
   </div>
   <div class="mkTitle" id="make"><h2 data-t="mkTitle"></h2><p data-t="mkSub"></p></div>
   <div class="wrap">
@@ -398,7 +402,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
     </div>
 
     <div class="faq" id="faq"></div>
-    <div class="foot">© Шақыру · DIGITAL FLOW · Алматы</div>
+    <div class="foot">© Шақыру · DIGITAL FLOW · Алматы<br><a id="dfLink" target="_blank"></a></div>
   </div>
   <div class="sticky"><button class="btn main" id="previewBtn"></button></div>
 </div>
@@ -413,7 +417,7 @@ const CONFIG = {
   ORDER_WHATSAPP: "77773666265",   // номер для заказов (WhatsApp), без +
   KASPI_PHONE: "+7 777 366 62 65", // номер Kaspi для перевода
   SALT: "df-shaqyru-2026",
-  PRICES: { base: 5000, prem: 5000 },
+  PRICES: { base: 5000, prem: 5000 }, EXTRA_PRICE: "5 000",
   MAX_LEN: 56000                   // лимит длины ссылки (WhatsApp ~65k символов)
 };
 const BASE = location.origin + location.pathname;
@@ -453,6 +457,9 @@ const LAND={
    sTitle:"Дизайн үлгілері",sSub:"Басыңыз — толық шақыруды көресіз",
    hTitle:"Қалай жұмыс істейді?",hSub:"Дизайнерді күтудің қажеті жоқ",
    steps:[["Толтырыңыз","Той түрі, есімдер, күні, мекенжайы және фото"],["Көріңіз","Дайын шақыруды бірден тегін көресіз"],["Жіберіңіз","Kaspi арқылы төлеп, қысқа сілтемені қонақтарға жіберіңіз"]],
+   xTitle:"Қосымша қызметтер",xSub:"Тойыңыз толық болу үшін — бәрін бір жерден",
+   xs:[["🎵","Есімдеріңізбен той әні","Жас жұбайларға, мерейтой иесіне арналған жеке ән"],["🎬","Видео-шақыру","Сторис пен WhatsApp-қа арналған әдемі ролик"],["🖨","Қағаз шақыру + QR","Басып шығаруға дайын дизайн, QR арқылы сайт ашылады"],["🎞","Слайд-шоу","Тойда экранда көрсетілетін фото-тарих"]],
+   xBtn:"Тапсырыс беру",xMsg:"Сәлеметсіз бе! Мен қызметке тапсырыс бергім келеді: ",df:"Бизнеске жарнама керек пе? DIGITAL FLOW →",
    fTitle:"Не кіреді?",
    feats:[["✉️","Ашылатын конверт","Қонақ басқанда конверт ашылады"],["📍","2ГИС бағыты","Картадағы нүкте және маршрут"],["⏳","Кері санақ","Тойға дейін қанша уақыт қалды"],["✅","«Келемін»","Қонақтың жауабы сізге WhatsApp-қа келеді"],["🗓️","Бағдарлама","Беташар, той, кеш тәртібі"],["💌","Жеке шақыру","«Құрметті, Асқар аға!» — әр қонаққа"]],
    mkTitle:"Шақыруды жасау",mkSub:"Алдымен тегін көресіз, ұнаса — төлейсіз",
@@ -462,6 +469,9 @@ const LAND={
    sTitle:"Примеры дизайнов",sSub:"Нажмите — откроется полное приглашение",
    hTitle:"Как это работает?",hSub:"Не нужно ждать дизайнера 2–3 дня",
    steps:[["Заполните","Мероприятие, имена, дата, адрес и фото"],["Посмотрите","Готовое приглашение сразу и бесплатно"],["Отправьте","Оплатите через Kaspi и отправьте гостям короткую ссылку"]],
+   xTitle:"Дополнительные услуги",xSub:"Всё для вашего мероприятия — в одном месте",
+   xs:[["🎵","Песня с вашими именами","Личная песня для молодожёнов или юбиляра"],["🎬","Видео-приглашение","Красивый ролик для сторис и WhatsApp"],["🖨","Бумажное приглашение + QR","Дизайн для печати, по QR открывается сайт"],["🎞","Слайд-шоу","Фото-история для показа на экране"]],
+   xBtn:"Заказать",xMsg:"Здравствуйте! Хочу заказать услугу: ",df:"Нужна реклама для бизнеса? DIGITAL FLOW →",
    fTitle:"Что входит?",
    feats:[["✉️","Конверт","Гость нажимает — конверт открывается"],["📍","Маршрут 2ГИС","Точка на карте и маршрут"],["⏳","Обратный отсчёт","Сколько осталось до начала"],["✅","«Я приду»","Ответ гостя приходит вам в WhatsApp"],["🗓️","Программа","Беташар, банкет, порядок вечера"],["💌","Именное","«Құрметті, Асқар аға!» — каждому гостю"]],
    mkTitle:"Создать приглашение",mkSub:"Сначала смотрите бесплатно, нравится — оплачиваете",
@@ -488,6 +498,8 @@ function renderLanding(){
       <div class="tx"><small>${E.title[LANG]||E.title.kk}</small><b>${o.n1}${o.n2?" & "+o.n2:""}</b><span class="go">${LANG==="kk"?"Көру":"Посмотреть"}</span></div></a>`}).join("");
   $("#steps3").innerHTML=T.steps.map((x,i)=>`<div class="st"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
   $("#feats").innerHTML=T.feats.map(x=>`<div class="ft"><div class="i">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
+  $("#xList").innerHTML=T.xs.map(x=>`<div class="ft x"><div class="i">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><div class="pr">${CONFIG.EXTRA_PRICE} ₸</div><a target="_blank" href="https://wa.me/${CONFIG.ORDER_WHATSAPP}?text=${encodeURIComponent(T.xMsg+x[1])}">${T.xBtn}</a></div>`).join("");
+  $("#dfLink").textContent=T.df;$("#dfLink").href=`https://wa.me/${CONFIG.ORDER_WHATSAPP}?text=${encodeURIComponent(LANG==="kk"?"Сәлеметсіз бе! DIGITAL FLOW бизнес жарнамасы туралы білгім келеді.":"Здравствуйте! Хочу узнать про рекламу для бизнеса от DIGITAL FLOW.")}`;
   $("#faq").innerHTML=`<h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;text-align:center;margin:20px 0 14px">FAQ</h2>`+T.faq.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("");
   $("#landPat").style.backgroundImage=PAT("#e5c370",.12);
   const f=$("#demoFrame");if(f.dataset.lang!==LANG){f.dataset.lang=LANG;f.src=demoLink({...SAMPLES[0],il:LANG}).replace("?demo=1","?demo=view")}
