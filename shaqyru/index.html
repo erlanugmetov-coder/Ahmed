@@ -143,6 +143,9 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .art .nm .amp{display:block;font-size:7cqw}
 .art .dt{font-size:3.6cqw;letter-spacing:.7cqw;font-weight:700;margin-top:1.5cqw}
 .art.sh .box{text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.art.memo .tt{font-size:5.6cqw;letter-spacing:.3cqw}
+.art.memo .nmm{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:5.4cqw;line-height:1.15;margin:1cqw 0}
+.art.memo .dt{font-size:3.1cqw}
 /* ---------- Invitation ---------- */
 .inv{min-height:100vh;display:flex;justify-content:center;position:relative}
 .card{width:100%;max-width:480px;min-height:100vh;position:relative;padding:56px 26px 40px;text-align:center;z-index:2}
@@ -213,6 +216,12 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .pickbar{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.35));display:flex;justify-content:center}
 .pickbar button{max-width:420px;width:100%;border:0;border-radius:40px;padding:16px;font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;color:#2a1f08;background:linear-gradient(135deg,#f0d58c,#c9a24a 55%,#a8832f);box-shadow:0 8px 22px rgba(0,0,0,.3);cursor:pointer}
 /* ---------- Themes ---------- */
+.th-as{background:#0f3d2e;color:#f3ead2;--ac:#d9b968;--cardbg:rgba(217,185,104,.08);--cardline:rgba(217,185,104,.35)}
+.th-as .card{background:radial-gradient(ellipse at top,#16523d 0%,#0f3d2e 70%)}
+.th-as .title,.th-as .when .d,.th-as .hosts b,.th-as .venue{color:#e3c77a}
+.th-as .divider{background:#d9b968}
+.th-as .ibtn.b{background:transparent;color:#e3c77a;border:1.5px solid #d9b968}
+.th-as .nmm{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:8.5cqw;line-height:1.15;margin:1.5cqw 0}
 .th-ult{background:#0e3b3d;color:#f3e7c9}
 .th-ult .card{background:radial-gradient(ellipse at top,#145457 0%,#0e3b3d 70%)}
 .th-ult .title,.th-ult .names,.th-ult .when .d,.th-ult .cd b,.th-ult .hosts b,.th-ult .big-age{color:#e5c370}
@@ -343,15 +352,15 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
       <div class="photo-box" id="photoBox"><span id="t-photoHint"></span></div>
       <input type="file" id="photoInput" accept="image/*" class="hidden">
 
-      <label class="f"><span id="t-gal"></span> <span class="pr">⭐ Premium</span></label>
-      <div class="gal-row" id="galRow"></div>
+      <label class="prem-only f"><span id="t-gal"></span> <span class="pr">⭐ Premium</span></label>
+      <div class="prem-only gal-row" id="galRow"></div>
       <input type="file" id="galInput" accept="image/*" class="hidden">
 
-      <label class="f"><span id="t-txt"></span> <span class="pr">⭐ Premium</span></label>
-      <textarea class="t" data-k="txt" id="txtInput"></textarea>
+      <label class="prem-only f"><span id="t-txt"></span> <span class="pr">⭐ Premium</span></label>
+      <textarea class="prem-only t" data-k="txt" id="txtInput"></textarea>
 
-      <label class="f"><span id="t-prog"></span> <span class="pr">⭐ Premium</span></label>
-      <textarea class="t" data-k="prog" id="progInput"></textarea>
+      <label class="prem-only f"><span id="t-prog"></span> <span class="pr">⭐ Premium</span></label>
+      <textarea class="prem-only t" data-k="prog" id="progInput"></textarea>
 
       <label class="f" id="t-dress"></label>
       <input class="t" data-k="dress" id="dressInput">
@@ -445,14 +454,15 @@ const SAMPLES=[
  {ev:"uzatu",design:"naz",n1:"Аружан",il:"kk",date:"2027-05-15"},
  {ev:"sundet",design:"ult",n1:"Алтай",il:"kk",date:"2027-08-01"},
  {ev:"tusau",design:"bal",n1:"Айлин",il:"ru",date:"2027-03-08"},
- {ev:"tugan",design:"mod",n1:"Дана",age:"30",il:"ru",date:"2027-02-14"}];
+ {ev:"tugan",design:"mod",n1:"Дана",age:"30",il:"ru",date:"2027-02-14"},
+ {ev:"as",design:"as",n1:"Сейітов Нұрлан Әбілұлы",n1ru:"Сеитов Нурлан Абилович",il:"kk",date:"2027-03-10",time:"10:00",tier:"base",venue:"Орталық мешіт",addr:"Алматы, Пушкин көшесі, 16",t2:"12:00",v2:"«Арайлым» мейрамханасы",a2:"Алматы, Қалдаяқов көшесі, 50",hosts:"Сейітовтер әулеті",prog:""}];
 function demoLink(o){const ru=o.il==="ru";const d={tier:"prem",time:"18:00",venue:ru?"Ресторан «Алтын Орда»":"«Алтын Орда» мейрамханасы",addr:ru?"Алматы, Кульджинский тракт, 25":"Алматы, Құлжа тас жолы, 25",hosts:"Нұрлан – Гүлмира",geo:"43.27350,76.98890",prog:ru?"18:00 Сбор гостей\n19:00 Поздравления\n20:00 Праздничный ужин":"18:00 Қонақтарды қарсы алу\n19:00 Беташар\n20:00 Той басталады",...o};const p=b64e(JSON.stringify(d));return BASE+"?demo=1#"+p+"."+code(p)}
 function renderLanding(){
   const T=LAND[LANG];
   document.querySelectorAll("[data-t]").forEach(el=>{const v=T[el.dataset.t];if(typeof v==="string")el.innerHTML=v});
   $("#badges").innerHTML=T.badges.map(b=>`<span>${b}</span>`).join("");
   $("#sampleList").innerHTML=SAMPLES.map(o=>{const D=DESIGNS[o.design],E=EVENTS[o.ev];
-    return `<a class="smp2" href="${demoLink({...o,il:LANG})}"><div class="im" style="background-image:url(art/${o.design}_w.jpg)"><span class="tag">${D[LANG].toUpperCase()}</span></div>
+    return `<a class="smp2" href="${demoLink({...o,il:o.ev==="as"?"both":LANG})}"><div class="im" style="background-image:url(art/${o.design}_w.jpg)"><span class="tag">${D[LANG].toUpperCase()}</span></div>
       <div class="tx"><small>${E.title[LANG]||E.title.kk}</small><b>${o.n1}${o.n2?" & "+o.n2:""}</b><span class="go">${LANG==="kk"?"Көру":"Посмотреть"}</span></div></a>`}).join("");
   $("#steps3").innerHTML=T.steps.map((x,i)=>`<div class="st"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
   $("#feats").innerHTML=T.feats.map(x=>`<div class="ft"><div class="i">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
@@ -482,6 +492,10 @@ const EVENTS = {
     title:{kk:"Тұсаукесер",ru:"Тусаукесер"},
     text:{kk:"Балапанымыз алғашқы қадамын жасауда! Сіздерді тұсаукесер тойымызға шақырамыз. Ақ жол тілеп, бірге қуанайық!",
           ru:"Наш малыш делает первые шаги! Приглашаем вас на тусаукесер — порадуйтесь вместе с нами и благословите его путь!"}},
+  as:{e:"🕌",kk:"Ас / Жаназа",ru:"Ас / Прощание",design:"as",memo:true,
+    title:{kk:"Еске алу",ru:"Светлая память"},
+    text:{kk:"Құрметті ағайын-туыс, құда-жекжат, дос-жарандар! Марқұмның жаназасы мен асы төмендегі уақытта өтетінін хабарлаймыз.",
+          ru:"Дорогие родные, близкие и друзья! Сообщаем, что прощание и ас состоятся в указанное время."}},
   sundet:{e:"🐎",kk:"Сүндет той",ru:"Сундет той",design:"ult",
     title:{kk:"Сүндет той",ru:"Сундет той"},
     text:{kk:"Құрметті ағайын-туыс, дос-жарандар! Сіздерді ұлымыздың сүндет тойына арналған ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!",
@@ -493,9 +507,11 @@ const DESIGNS = {
   ult:{kk:"Ұлттық",ru:"Национальный",bg:"#0e3b3d",fg:"#e5c370",acc:"#e5c370",fx:"gold",env:["#155a5d","#0f4749"]},
   mer:{kk:"Салтанатты",ru:"Торжественный",bg:"#3a0f1a",fg:"#e8c27a",acc:"#e8c27a",fx:"gold",env:["#6a1b2d","#521424"]},
   bal:{kk:"Балалар",ru:"Детский",bg:"#e6f6ff",fg:"#ff6f61",acc:"#ff6f61",fx:"confetti",env:["#bfe6fb","#a4d8f4"]},
-  mod:{kk:"Заманауи",ru:"Современный",bg:"#ffffff",fg:"#111",acc:"#111",fx:"",env:["#e9e9e9","#d9d9d9"]}
+  mod:{kk:"Заманауи",ru:"Современный",bg:"#ffffff",fg:"#111",acc:"#111",fx:"",env:["#e9e9e9","#d9d9d9"]},
+  as: {kk:"Еске алу",ru:"Память",bg:"#0f3d2e",fg:"#e3c77a",acc:"#d9b968",fx:"",env:["#14503c","#0f3d2e"],memo:true}
 };
 const ART={
+ as:{img:"art/as.jpg",box:[11,9,47,9],c:"#0f3d2e"},
  ak:{img:"art/ak.jpg",box:[28,20,6,20],c:"#8a6d2b"},
  naz:{img:"art/naz.jpg",box:[40,12,26,12],c:"#9a5a68"},
  ult:{img:"art/ult.jpg",box:[3,5,64,5],c:"#ffffff",sh:1},
@@ -509,15 +525,15 @@ const WDAYS = {kk:["жексенбі","дүйсенбі","сейсенбі","с�
 const IT = {
   kk:{inv:"Шақыру",days:"күн",hours:"сағат",min:"минут",sec:"секунд",map:"📍 2ГИС-те бағыт",rsvp:"✅ Келемін",
       hosts:"Той иелері",made:"✨ Өз шақыруыңызды жасаңыз →",pick:"✓ Осы үлгіні таңдау",demoNote:"Бұл — үлгі. Сіздің шақыруыңызда батырма жұмыс істейді 👍",back:"← Шақыру жасауға оралу",like:"Осындай шақыру ұнады ма?",at:"сағат",age:"жас",open:"Ашу үшін басыңыз",scroll:"төмен қарай ↓",
-      rsvpMsg:"Сәлеметсіз бе! Шақыруға рахмет, келемін.",today:"Той басталды! 🎉",when:"Қашан",where:"Қайда",prog:"Той бағдарламасы",dress:"Дресс-код",dear:"Құрметті"},
+      rsvpMsg:"Сәлеметсіз бе! Шақыруға рахмет, келемін.",today:"Той басталды! 🎉",when:"Қашан",where:"Қайда",prog:"Той бағдарламасы",dress:"Дресс-код",dear:"Құрметті",jan:"Жаназа (шығару рәсімі)",asT:"Ас",fam:"Отбасы атынан"},
   ru:{inv:"Приглашение",days:"дней",hours:"часов",min:"минут",sec:"секунд",map:"📍 Маршрут в 2ГИС",rsvp:"✅ Я приду",
       hosts:"С уважением",made:"✨ Создать своё приглашение →",pick:"✓ Выбрать этот шаблон",demoNote:"Это пример. В вашем приглашении кнопка будет работать 👍",back:"← Вернуться и создать своё",like:"Понравилось такое приглашение?",at:"в",age:"лет",open:"Нажмите, чтобы открыть",scroll:"листайте вниз ↓",
-      rsvpMsg:"Здравствуйте! Спасибо за приглашение, я приду.",today:"Торжество началось! 🎉",when:"Когда",where:"Где",prog:"Программа",dress:"Дресс-код",dear:"Дорогой гость"}
+      rsvpMsg:"Здравствуйте! Спасибо за приглашение, я приду.",today:"Торжество началось! 🎉",when:"Когда",where:"Где",prog:"Программа",dress:"Дресс-код",dear:"Дорогой гость",jan:"Прощание (вынос)",asT:"Ас",fam:"От имени семьи"}
 };
 
 /* ======== Состояние ======== */
 let LANG = (()=>{try{return sessionStorage.getItem("lang")||"kk"}catch(e){return "kk"}})();
-const S = {ev:"uylenu",design:"ak",il:LANG,tier:"prem",n1:"",n2:"",age:"",date:"",time:"18:00",venue:"",addr:"",hosts:"",phone:"",photo:"",gal:[],txt:"",geo:"",gis:"",prog:"",dress:""};
+const S = {ev:"uylenu",design:"ak",il:LANG,tier:"prem",n1:"",n2:"",age:"",date:"",time:"18:00",venue:"",addr:"",hosts:"",phone:"",photo:"",gal:[],txt:"",geo:"",gis:"",prog:"",dress:"",n1ru:"",t2:"",v2:"",a2:""};
 const SRC = {photo:null,gal:[]};
 
 /* ======== Утилиты ======== */
@@ -555,7 +571,11 @@ function renderUI(){
   $("#galRow").innerHTML=S.gal.map((g,i)=>`<div class="g" style="background-image:url(${g})"><b data-rm="${i}">×</b></div>`).join("")+(S.gal.length<3?`<div class="g add" id="galAdd">+</div>`:"");
   $("#previewBtn").textContent=u.preview;
   $("#events").innerHTML=Object.entries(EVENTS).map(([k,v])=>`<div class="chip ${S.ev===k?"on":""}" data-ev="${k}"><span class="e">${v.e}</span>${v[LANG]}</div>`).join("");
-  $("#designs").innerHTML=Object.entries(DESIGNS).map(([k,v])=>`<div class="dthumb ${S.design===k?"on":""}" data-d="${k}"><div class="im" style="background-image:url(art/${k}.jpg)"></div><span>${S.design===k?"✓ ":""}${v[LANG]}</span></div>`).join("");
+  const memo=!!EVENTS[S.ev].memo;
+  if(memo){S.tier="base";S.design="as"} else if(S.design==="as"){S.design=EVENTS[S.ev].design}
+  document.querySelectorAll(".prem-only").forEach(el=>el.style.display=memo?"none":"");
+  $("#tiers").closest(".step").style.display=memo?"none":"";
+  $("#designs").innerHTML=Object.entries(DESIGNS).filter(([k,v])=>memo?k==="as":k!=="as").map(([k,v])=>`<div class="dthumb ${S.design===k?"on":""}" data-d="${k}"><div class="im" style="background-image:url(art/${k}.jpg)"></div><span>${S.design===k?"✓ ":""}${v[LANG]}</span></div>`).join("");
   $("#invLang").innerHTML=[["kk","Қазақша"],["ru","Русский"],["both","Екі тілде"]].map(([k,t])=>`<div class="chip ${S.il===k?"on":""}" data-il="${k}">${t}</div>`).join("");
   $("#tiers").innerHTML=`<div class="tier ${S.tier==="base"?"on":""}" data-tier="base"><h3>${u.base}</h3><div class="p">${CONFIG.PRICES.base} ₸</div><ul>${u.fBase.map(x=>"<li>✓ "+x+"</li>").join("")}</ul></div>
     <div class="tier ${S.tier==="prem"?"on":""}" data-tier="prem"><span class="badge">${u.best}</span><h3>⭐ ${u.prem}</h3><div class="p">${CONFIG.PRICES.prem} ₸</div><ul>${u.fPrem.map(x=>"<li>✓ "+x+"</li>").join("")}</ul></div>`;
@@ -564,6 +584,18 @@ function renderUI(){
 function renderFields(){
   const ev=EVENTS[S.ev], kk=LANG==="kk", ex=kk?"мысалы: ":"например: ";
   const F=[];
+  if(ev.memo){
+    F.push(["n1",kk?"Марқұмның аты-жөні":"ФИО (по-казахски)","Сейітов Нұрлан Әбілұлы"]);
+    F.push(["n1ru",kk?"Аты-жөні орысша (екі тілде болса)":"ФИО по-русски (если на двух языках)","Сеитов Нурлан Абилович"]);
+    F.push(["date",kk?"Жаназа күні":"Дата прощания","","date"]);
+    F.push(["time",kk?"Жаназа уақыты":"Время выноса","","time"]);
+    F.push(["venue",kk?"Мешіт":"Мечеть","Орталық мешіт"]);
+    F.push(["addr",kk?"Мешіттің мекенжайы":"Адрес мечети","Алматы, Пушкин көшесі, 16"]);
+    F.push(["t2",kk?"Ас уақыты":"Время аса","","time"]);
+    F.push(["v2",kk?"Ас өтетін орын":"Где проходит ас","«Арайлым» мейрамханасы"]);
+    F.push(["a2",kk?"Ас өтетін мекенжай":"Адрес аса","Алматы, Қалдаяқов көшесі, 50, 2-қабат"]);
+    F.push(["hosts",kk?"Отбасы атынан":"От имени семьи","Сейітовтер әулеті"]);
+  } else {
   if(ev.two){F.push(["n1",kk?"Күйеу жігіттің аты":"Имя жениха","Ерлан"]);F.push(["n2",kk?"Қалыңдықтың аты":"Имя невесты","Айгерім"])}
   else F.push(["n1",kk?(S.ev==="uzatu"?"Қыздың аты":S.ev==="tusau"||S.ev==="sundet"?"Баланың аты":"Аты-жөні"):(S.ev==="uzatu"?"Имя дочери":S.ev==="tusau"||S.ev==="sundet"?"Имя ребёнка":"Имя"),"Алтай"]);
   if(ev.age)F.push(["age",kk?"Неше жас?":"Сколько лет?","60","number"]);
@@ -573,6 +605,7 @@ function renderFields(){
   F.push(["addr",kk?"Мекенжайы":"Адрес","Алматы, Құлжа тас жолы, 25"]);
   F.push(["hosts",kk?"Той иелері":"Хозяева торжества","Нұрлан – Гүлмира"]);
   F.push(["phone",kk?"«Келемін» хабарламасы келетін WhatsApp нөмірі":"WhatsApp для ответов «Приду»","+7 777 123 45 67","tel"]);
+  }
   const mb0=document.getElementById("mapBlock");if(mb0)document.getElementById("mapHold").appendChild(mb0);
   $("#fields").innerHTML=F.map(([k,l,p,t])=>`<label class="f">${l}</label><input class="t" data-k="${k}" type="${t||"text"}" placeholder="${p?esc(ex+p):""}" value="${esc(S[k])}">`).join("");
   const ad=document.querySelector('[data-k=addr]');if(ad)ad.after($("#mapBlock"));
@@ -672,11 +705,12 @@ function fmtDate(d,l){const x=new Date(d+"T00:00");return {day:x.getDate(),mon:M
 function renderInvite(D,paid,assets){
   const A=u=>!u?"":(u.startsWith("data:")||u.startsWith("http")?u:(assets||"")+u);
   const ev=EVENTS[D.ev]||EVENTS.uylenu, des=DESIGNS[D.design]?D.design:ev.design, DS=DESIGNS[des], col=DS.acc;
-  const prem=D.tier!=="base";
+  const memo=!!ev.memo;
+  const prem=D.tier!=="base"&&!memo;
   const langs=D.il==="both"?["kk","ru"]:[D.il||"kk"], l=langs[0], t=IT[l];
   const dt=fmtDate(D.date,l);
   const titles=langs.map(x=>ev.title[x]).filter((v,i,a)=>a.indexOf(v)===i).join(" · ");
-  const names=ev.two?`${esc(D.n1)}<span class="amp">&</span>${esc(D.n2||"")}`:esc(D.n1);
+  const names=memo?langs.map(x=>esc(x==="ru"&&D.n1ru?D.n1ru:D.n1)).filter((v,i,a)=>a.indexOf(v)===i).join("<br>"):ev.two?`${esc(D.n1)}<span class="amp">&</span>${esc(D.n2||"")}`:esc(D.n1);
   const texts=(prem&&D.txt)?`<p class="text">${esc(D.txt)}</p>`:langs.map(x=>`<p class="text">${ev.text[x]}</p>`).join(langs.length>1?'<div class="divider" style="width:30px"></div>':"");
   const [lat,lng]=(D.geo||"").split(",");
   const mapUrl=D.gis||(D.geo?`https://2gis.kz/almaty/geo/${lng},${lat}`:"https://2gis.kz/almaty/search/"+encodeURIComponent((D.venue||"")+" "+(D.addr||"")));
@@ -688,12 +722,12 @@ function renderInvite(D,paid,assets){
   const guest=new URLSearchParams(location.search).get("g")||"";
   const ageBlock=ev.age&&D.age?`<div class="big-age rv">${esc(D.age)}</div><div class="rv" style="letter-spacing:3px;text-transform:uppercase;font-size:13px">${langs.map(x=>IT[x].age).join(" · ")}</div>`:"";
   const AR=ART[des], bx=AR.box, ddd=new Date(D.date+"T00:00");
-  const head=`<div class="art ${AR.sh?"sh":""}"><img src="${AR.img}" alt="">
+  const head=`<div class="art ${AR.sh?"sh":""} ${memo?"memo":""}"><img src="${AR.img}" alt="">
      <div class="box" style="top:${bx[0]}%;right:${bx[1]}%;bottom:${bx[2]}%;left:${bx[3]}%;color:${AR.c}">
-       <div class="k">${langs.map(x=>IT[x].inv).join(" · ")}</div>
+       ${memo?"":`<div class="k">${langs.map(x=>IT[x].inv).join(" · ")}</div>`}
        <div class="tt">${titles}</div>
        ${ev.age&&D.age?`<div class="ag">${esc(D.age)}</div><div class="k" style="margin:0">${langs.map(x=>IT[x].age).join(" · ")}</div>`:""}
-       <div class="nm">${names}</div>
+       <div class="${memo?"nmm":"nm"}">${names}</div>
        <div class="dt">${String(ddd.getDate()).padStart(2,"0")} · ${String(ddd.getMonth()+1).padStart(2,"0")} · ${ddd.getFullYear()}</div>
      </div></div>
      ${D.photo?`<img class="ph rv" src="${A(D.photo)}" alt="">`:""}`;
@@ -713,19 +747,28 @@ function renderInvite(D,paid,assets){
       <div class="rv">${texts}</div>
       ${gal}
       ${ODIV(col)}
+      ${memo?`<div class="sec rv"><h4>${langs.map(x=>IT[x].jan).join(" · ")}</h4>
+        <div class="when"><div class="s">${dt.mon}<br>${dt.y}</div><div class="d">${dt.day}</div><div class="s">${dt.wd}<br>${t.at} ${esc(D.time||"")}</div></div>
+        ${D.venue?`<div class="venue">${esc(D.venue)}</div>`:""}${D.addr?`<div class="addr">${esc(D.addr)}</div>`:""}
+        ${D.geo?`<div class="minimap" id="miniMap"></div>`:""}
+        ${(D.venue||D.addr||D.geo||D.gis)?`<a class="ibtn b" ${isDemo?'data-demo="1"':`href="${esc(mapUrl)}" target="_blank"`}>${(langs.length>1?"📍 2ГИС":IT[l].map)}</a>`:""}</div>
+      ${(D.t2||D.v2||D.a2)?`<div class="sec rv"><h4>${"Ас"}</h4>
+        ${D.t2?`<div class="when"><div class="d" style="font-size:44px">${esc(D.t2)}</div></div>`:""}
+        ${D.v2?`<div class="venue">${esc(D.v2)}</div>`:""}${D.a2?`<div class="addr">${esc(D.a2)}</div>`:""}
+        ${(D.v2||D.a2)?`<a class="ibtn b" ${isDemo?'data-demo="1"':`href="https://2gis.kz/almaty/search/${encodeURIComponent((D.v2||"")+" "+(D.a2||""))}" target="_blank"`}>${(langs.length>1?"📍 2ГИС":IT[l].map)}</a>`:""}</div>`:""}`:`
       <div class="sec rv"><h4>${langs.map(x=>IT[x].when).join(" · ")}</h4>
         <div class="when"><div class="s">${dt.mon}<br>${dt.y}</div><div class="d">${dt.day}</div><div class="s">${dt.wd}<br>${t.at} ${esc(D.time||"")}</div></div>
         <div class="cd" id="cd" style="margin-bottom:0"></div></div>
       ${(D.venue||D.addr||D.geo||D.gis)?`<div class="sec rv"><h4>${langs.map(x=>IT[x].where).join(" · ")}</h4>
         ${D.venue?`<div class="venue">${esc(D.venue)}</div>`:""}${D.addr?`<div class="addr">${esc(D.addr)}</div>`:""}
         ${D.geo?`<div class="minimap" id="miniMap"></div>`:""}
-        <a class="ibtn b" ${isDemo?'data-demo="1"':`href="${esc(mapUrl)}" target="_blank"`}>${langs.map(x=>IT[x].map).join(" / ")}</a></div>`:""}
+        <a class="ibtn b" ${isDemo?'data-demo="1"':`href="${esc(mapUrl)}" target="_blank"`}>${(langs.length>1?"📍 2ГИС":IT[l].map)}</a></div>`:""}`}
       ${prem&&D.prog?`<div class="sec rv"><h4>${langs.map(x=>IT[x].prog).join(" · ")}</h4><ul class="prog">${D.prog.split("\n").filter(x=>x.trim()).map(x=>{const m=x.trim().match(/^(\d{1,2}[:.]\d{2})\s*[-–—]?\s*(.*)$/);return m?`<li><b>${esc(m[1].replace(".",":"))}</b><span>${esc(m[2])}</span></li>`:`<li><span>${esc(x)}</span></li>`}).join("")}</ul></div>`:""}
       ${D.dress?`<div class="sec rv"><h4>${langs.map(x=>IT[x].dress).join(" · ")}</h4><div style="font-weight:500">${esc(D.dress)}</div></div>`:""}
       ${ODIV(col)}
-      ${rsvp?`<a class="ibtn a rv" ${isDemo?'data-demo="1"':`href="${rsvp}" target="_blank"`}>${langs.map(x=>IT[x].rsvp).join(" / ")}</a>`:""}
-      ${D.hosts?`<div class="hosts rv">${langs.map(x=>IT[x].hosts).join(" / ")}<b>${esc(D.hosts)}</b></div>`:""}
-      ${isDemo?`<div style="height:90px"></div>`:`<div class="made"><small>${langs.map(x=>IT[x].like).join(" · ")}</small><a href="${BASE.replace(/t\/[^/]+\/?$/,"")}">${IT[l].made}</a></div>`}
+      ${rsvp&&!memo?`<a class="ibtn a rv" ${isDemo?'data-demo="1"':`href="${rsvp}" target="_blank"`}>${langs.map(x=>IT[x].rsvp).join(" / ")}</a>`:""}
+      ${D.hosts?`<div class="hosts rv">${langs.map(x=>memo?IT[x].fam:IT[x].hosts).join(" / ")}<b>${esc(D.hosts)}</b></div>`:""}
+      ${isDemo?`<div style="height:90px"></div>`:memo?"":`<div class="made"><small>${langs.map(x=>IT[x].like).join(" · ")}</small><a href="${BASE.replace(/t\/[^/]+\/?$/,"")}">${IT[l].made}</a></div>`}
       ${paid?"":'<div style="height:130px"></div>'}
     </div>
   </div>
@@ -737,7 +780,7 @@ function renderInvite(D,paid,assets){
   $("#builder").classList.add("hidden");$("#invite").classList.remove("hidden");
   window.scrollTo(0,0);
   if(isDemo){$("#pickBtn").onclick=()=>{
-    Object.assign(S,{ev:D.ev,design:des,il:D.il||"kk",tier:"prem",n1:"",n2:"",age:"",date:"",venue:"",addr:"",hosts:"",prog:"",dress:"",geo:"",txt:""});
+    Object.assign(S,{ev:D.ev,design:des,il:D.il||"kk",tier:ev.memo?"base":"prem",n1ru:"",t2:"",v2:"",a2:"",n1:"",n2:"",age:"",date:"",venue:"",addr:"",hosts:"",prog:"",dress:"",geo:"",txt:""});
     LANG=D.il==="ru"?"ru":"kk";try{sessionStorage.setItem("lang",LANG)}catch(e){}
     history.pushState("",document.title,BASE+"#make");showBuilder();setTimeout(()=>{const f=document.getElementById("designs");f&&f.scrollIntoView({block:"start"});scrollBy(0,-70)},150)}}
   if(!paid){
