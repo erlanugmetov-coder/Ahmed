@@ -69,7 +69,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#d33;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:90vw;text-align:center}
 
 /* ---------- Landing ---------- */
-.land{background:#0d3537;color:#f3e7c9;position:relative;overflow:hidden}
+.land{background:radial-gradient(ellipse at 70% 0%,#2a2418 0%,#0f0e12 60%);color:#f3e7c9;position:relative;overflow:hidden}
 .land .pat{position:absolute;inset:0;opacity:.5;pointer-events:none}
 .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:relative;z-index:2;max-width:1000px;margin:0 auto}
 .logo{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;color:#e5c370;letter-spacing:.5px}
@@ -113,6 +113,29 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .mkTitle h2{font-family:"Cormorant Garamond",serif;font-size:36px}
 .mkTitle p{color:var(--muted);font-size:14px}
 .fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30}
+.dark{background:#0f0e12;color:#f1e7d2}
+.dark .lsec .sub{color:#a99f8c}
+.dark .st,.dark .ft{background:#1a191e;box-shadow:none;border:1px solid #2a2830}
+.dark .st p,.dark .ft p{color:#a99f8c}
+.dark .st .n{background:linear-gradient(135deg,#e9c97a,#b8913e);color:#111}
+.smp2{flex:0 0 250px;border-radius:24px;background:#1a191e;border:1px solid #2a2830;overflow:hidden;scroll-snap-align:start;text-decoration:none;color:#f1e7d2;display:block}
+.smp2 .im{height:150px;background:center/cover;position:relative}
+.smp2 .tag{position:absolute;top:10px;left:10px;background:rgba(20,18,22,.75);color:#e9c97a;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 10px;border-radius:14px}
+.smp2 .tx{padding:14px 16px 16px}
+.smp2 small{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#a99f8c;font-weight:700}
+.smp2 b{display:block;font-size:20px;margin:4px 0 12px;font-weight:500}
+.smp2 .go{display:block;text-align:center;background:linear-gradient(135deg,#e9c97a,#b8913e);color:#111;font-weight:700;border-radius:24px;padding:11px;font-size:14px}
+/* art hero */
+.art{position:relative;margin:-56px -26px 18px;container-type:inline-size;line-height:0}
+.art img{width:100%;display:block}
+.art .box{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.art .k{font-size:3.2cqw;letter-spacing:.9cqw;text-transform:uppercase;font-weight:700;margin-bottom:1.5cqw}
+.art .tt{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:8.5cqw}
+.art .ag{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:16cqw;line-height:.95}
+.art .nm{font-family:"Great Vibes",cursive;font-size:12cqw;line-height:1.05;margin:1.5cqw 0}
+.art .nm .amp{display:block;font-size:7cqw}
+.art .dt{font-size:3.6cqw;letter-spacing:.7cqw;font-weight:700;margin-top:1.5cqw}
+.art.sh .box{text-shadow:0 2px 10px rgba(0,0,0,.45)}
 /* ---------- Invitation ---------- */
 .inv{min-height:100vh;display:flex;justify-content:center;position:relative}
 .card{width:100%;max-width:480px;min-height:100vh;position:relative;padding:56px 26px 40px;text-align:center;z-index:2}
@@ -272,12 +295,14 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
     </div>
   </section>
 
+  <div class="dark">
   <section class="lsec" id="samples"><h2 data-t="sTitle"></h2><p class="sub" data-t="sSub"></p><div class="samples" id="sampleList"></div></section>
 
   <section class="lsec" style="padding-top:10px"><h2 data-t="hTitle"></h2><p class="sub" data-t="hSub"></p><div class="steps3" id="steps3"></div></section>
 
   <section class="lsec" style="padding-top:10px"><h2 data-t="fTitle"></h2><p class="sub"></p><div class="feats" id="feats"></div></section>
 
+  </div>
   <div class="mkTitle" id="make"><h2 data-t="mkTitle"></h2><p data-t="mkSub"></p></div>
   <div class="wrap">
     <div class="step">
@@ -358,7 +383,7 @@ const UI = {
       howPay:"Алдымен шақыруды тегін көресіз. Ұнаса — Kaspi арқылы төлейсіз, қысқа әдемі сілтеме аласыз.",
       base:"Базалық",prem:"Премиум",best:"ТАНЫМАЛ",
       fBase:["Карта, кері санақ","«Келемін» батырмасы","Екі тілде"],
-      fPrem:["Ашылатын конверт ✉️","Толық экранды фото","Фотогалерея","Анимация ✨","Өз мәтініңіз"],
+      fPrem:["Ашылатын конверт ✉️","Фотогалерея","Анимация ✨","Өз мәтініңіз","Бағдарлама"],
       req:"Қызыл өрістерді толтырыңыз",edit:"← Өзгерту",big:"Фото тым көп/үлкен — біреуін алып тастаңыз",
       prog:"Той бағдарламасы (әр жол — уақыт және іс-шара)",progPh:"мысалы:\n18:00 Қонақтарды қарсы алу\n19:00 Беташар\n20:00 Той басталады",dress:"Дресс-код (міндетті емес)",dressPh:"мысалы: ақ және бежевый түстер",
       payText:"Бұл — үлгі. Белгісіз нұсқа үшін төлеңіз:",send:"Төледім → сілтеме алу",geoErr:"Орынды анықтау мүмкін болмады"},
@@ -370,7 +395,7 @@ const UI = {
       howPay:"Сначала смотрите приглашение бесплатно. Нравится — оплачиваете через Kaspi и получаете короткую красивую ссылку.",
       base:"Базовый",prem:"Премиум",best:"ХИТ",
       fBase:["Карта, отсчёт","Кнопка «Приду»","Два языка"],
-      fPrem:["Конверт, который открывается ✉️","Фото на весь экран","Фотогалерея","Анимация ✨","Свой текст"],
+      fPrem:["Конверт, который открывается ✉️","Фотогалерея","Анимация ✨","Свой текст","Программа вечера"],
       req:"Заполните поля, отмеченные красным",edit:"← Изменить",big:"Слишком много/тяжёлые фото — уберите одно",
       prog:"Программа вечера (каждая строка — время и событие)",progPh:"например:\n18:00 Сбор гостей\n19:00 Беташар\n20:00 Начало тоя",dress:"Дресс-код (необязательно)",dressPh:"например: белые и бежевые тона",
       payText:"Это образец. Чтобы получить чистую ссылку, оплатите:",send:"Оплатил(а) → получить ссылку",geoErr:"Не удалось определить место"}
@@ -397,9 +422,9 @@ const LAND={
    faq:[["Сколько стоит?","Базовый — 2 500 ₸, Премиум — 4 900 ₸. Оплата через Kaspi."],["Что после оплаты?","Короткая красивая ссылка. В WhatsApp она показывается карточкой с фото и названием."],["Гостям нужно что-то скачивать?","Нет. Ссылка открывается на любом телефоне."],["Можно свой текст?","Да, в Премиуме пишете свой текст или оставляете готовый."]]}
 };
 const SAMPLES=[
- {ev:"uylenu",design:"naz",n1:"Ерлан",n2:"Айгерім",il:"kk",date:"2027-06-12"},
+ {ev:"uylenu",design:"ak",n1:"Ерлан",n2:"Айгерім",il:"kk",date:"2027-06-12"},
  {ev:"merey",design:"mer",n1:"Нұрлан",age:"60",il:"kk",date:"2027-04-20"},
- {ev:"uzatu",design:"ak",n1:"Аружан",il:"kk",date:"2027-05-15"},
+ {ev:"uzatu",design:"naz",n1:"Аружан",il:"kk",date:"2027-05-15"},
  {ev:"sundet",design:"ult",n1:"Алтай",il:"kk",date:"2027-08-01"},
  {ev:"tusau",design:"bal",n1:"Айлин",il:"ru",date:"2027-03-08"},
  {ev:"tugan",design:"mod",n1:"Дана",age:"30",il:"ru",date:"2027-02-14"}];
@@ -408,8 +433,9 @@ function renderLanding(){
   const T=LAND[L];
   document.querySelectorAll("[data-t]").forEach(el=>{const v=T[el.dataset.t];if(typeof v==="string")el.innerHTML=v});
   $("#badges").innerHTML=T.badges.map(b=>`<span>${b}</span>`).join("");
-  $("#sampleList").innerHTML=SAMPLES.map(o=>{const D=DESIGNS[o.design],E=EVENTS[o.ev];const dd=new Date(o.date);
-    return `<a class="smp" href="${demoLink(o)}" target="_blank" style="background:${D.bg};color:${D.fg}"><small>${E.title[o.il]}</small>${o.age?`<b>${o.age}</b>`:""}<i>${o.n1}${o.n2?" & "+o.n2:""}</i><div class="dt">${String(dd.getDate()).padStart(2,"0")} · ${String(dd.getMonth()+1).padStart(2,"0")} · ${dd.getFullYear()}</div><div class="lbl">${D[L]} ↗</div></a>`}).join("");
+  $("#sampleList").innerHTML=SAMPLES.map(o=>{const D=DESIGNS[o.design],E=EVENTS[o.ev];
+    return `<a class="smp2" href="${demoLink(o)}" target="_blank"><div class="im" style="background-image:url(art/${o.design}_w.jpg)"><span class="tag">${D[L].toUpperCase()}</span></div>
+      <div class="tx"><small>${E.title[L]||E.title.kk}</small><b>${o.n1}${o.n2?" & "+o.n2:""}</b><span class="go">${L==="kk"?"Көру":"Посмотреть"}</span></div></a>`}).join("");
   $("#steps3").innerHTML=T.steps.map((x,i)=>`<div class="st"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
   $("#feats").innerHTML=T.feats.map(x=>`<div class="ft"><div class="i">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
   $("#faq").innerHTML=`<h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;text-align:center;margin:20px 0 14px">FAQ</h2>`+T.faq.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("");
@@ -418,7 +444,7 @@ function renderLanding(){
 }
 /* ======== Праздники ======== */
 const EVENTS = {
-  uylenu:{e:"💍",kk:"Үйлену той",ru:"Свадьба",two:true,design:"naz",
+  uylenu:{e:"💍",kk:"Үйлену той",ru:"Свадьба",two:true,design:"ak",
     title:{kk:"Үйлену той",ru:"Свадьба"},
     text:{kk:"Құрметті ағайын-туыс, құда-жекжат, дос-жарандар! Сіздерді балаларымыздың шаңырақ көтеру қуанышына арналған салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!",
           ru:"Дорогие родные, друзья и близкие! Приглашаем вас разделить с нами радость — свадебное торжество наших детей. Будем счастливы видеть вас среди почётных гостей!"}},
@@ -451,6 +477,13 @@ const DESIGNS = {
   bal:{kk:"Балалар",ru:"Детский",bg:"#e6f6ff",fg:"#ff6f61",acc:"#ff6f61",fx:"confetti",env:["#bfe6fb","#a4d8f4"]},
   mod:{kk:"Заманауи",ru:"Современный",bg:"#ffffff",fg:"#111",acc:"#111",fx:"",env:["#e9e9e9","#d9d9d9"]}
 };
+const ART={
+ ak:{img:"art/ak.jpg",box:[28,20,6,20],c:"#8a6d2b"},
+ naz:{img:"art/naz.jpg",box:[40,12,26,12],c:"#9a5a68"},
+ ult:{img:"art/ult.jpg",box:[3,5,64,5],c:"#ffffff",sh:1},
+ mer:{img:"art/mer.jpg",box:[12,15,25,15],c:"#e8c27a"},
+ bal:{img:"art/bal.jpg",box:[9,12,47,12],c:"#3b3355"},
+ mod:{img:"art/mod.jpg",box:[20,15,10,15],c:"#8a6d2b"}};
 const MONTHS = {kk:["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"],
                 ru:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"]};
 const WDAYS = {kk:["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"],
@@ -466,7 +499,7 @@ const IT = {
 
 /* ======== Состояние ======== */
 let L = "kk";
-const S = {ev:"uylenu",design:"naz",il:"kk",tier:"prem",n1:"",n2:"",age:"",date:"",time:"18:00",venue:"",addr:"",hosts:"",phone:"",photo:"",gal:[],txt:"",geo:"",gis:"",prog:"",dress:""};
+const S = {ev:"uylenu",design:"ak",il:"kk",tier:"prem",n1:"",n2:"",age:"",date:"",time:"18:00",venue:"",addr:"",hosts:"",phone:"",photo:"",gal:[],txt:"",geo:"",gis:"",prog:"",dress:""};
 const SRC = {photo:null,gal:[]};
 
 /* ======== Утилиты ======== */
@@ -608,9 +641,16 @@ function renderInvite(D,paid,assets){
   const hero=prem&&D.photo;
   const guest=new URLSearchParams(location.search).get("g")||"";
   const ageBlock=ev.age&&D.age?`<div class="big-age rv">${esc(D.age)}</div><div class="rv" style="letter-spacing:3px;text-transform:uppercase;font-size:13px">${langs.map(x=>IT[x].age).join(" · ")}</div>`:"";
-  const head=hero?`<div class="hero"><img src="${A(D.photo)}" alt=""><div class="kicker">${langs.map(x=>IT[x].inv).join(" · ")}</div><div class="title">${titles}</div><div class="names">${names}</div><div class="scroll">${t.scroll}</div></div>${ageBlock}`
-    :`<div class="kicker rv">${langs.map(x=>IT[x].inv).join(" · ")}</div><div class="title rv">${titles}</div>${ageBlock}
-      ${D.photo?`<img class="ph rv" src="${A(D.photo)}" alt="">`:""}<div class="names rv">${names}</div>`;
+  const AR=ART[des], bx=AR.box, ddd=new Date(D.date+"T00:00");
+  const head=`<div class="art ${AR.sh?"sh":""}"><img src="${AR.img}" alt="">
+     <div class="box" style="top:${bx[0]}%;right:${bx[1]}%;bottom:${bx[2]}%;left:${bx[3]}%;color:${AR.c}">
+       <div class="k">${langs.map(x=>IT[x].inv).join(" · ")}</div>
+       <div class="tt">${titles}</div>
+       ${ev.age&&D.age?`<div class="ag">${esc(D.age)}</div><div class="k" style="margin:0">${langs.map(x=>IT[x].age).join(" · ")}</div>`:""}
+       <div class="nm">${names}</div>
+       <div class="dt">${String(ddd.getDate()).padStart(2,"0")} · ${String(ddd.getMonth()+1).padStart(2,"0")} · ${ddd.getFullYear()}</div>
+     </div></div>
+     ${D.photo?`<img class="ph rv" src="${A(D.photo)}" alt="">`:""}`;
   const gal=prem&&D.gal&&D.gal.length?`<div class="gallery rv">${D.gal.map(g=>`<img src="${A(g)}" alt="">`).join("")}</div>`:"";
   const initials=(D.n1||"")[0]+(ev.two&&D.n2?"&"+D.n2[0]:"");
   const env=prem?`<div class="env" id="env" style="background:${DS.bg}">
@@ -622,7 +662,6 @@ function renderInvite(D,paid,assets){
   <div class="inv th-${des}" style="--pat:${PAT(col,des==="mod"?.05:.09)}">
     ${paid?"":`<button class="back" id="backBtn">${UI[L].edit}</button>`}
     <div class="card"><div class="patl"></div>
-      ${orn}
       ${head}
       ${guest?`<div class="guest rv">${langs.map(x=>IT[x].dear).join(" / ")}, ${esc(guest)}!</div>`:""}
       <div class="rv">${texts}</div>
