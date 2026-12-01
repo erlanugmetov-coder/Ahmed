@@ -715,7 +715,7 @@ function renderInvite(D,paid,assets){
   if(isDemo){$("#pickBtn").onclick=()=>{
     Object.assign(S,{ev:D.ev,design:des,il:D.il||"kk",tier:"prem",n1:"",n2:"",age:"",date:"",venue:"",addr:"",hosts:"",prog:"",dress:"",geo:"",txt:""});
     LANG=D.il==="ru"?"ru":"kk";try{sessionStorage.setItem("lang",LANG)}catch(e){}
-    history.pushState("",document.title,BASE+"#make");showBuilder();setTimeout(()=>{const f=document.querySelector("[data-k=n1]");f&&f.scrollIntoView({block:"center"})},150)}}
+    history.pushState("",document.title,BASE+"#make");showBuilder();setTimeout(()=>{const f=document.getElementById("designs");f&&f.scrollIntoView({block:"start"});scrollBy(0,-70)},150)}}
   if(!paid){
     $("#backBtn").onclick=()=>{history.pushState("",document.title,BASE);showBuilder()};
     const msg=(LANG==="kk"?`Сәлеметсіз бе! «${UI.kk[prem?"prem":"base"]}» шақыру үшін Kaspi арқылы төледім. Менің шақыруым:\n`:`Здравствуйте! Оплатил(а) приглашение «${UI.ru[prem?"prem":"base"]}» через Kaspi. Моё приглашение:\n`)+location.href;
