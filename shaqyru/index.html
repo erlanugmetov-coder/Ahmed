@@ -48,6 +48,7 @@ input.t,textarea.t{width:100%;border:1.5px solid var(--line);border-radius:10px;
 input.t:focus,textarea.t:focus{border-color:var(--brand)}
 input.t::placeholder,textarea.t::placeholder{color:#c4c0b8;font-style:italic}
 input.t.err{border-color:#d33;background:#fff5f5}
+input.t.autofill{background:#eaf7ee;border-color:#2e9e5b;transition:background .4s}
 textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .photo-box{border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;color:var(--muted);font-size:13px}
 .photo-box img{max-width:120px;border-radius:10px;display:block;margin:0 auto 6px}
@@ -395,7 +396,7 @@ const UI = {
   kk:{sub:"Тойға шақыруды 5 минутта өзіңіз жасаңыз",s1:"Қандай той?",s2:"Мәліметтер",s3:"Дизайнды таңдаңыз",s3b:"Тіл",s4:"Тариф",
       photo:"Басты фото (міндетті емес)",photoHint:"📷 Фото қосу",gal:"Қосымша фотолар (3-ке дейін)",
       txt:"Өз мәтініңіз (бос қалдырсаңыз — дайын мәтін)",txtPh:"мысалы: Қымбатты достар! Біздің қуанышымызды бөлісуге шақырамыз...",
-      mapL:"Тойхананың орны — картадан нүкте қойыңыз",geo:"📍 Мен қазір осы жердемін",geoOk:"✓ Нүкте қойылды",gisPh:"немесе 2ГИС сілтемесін қойыңыз (міндетті емес)",
+      mapL:"📍 Картадан тойхананы басыңыз — мекенжай өзі жазылады (немесе мекенжайды жазыңыз — нүкте өзі шығады)",geo:"📍 Мен қазір осы жердемін",geoOk:"✓ Нүкте қойылды",gisPh:"немесе 2ГИС сілтемесін қойыңыз (міндетті емес)",
       invLang:"Шақыру тілі",preview:"Көру →",
       howPay:"Алдымен шақыруды тегін көресіз. Ұнаса — Kaspi арқылы төлейсіз, қысқа әдемі сілтеме аласыз.",
       base:"Базалық",prem:"Премиум",best:"ТАНЫМАЛ",
@@ -407,7 +408,7 @@ const UI = {
   ru:{sub:"Создайте приглашение на той за 5 минут",s1:"Какое событие?",s2:"Данные",s3:"Выберите дизайн",s3b:"Язык",s4:"Тариф",
       photo:"Главное фото (необязательно)",photoHint:"📷 Добавить фото",gal:"Доп. фото (до 3)",
       txt:"Свой текст (если пусто — готовый текст)",txtPh:"например: Дорогие друзья! Приглашаем разделить нашу радость...",
-      mapL:"Где проходит той — поставьте точку на карте",geo:"📍 Я сейчас на месте",geoOk:"✓ Точка поставлена",gisPh:"или вставьте ссылку 2ГИС (необязательно)",
+      mapL:"📍 Нажмите на карте место тоя — адрес впишется сам (или впишите адрес — точка появится сама)",geo:"📍 Я сейчас на месте",geoOk:"✓ Точка поставлена",gisPh:"или вставьте ссылку 2ГИС (необязательно)",
       invLang:"Язык приглашения",preview:"Посмотреть →",
       howPay:"Сначала смотрите приглашение бесплатно. Нравится — оплачиваете через Kaspi и получаете короткую красивую ссылку.",
       base:"Базовый",prem:"Премиум",best:"ХИТ",
@@ -585,7 +586,29 @@ function initMap(){
   if(S.geo)pmark=L.marker(c).addTo(pmap);
   pmap.on("click",e=>setGeo(e.latlng.lat,e.latlng.lng));
 }
+/* адрес <-> точка (OpenStreetMap Nominatim) */
+let addrAuto=true, geoAuto=true, geoTimer;
+async function revGeo(lat,lng){
+  try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1&accept-language=${LANG==="kk"?"kk,ru":"ru"}`);const j=await r.json();const a=j.address||{};
+    const city=a.city||a.town||a.village||a.county||"";const street=a.road||a.pedestrian||a.neighbourhood||a.suburb||"";const house=a.house_number||"";
+    const txt=[city,[street,house].filter(Boolean).join(", ")].filter(Boolean).join(", ");
+    const el=document.querySelector("[data-k=addr]");
+    if(txt&&el&&(addrAuto||!el.value)){el.value=txt;S.addr=txt;addrAuto=true;el.classList.add("autofill");setTimeout(()=>el.classList.remove("autofill"),1200)}
+  }catch(e){}
+}
+async function fwdGeo(q){
+  if(!q||q.length<5||!pmap)return;
+  try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=kz&q=${encodeURIComponent(q)}`);const j=await r.json();
+    if(j&&j[0]&&(geoAuto||!S.geo)){const la=+j[0].lat,lo=+j[0].lon;placeMark(la,lo);geoAuto=true;pmap.setView([la,lo],16)}
+  }catch(e){}
+}
+function placeMark(lat,lng){
+  S.geo=lat.toFixed(5)+","+lng.toFixed(5);
+  if(pmark)pmark.setLatLng([lat,lng]);else pmark=L.marker([lat,lng]).addTo(pmap);
+  $("#geoOk").classList.remove("hidden");
+}
 function setGeo(lat,lng){
+  geoAuto=false;revGeo(lat,lng);
   S.geo=lat.toFixed(5)+","+lng.toFixed(5);
   if(pmark)pmark.setLatLng([lat,lng]);else pmark=L.marker([lat,lng]).addTo(pmap);
   $("#geoOk").classList.remove("hidden");
@@ -606,7 +629,8 @@ document.addEventListener("click",e=>{
   if(c.dataset.l){LANG=c.dataset.l;S.il=LANG;try{sessionStorage.setItem("lang",LANG)}catch(e){}document.querySelectorAll("#uiLang button").forEach(b=>b.classList.toggle("on",b===c))}
   renderUI();
 });
-["input","change"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.dataset&&e.target.dataset.k){S[e.target.dataset.k]=e.target.value;e.target.classList.remove("err")}}));
+["input","change"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.dataset&&e.target.dataset.k){S[e.target.dataset.k]=e.target.value;e.target.classList.remove("err");
+  if(e.target.dataset.k==="addr"&&e.isTrusted){addrAuto=false;clearTimeout(geoTimer);geoTimer=setTimeout(()=>fwdGeo(e.target.value),1200)}}}));
 $("#photoBox").onclick=()=>$("#photoInput").click();
 $("#photoInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;SRC.photo=await loadImg(f);if(!recompress())toast(UI[LANG].big);renderUI()};
 $("#galInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;SRC.gal.push(await loadImg(f));if(!recompress()){SRC.gal.pop();recompress();toast(UI[LANG].big)}e.target.value="";renderUI()};
