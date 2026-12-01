@@ -388,7 +388,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
       <h2><b>4</b><span id="t-s3b"></span></h2>
       <label class="f" id="t-invLang" style="margin-top:0"></label>
       <p id="t-invLangHint" style="margin:-4px 0 10px;font-size:13.5px;opacity:.75;line-height:1.45"></p>
-      <div class="grid3" id="invLang"></div>
+      <div class="grid3" id="invLang" style="grid-template-columns:1fr 1fr"></div>
     </div>
 
     <div class="step">
@@ -495,49 +495,60 @@ function renderLanding(){
 /* ======== Праздники ======== */
 const EVENTS = {
   uylenu:{e:"💍",kk:"Үйлену той",ru:"Свадьба",two:true,design:"ak",
-    title:{kk:"Үйлену той",ru:"Свадьба"},
+    title:{kk:"Үйлену той",ru:"Свадьба",en:"Wedding"},
     text:{kk:"Құрметті ағайын-туыс, құда-жекжат, дос-жарандар! Сіздерді балаларымыздың шаңырақ көтеру қуанышына арналған салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!",
-          ru:"Дорогие родные, друзья и близкие! Приглашаем вас разделить с нами радость — свадебное торжество наших детей. Будем счастливы видеть вас среди почётных гостей!"}},
+          ru:"Дорогие родные, друзья и близкие! Приглашаем вас разделить с нами радость — свадебное торжество наших детей. Будем счастливы видеть вас среди почётных гостей!",
+          en:"Dear family and friends! We joyfully invite you to celebrate the wedding of our children. It would be an honour to welcome you as our dear guests!"}},
   tugan:{e:"🎂",kk:"Туған күн",ru:"День рождения",age:true,design:"mod",
-    title:{kk:"Туған күн",ru:"День рождения"},
+    title:{kk:"Туған күн",ru:"День рождения",en:"Birthday"},
     text:{kk:"Сізді туған күн кешіне шақырамыз! Бұл күнді жақын адамдарымызбен бірге атап өткіміз келеді.",
-          ru:"Приглашаем вас на день рождения! Хотим отметить этот день вместе с самыми близкими."}},
+          ru:"Приглашаем вас на день рождения! Хотим отметить этот день вместе с самыми близкими.",
+          en:"You are invited to a birthday celebration! We would love to share this day with the people closest to us."}},
   uzatu:{e:"🌸",kk:"Қыз ұзату",ru:"Қыз ұзату",design:"naz",
-    title:{kk:"Қыз ұзату",ru:"Қыз ұзату"},
+    title:{kk:"Қыз ұзату",ru:"Қыз ұзату",en:"Qyz Uzatu"},
     text:{kk:"Құрметті ағайын-туыс, дос-жарандар! Сіздерді аяулы қызымызды ұзату тойына арналған салтанатты ақ дастарханымызға шақырамыз!",
-          ru:"Дорогие родные и друзья! Приглашаем вас на торжество проводов нашей любимой дочери — қыз ұзату."}},
+          ru:"Дорогие родные и друзья! Приглашаем вас на торжество проводов нашей любимой дочери — қыз ұзату.",
+          en:"Dear family and friends! We invite you to the farewell celebration of our beloved daughter — Qyz Uzatu."}},
   merey:{e:"🎖️",kk:"Мерейтой",ru:"Юбилей",age:true,design:"mer",
-    title:{kk:"Мерейтой",ru:"Юбилей"},
+    title:{kk:"Мерейтой",ru:"Юбилей",en:"Anniversary"},
     text:{kk:"Құрметті қонақтар! Сіздерді мерейтойға арналған салтанатты кешімізге шақырамыз. Осы қуанышты күнді бізбен бірге бөлісіңіздер!",
-          ru:"Дорогие гости! Приглашаем вас на юбилейный вечер. Разделите с нами этот радостный день!"}},
+          ru:"Дорогие гости! Приглашаем вас на юбилейный вечер. Разделите с нами этот радостный день!",
+          en:"Dear guests! We invite you to a jubilee celebration. Please share this joyful day with us!"}},
   tusau:{e:"👣",kk:"Тұсаукесер",ru:"Тусаукесер",design:"bal",
-    title:{kk:"Тұсаукесер",ru:"Тусаукесер"},
+    title:{kk:"Тұсаукесер",ru:"Тусаукесер",en:"Tusaukeser"},
     text:{kk:"Балапанымыз алғашқы қадамын жасауда! Сіздерді тұсаукесер тойымызға шақырамыз. Ақ жол тілеп, бірге қуанайық!",
-          ru:"Наш малыш делает первые шаги! Приглашаем вас на тусаукесер — порадуйтесь вместе с нами и благословите его путь!"}},
+          ru:"Наш малыш делает первые шаги! Приглашаем вас на тусаукесер — порадуйтесь вместе с нами и благословите его путь!",
+          en:"Our little one is taking the first steps! Join us for Tusaukeser — the traditional first-steps celebration — and bless the path ahead."}},
   qud:{e:"💎",kk:"Құдалық / Сырға салу",ru:"Кудалык / Сырга салу",two:true,design:"qud",
-    title:{kk:"Құдалық",ru:"Кудалык"},
+    title:{kk:"Құдалық",ru:"Кудалык",en:"Qudalyq"},
     text:{kk:"Құрметті құда-жекжат, ағайын-туыс, дос-жарандар! Сіздерді құдалық кешімізге шақырамыз. Ақ дастарханымыздың қадірлі қонағы болыңыздар!",
-          ru:"Дорогие сваты, родные и друзья! Приглашаем вас на кудалык. Будем рады видеть вас почётными гостями за нашим дастарханом!"}},
+          ru:"Дорогие сваты, родные и друзья! Приглашаем вас на кудалык. Будем рады видеть вас почётными гостями за нашим дастарханом!",
+          en:"Dear in-laws, family and friends! We invite you to our Qudalyq celebration. We will be honoured to welcome you at our table!"}},
   besik:{e:"👶",kk:"Бесік той",ru:"Бесик той",design:"besik",
-    title:{kk:"Бесік той",ru:"Бесик той"},
+    title:{kk:"Бесік той",ru:"Бесик той",en:"Besik Toi"},
     text:{kk:"Балапанымызды бесікке салу қуанышына шақырамыз! Ақ тілектеріңізбен бірге болыңыздар.",
-          ru:"Приглашаем вас на бесик той — праздник первой колыбели нашего малыша! Разделите с нами эту радость."}},
+          ru:"Приглашаем вас на бесик той — праздник первой колыбели нашего малыша! Разделите с нами эту радость.",
+          en:"We invite you to Besik Toi — the cradle celebration of our little one! Please share this joy with us."}},
   tilash:{e:"📚",kk:"Тілашар",ru:"Тилашар",design:"tilash",
-    title:{kk:"Тілашар",ru:"Тилашар"},
+    title:{kk:"Тілашар",ru:"Тилашар",en:"Tilashar"},
     text:{kk:"Балапанымыз білім жолына алғашқы қадамын басуда! Тілашар тойымызға шақырамыз — бірге ақ батамызды берейік.",
-          ru:"Наш малыш делает первый шаг к знаниям! Приглашаем вас на тилашар — благословим его вместе."}},
+          ru:"Наш малыш делает первый шаг к знаниям! Приглашаем вас на тилашар — благословим его вместе.",
+          en:"Our child is taking the first step into learning! Join us for Tilashar and give your blessing."}},
   qonys:{e:"🏡",kk:"Қоныс той",ru:"Новоселье",design:"qonys",
-    title:{kk:"Қоныс той",ru:"Новоселье"},
+    title:{kk:"Қоныс той",ru:"Новоселье",en:"Housewarming"},
     text:{kk:"Жаңа шаңырағымыздың қуанышын бірге бөлісуге шақырамыз! Қоныс тойымыздың қадірлі қонағы болыңыздар.",
-          ru:"Приглашаем разделить с нами радость новоселья! Будем рады видеть вас в нашем новом доме."}},
+          ru:"Приглашаем разделить с нами радость новоселья! Будем рады видеть вас в нашем новом доме.",
+          en:"Please share the joy of our new home with us! We will be happy to welcome you."}},
   as:{e:"🕌",kk:"Ас / Жаназа",ru:"Ас / Прощание",design:"as",memo:true,
-    title:{kk:"Еске алу",ru:"Светлая память"},
+    title:{kk:"Еске алу",ru:"Светлая память",en:"In Loving Memory"},
     text:{kk:"Құрметті ағайын-туыс, құда-жекжат, дос-жарандар! Марқұмның жаназасы мен асы төмендегі уақытта өтетінін хабарлаймыз.",
-          ru:"Дорогие родные, близкие и друзья! Сообщаем, что прощание и ас состоятся в указанное время."}},
+          ru:"Дорогие родные, близкие и друзья! Сообщаем, что прощание и ас состоятся в указанное время.",
+          en:"Dear family, relatives and friends! We inform you that the funeral prayer and memorial meal (As) will take place at the time below."}},
   sundet:{e:"🐎",kk:"Сүндет той",ru:"Сундет той",design:"ult",
-    title:{kk:"Сүндет той",ru:"Сундет той"},
+    title:{kk:"Сүндет той",ru:"Сундет той",en:"Sundet Toi"},
     text:{kk:"Құрметті ағайын-туыс, дос-жарандар! Сіздерді ұлымыздың сүндет тойына арналған ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!",
-          ru:"Дорогие родные и друзья! Приглашаем вас на сундет той нашего сына. Будем рады видеть вас почётными гостями!"}}
+          ru:"Дорогие родные и друзья! Приглашаем вас на сундет той нашего сына. Будем рады видеть вас почётными гостями!",
+          en:"Dear family and friends! We invite you to the Sundet Toi of our son. We will be honoured to welcome you!"}}
 };
 const DESIGNS = {
   naz:{kk:"Нәзік",ru:"Нежный",bg:"#f7e6e2",fg:"#b0707e",acc:"#b0707e",fx:"petals",env:["#f3d9d4","#e9c5bf"]},
@@ -565,8 +576,10 @@ const ART={
  bal:{img:"art/bal.jpg",box:[9,12,47,12],c:"#3b3355"},
  mod:{img:"art/mod.jpg",box:[20,15,10,15],c:"#8a6d2b"}};
 const MONTHS = {kk:["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"],
+                en:["January","February","March","April","May","June","July","August","September","October","November","December"],
                 ru:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"]};
 const WDAYS = {kk:["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"],
+               en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
                ru:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"]};
 const IT = {
   kk:{inv:"Шақыру",days:"күн",hours:"сағат",min:"минут",sec:"секунд",map:"📍 2ГИС-те бағыт",rsvp:"✅ Келемін",
@@ -574,7 +587,10 @@ const IT = {
       rsvpMsg:"Сәлеметсіз бе! Шақыруға рахмет, келемін.",today:"Той басталды! 🎉",when:"Қашан",where:"Қайда",prog:"Той бағдарламасы",dress:"Дресс-код",dear:"Құрметті",jan:"Жаназа (шығару рәсімі)",asT:"Ас",fam:"Отбасы атынан"},
   ru:{inv:"Приглашение",days:"дней",hours:"часов",min:"минут",sec:"секунд",map:"📍 Маршрут в 2ГИС",rsvp:"✅ Я приду",
       hosts:"С уважением",made:"✨ Создать своё приглашение →",pick:"✓ Выбрать этот шаблон",demoNote:"Это пример. В вашем приглашении кнопка будет работать 👍",back:"← Вернуться и создать своё",like:"Понравилось такое приглашение?",at:"в",age:"лет",open:"Нажмите, чтобы открыть",scroll:"листайте вниз ↓",
-      rsvpMsg:"Здравствуйте! Спасибо за приглашение, я приду.",today:"Праздник начался! 🎉",when:"Когда",where:"Где",prog:"Программа",dress:"Дресс-код",dear:"Дорогой гость",jan:"Прощание (вынос)",asT:"Ас",fam:"От имени семьи"}
+      rsvpMsg:"Здравствуйте! Спасибо за приглашение, я приду.",today:"Праздник начался! 🎉",when:"Когда",where:"Где",prog:"Программа",dress:"Дресс-код",dear:"Дорогой гость",jan:"Прощание (вынос)",asT:"Ас",fam:"От имени семьи"},
+  en:{inv:"Invitation",days:"days",hours:"hours",min:"min",sec:"sec",map:"📍 Directions (2GIS)",rsvp:"✅ I will come",
+      hosts:"With love",made:"✨ Create your own invitation →",pick:"✓ Choose this template",demoNote:"This is a sample. In your invitation the button will work 👍",back:"← Back",like:"Like this invitation?",at:"at",age:"years",open:"Tap to open",scroll:"scroll down ↓",
+      rsvpMsg:"Hello! Thank you for the invitation, I will come.",today:"The celebration has begun! 🎉",when:"When",where:"Where",prog:"Programme",dress:"Dress code",dear:"Dear",jan:"Funeral prayer (Janaza)",asT:"Memorial meal (As)",fam:"On behalf of the family"}
 };
 
 /* ======== Состояние ======== */
@@ -622,7 +638,7 @@ function renderUI(){
   document.querySelectorAll(".prem-only").forEach(el=>el.style.display=memo?"none":"");
   $("#tiers").closest(".step").style.display="none";
   $("#designs").innerHTML=Object.entries(DESIGNS).filter(([k,v])=>memo?k==="as":k!=="as").map(([k,v])=>`<div class="dthumb ${S.design===k?"on":""}" data-d="${k}"><div class="im" style="background-image:url(art/${k}.jpg)"></div><span>${S.design===k?"✓ ":""}${v[LANG]}</span></div>`).join("");
-  $("#invLang").innerHTML=[["kk","Қазақша"],["ru","Русский"],["both",LANG==="ru"?"На двух языках":"Екі тілде"]].map(([k,t])=>`<div class="chip ${S.il===k?"on":""}" data-il="${k}">${t}</div>`).join("");
+  $("#invLang").innerHTML=[["kk","Қазақша"],["ru","Русский"],["en","English"],["both",LANG==="ru"?"Каз + Рус":"Қаз + Орыс"]].map(([k,t])=>`<div class="chip ${S.il===k?"on":""}" data-il="${k}">${t}</div>`).join("");
   $("#tiers").innerHTML=`<div class="tier ${S.tier==="base"?"on":""}" data-tier="base"><h3>${u.base}</h3><div class="p">${CONFIG.PRICES.base} ₸</div><ul>${u.fBase.map(x=>"<li>✓ "+x+"</li>").join("")}</ul></div>
     <div class="tier ${S.tier==="prem"?"on":""}" data-tier="prem"><span class="badge">${u.best}</span><h3>⭐ ${u.prem}</h3><div class="p">${CONFIG.PRICES.prem} ₸</div><ul>${u.fPrem.map(x=>"<li>✓ "+x+"</li>").join("")}</ul></div>`;
   renderFields();
@@ -815,7 +831,7 @@ function renderInvite(D,paid,assets){
         ${D.venue?`<div class="venue">${esc(D.venue)}</div>`:""}${D.addr?`<div class="addr">${esc(D.addr)}</div>`:""}
         ${D.geo?`<div class="minimap" id="miniMap"></div>`:""}
         ${(D.venue||D.addr||D.geo||D.gis)?`<a class="ibtn b" ${isDemo?'data-demo="1"':`href="${esc(mapUrl)}" target="_blank"`}>${(langs.length>1?"📍 2ГИС":IT[l].map)}</a>`:""}</div>
-      ${(D.t2||D.v2||D.a2)?`<div class="sec rv"><h4>${"Ас"}</h4>
+      ${(D.t2||D.v2||D.a2)?`<div class="sec rv"><h4>${langs.map(x=>IT[x].asT).filter((v,i,a)=>a.indexOf(v)===i).join(" · ")}</h4>
         ${D.t2?`<div class="when"><div class="d" style="font-size:44px">${esc(D.t2)}</div></div>`:""}
         ${D.v2?`<div class="venue">${esc(D.v2)}</div>`:""}${D.a2?`<div class="addr">${esc(D.a2)}</div>`:""}
         ${(D.v2||D.a2)?`<a class="ibtn b" ${isDemo?'data-demo="1"':`href="https://2gis.kz/almaty/search/${encodeURIComponent((D.v2||"")+" "+(D.a2||""))}" target="_blank"`}>${(langs.length>1?"📍 2ГИС":IT[l].map)}</a>`:""}</div>`:""}`:`
@@ -847,7 +863,7 @@ function renderInvite(D,paid,assets){
   if(isView){const st=document.createElement("style");st.textContent="html{scrollbar-width:none}::-webkit-scrollbar{display:none}";document.head.appendChild(st)}
   if(isDemo&&!isView){$("#pickBtn").onclick=()=>{
     Object.assign(S,{ev:D.ev,design:des,il:D.il||"kk",tier:ev.memo?"base":"prem",n1ru:"",t2:"",v2:"",a2:"",n1:"",n2:"",age:"",date:"",venue:"",addr:"",hosts:"",prog:"",dress:"",geo:"",txt:""});
-    LANG=D.il==="ru"?"ru":"kk";try{sessionStorage.setItem("lang",LANG)}catch(e){}
+    LANG=D.il==="ru"||D.il==="en"?"ru":"kk";try{sessionStorage.setItem("lang",LANG)}catch(e){}
     history.pushState("",document.title,BASE+"#make");showBuilder();setTimeout(()=>{const f=document.getElementById("designs");f&&f.scrollIntoView({block:"start"});scrollBy(0,-70)},150)}}
   if(!paid){
     $("#backBtn").onclick=()=>{history.pushState("",document.title,BASE);showBuilder()};
