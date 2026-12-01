@@ -520,14 +520,14 @@
 {
 "id": 38,
 "cat": "Газировка",
-"name": "Кола Jumbo cola 2.0л",
+"name": "Jumbo Cola",
 "price": 3750,
 "unit": "уп",
 "w": "ПЭТ · 2л · уп. 6 шт",
 "sub": "",
 "brand": "",
 "note": "",
-"img": "img/p1_2.jpg",
+"img": "img/jumbo_cola.jpg",
 "up": 625,
 "pack": 6
 },
