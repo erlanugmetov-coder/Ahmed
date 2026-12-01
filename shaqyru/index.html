@@ -203,6 +203,8 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .env.open .seal{opacity:0}
 .env .hint{margin-top:34px;text-align:center;padding:0 24px;line-height:1.7;font-size:13px;letter-spacing:2px;text-transform:uppercase;animation:bob 1.6s infinite;font-family:Montserrat,sans-serif}
 
+.pickbar{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.35));display:flex;justify-content:center}
+.pickbar button{max-width:420px;width:100%;border:0;border-radius:40px;padding:16px;font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;color:#2a1f08;background:linear-gradient(135deg,#f0d58c,#c9a24a 55%,#a8832f);box-shadow:0 8px 22px rgba(0,0,0,.3);cursor:pointer}
 /* ---------- Themes ---------- */
 .th-ult{background:#0e3b3d;color:#f3e7c9}
 .th-ult .card{background:radial-gradient(ellipse at top,#145457 0%,#0e3b3d 70%)}
@@ -495,10 +497,10 @@ const WDAYS = {kk:["жексенбі","дүйсенбі","сейсенбі","с�
                ru:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"]};
 const IT = {
   kk:{inv:"Шақыру",days:"күн",hours:"сағат",min:"минут",sec:"секунд",map:"📍 2ГИС-те бағыт",rsvp:"✅ Келемін",
-      hosts:"Той иелері",made:"✨ Өз шақыруыңызды жасаңыз →",back:"← Шақыру жасауға оралу",like:"Осындай шақыру ұнады ма?",at:"сағат",age:"жас",open:"Ашу үшін басыңыз",scroll:"төмен қарай ↓",
+      hosts:"Той иелері",made:"✨ Өз шақыруыңызды жасаңыз →",pick:"✓ Осы үлгіні таңдау",back:"← Шақыру жасауға оралу",like:"Осындай шақыру ұнады ма?",at:"сағат",age:"жас",open:"Ашу үшін басыңыз",scroll:"төмен қарай ↓",
       rsvpMsg:"Сәлеметсіз бе! Шақыруға рахмет, келемін.",today:"Той басталды! 🎉",when:"Қашан",where:"Қайда",prog:"Той бағдарламасы",dress:"Дресс-код",dear:"Құрметті"},
   ru:{inv:"Приглашение",days:"дней",hours:"часов",min:"минут",sec:"секунд",map:"📍 Маршрут в 2ГИС",rsvp:"✅ Я приду",
-      hosts:"С уважением",made:"✨ Создать своё приглашение →",back:"← Вернуться и создать своё",like:"Понравилось такое приглашение?",at:"в",age:"лет",open:"Нажмите, чтобы открыть",scroll:"листайте вниз ↓",
+      hosts:"С уважением",made:"✨ Создать своё приглашение →",pick:"✓ Выбрать этот шаблон",back:"← Вернуться и создать своё",like:"Понравилось такое приглашение?",at:"в",age:"лет",open:"Нажмите, чтобы открыть",scroll:"листайте вниз ↓",
       rsvpMsg:"Здравствуйте! Спасибо за приглашение, я приду.",today:"Торжество началось! 🎉",when:"Когда",where:"Где",prog:"Программа",dress:"Дресс-код",dear:"Дорогой гость"}
 };
 
@@ -688,16 +690,20 @@ function renderInvite(D,paid,assets){
       ${ODIV(col)}
       ${rsvp?`<a class="ibtn a rv" href="${rsvp}" target="_blank">${langs.map(x=>IT[x].rsvp).join(" / ")}</a>`:""}
       ${D.hosts?`<div class="hosts rv">${langs.map(x=>IT[x].hosts).join(" / ")}<b>${esc(D.hosts)}</b></div>`:""}
-      <div class="made">${isDemo?"":`<small>${langs.map(x=>IT[x].like).join(" · ")}</small>`}<a href="${BASE.replace(/t\/[^/]+\/?$/,"")}${isDemo?"#make":""}">${isDemo?IT[l].back:IT[l].made}</a></div>
+      ${isDemo?`<div style="height:90px"></div>`:`<div class="made"><small>${langs.map(x=>IT[x].like).join(" · ")}</small><a href="${BASE.replace(/t\/[^/]+\/?$/,"")}">${IT[l].made}</a></div>`}
       ${paid?"":'<div style="height:130px"></div>'}
     </div>
   </div>
   ${paid?"":`<div class="wm"><span>ҮЛГІ · ОБРАЗЕЦ</span></div>
   <div class="paybar"><p>${UI[LANG].payText} <b>${CONFIG.PRICES[prem?"prem":"base"]} ₸</b> (${UI[LANG][prem?"prem":"base"]})<br>Kaspi: <b>${CONFIG.KASPI_PHONE}</b></p>
    <a class="btn gold" id="sendBtn" target="_blank">${UI[LANG].send}</a></div>`}`;
-  $("#invite").innerHTML=html;
+  $("#invite").innerHTML=html+(isDemo?`<div class="pickbar"><button id="pickBtn">${IT[l].pick}</button></div>`:"");
   $("#builder").classList.add("hidden");$("#invite").classList.remove("hidden");
   window.scrollTo(0,0);
+  if(isDemo){$("#pickBtn").onclick=()=>{
+    Object.assign(S,{ev:D.ev,design:des,il:D.il||"kk",tier:"prem",n1:"",n2:"",age:"",date:"",venue:"",addr:"",hosts:"",prog:"",dress:"",geo:"",txt:""});
+    if(D.il==="ru"&&LANG!=="ru"){LANG="ru";document.querySelectorAll("#uiLang button").forEach(b=>b.classList.toggle("on",b.dataset.l==="ru"))}
+    history.pushState("",document.title,BASE+"#make");showBuilder();setTimeout(()=>{const f=document.querySelector("[data-k=n1]");f&&f.scrollIntoView({block:"center"})},150)}}
   if(!paid){
     $("#backBtn").onclick=()=>{history.pushState("",document.title,BASE);showBuilder()};
     const msg=(LANG==="kk"?`Сәлеметсіз бе! «${UI.kk[prem?"prem":"base"]}» шақыру үшін Kaspi арқылы төледім. Менің шақыруым:\n`:`Здравствуйте! Оплатил(а) приглашение «${UI.ru[prem?"prem":"base"]}» через Kaspi. Моё приглашение:\n`)+location.href;
@@ -717,7 +723,7 @@ function renderInvite(D,paid,assets){
   tick();clearInterval(window._cd);window._cd=setInterval(tick,1000);
   document.title=titles+" — "+(ev.two?D.n1+" & "+(D.n2||""):D.n1);
 }
-function showBuilder(){$("#invite").classList.add("hidden");$("#builder").classList.remove("hidden");clearInterval(window._cd);const fx=$("#fx");if(fx)fx.remove();renderUI();setTimeout(()=>{initMap();pmap&&pmap.invalidateSize()},50)}
+function showBuilder(){$("#invite").classList.add("hidden");$("#invite").innerHTML="";$("#builder").classList.remove("hidden");clearInterval(window._cd);const fx=$("#fx");if(fx)fx.remove();renderUI();setTimeout(()=>{initMap();pmap&&pmap.invalidateSize()},50)}
 
 async function route(){
   const id=new URLSearchParams(location.search).get("id");
