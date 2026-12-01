@@ -92,7 +92,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .badges span{font-size:12px;border:1px solid rgba(229,195,112,.4);border-radius:20px;padding:6px 12px;color:#f3e7c9}
 .phone{width:280px;height:570px;margin:0 auto;border-radius:44px;background:#111;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 2px #333 inset;position:relative}
 .phone:before{content:"";position:absolute;top:18px;left:50%;width:90px;height:22px;margin-left:-45px;background:#111;border-radius:12px;z-index:3}
-.phone iframe{pointer-events:none;width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
 .lsec{max-width:1000px;margin:0 auto;padding:44px 20px}
 .lsec h2{font-family:"Cormorant Garamond",serif;font-size:36px;text-align:center;line-height:1.1;margin-bottom:8px}
 .lsec .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:24px}
@@ -823,9 +823,7 @@ function renderInvite(D,paid,assets){
   $("#invite").innerHTML=html+(isDemo&&!isView?`<div class="pickbar"><button id="pickBtn">${IT[l].pick}</button></div>`:"");
   $("#builder").classList.add("hidden");$("#invite").classList.remove("hidden");
   window.scrollTo(0,0);
-  if(isView){document.documentElement.style.scrollbarWidth="none";const st=document.createElement("style");st.textContent="::-webkit-scrollbar{display:none}";document.head.appendChild(st);
-    let y=0,dir=1,pause=0;const step=()=>{const H=document.documentElement.scrollHeight-innerHeight;if(pause>0){pause--}else{y+=dir*0.6;if(y>=H){y=H;dir=-1;pause=120}if(y<=0){y=0;dir=1;pause=160}scrollTo(0,y)}requestAnimationFrame(step)};
-    setTimeout(()=>requestAnimationFrame(step),3200)}
+  if(isView){const st=document.createElement("style");st.textContent="html{scrollbar-width:none}::-webkit-scrollbar{display:none}";document.head.appendChild(st)}
   if(isDemo&&!isView){$("#pickBtn").onclick=()=>{
     Object.assign(S,{ev:D.ev,design:des,il:D.il||"kk",tier:ev.memo?"base":"prem",n1ru:"",t2:"",v2:"",a2:"",n1:"",n2:"",age:"",date:"",venue:"",addr:"",hosts:"",prog:"",dress:"",geo:"",txt:""});
     LANG=D.il==="ru"?"ru":"kk";try{sessionStorage.setItem("lang",LANG)}catch(e){}
