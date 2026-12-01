@@ -68,6 +68,51 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .sticky .btn{max-width:528px;margin:0 auto}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#d33;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:90vw;text-align:center}
 
+/* ---------- Landing ---------- */
+.land{background:#0d3537;color:#f3e7c9;position:relative;overflow:hidden}
+.land .pat{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:relative;z-index:2;max-width:1000px;margin:0 auto}
+.logo{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;color:#e5c370;letter-spacing:.5px}
+.nav .lang-switch{margin:0}
+.heroL{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:18px 20px 40px;display:grid;gap:26px;align-items:center}
+@media(min-width:820px){.heroL{grid-template-columns:1.1fr .9fr;padding-top:40px}}
+.heroL h1{font-family:"Cormorant Garamond",serif;font-size:40px;line-height:1.05;color:#fff;font-weight:700}
+.heroL h1 em{font-style:normal;color:#e5c370}
+.heroL p.lead{font-size:16px;line-height:1.6;margin:14px 0 22px;opacity:.9}
+.cta{display:inline-block;background:linear-gradient(135deg,#e9c97a,#c9a24a);color:#0d3537;font-weight:700;font-size:17px;padding:16px 26px;border-radius:40px;text-decoration:none;box-shadow:0 8px 24px rgba(201,162,74,.35);border:0;cursor:pointer}
+.cta.ghost{background:transparent;color:#e5c370;border:1.5px solid #e5c370;box-shadow:none;margin-left:8px;font-size:15px;padding:14px 20px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.badges span{font-size:12px;border:1px solid rgba(229,195,112,.4);border-radius:20px;padding:6px 12px;color:#f3e7c9}
+.phone{width:280px;height:570px;margin:0 auto;border-radius:44px;background:#111;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 2px #333 inset;position:relative}
+.phone:before{content:"";position:absolute;top:18px;left:50%;width:90px;height:22px;margin-left:-45px;background:#111;border-radius:12px;z-index:3}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.lsec{max-width:1000px;margin:0 auto;padding:44px 20px}
+.lsec h2{font-family:"Cormorant Garamond",serif;font-size:36px;text-align:center;line-height:1.1;margin-bottom:8px}
+.lsec .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:24px}
+.samples{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory}
+.smp{flex:0 0 170px;height:300px;border-radius:22px;scroll-snap-align:start;position:relative;overflow:hidden;cursor:pointer;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.smp:before{content:"";position:absolute;inset:8px;border:1px solid currentColor;border-radius:16px;opacity:.4}
+.smp small{font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.smp b{font-family:"Cormorant Garamond",serif;font-size:24px;margin:6px 0}
+.smp i{font-family:"Great Vibes",cursive;font-style:normal;font-size:34px;line-height:1.1}
+.smp .dt{font-size:12px;margin-top:10px;letter-spacing:2px}
+.smp .lbl{position:absolute;bottom:12px;left:0;right:0;font-size:11px;font-weight:700;opacity:.85}
+.steps3{display:grid;gap:14px}
+@media(min-width:720px){.steps3{grid-template-columns:repeat(3,1fr)}}
+.st{background:#fff;border-radius:20px;padding:22px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.st .n{width:44px;height:44px;border-radius:50%;background:#0f5a5c;color:#e5c370;display:grid;place-items:center;margin:0 auto 10px;font-weight:700;font-size:18px}
+.st h3{font-size:16px;margin-bottom:6px}.st p{font-size:13px;color:var(--muted);line-height:1.5}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:720px){.feats{grid-template-columns:repeat(3,1fr)}}
+.ft{background:#fff;border-radius:18px;padding:18px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.ft .i{font-size:26px}.ft h3{font-size:14px;margin:6px 0 4px}.ft p{font-size:12px;color:var(--muted);line-height:1.45}
+.faq details{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;font-size:14px;cursor:pointer}
+.faq p{font-size:13px;color:#555;line-height:1.55;margin-top:8px}
+.mkTitle{text-align:center;padding:30px 20px 4px}
+.mkTitle h2{font-family:"Cormorant Garamond",serif;font-size:36px}
+.mkTitle p{color:var(--muted);font-size:14px}
+.fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30}
 /* ---------- Invitation ---------- */
 .inv{min-height:100vh;display:flex;justify-content:center;position:relative}
 .card{width:100%;max-width:480px;min-height:100vh;position:relative;padding:56px 26px 40px;text-align:center;z-index:2}
@@ -211,14 +256,29 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 
 <!-- ================= CONSTRUCTOR ================= -->
 <div id="builder">
-  <div class="top">
-    <h1>Шақыру</h1>
-    <p id="t-sub"></p>
-    <div class="lang-switch" id="uiLang">
-      <button data-l="kk" class="on">Қазақша</button><button data-l="ru">Русский</button>
+  <section class="land">
+    <div class="pat" id="landPat"></div>
+    <div class="nav"><div class="logo">Шақыру</div>
+      <div class="lang-switch" id="uiLang"><button data-l="kk" class="on">ҚАЗ</button><button data-l="ru">РУС</button></div></div>
+    <div class="heroL">
+      <div>
+        <h1 data-t="h1"></h1>
+        <p class="lead" data-t="lead"></p>
+        <a class="cta" href="#make" data-t="cta" onclick="event.preventDefault();document.getElementById('make').scrollIntoView({behavior:'smooth'})"></a>
+        <a class="cta ghost" href="#samples" data-t="cta2" onclick="event.preventDefault();document.getElementById('samples').scrollIntoView({behavior:'smooth'})"></a>
+        <div class="badges" id="badges"></div>
+      </div>
+      <div class="phone"><iframe id="demoFrame" title="demo" loading="lazy"></iframe></div>
     </div>
-  </div>
+  </section>
 
+  <section class="lsec" id="samples"><h2 data-t="sTitle"></h2><p class="sub" data-t="sSub"></p><div class="samples" id="sampleList"></div></section>
+
+  <section class="lsec" style="padding-top:10px"><h2 data-t="hTitle"></h2><p class="sub" data-t="hSub"></p><div class="steps3" id="steps3"></div></section>
+
+  <section class="lsec" style="padding-top:10px"><h2 data-t="fTitle"></h2><p class="sub"></p><div class="feats" id="feats"></div></section>
+
+  <div class="mkTitle" id="make"><h2 data-t="mkTitle"></h2><p data-t="mkSub"></p></div>
   <div class="wrap">
     <div class="step">
       <h2><b>1</b><span id="t-s1"></span></h2>
@@ -266,6 +326,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
       <p class="note" id="t-howPay"></p>
     </div>
 
+    <div class="faq" id="faq"></div>
     <div class="foot">© Шақыру · DIGITAL FLOW · Алматы</div>
   </div>
   <div class="sticky"><button class="btn main" id="previewBtn"></button></div>
@@ -315,6 +376,46 @@ const UI = {
       payText:"Это образец. Чтобы получить чистую ссылку, оплатите:",send:"Оплатил(а) → получить ссылку",geoErr:"Не удалось определить место"}
 };
 
+const LAND={
+ kk:{h1:"Тойға шақыруды <em>5 минутта</em> өзіңіз жасаңыз",lead:"Әдемі сайт-шақыру: ашылатын конверт, 2ГИС картасы, кері санақ және «Келемін» батырмасы. Сілтемені WhatsApp-қа жіберіңіз — қонақтар бірден ашады.",
+   cta:"Тегін жасап көру →",cta2:"Үлгілер",badges:["✉️ Ашылатын конверт","🗺️ 2ГИС картасы","🇰🇿 Қазақша · Орысша","⚡ 5 минут"],
+   sTitle:"Дизайн үлгілері",sSub:"Басыңыз — толық шақыруды көресіз",
+   hTitle:"Қалай жұмыс істейді?",hSub:"Дизайнерді күтудің қажеті жоқ",
+   steps:[["Толтырыңыз","Той түрі, есімдер, күні, мекенжайы және фото"],["Көріңіз","Дайын шақыруды бірден тегін көресіз"],["Жіберіңіз","Kaspi арқылы төлеп, қысқа сілтемені қонақтарға жіберіңіз"]],
+   fTitle:"Не кіреді?",
+   feats:[["✉️","Ашылатын конверт","Қонақ басқанда конверт ашылады"],["📍","2ГИС бағыты","Картадағы нүкте және маршрут"],["⏳","Кері санақ","Тойға дейін қанша уақыт қалды"],["✅","«Келемін»","Қонақтың жауабы сізге WhatsApp-қа келеді"],["🗓️","Бағдарлама","Беташар, той, кеш тәртібі"],["💌","Жеке шақыру","«Құрметті, Асқар аға!» — әр қонаққа"]],
+   mkTitle:"Шақыруды жасау",mkSub:"Алдымен тегін көресіз, ұнаса — төлейсіз",
+   faq:[["Қанша тұрады?","Базалық — 2 500 ₸, Премиум — 4 900 ₸. Төлем Kaspi арқылы."],["Төлегеннен кейін не болады?","Қысқа әдемі сілтеме аласыз. WhatsApp-та фото мен атауы бар карточка болып көрінеді."],["Қонақтар қосымша жүктей ме?","Жоқ. Сілтеме кез келген телефонда бірден ашылады."],["Мәтінді өзгертуге бола ма?","Иә, Премиумда өз мәтініңізді жазасыз немесе дайын мәтінді қалдырасыз."]]},
+ ru:{h1:"Приглашение на той <em>за 5 минут</em> — сами",lead:"Красивый сайт-приглашение: конверт, который открывается, карта 2ГИС, обратный отсчёт и кнопка «Приду». Отправьте ссылку в WhatsApp — гости откроют сразу.",
+   cta:"Создать бесплатно →",cta2:"Примеры",badges:["✉️ Открывающийся конверт","🗺️ Карта 2ГИС","🇰🇿 Казахский · Русский","⚡ 5 минут"],
+   sTitle:"Примеры дизайнов",sSub:"Нажмите — откроется полное приглашение",
+   hTitle:"Как это работает?",hSub:"Не нужно ждать дизайнера 2–3 дня",
+   steps:[["Заполните","Событие, имена, дата, адрес и фото"],["Посмотрите","Готовое приглашение сразу и бесплатно"],["Отправьте","Оплатите через Kaspi и отправьте гостям короткую ссылку"]],
+   fTitle:"Что входит?",
+   feats:[["✉️","Конверт","Гость нажимает — конверт открывается"],["📍","Маршрут 2ГИС","Точка на карте и маршрут"],["⏳","Обратный отсчёт","Сколько осталось до тоя"],["✅","«Я приду»","Ответ гостя приходит вам в WhatsApp"],["🗓️","Программа","Беташар, той, порядок вечера"],["💌","Именное","«Құрметті, Асқар аға!» — каждому гостю"]],
+   mkTitle:"Создать приглашение",mkSub:"Сначала смотрите бесплатно, нравится — оплачиваете",
+   faq:[["Сколько стоит?","Базовый — 2 500 ₸, Премиум — 4 900 ₸. Оплата через Kaspi."],["Что после оплаты?","Короткая красивая ссылка. В WhatsApp она показывается карточкой с фото и названием."],["Гостям нужно что-то скачивать?","Нет. Ссылка открывается на любом телефоне."],["Можно свой текст?","Да, в Премиуме пишете свой текст или оставляете готовый."]]}
+};
+const SAMPLES=[
+ {ev:"uylenu",design:"naz",n1:"Ерлан",n2:"Айгерім",il:"kk",date:"2027-06-12"},
+ {ev:"merey",design:"mer",n1:"Нұрлан",age:"60",il:"kk",date:"2027-04-20"},
+ {ev:"uzatu",design:"ak",n1:"Аружан",il:"kk",date:"2027-05-15"},
+ {ev:"sundet",design:"ult",n1:"Алтай",il:"kk",date:"2027-08-01"},
+ {ev:"tusau",design:"bal",n1:"Айлин",il:"ru",date:"2027-03-08"},
+ {ev:"tugan",design:"mod",n1:"Дана",age:"30",il:"ru",date:"2027-02-14"}];
+function demoLink(o){const d={tier:"prem",time:"18:00",venue:"«Алтын Орда» мейрамханасы",addr:"Алматы, Құлжа тас жолы, 25",hosts:"Нұрлан – Гүлмира",geo:"43.27350,76.98890",prog:"18:00 Қонақтарды қарсы алу\n19:00 Беташар\n20:00 Той басталады",...o};const p=b64e(JSON.stringify(d));return BASE+"?demo=1#"+p+"."+code(p)}
+function renderLanding(){
+  const T=LAND[L];
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=T[el.dataset.t];if(typeof v==="string")el.innerHTML=v});
+  $("#badges").innerHTML=T.badges.map(b=>`<span>${b}</span>`).join("");
+  $("#sampleList").innerHTML=SAMPLES.map(o=>{const D=DESIGNS[o.design],E=EVENTS[o.ev];const dd=new Date(o.date);
+    return `<a class="smp" href="${demoLink(o)}" target="_blank" style="background:${D.bg};color:${D.fg}"><small>${E.title[o.il]}</small>${o.age?`<b>${o.age}</b>`:""}<i>${o.n1}${o.n2?" & "+o.n2:""}</i><div class="dt">${String(dd.getDate()).padStart(2,"0")} · ${String(dd.getMonth()+1).padStart(2,"0")} · ${dd.getFullYear()}</div><div class="lbl">${D[L]} ↗</div></a>`}).join("");
+  $("#steps3").innerHTML=T.steps.map((x,i)=>`<div class="st"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
+  $("#feats").innerHTML=T.feats.map(x=>`<div class="ft"><div class="i">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
+  $("#faq").innerHTML=`<h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;text-align:center;margin:20px 0 14px">FAQ</h2>`+T.faq.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("");
+  $("#landPat").style.backgroundImage=PAT("#e5c370",.12);
+  const f=$("#demoFrame");if(!f.dataset.on){f.dataset.on=1;f.src=demoLink(SAMPLES[0])}
+}
 /* ======== Праздники ======== */
 const EVENTS = {
   uylenu:{e:"💍",kk:"Үйлену той",ru:"Свадьба",two:true,design:"naz",
@@ -392,6 +493,7 @@ function recompress(){
 let pmap,pmark;
 function renderUI(){
   const u=UI[L];
+  renderLanding();
   ["sub","s1","s2","s3","s4","photo","photoHint","invLang","howPay","gal","txt","mapL","prog","dress"].forEach(k=>{const el=$("#t-"+k);if(el)el.textContent=u[k]});
   $("#txtInput").placeholder=u.txtPh;$("#txtInput").value=S.txt;
   $("#gisInput").placeholder=u.gisPh;$("#gisInput").value=S.gis;
@@ -582,9 +684,11 @@ async function route(){
     const paid=k&&k===code(payload);
     if(!paid){Object.assign(S,D);if(!S.gal)S.gal=[]}
     renderInvite(D,paid);
+    if(new URLSearchParams(location.search).get("demo")){const mk=document.querySelector(".made");setTimeout(()=>{const e=$("#env");if(e)e.click()},1400)}
   }catch(e){showBuilder()}
 }
 window.addEventListener("hashchange",route);
+(()=>{const st=document.querySelector(".sticky"),mk=document.getElementById("make");const chk=()=>{st.style.visibility=mk.getBoundingClientRect().top<innerHeight*0.6?"visible":"hidden"};addEventListener("scroll",chk,{passive:true});chk()})();
 route();
 </script>
 </body>
