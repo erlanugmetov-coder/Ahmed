@@ -451,13 +451,13 @@ function renderLanding(){
   document.querySelectorAll("[data-t]").forEach(el=>{const v=T[el.dataset.t];if(typeof v==="string")el.innerHTML=v});
   $("#badges").innerHTML=T.badges.map(b=>`<span>${b}</span>`).join("");
   $("#sampleList").innerHTML=SAMPLES.map(o=>{const D=DESIGNS[o.design],E=EVENTS[o.ev];
-    return `<a class="smp2" href="${demoLink(o)}"><div class="im" style="background-image:url(art/${o.design}_w.jpg)"><span class="tag">${D[LANG].toUpperCase()}</span></div>
+    return `<a class="smp2" href="${demoLink({...o,il:LANG})}"><div class="im" style="background-image:url(art/${o.design}_w.jpg)"><span class="tag">${D[LANG].toUpperCase()}</span></div>
       <div class="tx"><small>${E.title[LANG]||E.title.kk}</small><b>${o.n1}${o.n2?" & "+o.n2:""}</b><span class="go">${LANG==="kk"?"Көру":"Посмотреть"}</span></div></a>`}).join("");
   $("#steps3").innerHTML=T.steps.map((x,i)=>`<div class="st"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
   $("#feats").innerHTML=T.feats.map(x=>`<div class="ft"><div class="i">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
   $("#faq").innerHTML=`<h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;text-align:center;margin:20px 0 14px">FAQ</h2>`+T.faq.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("");
   $("#landPat").style.backgroundImage=PAT("#e5c370",.12);
-  const f=$("#demoFrame");if(!f.dataset.on){f.dataset.on=1;f.src=demoLink(SAMPLES[0])}
+  const f=$("#demoFrame");if(f.dataset.lang!==LANG){f.dataset.lang=LANG;f.src=demoLink({...SAMPLES[0],il:LANG})}
 }
 /* ======== Праздники ======== */
 const EVENTS = {
@@ -515,8 +515,8 @@ const IT = {
 };
 
 /* ======== Состояние ======== */
-let LANG = "kk";
-const S = {ev:"uylenu",design:"ak",il:"kk",tier:"prem",n1:"",n2:"",age:"",date:"",time:"18:00",venue:"",addr:"",hosts:"",phone:"",photo:"",gal:[],txt:"",geo:"",gis:"",prog:"",dress:""};
+let LANG = (()=>{try{return sessionStorage.getItem("lang")||"kk"}catch(e){return "kk"}})();
+const S = {ev:"uylenu",design:"ak",il:LANG,tier:"prem",n1:"",n2:"",age:"",date:"",time:"18:00",venue:"",addr:"",hosts:"",phone:"",photo:"",gal:[],txt:"",geo:"",gis:"",prog:"",dress:""};
 const SRC = {photo:null,gal:[]};
 
 /* ======== Утилиты ======== */
@@ -543,6 +543,7 @@ function recompress(){
 var pmap,pmark;
 function renderUI(){
   const u=UI[LANG];
+  document.querySelectorAll("#uiLang button").forEach(b=>b.classList.toggle("on",b.dataset.l===LANG));
   renderLanding();
   ["sub","s1","s2","s3","s3b","s4","photo","photoHint","invLang","howPay","gal","txt","mapL","prog","dress"].forEach(k=>{const el=$("#t-"+k);if(el)el.textContent=u[k]});
   $("#txtInput").placeholder=u.txtPh;$("#txtInput").value=S.txt;
@@ -602,7 +603,7 @@ document.addEventListener("click",e=>{
   if(c.dataset.d)S.design=c.dataset.d;
   if(c.dataset.il)S.il=c.dataset.il;
   if(c.dataset.tier)S.tier=c.dataset.tier;
-  if(c.dataset.l){LANG=c.dataset.l;S.il=LANG;document.querySelectorAll("#uiLang button").forEach(b=>b.classList.toggle("on",b===c))}
+  if(c.dataset.l){LANG=c.dataset.l;S.il=LANG;try{sessionStorage.setItem("lang",LANG)}catch(e){}document.querySelectorAll("#uiLang button").forEach(b=>b.classList.toggle("on",b===c))}
   renderUI();
 });
 ["input","change"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.dataset&&e.target.dataset.k){S[e.target.dataset.k]=e.target.value;e.target.classList.remove("err")}}));
@@ -713,7 +714,7 @@ function renderInvite(D,paid,assets){
   window.scrollTo(0,0);
   if(isDemo){$("#pickBtn").onclick=()=>{
     Object.assign(S,{ev:D.ev,design:des,il:D.il||"kk",tier:"prem",n1:"",n2:"",age:"",date:"",venue:"",addr:"",hosts:"",prog:"",dress:"",geo:"",txt:""});
-    if(D.il==="ru"&&LANG!=="ru"){LANG="ru";document.querySelectorAll("#uiLang button").forEach(b=>b.classList.toggle("on",b.dataset.l==="ru"))}
+    LANG=D.il==="ru"?"ru":"kk";try{sessionStorage.setItem("lang",LANG)}catch(e){}
     history.pushState("",document.title,BASE+"#make");showBuilder();setTimeout(()=>{const f=document.querySelector("[data-k=n1]");f&&f.scrollIntoView({block:"center"})},150)}}
   if(!paid){
     $("#backBtn").onclick=()=>{history.pushState("",document.title,BASE);showBuilder()};
