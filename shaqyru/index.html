@@ -314,13 +314,13 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
       <h2><b>2</b><span id="t-s2"></span></h2>
       <div id="fields"></div>
 
-      <div id="mapBlock">
+      <div id="mapHold"><div id="mapBlock">
       <label class="f" id="t-mapL"></label>
       <div class="maprow" style="margin:0 0 8px"><button id="geoBtn"></button></div>
       <div id="pickMap"></div>
       <div class="geo-ok hidden" id="geoOk"></div>
       <input class="t" data-k="gis" id="gisInput" style="margin-top:8px">
-      </div>
+      </div></div>
 
       <label class="f" id="t-photo"></label>
       <div class="photo-box" id="photoBox"><span id="t-photoHint"></span></div>
@@ -556,6 +556,7 @@ function renderFields(){
   F.push(["addr",kk?"Мекенжайы":"Адрес","Алматы, Құлжа тас жолы, 25"]);
   F.push(["hosts",kk?"Той иелері":"Хозяева торжества","Нұрлан – Гүлмира"]);
   F.push(["phone",kk?"«Келемін» хабарламасы келетін WhatsApp нөмірі":"WhatsApp для ответов «Приду»","+7 777 123 45 67","tel"]);
+  const mb0=document.getElementById("mapBlock");if(mb0)document.getElementById("mapHold").appendChild(mb0);
   $("#fields").innerHTML=F.map(([k,l,p,t])=>`<label class="f">${l}</label><input class="t" data-k="${k}" type="${t||"text"}" placeholder="${p?esc(ex+p):""}" value="${esc(S[k])}">`).join("");
   const ad=document.querySelector('[data-k=addr]');if(ad)ad.after($("#mapBlock"));
   if(window.pmap)setTimeout(()=>pmap.invalidateSize(),50);
