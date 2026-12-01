@@ -387,6 +387,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
     <div class="step">
       <h2><b>4</b><span id="t-s3b"></span></h2>
       <label class="f" id="t-invLang" style="margin-top:0"></label>
+      <p id="t-invLangHint" style="margin:-4px 0 10px;font-size:13.5px;opacity:.75;line-height:1.45"></p>
       <div class="grid3" id="invLang"></div>
     </div>
 
@@ -424,7 +425,7 @@ const UI = {
       photo:"Басты фото (міндетті емес)",photoHint:"📷 Фото қосу",gal:"Қосымша фотолар (3-ке дейін)",
       txt:"Өз мәтініңіз (бос қалдырсаңыз — дайын мәтін)",txtPh:"мысалы: Қымбатты достар! Біздің қуанышымызды бөлісуге шақырамыз...",
       mapL:"📍 Картадан өтетін орынды басыңыз — мекенжай өзі жазылады (немесе мекенжайды жазыңыз — нүкте өзі шығады)",geo:"📍 Мен қазір осы жердемін",geoOk:"✓ Нүкте қойылды",gisPh:"немесе 2ГИС сілтемесін қойыңыз (міндетті емес)",
-      invLang:"Шақыру тілі",preview:"Көру →",
+      invLang:"Шақыру тілі — қонақтар қай тілде оқиды?",invLangHint:"Сайттың тілі мен шақырудың тілі бөлек. Мұнда қонақтарыңызға баратын шақырудың тілін таңдаңыз.",preview:"Көру →",
       howPay:"Алдымен шақыруды тегін көресіз. Ұнаса — Kaspi арқылы төлейсіз, қысқа әдемі сілтеме аласыз.",
       base:"Базалық",prem:"Премиум",best:"ТАНЫМАЛ",
       fBase:["Карта, кері санақ","«Келемін» батырмасы","Екі тілде"],
@@ -436,7 +437,7 @@ const UI = {
       photo:"Главное фото (необязательно)",photoHint:"📷 Добавить фото",gal:"Доп. фото (до 3)",
       txt:"Свой текст (если пусто — готовый текст)",txtPh:"например: Дорогие друзья! Приглашаем разделить нашу радость...",
       mapL:"📍 Нажмите на карте место проведения — адрес впишется сам (или впишите адрес — точка появится сама)",geo:"📍 Я сейчас на месте",geoOk:"✓ Точка поставлена",gisPh:"или вставьте ссылку 2ГИС (необязательно)",
-      invLang:"Язык приглашения",preview:"Посмотреть →",
+      invLang:"Язык приглашения — на каком языке его прочитают гости?",invLangHint:"Язык сайта и язык приглашения — разные вещи. Здесь выберите, на каком языке приглашение получат ваши гости.",preview:"Посмотреть →",
       howPay:"Сначала смотрите приглашение бесплатно. Нравится — оплачиваете через Kaspi и получаете короткую красивую ссылку.",
       base:"Базовый",prem:"Премиум",best:"ХИТ",
       fBase:["Карта, отсчёт","Кнопка «Приду»","Два языка"],
@@ -607,7 +608,7 @@ function renderUI(){
   const u=UI[LANG];
   document.querySelectorAll("#uiLang button").forEach(b=>b.classList.toggle("on",b.dataset.l===LANG));
   renderLanding();
-  ["sub","s1","s2","s3","s3b","s4","photo","photoHint","invLang","howPay","gal","txt","mapL","prog","dress"].forEach(k=>{const el=$("#t-"+k);if(el)el.textContent=u[k]});
+  ["sub","s1","s2","s3","s3b","s4","photo","photoHint","invLang","invLangHint","howPay","gal","txt","mapL","prog","dress"].forEach(k=>{const el=$("#t-"+k);if(el)el.textContent=u[k]});
   $("#txtInput").placeholder=u.txtPh;$("#txtInput").value=S.txt;
   $("#gisInput").placeholder=u.gisPh;$("#gisInput").value=S.gis;
   $("#progInput").placeholder=u.progPh;$("#progInput").value=S.prog;$("#dressInput").placeholder=u.dressPh;$("#dressInput").value=S.dress;
@@ -621,7 +622,7 @@ function renderUI(){
   document.querySelectorAll(".prem-only").forEach(el=>el.style.display=memo?"none":"");
   $("#tiers").closest(".step").style.display="none";
   $("#designs").innerHTML=Object.entries(DESIGNS).filter(([k,v])=>memo?k==="as":k!=="as").map(([k,v])=>`<div class="dthumb ${S.design===k?"on":""}" data-d="${k}"><div class="im" style="background-image:url(art/${k}.jpg)"></div><span>${S.design===k?"✓ ":""}${v[LANG]}</span></div>`).join("");
-  $("#invLang").innerHTML=[["kk","Қазақша"],["ru","Русский"],["both","Екі тілде"]].map(([k,t])=>`<div class="chip ${S.il===k?"on":""}" data-il="${k}">${t}</div>`).join("");
+  $("#invLang").innerHTML=[["kk","Қазақша"],["ru","Русский"],["both",LANG==="ru"?"На двух языках":"Екі тілде"]].map(([k,t])=>`<div class="chip ${S.il===k?"on":""}" data-il="${k}">${t}</div>`).join("");
   $("#tiers").innerHTML=`<div class="tier ${S.tier==="base"?"on":""}" data-tier="base"><h3>${u.base}</h3><div class="p">${CONFIG.PRICES.base} ₸</div><ul>${u.fBase.map(x=>"<li>✓ "+x+"</li>").join("")}</ul></div>
     <div class="tier ${S.tier==="prem"?"on":""}" data-tier="prem"><span class="badge">${u.best}</span><h3>⭐ ${u.prem}</h3><div class="p">${CONFIG.PRICES.prem} ₸</div><ul>${u.fPrem.map(x=>"<li>✓ "+x+"</li>").join("")}</ul></div>`;
   renderFields();
