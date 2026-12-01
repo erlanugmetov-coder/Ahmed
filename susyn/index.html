@@ -197,7 +197,7 @@ $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").clas
 ["fName","fAddr"].forEach(id=>{try{$(id).value=localStorage.getItem("sy-"+id)||""}catch(e){}});
 $("send").addEventListener("click",e=>{if(!Object.keys(cart).length){e.preventDefault();return}$("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg())});
 $("clear").addEventListener("click",()=>{cart={};save();render();bar();drawCart()});
-fetch("products.json").then(r=>r.json()).then(d=>{P=d;for(const id in cart)if(!P.some(p=>p.id==id))delete cart[id];chips();render();bar()});
+fetch("products.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{P=d;for(const id in cart)if(!P.some(p=>p.id==id))delete cart[id];chips();render();bar()});
 </script>
 </body>
 </html>
