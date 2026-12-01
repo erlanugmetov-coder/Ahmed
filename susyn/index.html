@@ -88,6 +88,9 @@ footer{max-width:1100px;margin:10px auto 0;padding:0 16px 20px;font-size:12.5px;
 </style>
 </head>
 <body>
+<div id="demoBar" style="background:#101418;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:8px max(5vw,16px)">Демо-версия каталога от DIGITAL FLOW · работает до 08.12</div>
+<div id="demoEnd" hidden style="position:fixed;inset:0;z-index:999;background:#fff;color:#101418;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:17px/1.5 system-ui,sans-serif"><div><b style="font-size:24px">Демо-период закончился</b><br><br>Чтобы подключить каталог, напишите Ерлану в WhatsApp:<br><a href="https://wa.me/77773666265" style="color:#1fa855;font-weight:700">+7 777 366 62 65</a></div></div>
+<script>{const DEMO_UNTIL="2026-12-08T23:59:59+05:00";if(Date.now()>Date.parse(DEMO_UNTIL)){const e=document.getElementById("demoEnd");e.hidden=false;e.style.display="flex";document.body.style.overflow="hidden"}}</script>
 <header>
   <div class="top">
     <div class="who"><b>Susyn</b><span>Напитки и снеки оптом · Алматы</span></div>
