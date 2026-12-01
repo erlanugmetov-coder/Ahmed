@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Шақыру — открыть оплаченное</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f6f3ee;margin:0;padding:20px;color:#1d1d1f}
+.box{max-width:480px;margin:0 auto;background:#fff;border-radius:16px;padding:18px}
+h1{font-size:20px;margin:0 0 6px}p{font-size:14px;color:#555;line-height:1.5}
+textarea{width:100%;box-sizing:border-box;min-height:110px;border:1.5px solid #ddd;border-radius:10px;padding:10px;font-size:13px}
+button,a.b{display:block;width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;margin-top:10px;cursor:pointer;text-align:center;text-decoration:none}
+.g{background:#0f5a5c;color:#fff}.w{background:#25d366;color:#fff}
+#out{word-break:break-all;font-size:12px;background:#f2f2f2;border-radius:10px;padding:10px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Открыть оплаченное приглашение</h1>
+  <p>1. Проверьте, что деньги пришли на Kaspi.<br>2. Вставьте ссылку из сообщения клиента.<br>3. Нажмите «Открыть» и отправьте клиенту готовую ссылку.</p>
+  <textarea id="inp" placeholder="Вставьте сообщение или ссылку клиента"></textarea>
+  <button class="g" id="go">Открыть</button>
+  <div id="out"></div>
+  <button class="g" id="copy" style="display:none">Скопировать ссылку</button>
+  <a class="b w" id="wa" style="display:none" target="_blank">Отправить клиенту в WhatsApp</a>
+</div>
+<script>
+const SALT="df-shaqyru-2026"; // должен совпадать с index.html
+function code(p){let h=2166136261;const t=p+SALT;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return String(h%1000000).padStart(6,"0")}
+let link="";
+document.getElementById("go").onclick=()=>{
+  const m=document.getElementById("inp").value.match(/(https?:\/\/\S+?)#([A-Za-z0-9_-]+)/);
+  if(!m){alert("Не нашёл ссылку на приглашение");return}
+  link=m[1]+"#"+m[2]+"."+code(m[2]);
+  const o=document.getElementById("out");o.style.display="block";o.textContent=link;
+  document.getElementById("copy").style.display="block";
+  const w=document.getElementById("wa");w.style.display="block";
+  w.href="https://wa.me/?text="+encodeURIComponent("Рахмет! Дайын шақыруыңыз / Ваше готовое приглашение:\n"+link);
+};
+document.getElementById("copy").onclick=()=>{navigator.clipboard.writeText(link).then(()=>alert("Скопировано"))};
+</script>
+</body>
+</html>
