@@ -84,6 +84,7 @@ footer{max-width:1100px;margin:10px auto 0;padding:0 16px 20px;font-size:12.5px;
 .hint{font-size:12.5px;color:var(--mute);padding:4px 18px 0}
 .send{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 18px calc(14px + env(safe-area-inset-bottom));height:56px;border-radius:16px;background:var(--wa);color:#fff;font-size:17px;font-weight:800;text-decoration:none}
 .clear{font-size:14px;color:var(--mute);text-decoration:underline;margin:0 auto 6px;display:block}
+.pk{margin-top:2px;color:var(--ink)}.pk b{color:var(--red);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -108,7 +109,7 @@ footer{max-width:1100px;margin:10px auto 0;padding:0 16px 20px;font-size:12.5px;
 </div>
 <main id="main"></main>
 <footer>
-  Цены из прайс-листа и могут меняться — точную цену и наличие подтвердит поставщик. Цена указана за штуку, отгрузка упаковками.<br>
+  Цены из прайс-листа и могут меняться — точную цену и наличие подтвердит поставщик. Цена указана за штуку, заказ — упаковками.<br>
   Телефон / WhatsApp: <a href="tel:+77773666265">8 777 366 62 65</a>
 </footer>
 <div class="cartbar" id="cartbar"><button id="openCart"><span id="cbCount">Корзина</span><span id="cbSum"></span></button></div>
@@ -152,7 +153,7 @@ function card(p){
   <div class="ph">${p.img?`<img loading="lazy" src="${p.img}" alt="${esc(p.name)}">`:`<div class="none">❄️</div>`}</div>
   <div class="info">${p.brand?`<div class="br">${esc(p.brand)}</div>`:""}<div class="nm">${esc(p.name)}</div>
   ${(p.sub||p.w)?`<div class="sb">${esc([p.sub,p.w||""].filter(Boolean).join(" · "))}</div>`:""}
-  <div class="pr">${fmt(p.price)} <small>/ ${p.unit}</small></div>
+  <div class="pr">${fmt(p.up||p.price)} <small>/ ${p.up?"шт":p.unit}</small></div>${p.pack?`<div class="sb pk">Упаковка ${p.pack} шт — <b>${fmt(p.price)}</b></div>`:""}
   ${qv?stepper(p,qv):`<button class="add" data-add="${p.id}">В корзину</button>`}</div></div>`;
 }
 function render(){
@@ -178,7 +179,7 @@ function msg(){
 }
 function drawCart(){
   const ids=Object.keys(cart);
-  $("items").innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id);if(!p)return"";return `<div class="row">${p.img?`<img src="${p.img}" alt="">`:`<img alt="">`}<div class="t"><b>${esc(p.name)}</b><span>${fmt(p.price)} / ${p.unit} · ${fmt(p.price*cart[id])}</span></div>${stepper(p,cart[id])}</div>`}).join(""):`<div class="empty">Корзина пуста</div>`;
+  $("items").innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id);if(!p)return"";return `<div class="row">${p.img?`<img src="${p.img}" alt="">`:`<img alt="">`}<div class="t"><b>${esc(p.name)}</b><span>${fmt(p.price)} / уп${p.pack?" ("+p.pack+" шт)":""} · ${fmt(p.price*cart[id])}</span></div>${stepper(p,cart[id])}</div>`}).join(""):`<div class="empty">Корзина пуста</div>`;
   $("tot").textContent=(totals().kg?"≈ ":"")+fmt(totals().s);
   $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg());
 }
