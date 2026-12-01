@@ -216,6 +216,19 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 .pickbar{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.35));display:flex;justify-content:center}
 .pickbar button{max-width:420px;width:100%;border:0;border-radius:40px;padding:16px;font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;color:#2a1f08;background:linear-gradient(135deg,#f0d58c,#c9a24a 55%,#a8832f);box-shadow:0 8px 22px rgba(0,0,0,.3);cursor:pointer}
 /* ---------- Themes ---------- */
+.th-qud{background:#f7ecdf;color:#4a2a22;--ac:#a8842f;--cardbg:#fffaf3;--cardline:#ead8c0}
+.th-qud .title,.th-qud .when .d,.th-qud .cd b,.th-qud .hosts b{color:#7a1f1f}.th-qud .divider{background:#a8842f}
+.th-qud .ibtn.a{background:#7a1f1f;color:#fff}.th-qud .ibtn.b{background:#fff;color:#7a1f1f;border:1.5px solid #a8842f}
+.th-besik{background:#eef6f1;color:#35514a;--ac:#7aa68f;--cardbg:#fff;--cardline:#d3e6dc}
+.th-besik .title,.th-besik .when .d,.th-besik .cd b,.th-besik .hosts b{color:#3f6b5a}.th-besik .divider{background:#7aa68f}
+.th-besik .ibtn.a{background:#3f6b5a;color:#fff}.th-besik .ibtn.b{background:#fff;color:#3f6b5a;border:1.5px solid #7aa68f}
+.th-tilash{background:#eaf5ff;color:#24385a;--ac:#f2a900;--cardbg:#fff;--cardline:#cfe2f5}
+.th-tilash .title,.th-tilash .when .d,.th-tilash .cd b,.th-tilash .hosts b{color:#1f4e8c}.th-tilash .divider{background:#f2a900}
+.th-tilash .ibtn.a{background:#1f4e8c;color:#fff}.th-tilash .ibtn.b{background:#fff;color:#1f4e8c;border:1.5px solid #1f4e8c}
+.th-qonys{background:#1d1b3a;color:#ece6f5;--ac:#e7b85e;--cardbg:rgba(231,184,94,.08);--cardline:rgba(231,184,94,.35)}
+.th-qonys .card{background:radial-gradient(ellipse at top,#2b2856 0%,#1d1b3a 70%)}
+.th-qonys .title,.th-qonys .when .d,.th-qonys .cd b,.th-qonys .hosts b{color:#f1c87a}.th-qonys .divider{background:#e7b85e}
+.th-qonys .ibtn.a{background:#e7b85e;color:#1d1b3a}.th-qonys .ibtn.b{background:transparent;color:#f1c87a;border:1.5px solid #e7b85e}
 .th-as{background:#0f3d2e;color:#f3ead2;--ac:#d9b968;--cardbg:rgba(217,185,104,.08);--cardline:rgba(217,185,104,.35)}
 .th-as .card{background:radial-gradient(ellipse at top,#16523d 0%,#0f3d2e 70%)}
 .th-as .title,.th-as .when .d,.th-as .hosts b,.th-as .venue{color:#e3c77a}
@@ -455,6 +468,10 @@ const SAMPLES=[
  {ev:"sundet",design:"ult",n1:"Алтай",il:"kk",date:"2027-08-01"},
  {ev:"tusau",design:"bal",n1:"Айлин",il:"ru",date:"2027-03-08"},
  {ev:"tugan",design:"mod",n1:"Дана",age:"30",il:"ru",date:"2027-02-14"},
+ {ev:"qud",design:"qud",n1:"Дәурен",n2:"Әсел",il:"kk",date:"2027-05-02"},
+ {ev:"besik",design:"besik",n1:"Айсұлу",il:"kk",date:"2027-04-11"},
+ {ev:"tilash",design:"tilash",n1:"Нұрали",il:"kk",date:"2027-09-05"},
+ {ev:"qonys",design:"qonys",n1:"Сейітовтер отбасы",il:"kk",date:"2027-07-17"},
  {ev:"as",design:"as",n1:"Сейітов Нұрлан Әбілұлы",n1ru:"Сеитов Нурлан Абилович",il:"kk",date:"2027-03-10",time:"10:00",tier:"base",venue:"Орталық мешіт",addr:"Алматы, Пушкин көшесі, 16",t2:"12:00",v2:"«Арайлым» мейрамханасы",a2:"Алматы, Қалдаяқов көшесі, 50",hosts:"Сейітовтер әулеті",prog:""}];
 function demoLink(o){const ru=o.il==="ru";const d={tier:"prem",time:"18:00",venue:ru?"Ресторан «Алтын Орда»":"«Алтын Орда» мейрамханасы",addr:ru?"Алматы, Кульджинский тракт, 25":"Алматы, Құлжа тас жолы, 25",hosts:"Нұрлан – Гүлмира",geo:"43.27350,76.98890",prog:ru?"18:00 Сбор гостей\n19:00 Поздравления\n20:00 Праздничный ужин":"18:00 Қонақтарды қарсы алу\n19:00 Беташар\n20:00 Той басталады",...o};const p=b64e(JSON.stringify(d));return BASE+"?demo=1#"+p+"."+code(p)}
 function renderLanding(){
@@ -492,6 +509,22 @@ const EVENTS = {
     title:{kk:"Тұсаукесер",ru:"Тусаукесер"},
     text:{kk:"Балапанымыз алғашқы қадамын жасауда! Сіздерді тұсаукесер тойымызға шақырамыз. Ақ жол тілеп, бірге қуанайық!",
           ru:"Наш малыш делает первые шаги! Приглашаем вас на тусаукесер — порадуйтесь вместе с нами и благословите его путь!"}},
+  qud:{e:"💎",kk:"Құдалық / Сырға салу",ru:"Кудалык / Сырга салу",two:true,design:"qud",
+    title:{kk:"Құдалық",ru:"Кудалык"},
+    text:{kk:"Құрметті құда-жекжат, ағайын-туыс, дос-жарандар! Сіздерді құдалық кешімізге шақырамыз. Ақ дастарханымыздың қадірлі қонағы болыңыздар!",
+          ru:"Дорогие сваты, родные и друзья! Приглашаем вас на кудалык. Будем рады видеть вас почётными гостями за нашим дастарханом!"}},
+  besik:{e:"👶",kk:"Бесік той",ru:"Бесик той",design:"besik",
+    title:{kk:"Бесік той",ru:"Бесик той"},
+    text:{kk:"Балапанымызды бесікке салу қуанышына шақырамыз! Ақ тілектеріңізбен бірге болыңыздар.",
+          ru:"Приглашаем вас на бесик той — праздник первой колыбели нашего малыша! Разделите с нами эту радость."}},
+  tilash:{e:"📚",kk:"Тілашар",ru:"Тилашар",design:"tilash",
+    title:{kk:"Тілашар",ru:"Тилашар"},
+    text:{kk:"Балапанымыз білім жолына алғашқы қадамын басуда! Тілашар тойымызға шақырамыз — бірге ақ батамызды берейік.",
+          ru:"Наш малыш делает первый шаг к знаниям! Приглашаем вас на тилашар — благословим его вместе."}},
+  qonys:{e:"🏡",kk:"Қоныс той",ru:"Новоселье",design:"qonys",
+    title:{kk:"Қоныс той",ru:"Новоселье"},
+    text:{kk:"Жаңа шаңырағымыздың қуанышын бірге бөлісуге шақырамыз! Қоныс тойымыздың қадірлі қонағы болыңыздар.",
+          ru:"Приглашаем разделить с нами радость новоселья! Будем рады видеть вас в нашем новом доме."}},
   as:{e:"🕌",kk:"Ас / Жаназа",ru:"Ас / Прощание",design:"as",memo:true,
     title:{kk:"Еске алу",ru:"Светлая память"},
     text:{kk:"Құрметті ағайын-туыс, құда-жекжат, дос-жарандар! Марқұмның жаназасы мен асы төмендегі уақытта өтетінін хабарлаймыз.",
@@ -508,9 +541,17 @@ const DESIGNS = {
   mer:{kk:"Салтанатты",ru:"Торжественный",bg:"#3a0f1a",fg:"#e8c27a",acc:"#e8c27a",fx:"gold",env:["#6a1b2d","#521424"]},
   bal:{kk:"Балалар",ru:"Детский",bg:"#e6f6ff",fg:"#ff6f61",acc:"#ff6f61",fx:"confetti",env:["#bfe6fb","#a4d8f4"]},
   mod:{kk:"Заманауи",ru:"Современный",bg:"#ffffff",fg:"#111",acc:"#111",fx:"",env:["#e9e9e9","#d9d9d9"]},
+  qud:{kk:"Құдалық",ru:"Кудалык",bg:"#f7ecdf",fg:"#7a1f1f",acc:"#a8842f",fx:"gold",env:["#8e2a2a","#6e1f1f"]},
+  besik:{kk:"Бесік",ru:"Колыбель",bg:"#eef6f1",fg:"#3f6b5a",acc:"#7aa68f",fx:"petals",env:["#d7ebe0","#c3e0d0"]},
+  tilash:{kk:"Тілашар",ru:"Тилашар",bg:"#eaf5ff",fg:"#1f4e8c",acc:"#f2a900",fx:"confetti",env:["#cfe6fb","#b6d8f7"]},
+  qonys:{kk:"Қоныс",ru:"Новоселье",bg:"#1d1b3a",fg:"#f1c87a",acc:"#e7b85e",fx:"gold",env:["#2b2856","#1d1b3a"]},
   as: {kk:"Еске алу",ru:"Память",bg:"#0f3d2e",fg:"#e3c77a",acc:"#d9b968",fx:"",env:["#14503c","#0f3d2e"],memo:true}
 };
 const ART={
+ qud:{img:"art/qud.jpg",box:[8,5,37,5],c:"#7a1f1f"},
+ besik:{img:"art/besik.jpg",box:[5,8,60,8],c:"#3f6b5a"},
+ tilash:{img:"art/tilash.jpg",box:[3,6,52,6],c:"#1f4e8c"},
+ qonys:{img:"art/qonys.jpg",box:[17,3,45,3],c:"#ffffff",sh:1},
  as:{img:"art/as.jpg",box:[11,9,47,9],c:"#0f3d2e"},
  ak:{img:"art/ak.jpg",box:[28,20,6,20],c:"#8a6d2b"},
  naz:{img:"art/naz.jpg",box:[40,12,26,12],c:"#9a5a68"},
@@ -597,7 +638,8 @@ function renderFields(){
     F.push(["hosts",kk?"Отбасы атынан":"От имени семьи","Сейітовтер әулеті"]);
   } else {
   if(ev.two){F.push(["n1",kk?"Күйеу жігіттің аты":"Имя жениха","Ерлан"]);F.push(["n2",kk?"Қалыңдықтың аты":"Имя невесты","Айгерім"])}
-  else F.push(["n1",kk?(S.ev==="uzatu"?"Қыздың аты":S.ev==="tusau"||S.ev==="sundet"?"Баланың аты":"Аты-жөні"):(S.ev==="uzatu"?"Имя дочери":S.ev==="tusau"||S.ev==="sundet"?"Имя ребёнка":"Имя"),"Алтай"]);
+  else if(S.ev==="qonys")F.push(["n1",kk?"Отбасы":"Семья","Сейітовтер отбасы"]);
+  else F.push(["n1",kk?(S.ev==="uzatu"?"Қыздың аты":["tusau","sundet","besik","tilash"].includes(S.ev)?"Баланың аты":"Аты-жөні"):(S.ev==="uzatu"?"Имя дочери":["tusau","sundet","besik","tilash"].includes(S.ev)?"Имя ребёнка":"Имя"),"Алтай"]);
   if(ev.age)F.push(["age",kk?"Неше жас?":"Сколько лет?","60","number"]);
   F.push(["date",kk?"Күні":"Дата","","date"]);
   F.push(["time",kk?"Уақыты":"Время","","time"]);
