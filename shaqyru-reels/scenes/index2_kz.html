@@ -1,0 +1,83 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="file:///root/.fonts" rel="stylesheet">
+<style>
+@font-face{font-family:M;src:url("file:///root/.fonts/Montserrat[wght].ttf")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans-serif}
+#bg{position:absolute;inset:0}
+.s{position:absolute;inset:0;opacity:0}
+.ch{position:absolute;transform-origin:50% 100%}
+.bub{position:absolute;background:#fff;border:4px solid #111;border-radius:26px;padding:14px 18px;font-weight:850;font-size:25px;line-height:1.2;color:#111;text-align:center;box-shadow:5px 6px 0 #111;transform-origin:50% 100%}
+.bub:before,.bub:after{content:"";position:absolute;width:0;height:0;border-style:solid;border-color:transparent}
+.bub:before{left:var(--tx,40px);bottom:-27px;border-width:26px 15px 0 15px;border-top-color:#111}
+.bub:after{left:calc(var(--tx,40px) + 5px);bottom:-18px;border-width:19px 10px 0 10px;border-top-color:#fff}
+.cap{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.45);line-height:1.1}
+#phone{position:absolute;left:66px;top:150px;width:300px;height:560px;border-radius:40px;background:#111;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+#cf{position:absolute;inset:0;pointer-events:none}
+</style></head><body>
+<div id="bg"></div>
+<div class="s" id="s1"><img class="ch" id="gossip" src="apke_c.png" style="height:520px;left:40px;bottom:-10px">
+ <div class="bub r" id="b1" style="--tx:55px;right:18px;top:118px;width:300px">Тойға 2 апта қалды,<br>шақыру қайда?! 😤</div></div>
+<div class="s" id="s2"><img class="ch" id="couple" src="couple_c.png" style="width:410px;left:11px;bottom:-10px">
+ <div class="bub l" id="b2" style="--tx:150px;left:20px;top:118px;width:330px">Дизайнер<br>«3 күн» деді! 😱</div></div>
+<div class="s" id="s3"><img class="ch" id="apa" src="apa_c.png" style="height:500px;left:20px;bottom:-10px">
+ <div class="bub r" id="b3" style="--tx:28px;right:16px;top:118px;width:290px">Балам,<br>өзің жасайсың! ☝️</div>
+ <div class="cap" id="c3" style="top:330px;left:170px;font-size:40px">Өзім!<br>😎</div></div>
+<div class="s" id="s4"><div class="cap" id="c4" style="top:22px;font-size:25px">Шақыру қонақтарға<br>қазір-ақ жетеді 💌</div>
+ <div id="phone"><img id="site" src="site_kz/f001.jpg"></div>
+ <img class="ch" id="dove" src="dove_c.png" style="width:230px;left:-260px;top:150px;transform-origin:50% 50%"></div>
+<div class="s" id="s5"><div class="cap" id="c5" style="top:120px;font-size:52px">Той<br>басталды! 🎉</div>
+ <img class="ch" id="bus" src="bus_c.png" style="width:560px;left:440px;bottom:150px">
+ <img class="ch" id="lamb" src="lamb_c.png" style="width:170px;left:1010px;bottom:150px"></div>
+<div class="s" id="s6"><img class="ch" id="ata" src="ata2_c.png" style="height:300px;left:-6px;bottom:-6px">
+ <img class="ch" id="qud" src="qudagi2_c.png" style="height:300px;right:-20px;bottom:-6px">
+ <div class="cap" style="top:78px;font-size:32px">Шақыруды</div>
+ <div class="cap" id="toi" style="top:118px;font-size:82px;color:#ffd84d">ӨЗІҢІЗ</div><div class="cap" style="top:212px;font-size:34px">жасаңыз!</div>
+ <div class="cap" id="up" style="top:262px;font-size:26px">👆 Сілтеме — профиль<br>басында</div>
+ <div class="cap" style="top:350px;font-size:50px;color:#ffd84d">Тойға кел! 💌</div></div>
+<div id="wm" style="position:absolute;left:0;right:0;top:86px;text-align:center;z-index:500;font-family:M,Montserrat,sans-serif;font-weight:700;font-size:14px;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.5);letter-spacing:.4px">💌 @toiga.kel.kz</div>
+<canvas id="cf" width="1080" height="1920"></canvas>
+<script>
+const P=450,B=n=>n*P,cl=x=>Math.max(0,Math.min(1,x));
+const pop=k=>k<0?0:k<200?0.3+0.95*(k/200):k<360?1.25-0.25*((k-200)/160):1;
+const $=id=>document.getElementById(id);
+const bgs=[[0,'linear-gradient(160deg,#ff9a8b,#ff6a88 60%,#ff99ac)'],[8,'linear-gradient(160deg,#89f7fe,#66a6ff)'],[16,'linear-gradient(160deg,#fddb92,#f6a700)'],[24,'linear-gradient(160deg,#fff1d6,#ffd6a5)'],[36,'linear-gradient(160deg,#a1ffce,#4fc3f7)'],[44,'linear-gradient(160deg,#2b1055,#7597de)']];
+function scene(id,a,b){const e=$(id);const on=t0>=B(a)&&t0<B(b);e.style.opacity=on?1:0;return t0-B(a)}
+let t0=0;let seed=3;
+const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const parts=[];for(let i=0;i<220;i++){parts.push({x:R(),vx:(R()-.5)*0.5,vy:0.25+R()*0.5,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#ff8c42','#fff'][i%6],w:14+R()*16,h:9+R()*10,r:R()*6,vr:(R()-.5)*0.02,d:R()*1500})}
+window.render=function(t){t0=t;
+ let bg=bgs[0][1];for(const [b,g] of bgs)if(t>=B(b))bg=g;$('bg').style.background=bg;
+ const beat=(t%P)/P,pulse=1+0.05*Math.max(0,1-beat*4);
+ // S1
+ let k=scene('s1',0,8);
+ $('gossip').style.transform=`translateX(${(1-cl(k/300))*-300}px) rotate(${k>300?Math.sin(t/55)*2.5:0}deg) scale(${pulse})`;
+ $('b1').style.transform=`scale(${pop(k-B(1))})`;
+ k=scene('s2',8,16);
+ $('couple').style.transform=`scale(${pop(k)*(1+0.03*Math.sin(t/40))}) translateX(${Math.sin(t/35)*3}px)`;
+ $('b2').style.transform=`scale(${pop(k-B(1))})`;
+ k=scene('s3',16,24);
+ $('apa').style.transform=`translateY(${(1-cl(k/250))*500}px) scale(${pulse})`;
+ $('b3').style.transform=`scale(${pop(k-B(1))})`;
+ $('c3').style.transform=`scale(${pop(k-B(4))*pulse}) rotate(-8deg)`;
+ k=scene('s4',24,36);
+ const fi=Math.max(1,Math.min(162,Math.floor(k/1000*30)+1));window.__fi=fi;
+ $('dove').style.transform=`translate(${cl(k/B(4))*760}px,${Math.sin(k/120)*14}px) rotate(${Math.sin(k/90)*6}deg)`;
+ $('phone').style.transform=`scale(${0.9+0.1*cl(k/300)})`;
+ $('c4').style.transform=`scale(${pop(k)})`;
+ k=scene('s5',36,44);
+ $('bus').style.transform=`translateX(${-cl(k/B(8))*1050}px) translateY(${Math.abs(Math.sin(t/P*Math.PI))*-10}px)`;
+ $('lamb').style.transform=`translateX(${-cl((k-B(2))/B(6))*880}px) translateY(${-Math.abs(Math.sin(t/140))*22}px) scaleX(-1)`;
+ $('c5').style.transform=`scale(${pop(k-B(1))*pulse}) rotate(-4deg)`;
+ $('wm').style.opacity=(t0>=B(44)||(t0>=B(24)&&t0<B(36)))?0:1;k=scene('s6',44,60);
+ $('ata').style.transform=`translateY(${(1-cl(k/300))*300}px)`;
+ $('qud').style.transform=`translateY(${(1-cl((k-B(1))/300))*300}px) rotate(${Math.sin(t/120)*3}deg)`;
+ document.getElementById('up').style.transform=`translateY(${-Math.abs(Math.sin(t/P*Math.PI))*12}px) scale(${pop(k-B(3))})`;
+ $('toi').style.transform=`scale(${pop(k-B(1))*pulse})`;
+ // confetti in s6
+ const c=$('cf'),x=c.getContext('2d');x.clearRect(0,0,1080,1920);
+ if(t>=B(44)){const kk=t-B(44);parts.forEach(p=>{const tt=kk-p.d;if(tt<0)return;const py=-60+tt*p.vy*1.4;const px=p.x*1080+Math.sin(tt/300+p.r)*40+p.vx*tt;if(py>1980)return;x.save();x.translate(px,py);x.rotate(p.r+p.vr*tt);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.vr*tt*3)));x.restore()})}
+ return fi;
+}
+</script></body></html>
