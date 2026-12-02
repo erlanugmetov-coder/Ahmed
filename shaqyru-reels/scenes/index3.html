@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="file:///root/.fonts" rel="stylesheet">
+<style>
+@font-face{font-family:M;src:url("file:///root/.fonts/Montserrat[wght].ttf")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans-serif}
+#bg{position:absolute;inset:0}
+.s{position:absolute;inset:0;opacity:0}
+.ch{position:absolute;transform-origin:50% 100%}
+.bub{position:absolute;background:#fff;border:4px solid #111;border-radius:26px;padding:14px 18px;font-weight:850;font-size:25px;line-height:1.2;color:#111;text-align:center;box-shadow:5px 6px 0 #111;transform-origin:50% 100%}
+.bub:before,.bub:after{content:"";position:absolute;width:0;height:0;border-style:solid;border-color:transparent}
+.bub:before{left:var(--tx,40px);bottom:-27px;border-width:26px 15px 0 15px;border-top-color:#111}
+.bub:after{left:calc(var(--tx,40px) + 5px);bottom:-18px;border-width:19px 10px 0 10px;border-top-color:#fff}
+.cap{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.45);line-height:1.1}
+#phone{position:absolute;left:66px;top:150px;width:300px;height:560px;border-radius:40px;background:#111;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+#cf{position:absolute;inset:0;pointer-events:none}
+
+#cal{position:absolute;left:96px;top:190px;width:240px;height:270px;perspective:800px}
+.pg{position:absolute;inset:0;background:#fff;border-radius:18px;border:5px solid #111;box-shadow:6px 8px 0 #111;overflow:hidden;transform-origin:50% 0;text-align:center}
+.pg .hd{background:#e63946;color:#fff;font-weight:900;font-size:22px;padding:14px 0;border-bottom:5px solid #111}
+.pg .n{font-size:120px;font-weight:900;color:#111;line-height:1.05;margin-top:6px}
+.pg .d{font-size:24px;font-weight:800;color:#e63946}
+.rings{position:absolute;top:-16px;left:0;right:0;display:flex;justify-content:space-around;padding:0 40px;z-index:5}
+.rings i{width:16px;height:34px;border-radius:8px;background:#ddd;border:4px solid #111}
+.nt{position:absolute;left:22px;right:22px;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:17px;color:#111;display:flex;gap:10px;align-items:center;transform-origin:50% 0}
+.nt b{display:block;font-size:13px;color:#128c7e}
+.nt .av{width:38px;height:38px;border-radius:50%;background:#25d366;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px}
+#chat{position:absolute;left:22px;right:22px;top:40px;color:#fff;font-weight:800;font-size:18px;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+</style></head><body>
+<div id="bg"></div>
+<div class="s" id="s0">
+ <div class="cap" style="top:80px;font-size:32px">До юбилея папы</div>
+ <div id="cal"><div class="rings"><i></i><i></i><i></i></div>
+  <div class="pg" id="pgA"><div class="hd">ОСТАЛОСЬ</div><div class="n" id="nA">7</div><div class="d" id="dA">дней</div></div>
+  <div class="pg" id="pgB"><div class="hd">ОСТАЛОСЬ</div><div class="n" id="nB">7</div><div class="d" id="dB">дней</div></div></div>
+ <div class="cap" id="c0" style="top:510px;font-size:40px;color:#ffd84d">Шақыру жоқ! 😱</div>
+</div>
+<div class="s" id="s1"><img class="ch" id="kel" src="kelin_c.png" style="height:470px;left:50px;bottom:-10px">
+ <div id="chat">💬 Туыстар 👨‍👩‍👧‍👦</div><div class="nt" id="n0" style="top:120px"><div class="av">👵</div><div><b>Апа</b>Шақыру қашан? 🤨</div></div><div class="nt" id="n1" style="top:200px"><div class="av">👨</div><div><b>Нұрлан аға</b>Мекенжайы қайда?</div></div><div class="nt" id="n2" style="top:280px"><div class="av">👩</div><div><b>Тётя Сауле</b>Мне не прислали!! 😤</div></div><div class="nt" id="n3" style="top:360px"><div class="av">👦</div><div><b>Ерік</b>Той қай сағатта? 🙄</div></div>
+ <div class="nt" id="nmore" style="top:440px;left:120px;right:120px;justify-content:center;font-weight:800">+47 сообщений</div>
+ <div class="bub" id="b1" style="--tx:70px;left:30px;top:90px;width:340px">Папаның 60 жасы…<br>а шақыру жоқ! 😱</div></div>
+<div class="s" id="s2" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+ <div class="cap" id="c2a" style="position:relative;font-size:38px;color:#ffd84d">Есть решение! 💡</div>
+ <div id="lg" style="margin:26px 0 6px"><svg viewBox="0 0 44 32" style="width:150px;height:110px"><rect x="2" y="2" width="40" height="28" rx="3" fill="none" stroke="#e5c370" stroke-width="2.4"/><path d="M3.5 4 L22 18 L40.5 4" fill="none" stroke="#e5c370" stroke-width="2.4" stroke-linejoin="round"/><circle cx="22" cy="18" r="5" fill="#b8902f" stroke="#e5c370" stroke-width="1.2"/><path d="M22 21 l-2.6-2.7 a1.5 1.5 0 0 1 2.6-1.6 a1.5 1.5 0 0 1 2.6 1.6z" fill="#1a1510"/></svg></div>
+ <div style="font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:700;color:#e5c370">Шақыру</div>
+ <div class="cap" id="c2b" style="position:relative;font-size:28px;margin-top:18px">Онлайн-приглашение —<br>создайте сами</div></div>
+<div class="s" id="s3"><div class="cap" id="c3" style="top:60px;font-size:34px">Юбилей · 60 лет 🎖️</div>
+ <div id="phone"><img id="site" src="site2/f001.jpg"></div></div>
+<div class="s" id="s4"><img class="ch" id="jub" src="jubilar_c.png" style="height:520px;left:40px;bottom:-10px">
+ <div class="bub" id="b4" style="--tx:70px;right:16px;top:70px;width:290px">Міне,<br>нағыз той! 🎩</div></div>
+<div class="s" id="s5"><img class="ch" id="kel2" src="kelin_c.png" style="height:290px;left:6px;bottom:-6px">
+ <img class="ch" id="jub2" src="jubilar_c.png" style="height:300px;right:6px;bottom:-6px">
+ <div class="cap" style="top:80px;font-size:32px">Создайте приглашение</div>
+ <div class="cap" id="sami" style="top:125px;font-size:104px;color:#ffd84d">САМИ</div>
+ <div class="cap" id="up" style="top:265px;font-size:27px">👆 Ссылка в шапке<br>профиля</div>
+ <div class="cap" style="top:355px;font-size:22px">@shaqyru.toy</div></div>
+<canvas id="cf" width="1080" height="1920"></canvas>
+<script>
+const P=450,B=n=>n*P,cl=x=>Math.max(0,Math.min(1,x));
+const pop=k=>k<0?0:k<200?0.3+0.95*(k/200):k<360?1.25-0.25*((k-200)/160):1;
+const $=id=>document.getElementById(id);
+const bgs=[[0,'linear-gradient(160deg,#ff9966,#ff5e62)'],[8,'linear-gradient(160deg,#84fab0,#8fd3f4)'],[20,'radial-gradient(circle at 50% 40%,#3a2c17,#0f0d10 75%)'],[26,'linear-gradient(160deg,#5a0f1e,#2b0710)'],[40,'linear-gradient(160deg,#a18cd1,#fbc2eb)'],[48,'linear-gradient(160deg,#141e30,#243b55)']];
+let t0=0,seed=5;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function scene(id,a,b){const e=$(id);e.style.opacity=(t0>=B(a)&&t0<B(b))?1:0;return t0-B(a)}
+const burst=[];for(let i=0;i<200;i++){const a=-Math.PI/2+(R()-.5)*2.4,v=0.5+R()*1.0;burst.push({vx:Math.cos(a)*v,vy:Math.sin(a)*v*1.3,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#ff8c42','#fff'][i%6],w:14+R()*14,h:9+R()*9,r:R()*6,vr:(R()-.5)*0.02})}
+const rain=[];for(let i=0;i<200;i++)rain.push({x:R(),vx:(R()-.5)*0.4,vy:0.25+R()*0.45,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#fff'][i%5],w:14+R()*14,h:9+R()*9,r:R()*6,vr:(R()-.5)*0.02,d:R()*1500});
+const dw=n=>n==1?'день':n<5?'дня':'дней';
+window.render=function(t){t0=t;let bg=bgs[0][1];for(const [b,g] of bgs)if(t>=B(b))bg=g;$('bg').style.background=bg;
+ const beat=(t%P)/P,pulse=1+0.05*Math.max(0,1-beat*4),bi=Math.floor(t/P);
+ let k=scene('s0',0,8);
+ const cur=Math.max(1,7-bi),prev=Math.max(1,7-bi+1);
+ $('nA').textContent=cur;$('dA').textContent=dw(cur);$('nB').textContent=prev;$('dB').textContent=dw(prev);
+ const f=cl(beat/0.55);$('pgB').style.display=(bi>0&&cur!==prev)?'block':'none';
+ $('pgB').style.transform=`rotateX(${-f*100}deg) translateY(${f*f*260}px) rotate(${f*25}deg)`;$('pgB').style.opacity=1-f*0.8;
+ $('cal').style.transform=`rotate(${Math.sin(t/60)*1.5}deg)`;
+ $('c0').style.transform=`scale(${pop(k-B(4))*pulse})`;
+ k=scene('s1',8,20);$('kel').style.transform=`translateX(${Math.sin(t/30)*(k>B(1)&&k<B(7)?4:1)}px) scale(${pop(k)})`;
+ for(let i=0;i<4;i++){const e=$('n'+i);e.style.transform=`scale(${pop(k-B(1+i))})`;e.style.opacity=k<B(7)?1:0}
+ $('nmore').style.transform=`scale(${pop(k-B(5))})`;$('nmore').style.opacity=k<B(7)?1:0;$('chat').style.opacity=k<B(7)?1:0;
+ $('b1').style.transform=`scale(${pop(k-B(7))})`;
+ k=scene('s2',20,26);$('c2a').style.transform=`scale(${pop(k)*pulse})`;$('lg').style.transform=`scale(${pop(k-B(1))})`;$('c2b').style.transform=`scale(${pop(k-B(2))})`;
+ k=scene('s3',26,40);const fi=Math.max(1,Math.min(189,Math.floor(k/1000*30)+1));$('phone').style.transform=`scale(${0.9+0.1*cl(k/300)})`;$('c3').style.transform=`scale(${pop(k)})`;
+ k=scene('s4',40,48);$('jub').style.transform=`scale(${pop(k)}) rotate(${Math.sin(t/200)*2}deg)`;$('b4').style.transform=`scale(${pop(k-B(1))})`;
+ k=scene('s5',48,60);$('kel2').style.transform=`translateY(${(1-cl(k/300))*300}px)`;$('jub2').style.transform=`translateY(${(1-cl((k-B(1))/300))*300}px)`;$('sami').style.transform=`scale(${pop(k-B(1))*pulse})`;$('up').style.transform=`translateY(${-Math.abs(Math.sin(t/P*Math.PI))*12}px) scale(${pop(k-B(3))})`;
+ const c=$('cf'),x=c.getContext('2d');x.clearRect(0,0,1080,1920);
+ const bk=t-B(26)-300;if(bk>0&&bk<3500){const cx=540,cy=900;burst.forEach(p=>{const px=cx+p.vx*bk*1.1,py=cy+p.vy*bk+0.5*0.0011*bk*bk*1.1;x.save();x.globalAlpha=Math.max(0,1-bk/3500);x.translate(px,py);x.rotate(p.r+p.vr*bk);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.vr*bk*3)));x.restore()})}
+ if(t>=B(48)){const kk=t-B(48);rain.forEach(p=>{const tt=kk-p.d;if(tt<0)return;const py=-60+tt*p.vy*1.4,px=p.x*1080+Math.sin(tt/300+p.r)*40+p.vx*tt;x.save();x.translate(px,py);x.rotate(p.r+p.vr*tt);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.vr*tt*3)));x.restore()})}
+ return fi}
+</script></body></html>

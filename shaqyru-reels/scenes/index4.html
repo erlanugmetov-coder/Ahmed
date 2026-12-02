@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="file:///root/.fonts" rel="stylesheet">
+<style>
+@font-face{font-family:M;src:url("file:///root/.fonts/Montserrat[wght].ttf")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans-serif}
+#bg{position:absolute;inset:0}
+.s{position:absolute;inset:0;opacity:0}
+.ch{position:absolute;transform-origin:50% 100%}
+.bub{position:absolute;background:#fff;border:4px solid #111;border-radius:26px;padding:14px 18px;font-weight:850;font-size:25px;line-height:1.2;color:#111;text-align:center;box-shadow:5px 6px 0 #111;transform-origin:50% 100%}
+.bub:before,.bub:after{content:"";position:absolute;width:0;height:0;border-style:solid;border-color:transparent}
+.bub:before{left:var(--tx,40px);bottom:-27px;border-width:26px 15px 0 15px;border-top-color:#111}
+.bub:after{left:calc(var(--tx,40px) + 5px);bottom:-18px;border-width:19px 10px 0 10px;border-top-color:#fff}
+.cap{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.45);line-height:1.1}
+#phone{position:absolute;left:66px;top:150px;width:300px;height:560px;border-radius:40px;background:#111;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+#cf{position:absolute;inset:0;pointer-events:none}
+
+#cal{position:absolute;left:96px;top:190px;width:240px;height:270px;perspective:800px}
+.pg{position:absolute;inset:0;background:#fff;border-radius:18px;border:5px solid #111;box-shadow:6px 8px 0 #111;overflow:hidden;transform-origin:50% 0;text-align:center}
+.pg .hd{background:#e63946;color:#fff;font-weight:900;font-size:22px;padding:14px 0;border-bottom:5px solid #111}
+.pg .n{font-size:120px;font-weight:900;color:#111;line-height:1.05;margin-top:6px}
+.pg .d{font-size:24px;font-weight:800;color:#e63946}
+.rings{position:absolute;top:-16px;left:0;right:0;display:flex;justify-content:space-around;padding:0 40px;z-index:5}
+.rings i{width:16px;height:34px;border-radius:8px;background:#ddd;border:4px solid #111}
+.nt{position:absolute;left:22px;right:22px;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:17px;color:#111;display:flex;gap:10px;align-items:center;transform-origin:50% 0}
+.nt b{display:block;font-size:13px;color:#128c7e}
+.nt .av{width:38px;height:38px;border-radius:50%;background:#25d366;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px}
+#chat{position:absolute;left:22px;right:22px;top:40px;color:#fff;font-weight:800;font-size:18px;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+
+.wa{position:absolute;left:30px;right:30px;top:150px;height:520px;background:#efe7dd;border-radius:26px;border:6px solid #111;overflow:hidden;box-shadow:8px 10px 0 #111}
+.wa .top{background:#075e54;color:#fff;font-weight:800;font-size:19px;padding:14px 16px}
+.msg{position:absolute;left:14px;max-width:80%;background:#fff;border-radius:12px;padding:8px 12px;font-size:17px;box-shadow:0 1px 2px rgba(0,0,0,.2);transform-origin:0 50%}
+.msg b{display:block;font-size:13px;color:#d35400}
+.msg.me{left:auto;right:14px;background:#dcf8c6;transform-origin:100% 50%}
+.lk{border-radius:10px;overflow:hidden;background:#f3efe6;margin-bottom:6px}
+.lk .tt{font-weight:800;font-size:15px;padding:6px 8px}
+.badge{position:absolute;background:#e63946;color:#fff;font-weight:900;border-radius:30px;padding:8px 16px;font-size:28px;border:4px solid #111}
+</style></head><body>
+<div id="bg"></div>
+<div class="s" id="s1"><img class="ch" id="gos" src="apke_c.png" style="height:500px;left:40px;bottom:-10px">
+ <div class="badge" id="bd1" style="right:40px;top:330px">127 💬</div>
+ <div class="bub" id="b1" style="--tx:60px;right:18px;top:90px;width:300px">Чат «Туыстар»<br>опять… 😩</div></div>
+<div class="s" id="s2"><div class="wa"><div class="top">👨‍👩‍👧‍👦 Туыстар · 214 участников</div><div class="msg" id="m0" style="top:70px"><b>Апа</b>Той қашан? 🤨</div><div class="msg" id="m1" style="top:130px"><b>Нұрлан аға</b>Адрес қайда?</div><div class="msg" id="m2" style="top:190px"><b>Тётя Сауле</b>Сағат нешеде?!</div><div class="msg" id="m3" style="top:250px"><b>Ерік</b>Мне не прислали 😤</div><div class="msg" id="m4" style="top:310px"><b>Гүлжан</b>Қай ресторан?</div><div class="msg" id="m5" style="top:370px"><b>Асан</b>???</div></div>
+ <div class="cap" id="c2" style="top:700px;font-size:42px;color:#ffd84d">Адрес қайда? 😱</div></div>
+<div class="s" id="s3"><img class="ch" id="cpl" src="couple_c.png" style="width:410px;left:11px;bottom:-10px">
+ <div class="bub" id="b3" style="--tx:150px;left:20px;top:80px;width:330px">Кімге жібердік?!<br>Кімге жібермедік?! 😵</div></div>
+<div class="s" id="s4"><div class="cap" id="c4" style="top:60px;font-size:36px">Бәрі бір сілтемеде! 💌</div>
+ <div id="phone"><img id="site" src="site/f001.jpg"></div></div>
+<div class="s" id="s5"><div class="wa"><div class="top">👨‍👩‍👧‍👦 Туыстар</div>
+  <div class="msg me" id="r0" style="top:70px;width:250px"><div class="lk"><img src="site/f050.jpg" style="width:100%;height:120px;object-fit:cover;object-position:top;display:block"><div class="tt">💌 Свадьба · Ерлан & Айнаш</div></div>bit.ly/shaqyru…</div>
+  <div class="msg" id="r1" style="top:300px"><b>Апа</b>Келемін ✅</div>
+  <div class="msg" id="r2" style="top:360px"><b>Нұрлан аға</b>Келемін ✅ Рахмет!</div>
+  <div class="msg" id="r3" style="top:420px"><b>Тётя Сауле</b>Қандай әдемі! 😍</div></div>
+ <div class="cap" id="c5" style="top:700px;font-size:44px;color:#ffd84d">Міне, дайын! 👌</div></div>
+<div class="s" id="s6"><img class="ch" id="rel" src="apke_relax_c.png" style="height:470px;left:60px;bottom:-10px">
+ <div class="bub" id="b6" style="--tx:80px;right:20px;top:90px;width:290px">Енді тыныштық! ☕</div></div>
+<div class="s" id="s7"><img class="ch" id="rel2" src="apke_relax_c.png" style="height:280px;left:0;bottom:-6px">
+ <img class="ch" id="cpl2" src="couple_c.png" style="height:290px;right:0;bottom:-6px">
+ <div class="cap" style="top:80px;font-size:32px">Создайте приглашение</div>
+ <div class="cap" id="sami" style="top:125px;font-size:104px;color:#ffd84d">САМИ</div>
+ <div class="cap" id="up" style="top:265px;font-size:27px">👆 Ссылка в шапке<br>профиля</div>
+ <div class="cap" style="top:355px;font-size:22px">@shaqyru.toy</div></div>
+<canvas id="cf" width="1080" height="1920"></canvas>
+<script>
+const P=450,B=n=>n*P,cl=x=>Math.max(0,Math.min(1,x));
+const pop=k=>k<0?0:k<200?0.3+0.95*(k/200):k<360?1.25-0.25*((k-200)/160):1;
+const $=id=>document.getElementById(id);
+const bgs=[[0,'linear-gradient(160deg,#ff9a8b,#ff6a88 60%,#ff99ac)'],[8,'linear-gradient(160deg,#25d366,#128c7e)'],[16,'linear-gradient(160deg,#89f7fe,#66a6ff)'],[22,'linear-gradient(160deg,#fff1d6,#ffd6a5)'],[34,'linear-gradient(160deg,#25d366,#128c7e)'],[42,'linear-gradient(160deg,#fddb92,#d1fdff)'],[48,'linear-gradient(160deg,#2b1055,#7597de)']];
+let t0=0,seed=7;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function scene(id,a,b){const e=$(id);e.style.opacity=(t0>=B(a)&&t0<B(b))?1:0;return t0-B(a)}
+const burst=[];for(let i=0;i<200;i++){const a=-Math.PI/2+(R()-.5)*2.4,v=0.5+R()*1.0;burst.push({vx:Math.cos(a)*v,vy:Math.sin(a)*v*1.3,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#ff8c42','#fff'][i%6],w:14+R()*14,h:9+R()*9,r:R()*6,vr:(R()-.5)*0.02})}
+const rain=[];for(let i=0;i<200;i++)rain.push({x:R(),vx:(R()-.5)*0.4,vy:0.25+R()*0.45,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#fff'][i%5],w:14+R()*14,h:9+R()*9,r:R()*6,vr:(R()-.5)*0.02,d:R()*1500});
+window.render=function(t){t0=t;let bg=bgs[0][1];for(const [b,g] of bgs)if(t>=B(b))bg=g;$('bg').style.background=bg;
+ const beat=(t%P)/P,pulse=1+0.05*Math.max(0,1-beat*4);
+ let k=scene('s1',0,8);$('gos').style.transform=`translateX(${Math.sin(t/28)*5}px) rotate(${Math.sin(t/45)*1.5}deg)`;
+ $('bd1').textContent=(Math.min(127,Math.floor(k/18)+3))+' 💬';$('bd1').style.transform=`scale(${pulse}) rotate(8deg)`;$('b1').style.transform=`scale(${pop(k-B(1))})`;
+ k=scene('s2',8,16);for(let i=0;i<6;i++)$('m'+i).style.transform=`scale(${pop(k-B(i*0.9))})`;$('c2').style.transform=`scale(${pop(k-B(5))*pulse})`;
+ document.querySelector('#s2 .wa').style.transform=`translateX(${Math.sin(t/25)*(k>0?3:0)}px)`;
+ k=scene('s3',16,22);$('cpl').style.transform=`scale(${pop(k)*(1+0.03*Math.sin(t/40))}) translateX(${Math.sin(t/35)*3}px)`;$('b3').style.transform=`scale(${pop(k-B(1))})`;
+ k=scene('s4',22,34);const fi=Math.max(1,Math.min(162,Math.floor(k/1000*30)+1));$('phone').style.transform=`scale(${0.9+0.1*cl(k/300)})`;$('c4').style.transform=`scale(${pop(k)})`;
+ k=scene('s5',34,42);$('r0').style.transform=`scale(${pop(k)})`;for(let i=1;i<4;i++)$('r'+i).style.transform=`scale(${pop(k-B(1+i))})`;$('c5').style.transform=`scale(${pop(k-B(5))*pulse})`;
+ k=scene('s6',42,48);$('rel').style.transform=`scale(${pop(k)})`;$('b6').style.transform=`scale(${pop(k-B(1))})`;
+ k=scene('s7',48,60);$('rel2').style.transform=`translateY(${(1-cl(k/300))*300}px)`;$('cpl2').style.transform=`translateY(${(1-cl((k-B(1))/300))*300}px)`;$('sami').style.transform=`scale(${pop(k-B(1))*pulse})`;$('up').style.transform=`translateY(${-Math.abs(Math.sin(t/P*Math.PI))*12}px) scale(${pop(k-B(3))})`;
+ const c=$('cf'),x=c.getContext('2d');x.clearRect(0,0,1080,1920);
+ const bk=t-B(22)-200;if(bk>0&&bk<3500){const cx=540,cy=900;burst.forEach(p=>{const px=cx+p.vx*bk*1.1,py=cy+p.vy*bk+0.5*0.0011*bk*bk*1.1;x.save();x.globalAlpha=Math.max(0,1-bk/3500);x.translate(px,py);x.rotate(p.r+p.vr*bk);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.vr*bk*3)));x.restore()})}
+ if(t>=B(48)){const kk=t-B(48);rain.forEach(p=>{const tt=kk-p.d;if(tt<0)return;const py=-60+tt*p.vy*1.4,px=p.x*1080+Math.sin(tt/300+p.r)*40+p.vx*tt;x.save();x.translate(px,py);x.rotate(p.r+p.vr*tt);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.vr*tt*3)));x.restore()})}
+ return fi}
+</script></body></html>
