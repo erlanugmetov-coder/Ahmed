@@ -1,0 +1,12 @@
+<html><body style="margin:0"><div id="c" style="width:1080px;height:1080px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Cormorant Garamond'">
+<svg id="env" width="420" height="290" viewBox="0 0 44 30.4" style="margin-top:40px"><rect x="1.2" y="1.2" width="41.6" height="28" rx="1.1" fill="none" stroke-width="0.95"/><path d="M1.6 1.8 L22 16.5 L42.4 1.8" fill="none" stroke-width="0.95" stroke-linejoin="round"/><circle cx="22" cy="16.5" r="3.4" stroke-width="0.45"/><path id="hrt" d="M22 18.6 l-1.8-1.9 l0.6-1 l1.2 0.6 l1.2-0.6 l0.6 1z"/></svg>
+<div id="t" style="font-weight:700;font-size:200px;line-height:1;margin-top:70px;letter-spacing:-2px">Тойға кел</div>
+<div id="s" style="font-family:Montserrat;font-weight:600;font-size:40px;letter-spacing:12px;margin-top:34px;margin-right:-12px">ОНЛАЙН ШАҚЫРУ</div></div>
+<script>
+function theme(g){const c=document.getElementById('c'),gold='#e5c370',dark='#17130d';
+ c.style.background=g?'radial-gradient(circle at 30% 20%,#fff59e 0%,#f3cf73 30%,#c9a040 70%,#9c7428 100%)':'radial-gradient(circle,#1c1712 0%,#0d0c0d 70%)';
+ const fg=g?dark:gold;document.getElementById('t').style.color=fg;document.getElementById('s').style.color=g?'#3a2c12':gold;
+ document.querySelectorAll('#env rect,#env path:not(#hrt)').forEach(e=>e.setAttribute('stroke',fg));
+ const ci=document.querySelector('#env circle');ci.setAttribute('fill',g?dark:'#b8902f');ci.setAttribute('stroke',fg);
+ document.getElementById('hrt').setAttribute('fill',g?gold:dark);}
+</script></body></html>
