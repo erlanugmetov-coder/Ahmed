@@ -434,7 +434,7 @@ const UI = {
       base:"Базалық",prem:"Премиум",best:"ТАНЫМАЛ",
       fBase:["Карта, кері санақ","«Келемін» батырмасы","Екі тілде"],
       fPrem:["Ашылатын конверт ✉️","Фотогалерея","Анимация ✨","Өз мәтініңіз","Бағдарлама"],
-      req:"Қызыл өрістерді толтырыңыз",edit:"← Өзгерту",big:"Фото тым көп/үлкен — біреуін алып тастаңыз",
+      req:"Қызыл өрістерді толтырыңыз",edit:"← Өзгерту",backEdit:"← Өңдеуге оралу",big:"Фото тым көп/үлкен — біреуін алып тастаңыз",
       prog:"Той бағдарламасы (әр жол — уақыт және іс-шара)",progPh:"мысалы:\n18:00 Қонақтарды қарсы алу\n19:00 Беташар\n20:00 Той басталады",dress:"Дресс-код (міндетті емес)",dressPh:"мысалы: ақ және беж түстер",
       payText:"Бұл — үлгі. Белгісіз нұсқа үшін төлеңіз:",send:"Төледім → сілтеме алу",geoErr:"Орынды анықтау мүмкін болмады"},
   ru:{sub:"Создайте приглашение на любое мероприятие сами",s1:"Какое мероприятие?",s2:"Данные",s3:"Выберите дизайн",s3b:"Язык",s4:"Тариф",
@@ -446,7 +446,7 @@ const UI = {
       base:"Базовый",prem:"Премиум",best:"ХИТ",
       fBase:["Карта, отсчёт","Кнопка «Приду»","Два языка"],
       fPrem:["Конверт, который открывается ✉️","Фотогалерея","Анимация ✨","Свой текст","Программа вечера"],
-      req:"Заполните поля, отмеченные красным",edit:"← Изменить",big:"Слишком много/тяжёлые фото — уберите одно",
+      req:"Заполните поля, отмеченные красным",edit:"← Изменить",backEdit:"← Вернуться к редактированию",big:"Слишком много/тяжёлые фото — уберите одно",
       prog:"Программа вечера (каждая строка — время и событие)",progPh:"например:\n18:00 Сбор гостей\n19:00 Беташар\n20:00 Начало праздника",dress:"Дресс-код (необязательно)",dressPh:"например: белые и бежевые тона",
       payText:"Это образец. Чтобы получить чистую ссылку, оплатите:",send:"Оплатил(а) → получить ссылку",geoErr:"Не удалось определить место"}
 };
@@ -861,7 +861,7 @@ function renderInvite(D,paid,assets){
       ${ODIV(col)}
       ${rsvp&&!memo?`<a class="ibtn a rv" ${isDemo?'data-demo="1"':`href="${rsvp}" target="_blank"`}>${langs.map(x=>IT[x].rsvp).join(" / ")}</a>`:""}
       ${D.hosts?`<div class="hosts rv">${langs.map(x=>memo?IT[x].fam:IT[x].hosts).join(" / ")}<b>${esc(D.hosts)}</b></div>`:""}
-      ${isDemo?`<div style="height:90px"></div>`:memo?"":`<div class="made"><small>${langs.map(x=>IT[x].like).join(" · ")}</small><a href="${BASE.replace(/t\/[^/]+\/?$/,"")}">${IT[l].made}</a></div>`}
+      ${isDemo?`<div style="height:90px"></div>`:!paid?`<div class="made"><a href="#" id="backBtn2">${UI[LANG].backEdit}</a></div><div style="height:70px"></div>`:memo?"":`<div class="made"><small>${langs.map(x=>IT[x].like).join(" · ")}</small><a href="${BASE.replace(/t\/[^/]+\/?$/,"")}">${IT[l].made}</a></div>`}
       ${paid?"":'<div style="height:130px"></div>'}
     </div>
   </div>
@@ -880,13 +880,13 @@ function renderInvite(D,paid,assets){
     LANG=D.il==="ru"||D.il==="en"?"ru":"kk";try{sessionStorage.setItem("lang",LANG)}catch(e){}
     history.pushState("",document.title,BASE+"#make");showBuilder();setTimeout(()=>{const f=document.getElementById("designs");f&&f.scrollIntoView({block:"start"});scrollBy(0,-70)},150)}}
   if(!paid){
-    $("#backBtn").onclick=()=>{history.pushState("",document.title,BASE);showBuilder()};
+    {const go=e=>{if(e)e.preventDefault();history.pushState("",document.title,BASE);showBuilder()};const b1=$("#backBtn"),b2=$("#backBtn2");if(b1)b1.onclick=go;if(b2)b2.onclick=go;}
     const msg=(LANG==="kk"?`Сәлеметсіз бе! Шақыру үшін Kaspi арқылы ${CONFIG.PRICES.prem} ₸ төледім. Менің шақыруым:\n`:`Здравствуйте! Оплатил(а) приглашение ${CONFIG.PRICES.prem} ₸ через Kaspi. Моё приглашение:\n`)+location.href;
     $("#sendBtn").href=`https://wa.me/${CONFIG.ORDER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
   }
   const reveal=()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".rv").forEach(el=>io.observe(el))};
   const go=()=>{if($("#invite").classList.contains("hidden"))return;reveal();if(prem)startFx(DS.fx,col);
-    if(D.geo&&window.L){const mm=L.map("miniMap",{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,touchZoom:false,doubleClickZoom:false}).setView([+lat,+lng],16);
+    if(D.geo&&window.L&&!(document.getElementById("miniMap")||{})._leaflet_id){const mm=L.map("miniMap",{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,touchZoom:false,doubleClickZoom:false}).setView([+lat,+lng],16);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(mm);L.marker([+lat,+lng]).addTo(mm);if(!isDemo)mm.on("click",()=>window.open(mapUrl,"_blank"))}};
   if(prem){$("#envBox").onclick=$("#env").onclick=()=>{$("#env").classList.add("open");setTimeout(()=>{const e=$("#env");e&&e.remove()},1800);setTimeout(go,900)}}
   else go();
