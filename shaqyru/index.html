@@ -402,7 +402,7 @@ textarea.t{min-height:90px;resize:vertical;line-height:1.5}
 
     <div class="faq" id="faq"></div>
     <section id="extras" style="margin-top:26px"><h2 data-t="xTitle" style="font-family:'Cormorant Garamond',serif;font-size:30px;text-align:center"></h2><p data-t="xSub" style="text-align:center;color:var(--muted);font-size:13px;margin:4px 0 14px"></p><div class="feats" id="xList"></div></section>
-    <div class="foot">© Шақыру · DIGITAL FLOW · Алматы<br><a id="dfLink" target="_blank"></a></div>
+    <div class="foot">© Шақыру · Erlan Digital Lab · Алматы<br><a id="dfLink" target="_blank"></a></div>
   </div>
   <div class="sticky"><button class="btn main" id="previewBtn"></button></div>
 </div>
@@ -460,7 +460,7 @@ const LAND={
    logoSub:"онлайн шақырулар",
    xTitle:"Қосымша қызметтер",xSub:"Тойыңыз толық болу үшін — бәрін бір жерден",
    xs:[["🎵","Есімдеріңізбен той әні","Жас жұбайларға, мерейтой иесіне арналған жеке ән"],["🎬","Видео-шақыру","Сторис пен WhatsApp-қа арналған әдемі ролик"],["🖨","Қағаз шақыру + QR","Басып шығаруға дайын дизайн, QR арқылы сайт ашылады"],["🎞","Слайд-шоу","Тойда экранда көрсетілетін фото-тарих"]],
-   xBtn:"Тапсырыс беру",xMsg:"Сәлеметсіз бе! Мен қызметке тапсырыс бергім келеді: ",df:"Бизнеске жарнама керек пе? DIGITAL FLOW →",
+   xBtn:"Тапсырыс беру",xMsg:"Сәлеметсіз бе! Мен қызметке тапсырыс бергім келеді: ",df:"Erlan Digital Lab — бизнеске арналған сайттар мен жобалар →",
    fTitle:"Не кіреді?",
    feats:[["✉️","Ашылатын конверт","Қонақ басқанда конверт ашылады"],["📍","2ГИС бағыты","Картадағы нүкте және маршрут"],["⏳","Кері санақ","Тойға дейін қанша уақыт қалды"],["✅","«Келемін»","Қонақтың жауабы сізге WhatsApp-қа келеді"],["🗓️","Бағдарлама","Беташар, той, кеш тәртібі"],["💌","Жеке шақыру","«Құрметті, Асқар аға!» — әр қонаққа"]],
    mkTitle:"Шақыруды жасау",mkSub:"Алдымен тегін көресіз, ұнаса — төлейсіз",
@@ -473,7 +473,7 @@ const LAND={
    logoSub:"онлайн-приглашения",
    xTitle:"Дополнительные услуги",xSub:"Всё для вашего мероприятия — в одном месте",
    xs:[["🎵","Песня с вашими именами","Личная песня для молодожёнов или юбиляра"],["🎬","Видео-приглашение","Красивый ролик для сторис и WhatsApp"],["🖨","Бумажное приглашение + QR","Дизайн для печати, по QR открывается сайт"],["🎞","Слайд-шоу","Фото-история для показа на экране"]],
-   xBtn:"Заказать",xMsg:"Здравствуйте! Хочу заказать услугу: ",df:"Нужна реклама для бизнеса? DIGITAL FLOW →",
+   xBtn:"Заказать",xMsg:"Здравствуйте! Хочу заказать услугу: ",df:"Erlan Digital Lab — сайты и проекты для бизнеса →",
    fTitle:"Что входит?",
    feats:[["✉️","Конверт","Гость нажимает — конверт открывается"],["📍","Маршрут 2ГИС","Точка на карте и маршрут"],["⏳","Обратный отсчёт","Сколько осталось до начала"],["✅","«Я приду»","Ответ гостя приходит вам в WhatsApp"],["🗓️","Программа","Беташар, банкет, порядок вечера"],["💌","Именное","«Құрметті, Асқар аға!» — каждому гостю"]],
    mkTitle:"Создать приглашение",mkSub:"Сначала смотрите бесплатно, нравится — оплачиваете",
@@ -501,7 +501,7 @@ function renderLanding(){
   $("#steps3").innerHTML=T.steps.map((x,i)=>`<div class="st"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
   $("#feats").innerHTML=T.feats.map(x=>`<div class="ft"><div class="i">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
   $("#xList").innerHTML=T.xs.map(x=>`<div class="ft x"><div class="i">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><div class="pr">${CONFIG.EXTRA_PRICE} ₸</div><a target="_blank" href="https://wa.me/${CONFIG.ORDER_WHATSAPP}?text=${encodeURIComponent(T.xMsg+x[1])}">${T.xBtn}</a></div>`).join("");
-  $("#dfLink").textContent=T.df;$("#dfLink").href=`https://wa.me/${CONFIG.ORDER_WHATSAPP}?text=${encodeURIComponent(LANG==="kk"?"Сәлеметсіз бе! DIGITAL FLOW бизнес жарнамасы туралы білгім келеді.":"Здравствуйте! Хочу узнать про рекламу для бизнеса от DIGITAL FLOW.")}`;
+  $("#dfLink").textContent=T.df;$("#dfLink").href=`https://wa.me/${CONFIG.ORDER_WHATSAPP}?text=${encodeURIComponent(LANG==="kk"?"Сәлеметсіз бе! Erlan Digital Lab қызметтері туралы білгім келеді.":"Здравствуйте! Хочу узнать про услуги Erlan Digital Lab.")}`;
   $("#faq").innerHTML=`<h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;text-align:center;margin:20px 0 14px">FAQ</h2>`+T.faq.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("");
   $("#landPat").style.backgroundImage=PAT("#e5c370",.12);
   const f=$("#demoFrame");if(f.dataset.lang!==LANG){f.dataset.lang=LANG;f.src=demoLink({...SAMPLES[0],il:LANG}).replace("?demo=1","?demo=view")}
