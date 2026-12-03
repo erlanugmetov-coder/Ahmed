@@ -33,6 +33,7 @@ def build(spec,out):
   endb=N*4
   css=open(HUM+'golub6_ru.html').read();head=css[:css.index('<body>')]
   head=head.replace('.bub{position:absolute;','.bub{position:absolute;width:max-content;max-width:392px;')
+  head=head.replace('</style>','.cap{z-index:20}\n#cf{z-index:5}\n.pl{color:#fff;-webkit-text-stroke:5px #111;paint-order:stroke fill;letter-spacing:1px;text-shadow:0 4px 0 #111}\n</style>')
   body=['<body>\n<div id="bg"></div><img id="bgi" src="bg_yard.jpg"><div style="display:none"><img src="bg_yard.jpg"><img src="bg_hall.jpg"><img src="bg_yurt.jpg"></div>']
   for i,s in enumerate(shots):
     el=[f'<div class="s" id="S{i}">']
@@ -55,10 +56,10 @@ def build(spec,out):
     elif k=='bus':
       el.append('<img class="ch" id="BUS" src="bus_c.png" style="width:560px;left:440px;bottom:110px"><img class="ch" id="LAMB" src="lamb_c.png" style="width:170px;left:1010px;bottom:110px">')
     if s.get('cap'):
-      two='<br>' in s['cap'];fs=s.get('capfs',25 if two else 27)
-      el.append(f'<div class="cap" id="K{i}" style="top:{22 if two else 38}px;font-size:{fs}px;{"" if two else "white-space:nowrap"}">{s["cap"]}</div>')
+      two='<br>' in s['cap'];L=len(s['cap']);fs=s.get('capfs',25 if two else (27 if L<=20 else 23))
+      el.append(f'<div class="cap" id="K{i}" style="top:{22 if two else 38}px;font-size:{fs}px;{"" if two else "white-space:nowrap"}"><span class="pl">{s["cap"]}</span></div>')
     if s.get('bigcap'):
-      el.append(f'<div class="cap" id="K{i}" style="top:140px;font-size:52px">{s["bigcap"]}</div>')
+      el.append(f'<div class="cap" id="K{i}" style="top:140px;font-size:52px"><span class="pl">{s["bigcap"]}</span></div>')
     if s.get('badge'):
       el.append(f'<div class="badge" id="BD{i}" style="position:absolute;right:24px;top:150px;background:#e53935;color:#fff;font-weight:900;font-size:30px;padding:8px 18px;border-radius:30px;border:4px solid #111;box-shadow:4px 5px 0 #111">{s["badge"]}</div>')
     if s.get('bub'):
