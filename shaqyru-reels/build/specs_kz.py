@@ -8,7 +8,7 @@ LINK='💌 Үйлену тойы · Ерлан & Айнаш'
 KEL=[('Апа','Келемін ✅'),('Нұрлан аға','Келеміз ✅ Рахмет!'),('Сәуле апай','Қандай әдемі! 😍')]
 CH='👨‍👩‍👧‍👦 Туыстар · 214 қатысушы'
 golub={'site':'site_kz','shots':[
- c('apa_c.png','close','yurt',bub='Бүкіл туысты<br>шақыр! ☝️',side='l',tx=150),
+ c('apa_c.png','close','yurt',bub='Туыстарды<br>шақыр! ☝️',side='l',tx=150),
  c('apa_c.png','full','yurt',extra='dove_fly',dx=-80),
  c('dove_tired_c.png','close','yard',bub='Бүкіл әулетті ме?! 😱',side='r',tx=150),
  c('dove_tired_c.png','full','yard',extra='walk'),
@@ -19,7 +19,7 @@ golub={'site':'site_kz','shots':[
  c('apke_c.png','close','yurt',bub='Келемін! ✅<br>Көйлек таңдап жатырмын 💃',side='r',tx=60),
  dict(type='bus',bg='yard',bigcap='Той<br>басталды! 🎉'),
  c('qudagi2_c.png','close','hall',bub='Ой, қандай әдемі! 😍',side='r',tx=80),
- c('dove_relax_c.png','full',SKY,bub='Мен демалыстамын! 😎',side='l',tx=150,sun=True),
+ c('dove_relax_c.png','full',SKY,bub='Рахат-ай! 😎',side='l',tx=150,sun=True),
 ],'end':{'chars':[APKE_L,ATA_R],'html':END_KZ}}
 den1={'site':'site_kz','shots':[
  c('apke_c.png','close','yurt',cap='Туыстар чатында<br>127 хабарлама 😱'),
@@ -32,8 +32,8 @@ den1={'site':'site_kz','shots':[
  dict(type='phone',bg=Y,cap='Бәрі бір сілтемеде! 💌'),
  c('qudagi2_c.png','close','yurt',bub='Ой, қандай әдемі! 😍',side='r',tx=80),
  dict(type='chat',bg=G,title=CH,link=LINK,msgs=KEL),
- c('ata2_c.png','full','yard',bub='Енді жөн<br>болды! 👌',side='r',tx=80),
- c('apke_relax_c.png','close','yurt',bub='Тыныш отырып<br>шай ішейік ☕',side='l',tx=180),
+ c('ata2_c.png','full','yard',bub='Міне, жөн<br>болды! 👌',side='r',tx=80),
+ c('apke_relax_c.png','close','yurt',bub='Енді отырып<br>шай ішейік ☕',side='l',tx=180),
 ],'end':{'chars':[ATA_L,LAMB_R],'html':END_KZ}}
 den2={'site':'site_kz','shots':[
  c('couple_c.png','close','yard',cap='Тойға 2 апта қалды,<br>шақыру қайда?! 😱'),
@@ -42,11 +42,11 @@ den2={'site':'site_kz','shots':[
  c('apa_c.png','full','yurt',bub='Балам,<br>өзің жасайсың! ☝️',side='r',tx=60),
  c('kelin_c.png','close','yard',bub='Өзім бе? Қалай? 🤔',side='l',tx=200),
  dict(type='phone',bg=Y,cap='Шақыру қонақтарға<br>қазір-ақ жетеді 💌'),
- c('ata2_c.png','full','yard',bub='Жарайсыңдар! 👏',side='r',tx=80),
- dict(type='chat',bg=G,title=CH,link=LINK,msgs=KEL),
  c('qudagi2_c.png','close','yurt',bub='Ой, қандай әдемі! 😍',side='r',tx=80),
- dict(type='bus',bg='yard',bigcap='Той<br>басталды! 🎉'),
+ dict(type='chat',bg=G,title=CH,link=LINK,msgs=KEL),
+ c('ata2_c.png','full','yard',bub='Жарайсыңдар! 👏',side='r',tx=80),
  c('jubilar_c.png','close','hall',bub='Бәрі келді —<br>ешкім ұмытылмады! 👏',side='l',tx=160),
- c('apke_relax_c.png','full','hall',bub='Енді шай ішуге<br>болады ☕',side='r',tx=80),
+ dict(type='bus',bg='yard',bigcap='Той<br>басталды! 🎉'),
+ c('apke_relax_c.png','close','hall',bub='Енді шай ішуге<br>болады ☕',side='l',tx=180),
 ],'end':{'chars':[ATA_L,LAMB_R],'html':END_KZ}}
 build(golub,'golub8_kz.html');build(den1,'den1v4_kz.html');build(den2,'den2v4_kz.html')

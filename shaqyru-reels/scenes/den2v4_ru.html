@@ -49,12 +49,12 @@ html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans
 <div class="bub l" id="B4" style="--tx:200px;left:16px;top:118px">Сама? А как? 🤔</div>
 </div>
 <div class="s" id="S5">
-<div id="phone"><img id="site" src="site/f001.jpg"></div>
+<div id="phone"><img id="site" data-dir="site" src="site/f001.jpg"></div>
 <div class="cap" id="K5" style="top:38px;font-size:27px;white-space:nowrap">Готово — и красиво! 💌</div>
 </div>
 <div class="s" id="S6">
-<img class="ch" id="C6" src="ata2_c.png" style="height:520px;left:18px;bottom:24px">
-<div class="bub r" id="B6" style="--tx:80px;right:14px;top:118px">Молодцы! 👏</div>
+<img class="ch" id="C6" src="qudagi2_c.png" style="width:1207px;left:-575px;top:218px;transform-origin:50% 20%">
+<div class="bub r" id="B6" style="--tx:80px;right:14px;top:118px">Ой, какая красота! 😍</div>
 </div>
 <div class="s" id="S7">
 <div class="wa" id="W7"><div class="top">👨‍👩‍👧‍👦 Родня · 214 участников</div>
@@ -65,20 +65,20 @@ html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans
 </div>
 </div>
 <div class="s" id="S8">
-<img class="ch" id="C8" src="qudagi2_c.png" style="width:1207px;left:-575px;top:218px;transform-origin:50% 20%">
-<div class="bub r" id="B8" style="--tx:80px;right:14px;top:118px">Ой, какая красота! 😍</div>
+<img class="ch" id="C8" src="ata2_c.png" style="height:520px;left:18px;bottom:24px">
+<div class="bub r" id="B8" style="--tx:80px;right:14px;top:118px">Молодцы! 👏</div>
 </div>
 <div class="s" id="S9">
-<img class="ch" id="BUS" src="bus_c.png" style="width:560px;left:440px;bottom:110px"><img class="ch" id="LAMB" src="lamb_c.png" style="width:170px;left:1010px;bottom:110px">
-<div class="cap" id="K9" style="top:140px;font-size:52px">Той<br>начался! 🎉</div>
+<img class="ch" id="C9" src="jubilar_c.png" style="height:1300px;left:-166px;top:212px;transform-origin:50% 20%">
+<div class="bub l" id="B9" style="--tx:160px;left:16px;top:118px">Все пришли —<br>никого не забыли! 👏</div>
 </div>
 <div class="s" id="S10">
-<img class="ch" id="C10" src="jubilar_c.png" style="height:1300px;left:-166px;top:212px;transform-origin:50% 20%">
-<div class="bub l" id="B10" style="--tx:160px;left:16px;top:118px">Все пришли —<br>никого не забыли! 👏</div>
+<img class="ch" id="BUS" src="bus_c.png" style="width:560px;left:440px;bottom:110px"><img class="ch" id="LAMB" src="lamb_c.png" style="width:170px;left:1010px;bottom:110px">
+<div class="cap" id="K10" style="top:140px;font-size:52px">Той<br>начался! 🎉</div>
 </div>
 <div class="s" id="S11">
-<img class="ch" id="C11" src="apke_relax_c.png" style="height:520px;left:68px;bottom:24px">
-<div class="bub r" id="B11" style="--tx:80px;right:14px;top:118px">Теперь можно<br>и чай попить ☕</div>
+<img class="ch" id="C11" src="apke_relax_c.png" style="height:1300px;left:-237px;top:212px;transform-origin:50% 20%">
+<div class="bub l" id="B11" style="--tx:180px;left:16px;top:118px">Теперь можно<br>и чай попить ☕</div>
 </div>
 <div class="s" id="END"><img class="ch" id="E1" src="ata1_c.png" style="height:290px;left:-10px;bottom:-6px"><img class="ch" id="E2" src="lamb_c.png" style="width:190px;right:10px;bottom:20px">
  <div class="cap" id="E3" style="top:80px;font-size:32px">Создайте приглашение</div>
@@ -90,7 +90,7 @@ html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans
 const P=450,B=n=>n*P,cl=x=>Math.max(0,Math.min(1,x));
 const pop=k=>k<0?0:k<200?0.3+0.95*(k/200):k<360?1.25-0.25*((k-200)/160):1;
 const $=id=>document.getElementById(id);
-const SH=[{"type": "char", "mode": "close", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "phone", "mode": null, "bg": "linear-gradient(160deg,#fff1d6,#ffd6a5)", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "chat", "mode": null, "bg": "linear-gradient(160deg,#a1ffce,#2fbf71)", "frames": null, "msgs": 3, "link": true, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "bus", "mode": null, "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "hall", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "hall", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}],N=SH.length,ENDB=48;
+const SH=[{"type": "char", "mode": "close", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "phone", "mode": null, "bg": "linear-gradient(160deg,#fff1d6,#ffd6a5)", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "chat", "mode": null, "bg": "linear-gradient(160deg,#a1ffce,#2fbf71)", "frames": null, "msgs": 3, "link": true, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "hall", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "bus", "mode": null, "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "hall", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}],N=SH.length,ENDB=48;
 const LOOP=!location.search.includes('noloop');
 let seed=3;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const parts=[];for(let i=0;i<220;i++){parts.push({x:R(),vx:(R()-.5)*0.5,vy:0.25+R()*0.5,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#ff8c42','#fff'][i%6],w:14+R()*16,h:9+R()*10,r:R()*6,vr:(R()-.5)*0.02,d:R()*1500})}
@@ -115,9 +115,9 @@ window.render=function(t){
   if(s.extra==='walk'&&C)C.style.transform=`translateX(${(1-cl(k/500))*-420}px)`;
   const X=$('X'+si);if(X)X.style.transform=`translateX(${(1-cl(k/500))*300}px) translateY(${Math.sin(t/120)*12}px)`;
   const ST=$('ST'+si);if(ST)ST.style.transform=`rotate(${t/4}deg) scale(${cl((k-300)/200)})`;
-  const Bb=$('B'+si);if(Bb)Bb.style.transform=`scale(${pop(k-B(0.5))})`;
+  const Bb=$('B'+si);if(Bb)Bb.style.transform=`scale(${pop(k)})`;
   const K=$('K'+si);if(K)K.style.transform=`scale(${pop(k)})`;
-  const BD=$('BD'+si);if(BD)BD.style.transform=`scale(${pop(k-B(0.5))})`;
+  const BD=$('BD'+si);if(BD)BD.style.transform=`scale(${pop(k)})`;
   if(s.type==='phone'){const [a,b]=s.frames||[1,110];fi=Math.max(1,Math.min(162,Math.round(a+(b-a)*cl(k/B(4)))));$('phone').style.transform=`scale(${1+0.1*cl(k/B(4))})`}
   if(s.type==='chat'){const L=$('M'+si+'_L');if(L)L.style.transform=`scale(${pop(k)})`;for(let j=0;j<s.msgs;j++){$('M'+si+'_'+j).style.transform=`scale(${pop(k-B((s.link?0.6:0.2)+j*Math.min(0.8,3/s.msgs)))})`}}
   if(s.type==='bus'){$('BUS').style.transform=`translateX(${-cl(k/B(4))*1050}px)`;$('LAMB').style.transform=`translateX(${-cl((k-B(0.8))/B(3.2))*900}px) translateY(${-Math.abs(Math.sin(t/140))*22}px) scaleX(-1)`}

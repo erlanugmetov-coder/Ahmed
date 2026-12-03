@@ -45,12 +45,12 @@ den2={'shots':[
  c('apa_c.png','full','yurt',bub='Балам,<br>сделай сам! ☝️',side='r',tx=60),
  c('kelin_c.png','close','yard',bub='Сама? А как? 🤔',side='l',tx=200),
  dict(type='phone',bg=Y,cap='Готово — и красиво! 💌'),
- c('ata2_c.png','full','yard',bub='Молодцы! 👏',side='r',tx=80),
- dict(type='chat',bg=G,title=CH,link=LINK,msgs=KEL),
  c('qudagi2_c.png','close','yurt',bub='Ой, какая красота! 😍',side='r',tx=80),
- dict(type='bus',bg='yard',bigcap='Той<br>начался! 🎉'),
+ dict(type='chat',bg=G,title=CH,link=LINK,msgs=KEL),
+ c('ata2_c.png','full','yard',bub='Молодцы! 👏',side='r',tx=80),
  c('jubilar_c.png','close','hall',bub='Все пришли —<br>никого не забыли! 👏',side='l',tx=160),
- c('apke_relax_c.png','full','hall',bub='Теперь можно<br>и чай попить ☕',side='r',tx=80),
+ dict(type='bus',bg='yard',bigcap='Той<br>начался! 🎉'),
+ c('apke_relax_c.png','close','hall',bub='Теперь можно<br>и чай попить ☕',side='l',tx=180),
 ],'end':{'chars':[ATA_L,LAMB_R],'html':END_RU}}
 if __name__=="__main__": build(golub,"golub8_ru.html");build(den1,"den1v4_ru.html");build(den2,"den2v4_ru.html")
 #build(golub,'golub8_ru.html');build(den1,'den1v4_ru.html');build(den2,'den2v4_ru.html')

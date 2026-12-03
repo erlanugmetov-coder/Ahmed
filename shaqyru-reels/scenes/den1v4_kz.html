@@ -79,11 +79,11 @@ html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans
 </div>
 <div class="s" id="S10">
 <img class="ch" id="C10" src="ata2_c.png" style="height:520px;left:18px;bottom:24px">
-<div class="bub r" id="B10" style="--tx:80px;right:14px;top:118px">Енді жөн<br>болды! 👌</div>
+<div class="bub r" id="B10" style="--tx:80px;right:14px;top:118px">Міне, жөн<br>болды! 👌</div>
 </div>
 <div class="s" id="S11">
 <img class="ch" id="C11" src="apke_relax_c.png" style="height:1300px;left:-237px;top:212px;transform-origin:50% 20%">
-<div class="bub l" id="B11" style="--tx:180px;left:16px;top:118px">Тыныш отырып<br>шай ішейік ☕</div>
+<div class="bub l" id="B11" style="--tx:180px;left:16px;top:118px">Енді отырып<br>шай ішейік ☕</div>
 </div>
 <div class="s" id="END"><img class="ch" id="E1" src="ata1_c.png" style="height:290px;left:-10px;bottom:-6px"><img class="ch" id="E2" src="lamb_c.png" style="width:190px;right:10px;bottom:20px">
  <div class="cap" id="E3" style="top:78px;font-size:32px">Шақыруды</div>
@@ -120,9 +120,9 @@ window.render=function(t){
   if(s.extra==='walk'&&C)C.style.transform=`translateX(${(1-cl(k/500))*-420}px)`;
   const X=$('X'+si);if(X)X.style.transform=`translateX(${(1-cl(k/500))*300}px) translateY(${Math.sin(t/120)*12}px)`;
   const ST=$('ST'+si);if(ST)ST.style.transform=`rotate(${t/4}deg) scale(${cl((k-300)/200)})`;
-  const Bb=$('B'+si);if(Bb)Bb.style.transform=`scale(${pop(k-B(0.5))})`;
+  const Bb=$('B'+si);if(Bb)Bb.style.transform=`scale(${pop(k)})`;
   const K=$('K'+si);if(K)K.style.transform=`scale(${pop(k)})`;
-  const BD=$('BD'+si);if(BD)BD.style.transform=`scale(${pop(k-B(0.5))})`;
+  const BD=$('BD'+si);if(BD)BD.style.transform=`scale(${pop(k)})`;
   if(s.type==='phone'){const [a,b]=s.frames||[1,110];fi=Math.max(1,Math.min(162,Math.round(a+(b-a)*cl(k/B(4)))));$('phone').style.transform=`scale(${1+0.1*cl(k/B(4))})`}
   if(s.type==='chat'){const L=$('M'+si+'_L');if(L)L.style.transform=`scale(${pop(k)})`;for(let j=0;j<s.msgs;j++){$('M'+si+'_'+j).style.transform=`scale(${pop(k-B((s.link?0.6:0.2)+j*Math.min(0.8,3/s.msgs)))})`}}
   if(s.type==='bus'){$('BUS').style.transform=`translateX(${-cl(k/B(4))*1050}px)`;$('LAMB').style.transform=`translateX(${-cl((k-B(0.8))/B(3.2))*900}px) translateY(${-Math.abs(Math.sin(t/140))*22}px) scaleX(-1)`}
