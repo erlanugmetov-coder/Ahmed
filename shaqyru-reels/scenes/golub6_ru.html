@@ -1,0 +1,133 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="file:///root/.fonts" rel="stylesheet">
+<style>
+@font-face{font-family:M;src:url("file:///root/.fonts/Montserrat[wght].ttf")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans-serif}
+#bg{position:absolute;inset:0}
+#bgi{position:absolute;top:0;height:768px;width:1365px;left:0;display:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:400;pointer-events:none}
+.s{position:absolute;inset:0;opacity:0}
+.ch{position:absolute;transform-origin:50% 100%}
+.bub{position:absolute;background:#fff;border:4px solid #111;border-radius:26px;padding:14px 18px;font-weight:850;font-size:25px;line-height:1.2;color:#111;text-align:center;box-shadow:5px 6px 0 #111;transform-origin:50% 100%}
+.bub:before,.bub:after{content:"";position:absolute;width:0;height:0;border-style:solid;border-color:transparent}
+.bub:before{left:var(--tx,40px);bottom:-27px;border-width:26px 15px 0 15px;border-top-color:#111}
+.bub:after{left:calc(var(--tx,40px) + 5px);bottom:-18px;border-width:19px 10px 0 10px;border-top-color:#fff}
+.cap{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.45);line-height:1.1}
+#phone{position:absolute;left:66px;top:150px;width:300px;height:560px;border-radius:40px;background:#111;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+#cf{position:absolute;inset:0;pointer-events:none}
+.wa{position:absolute;left:30px;right:30px;top:112px;height:478px;background:#efe7dd;border-radius:26px;border:6px solid #111;overflow:hidden;box-shadow:8px 10px 0 #111}
+.wa .top{background:#075e54;color:#fff;font-weight:800;font-size:19px;padding:14px 16px}
+.msg{position:absolute;left:14px;max-width:80%;background:#fff;border-radius:12px;padding:8px 12px;font-size:17px;box-shadow:0 1px 2px rgba(0,0,0,.2);transform-origin:0 50%}
+.msg b{display:block;font-size:13px;color:#d35400}
+.msg.me{left:auto;right:14px;background:#dcf8c6;transform-origin:100% 50%}
+.lk{border-radius:10px;overflow:hidden;background:#f3efe6;margin-bottom:6px}
+.lk .tt{font-weight:800;font-size:15px;padding:6px 8px}
+
+.ph{position:absolute;width:76px;height:76px;font-size:60px;display:flex;align-items:center;justify-content:center;background:#fff;border:4px solid #111;border-radius:20px;box-shadow:4px 5px 0 #111}
+.fly{position:absolute;font-size:44px;opacity:0}
+</style></head><body>
+<div id="bg"></div><img id="bgi" src="bg_yurt.jpg"><div style="display:none"><img src="bg_yard.jpg"><img src="bg_hall.jpg"><img src="bg_yurt.jpg"></div>
+<div class="s" id="h0"><img class="ch" id="a0" src="apa_c.png" style="width:683px;left:-42px;top:225px;transform-origin:30% 20%">
+ <div class="bub l" id="b0" style="--tx:150px;left:18px;top:118px;width:380px">Пригласи ВСЕХ<br>родственников! ☝️</div></div>
+<div class="s" id="s1"><img class="ch" id="a1" src="apa_c.png" style="height:500px;left:10px;bottom:30px">
+ <img class="ch" id="d1" src="dove_c.png" style="width:200px;right:-6px;top:330px;transform-origin:50% 50%"></div>
+<div class="s" id="s2"><img class="ch" id="dc" src="dove_tired_c.png" style="width:1418px;left:-1026px;top:221px;transform-origin:85% 30%">
+ <div class="bub r" id="b2" style="--tx:150px;right:18px;top:118px;width:300px;white-space:nowrap">Всю родню?! 😱</div></div>
+<div class="s" id="s3"><img class="ch" id="dt" src="dove_tired_c.png" style="width:428px;left:2px;bottom:120px">
+ <div class="cap" id="st" style="top:330px;left:310px;right:auto;font-size:56px">💫</div></div>
+<div class="s" id="s4"><img class="ch" id="k4" src="kelin_c.png" style="height:1000px;left:-99px;top:170px;transform-origin:50% 30%">
+ <div class="bub l" id="b4" style="--tx:200px;left:18px;top:118px;width:330px">Апа, сейчас<br>всё проще! 📱</div></div>
+<div class="s" id="s5"><div class="cap" id="c5" style="top:38px;font-size:25px;white-space:nowrap">Одна ссылка — для всех! 💌</div>
+ <div id="phone"><img id="site" src="site/f001.jpg"></div></div>
+<div class="s" id="s6"><div class="wa"><div class="top">👨‍👩‍👧‍👦 Родня · 214</div>
+  <div class="msg me" id="r0" style="top:70px;width:250px"><div class="lk"><img src="site/f050.jpg" style="width:100%;height:120px;object-fit:cover;object-position:top;display:block"><div class="tt">💌 Свадьба · Ерлан & Айнаш</div></div>bit.ly/toigakel…</div>
+  <div class="msg" id="r1" style="top:282px"><b>Дядя Нурлан</b>Келемін ✅</div>
+  <div class="msg" id="r2" style="top:336px"><b>Тётя Сауле</b>Придём всей семьёй ✅</div>
+  <div class="msg" id="r3" style="top:390px"><b>Ерик</b>Наконец-то с адресом! 😂</div></div></div>
+<div class="s" id="s7"><img class="ch" id="ak" src="apke_c.png" style="height:500px;left:40px;bottom:30px">
+ <div class="bub r" id="b7" style="--tx:60px;right:18px;top:118px;width:300px">Келемін! ✅<br>Уже платье выбираю 💃</div></div>
+<div class="s" id="s9"><img class="ch" id="q9" src="qudagi2_c.png" style="width:1207px;left:-575px;top:218px;transform-origin:65% 20%">
+ <div class="bub r" id="b9" style="--tx:80px;right:18px;top:118px;width:340px;white-space:nowrap">Ой, какая красота! 😍</div></div>
+<div class="s" id="s10"><img class="ch" id="t10" src="ata2_c.png" style="height:1100px;left:-200px;top:200px;transform-origin:50% 30%">
+ <div class="bub r" id="b10" style="--tx:80px;right:14px;top:118px;width:330px">И адрес есть —<br>не заблужусь! 📍</div></div>
+<div class="s" id="s11"><div class="cap" id="c11" style="top:140px;font-size:52px">Той<br>начался! 🎉</div>
+ <img class="ch" id="bus" src="bus_c.png" style="width:560px;left:440px;bottom:110px">
+ <img class="ch" id="lamb" src="lamb_c.png" style="width:170px;left:1010px;bottom:110px"></div>
+<div class="s" id="s12"><div id="sun" style="position:absolute;right:30px;top:520px;width:110px;height:110px;border-radius:50%;background:#ffd84d;box-shadow:0 0 60px #ffd84d"></div>
+ <img class="ch" id="dr" src="dove_relax_c.png" style="width:1571px;left:-547px;top:227px;transform-origin:50% 25%">
+ <div class="bub l" id="b12" style="--tx:150px;left:18px;top:118px;width:290px;white-space:nowrap">Я в отпуск! 😎</div></div>
+<div class="s" id="s13"><img class="ch" id="e1" src="apke_relax_c.png" style="height:300px;left:-6px;bottom:-6px">
+ <img class="ch" id="e2" src="dove_relax_c.png" style="width:230px;right:0px;bottom:10px">
+ <div class="cap" id="e3" style="top:80px;font-size:32px">Создайте приглашение</div>
+ <div class="cap" id="toi" style="top:125px;font-size:104px;color:#ffd84d">САМИ</div>
+ <div class="cap" id="up" style="top:265px;font-size:27px">👆 Ссылка в шапке<br>профиля</div>
+ <div class="cap" id="slog" style="top:340px;font-size:50px;color:#ffd84d">Тойға кел! 💌</div></div>
+<div id="wm" style="position:absolute;left:0;right:0;top:86px;text-align:center;z-index:500;font-family:M,Montserrat,sans-serif;font-weight:700;font-size:14px;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.6);letter-spacing:.4px">💌 @toiga.kel.kz</div>
+<canvas id="cf" width="1080" height="1920"></canvas><div id="flash"></div>
+<script>
+const P=450,B=n=>n*P,cl=x=>Math.max(0,Math.min(1,x));
+const pop=k=>k<0?0:k<200?0.3+0.95*(k/200):k<360?1.25-0.25*((k-200)/160):1;
+const $=id=>document.getElementById(id);
+// [startBeat, gradient, bgImage|null, bgOffsetX, panPx]
+const BG=[[0,'','bg_yurt.jpg',-600,50],[4,'','bg_yurt.jpg',-250,-70],[8,'','bg_yard.jpg',-700,60],[12,'','bg_yard.jpg',-200,80],[16,'','bg_yurt.jpg',-800,-60],
+ [20,'linear-gradient(160deg,#fff1d6,#ffd6a5)',null],[24,'linear-gradient(160deg,#a1ffce,#2fbf71)',null],[28,'','bg_hall.jpg',-400,70],[32,'','bg_hall.jpg',-750,-60],[36,'','bg_hall.jpg',-100,60],[40,'','bg_yard.jpg',-466,0],
+ [44,'linear-gradient(180deg,#4fc3f7,#b3e5fc)',null],[48,'linear-gradient(160deg,#2b1055,#7597de)',null],[59,'','bg_yurt.jpg',-600,0]];
+function scene(id,a,b){const e=$(id);const on=t0>=B(a)&&t0<B(b);e.style.opacity=on?1:0;return t0-B(a)}
+let t0=0;let seed=3;
+const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const parts=[];for(let i=0;i<220;i++){parts.push({x:R(),vx:(R()-.5)*0.5,vy:0.25+R()*0.5,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#ff8c42','#fff'][i%6],w:14+R()*16,h:9+R()*10,r:R()*6,vr:(R()-.5)*0.02,d:R()*1500})}
+const inS=(k)=>`translateY(${(1-cl(k/250))*400}px)`;
+const seg5=k=>k<B(4)?0.9+0.1*cl(k/300):k<B(8)?1.18:1.0;
+window.render=function(t){t0=t;
+ let cur=BG[0];for(const b of BG)if(t>=B(b[0]))cur=b;
+ const kb=t-B(cur[0]);
+ if(cur[2]){$('bgi').style.display='block';$('bgi').src=cur[2];$('bgi').style.left=(cur[3]+(cur[4]||0)*cl(kb/B(4)))+'px';$('bg').style.background='#000'}
+ else{$('bgi').style.display='none';$('bg').style.background=cur[1]}
+ const beat=(t%P)/P,pulse=1+0.05*Math.max(0,1-beat*4);
+ // punch zoom + whoosh flash on scene cuts
+ const cutK=kb;const punch=1+0.07*Math.max(0,1-cutK/180);
+ document.body.style.transform=`scale(${punch})`;
+ $('flash').style.opacity=Math.max(0,0.35-cutK/400);
+ let k=scene('h0',0,4);
+ $('a0').style.transform=`scale(${1+0.05*cl(k/B(4))})`;$('b0').style.transform=`scale(${pop(k-B(0.3))})`;
+ k=scene('s1',4,8);
+ $('a1').style.transform=`scale(${pulse})`;
+ $('d1').style.transform=`translateX(${(1-cl(k/500))*300}px) translateY(${Math.sin(t/120)*12}px)`;
+ k=scene('s2',8,12);
+ $('dc').style.transform=`scale(${1+0.06*cl(k/B(4))}) rotate(${Math.sin(t/70)*2}deg)`;$('b2').style.transform=`scale(${pop(k-B(0.4))})`;
+ k=scene('s3',12,16);
+ $('dt').style.transform=`translateX(${(1-cl(k/500))*-420}px) translateY(${-Math.abs(Math.sin(t/180))*8}px) rotate(${Math.sin(t/180)*2}deg)`;
+ $('st').style.transform=`rotate(${t/4}deg) scale(${cl((k-500)/200)})`;
+ k=scene('s4',16,20);
+ $('k4').style.transform=`translateY(${(1-cl(k/250))*300}px) rotate(${Math.sin(t/90)*1.5}deg)`;$('b4').style.transform=`scale(${pop(k-B(0.6))})`;
+ k=scene('s5',20,24);
+ const fi=Math.max(1,Math.min(162,Math.floor(k/B(4)*110)+1));window.__fi=fi;
+ $('phone').style.transform=`scale(${1.0+0.12*cl(k/B(4))})`;$('c5').style.transform=`scale(${pop(k)})`;
+ k=scene('s6',24,28);$('r0').style.transform=`scale(${pop(k)})`;for(let i=1;i<4;i++)$('r'+i).style.transform=`scale(${pop(k-B(0.4+i*0.75))})`;
+ k=scene('s7',28,32);$('ak').style.transform=`translateY(${(1-cl(k/250))*400}px) rotate(${Math.sin(t/90)*2}deg)`;$('b7').style.transform=`scale(${pop(k-B(0.6))})`;
+ k=scene('s9',32,36);$('q9').style.transform=`scale(${1+0.05*cl(k/B(4))})`;$('b9').style.transform=`scale(${pop(k-B(0.5))})`;
+ k=scene('s10',36,40);$('t10').style.transform=`translateY(${(1-cl(k/250))*300}px) scale(${1+0.04*cl(k/B(4))})`;$('b10').style.transform=`scale(${pop(k-B(0.6))})`;
+ k=scene('s11',40,44);
+ $('bus').style.transform=`translateX(${-cl(k/B(4))*1050}px) translateY(${Math.abs(Math.sin(t/P*Math.PI))*-10}px)`;
+ $('lamb').style.transform=`translateX(${-cl((k-B(0.8))/B(3.2))*900}px) translateY(${-Math.abs(Math.sin(t/140))*22}px) scaleX(-1)`;
+ $('c11').style.transform=`scale(${pop(k-B(0.3))*pulse}) rotate(-4deg)`;
+ k=scene('s12',44,48);
+ $('dr').style.transform=`scale(${1+0.05*cl(k/B(4))}) rotate(${Math.sin(t/300)*1.5}deg)`;
+ $('sun').style.transform=`scale(${1+0.06*Math.sin(t/200)})`;
+ $('b12').style.transform=`scale(${pop(k-B(0.6))})`;
+ $('wm').style.opacity=t0>=B(48)?0:1;k=scene('s13',48,60);
+ $('e1').style.transform=`translateY(${(1-cl(k/300))*300}px)`;
+ $('e2').style.transform=`translateY(${(1-cl((k-B(1))/300))*300}px) translateY(${Math.sin(t/200)*10}px)`;
+ $('e3').style.transform=`scale(${pop(k)})`;
+ $('toi').style.transform=`scale(${pop(k-B(1))*pulse})`;
+ $('up').style.transform=`translateY(${-Math.abs(Math.sin(t/P*Math.PI))*12}px) scale(${pop(k-B(3))})`;
+ $('slog').style.transform=`scale(${pop(k-B(5))*pulse})`;
+ const c=$('cf'),x=c.getContext('2d');x.clearRect(0,0,1080,1920);
+ const cs=t>=B(48)?B(48):(t>=B(20.5)&&t<B(24)?B(20.5):-1);
+ if(cs>=0){const kk=t-cs;parts.forEach(p=>{const tt=kk-p.d;if(tt<0)return;const py=-60+tt*p.vy*1.4;const px=p.x*1080+Math.sin(tt/300+p.r)*40+p.vx*tt;if(py>1980)return;x.save();x.translate(px,py);x.rotate(p.r+p.vr*tt);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.vr*tt*3)));x.restore()})}
+ if(t>=26550){$('h0').style.opacity=1;$('s13').style.opacity=0;$('b0').style.transform='scale(1)';$('wm').style.opacity=1;}
+ return fi;
+}
+</script></body></html>
