@@ -83,7 +83,7 @@ async function publish(D){
   const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${img}"><meta property="og:type" content="website"><meta name="robots" content="noindex">
-<script>location.replace("../../?id=${id}")<\/script></head><body style="font-family:sans-serif;text-align:center;padding:40px">
+<script>location.replace("../../?id=${id}"+(location.search?"&"+location.search.slice(1):""))<\/script></head><body style="font-family:sans-serif;text-align:center;padding:40px">
 <a href="../../?id=${id}">${esc(title)}</a></body></html>`;
   await put(base+"index.html",u8b64(html),"shaqyru "+id+" page");
   log("Страница ✓");
@@ -106,7 +106,8 @@ $("go").onclick=async()=>{
   $("out").style.display="block";$("out").textContent=link;
   $("copy").style.display="block";
   const w=$("wa");w.style.display="block";
-  w.href="https://wa.me/?text="+encodeURIComponent("Рахмет! Дайын шақыруыңыз / Ваше готовое приглашение:\n"+link);
+  const host=link.includes("#")?link.replace("#","?send=1#"):link+"?send=1";
+  w.href="https://wa.me/?text="+encodeURIComponent("Рахмет! Дайын шақыруыңыз / Ваше готовое приглашение:\n"+link+"\n\n📲 Қонақтарға үстел нөмірімен жіберу (тек сізге) / Отправка гостям с номером стола (только для вас):\n"+host);
 };
 $("copy").onclick=()=>{navigator.clipboard.writeText(link).then(()=>alert("Скопировано"))};
 </script>
