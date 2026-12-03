@@ -6,17 +6,28 @@ CLOSE={'apke_c.png':(734,-110,226),'apa_c.png':(683,-42,225),'couple_c.png':(994
  'qudagi2_c.png':(1207,-575,218),'dove_relax_c.png':(1571,-547,227)}
 def size(img):
   im=Image.open(HUM+img);return im.size
+def headx(img):
+  im=Image.open(HUM+img).convert('RGBA');w,h=im.size;a=im.split()[3]
+  xs=[];
+  for y in range(int(h*0.02),int(h*0.15),3):
+    for x in range(0,w,2):
+      if a.getpixel((x,y))>128: xs.append(x)
+  return sum(xs)/len(xs)/w if xs else 0.5
 def charstyle(img,mode,dx=0):
   w,h=size(img)
   if mode=='close':
-    W,L,T=CLOSE[img];return f'width:{W}px;left:{L+dx}px;top:{T}px;transform-origin:50% 20%'
+    if img in CLOSE:
+      W,L,T=CLOSE[img];return f'width:{W}px;left:{L+dx}px;top:{T}px;transform-origin:50% 20%'
+    hh=1300;ww=w*hh/h;L=216-headx(img)*ww
+    return f'height:{hh}px;left:{L+dx:.0f}px;top:212px;transform-origin:50% 20%'
   if mode=='medium':
-    hh=860;ww=w*hh/h;return f'height:{hh}px;left:{216-ww/2+dx:.0f}px;top:230px;transform-origin:50% 25%'
-  hh=500 if img!='dove_tired_c.png' else None
-  if img=='dove_tired_c.png': return f'width:428px;left:2px;bottom:120px'
-  if img=='dove_relax_c.png': return f'width:430px;left:1px;bottom:90px'
-  if img=='couple_c.png': return f'width:420px;left:6px;bottom:20px'
-  ww=w*hh/h;return f'height:{hh}px;left:{216-ww/2+dx:.0f}px;bottom:24px'
+    hh=820;ww=w*hh/h;return f'height:{hh}px;left:{216-ww/2+dx:.0f}px;top:230px;transform-origin:50% 25%'
+  if img=='dove_tired_c.png': return 'width:428px;left:2px;bottom:120px'
+  if img=='dove_relax_c.png': return 'width:430px;left:1px;bottom:90px'
+  if img=='couple_c.png': return 'width:420px;left:6px;bottom:20px'
+  hh=520;ww=w*hh/h
+  if ww>420: ww=420;hh=h*ww/w
+  return f'height:{hh:.0f}px;left:{216-ww/2+dx:.0f}px;bottom:24px'
 def build(spec,out):
   shots=spec['shots'];end=spec['end'];N=len(shots)
   endb=N*4
