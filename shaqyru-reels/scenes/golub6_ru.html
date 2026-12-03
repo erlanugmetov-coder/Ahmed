@@ -72,7 +72,7 @@ const pop=k=>k<0?0:k<200?0.3+0.95*(k/200):k<360?1.25-0.25*((k-200)/160):1;
 const $=id=>document.getElementById(id);
 // [startBeat, gradient, bgImage|null, bgOffsetX, panPx]
 const BG=[[0,'','bg_yurt.jpg',-600,50],[4,'','bg_yurt.jpg',-250,-70],[8,'','bg_yard.jpg',-700,60],[12,'','bg_yard.jpg',-200,80],[16,'','bg_yurt.jpg',-800,-60],
- [20,'linear-gradient(160deg,#fff1d6,#ffd6a5)',null],[24,'linear-gradient(160deg,#a1ffce,#2fbf71)',null],[28,'','bg_hall.jpg',-400,70],[32,'','bg_hall.jpg',-750,-60],[36,'','bg_hall.jpg',-100,60],[40,'','bg_yard.jpg',-466,0],
+ [20,'linear-gradient(160deg,#fff1d6,#ffd6a5)',null],[24,'linear-gradient(160deg,#a1ffce,#2fbf71)',null],[28,'','bg_hall.jpg',-400,70],[32,'','bg_hall.jpg',-100,60],[36,'','bg_hall.jpg',-750,-60],[40,'','bg_yard.jpg',-466,0],
  [44,'linear-gradient(180deg,#4fc3f7,#b3e5fc)',null],[48,'linear-gradient(160deg,#2b1055,#7597de)',null],[59,'','bg_yurt.jpg',-600,0]];
 function scene(id,a,b){const e=$(id);const on=t0>=B(a)&&t0<B(b);e.style.opacity=on?1:0;return t0-B(a)}
 let t0=0;let seed=3;
@@ -80,8 +80,10 @@ const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const parts=[];for(let i=0;i<220;i++){parts.push({x:R(),vx:(R()-.5)*0.5,vy:0.25+R()*0.5,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#ff8c42','#fff'][i%6],w:14+R()*16,h:9+R()*10,r:R()*6,vr:(R()-.5)*0.02,d:R()*1500})}
 const inS=(k)=>`translateY(${(1-cl(k/250))*400}px)`;
 const seg5=k=>k<B(4)?0.9+0.1*cl(k/300):k<B(8)?1.18:1.0;
+const LOOP=!location.search.includes('noloop');
 window.render=function(t){t0=t;
- let cur=BG[0];for(const b of BG)if(t>=B(b[0]))cur=b;
+ document.querySelectorAll('.ch,.bub,.cap,#phone,.wa').forEach(e=>e.style.transform='');
+ let cur=BG[0];for(const b of BG)if(t>=B(b[0])&&(b[0]<59||LOOP))cur=b;
  const kb=t-B(cur[0]);
  if(cur[2]){$('bgi').style.display='block';$('bgi').src=cur[2];$('bgi').style.left=(cur[3]+(cur[4]||0)*cl(kb/B(4)))+'px';$('bg').style.background='#000'}
  else{$('bgi').style.display='none';$('bg').style.background=cur[1]}
@@ -107,8 +109,8 @@ window.render=function(t){t0=t;
  $('phone').style.transform=`scale(${1.0+0.12*cl(k/B(4))})`;$('c5').style.transform=`scale(${pop(k)})`;
  k=scene('s6',24,28);$('r0').style.transform=`scale(${pop(k)})`;for(let i=1;i<4;i++)$('r'+i).style.transform=`scale(${pop(k-B(0.4+i*0.75))})`;
  k=scene('s7',28,32);$('ak').style.transform=`translateY(${(1-cl(k/250))*400}px) rotate(${Math.sin(t/90)*2}deg)`;$('b7').style.transform=`scale(${pop(k-B(0.6))})`;
- k=scene('s9',32,36);$('q9').style.transform=`scale(${1+0.05*cl(k/B(4))})`;$('b9').style.transform=`scale(${pop(k-B(0.5))})`;
- k=scene('s10',36,40);$('t10').style.transform=`translateY(${(1-cl(k/250))*300}px) scale(${1+0.04*cl(k/B(4))})`;$('b10').style.transform=`scale(${pop(k-B(0.6))})`;
+ k=scene('s9',36,40);$('q9').style.transform=`scale(${1+0.05*cl(k/B(4))})`;$('b9').style.transform=`scale(${pop(k-B(0.5))})`;
+ k=scene('s10',32,36);$('t10').style.transform=`translateY(${(1-cl(k/250))*300}px) scale(${1+0.04*cl(k/B(4))})`;$('b10').style.transform=`scale(${pop(k-B(0.6))})`;
  k=scene('s11',40,44);
  $('bus').style.transform=`translateX(${-cl(k/B(4))*1050}px) translateY(${Math.abs(Math.sin(t/P*Math.PI))*-10}px)`;
  $('lamb').style.transform=`translateX(${-cl((k-B(0.8))/B(3.2))*900}px) translateY(${-Math.abs(Math.sin(t/140))*22}px) scaleX(-1)`;
@@ -127,7 +129,11 @@ window.render=function(t){t0=t;
  const c=$('cf'),x=c.getContext('2d');x.clearRect(0,0,1080,1920);
  const cs=t>=B(48)?B(48):(t>=B(20.5)&&t<B(24)?B(20.5):-1);
  if(cs>=0){const kk=t-cs;parts.forEach(p=>{const tt=kk-p.d;if(tt<0)return;const py=-60+tt*p.vy*1.4;const px=p.x*1080+Math.sin(tt/300+p.r)*40+p.vx*tt;if(py>1980)return;x.save();x.translate(px,py);x.rotate(p.r+p.vr*tt);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.vr*tt*3)));x.restore()})}
- if(t>=26550){$('h0').style.opacity=1;$('s13').style.opacity=0;$('b0').style.transform='scale(1)';$('wm').style.opacity=1;}
+ if(LOOP&&t>=26550){$('h0').style.opacity=1;$('s13').style.opacity=0;$('b0').style.transform='scale(1)';$('wm').style.opacity=1;}
+ {const bt=(t%P)/P,bb=Math.max(0,1-bt*3.5),amp=(Math.floor(t/P)%4==0)?1.6:1;
+  document.querySelectorAll('.ch').forEach(e=>{if(e.id==='bus')return;e.style.transform+=` translateY(${-bb*10*amp}px) scaleY(${1+0.025*bb*amp})`});
+  document.querySelectorAll('.bub,.cap').forEach(e=>{e.style.transform+=` scale(${1+0.04*bb*amp})`});
+  document.querySelectorAll('#phone,.wa').forEach(e=>{e.style.transform+=` translateY(${-bb*7*amp}px)`});}
  return fi;
 }
 </script></body></html>
