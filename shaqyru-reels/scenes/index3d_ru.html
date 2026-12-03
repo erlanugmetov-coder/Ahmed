@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="file:///root/.fonts" rel="stylesheet">
+<style>
+@font-face{font-family:M;src:url("file:///root/.fonts/Montserrat[wght].ttf")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans-serif}
+#bg{position:absolute;inset:0}
+.s{position:absolute;inset:0;opacity:0}
+.ch{position:absolute;transform-origin:50% 100%}
+.bub{position:absolute;background:#fff;border:4px solid #111;border-radius:26px;padding:14px 18px;font-weight:850;font-size:25px;line-height:1.2;color:#111;text-align:center;box-shadow:5px 6px 0 #111;transform-origin:50% 100%}
+.bub:before,.bub:after{content:"";position:absolute;width:0;height:0;border-style:solid;border-color:transparent}
+.bub:before{left:var(--tx,40px);bottom:-27px;border-width:26px 15px 0 15px;border-top-color:#111}
+.bub:after{left:calc(var(--tx,40px) + 5px);bottom:-18px;border-width:19px 10px 0 10px;border-top-color:#fff}
+.cap{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.45);line-height:1.1}
+#phone{position:absolute;left:66px;top:150px;width:300px;height:560px;border-radius:40px;background:#111;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+#cf{position:absolute;inset:0;pointer-events:none}
+.ph{position:absolute;width:76px;height:76px;font-size:60px;display:flex;align-items:center;justify-content:center;background:#fff;border:4px solid #111;border-radius:20px;box-shadow:4px 5px 0 #111}
+.fly{position:absolute;font-size:44px;opacity:0}
+</style></head><body>
+<div id="bg"></div>
+<div class="s" id="s1"><img class="ch" id="dt" src="dove_tired_c.png" style="width:428px;left:2px;bottom:140px">
+ <div class="bub l" id="b1" style="--tx:120px;left:20px;top:118px;width:330px">Ещё 200 гостей?! 😩</div></div>
+<div class="s" id="s2"><div id="roof" style="position:absolute;left:-20px;right:-20px;bottom:0;height:260px;background:repeating-linear-gradient(90deg,#b5522e 0 46px,#9c4425 46px 50px);border-top:8px solid #6e2f19"></div>
+ <img class="ch" id="df" src="dove_tired_c.png" style="width:400px;left:16px;bottom:210px;transform-origin:50% 80%">
+ <div class="cap" id="stars" style="top:300px;left:290px;right:auto;font-size:60px">💫</div>
+ <div class="bub r" id="b2" style="--tx:90px;right:16px;top:118px;width:370px;white-space:nowrap">Я больше не могу! 😵</div></div>
+<div class="s" id="s3"><div class="cap" id="c3" style="top:36px;font-size:30px;white-space:nowrap">Теперь всё просто 👌</div>
+ <div class="cap" id="c4" style="top:38px;font-size:25px;white-space:nowrap">Одна ссылка — для всех! 💌</div>
+ <div id="phone"><img id="site" src="site/f001.jpg"></div></div>
+<div class="s" id="s5"><div class="cap" id="c5" style="top:38px;font-size:26px;white-space:nowrap">Отправьте в WhatsApp! 📲</div>
+ <div id="hub" style="position:absolute;left:166px;top:300px;width:100px;height:100px;border-radius:50%;background:#25d366;border:4px solid #111;box-shadow:4px 5px 0 #111;display:flex;align-items:center;justify-content:center;font-size:52px">💌</div>
+ <div class="ph" id="p0" style="left:30px;top:140px">📱</div><div class="ph" id="p1" style="right:30px;top:140px">📱</div>
+ <div class="ph" id="p2" style="left:20px;top:430px">📱</div><div class="ph" id="p3" style="right:20px;top:430px">📱</div>
+ <div class="fly" id="f0">💌</div><div class="fly" id="f1">💌</div><div class="fly" id="f2">💌</div><div class="fly" id="f3">💌</div></div>
+<div class="s" id="s6"><div id="sun" style="position:absolute;right:40px;top:150px;width:110px;height:110px;border-radius:50%;background:#ffd84d;box-shadow:0 0 60px #ffd84d"></div>
+ <div style="position:absolute;left:-20px;right:-20px;bottom:0;height:230px;background:#f3d9a4;border-top:8px solid #e2bf7a"></div>
+ <img class="ch" id="dr" src="dove_relax_c.png" style="width:400px;left:16px;bottom:110px">
+ <div class="bub l" id="b6" style="--tx:110px;left:20px;top:118px;width:290px">Я в отпуск! 😎</div></div>
+<div class="s" id="s7"><img class="ch" id="e1" src="apke_relax_c.png" style="height:300px;left:-6px;bottom:-6px">
+ <img class="ch" id="e2" src="dove_relax_c.png" style="width:230px;right:0px;bottom:10px">
+ <div class="cap" style="top:80px;font-size:32px">Создайте приглашение</div>
+ <div class="cap" id="toi" style="top:125px;font-size:104px;color:#ffd84d">САМИ</div>
+ <div class="cap" id="up" style="top:265px;font-size:27px">👆 Ссылка в шапке<br>профиля</div>
+ <div class="cap" style="top:340px;font-size:50px;color:#ffd84d">Тойға кел! 💌</div></div>
+<div id="wm" style="position:absolute;left:0;right:0;top:86px;text-align:center;z-index:500;font-family:M,Montserrat,sans-serif;font-weight:700;font-size:14px;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.5);letter-spacing:.4px">💌 @toiga.kel.kz</div>
+<canvas id="cf" width="1080" height="1920"></canvas>
+<script>
+const P=450,B=n=>n*P,cl=x=>Math.max(0,Math.min(1,x));
+const pop=k=>k<0?0:k<200?0.3+0.95*(k/200):k<360?1.25-0.25*((k-200)/160):1;
+const $=id=>document.getElementById(id);
+const bgs=[[0,'linear-gradient(160deg,#89f7fe,#66a6ff)'],[8,'linear-gradient(180deg,#ffb88c,#de6262)'],[16,'linear-gradient(160deg,#fff1d6,#ffd6a5)'],[32,'linear-gradient(160deg,#a1ffce,#2fbf71)'],[40,'linear-gradient(180deg,#4fc3f7,#b3e5fc)'],[48,'linear-gradient(160deg,#2b1055,#7597de)']];
+function scene(id,a,b){const e=$(id);const on=t0>=B(a)&&t0<B(b);e.style.opacity=on?1:0;return t0-B(a)}
+let t0=0;let seed=3;
+const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const parts=[];for(let i=0;i<220;i++){parts.push({x:R(),vx:(R()-.5)*0.5,vy:0.25+R()*0.5,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#ff8c42','#fff'][i%6],w:14+R()*16,h:9+R()*10,r:R()*6,vr:(R()-.5)*0.02,d:R()*1500})}
+const PH=[[80,190],[352,190],[70,480],[362,480]];
+window.render=function(t){t0=t;
+ let bg=bgs[0][1];for(const [b,g] of bgs)if(t>=B(b))bg=g;$('bg').style.background=bg;
+ const beat=(t%P)/P,pulse=1+0.05*Math.max(0,1-beat*4);
+ let k=scene('s1',0,8);
+ $('dt').style.transform=`translateX(${(1-cl(k/B(3)))*-420}px) translateY(${-Math.abs(Math.sin(t/180))*8}px) rotate(${Math.sin(t/180)*2}deg)`;
+ $('b1').style.transform=`scale(${pop(k-B(2))})`;
+ k=scene('s2',8,16);
+ const fall=cl(k/350);
+ $('df').style.transform=`translateY(${fall*40-(1-fall)*60}px) rotate(${fall*14}deg) scaleY(${1-0.12*fall})`;
+ $('stars').style.transform=`rotate(${t/4}deg) scale(${cl((k-300)/200)})`;
+ $('b2').style.transform=`scale(${pop(k-B(2))})`;
+ k=scene('s3',16,32);
+ const fi=k<B(6)?1:Math.max(1,Math.min(162,Math.floor((k-B(6))/B(10)*170)+1));window.__fi=fi;
+ $('phone').style.transform=`scale(${0.9+0.1*cl(k/300)})`;
+ $('c3').style.opacity=k<B(6)?1:0;$('c3').style.transform=`scale(${pop(k)})`;
+ $('c4').style.opacity=k>=B(6)?1:0;$('c4').style.transform=`scale(${pop(k-B(6))*pulse})`;
+ k=scene('s5',32,40);
+ $('hub').style.transform=`scale(${pop(k)*pulse})`;
+ $('c5').style.transform=`scale(${pop(k-B(1))})`;
+ for(let i=0;i<4;i++){const d=B(1)+i*B(1.2);const q=cl((k-d)/600);const f=$('f'+i);
+  f.style.opacity=(q>0&&q<1)?1:0;f.style.left=(216+(PH[i][0]-216)*q-24)+'px';f.style.top=(350+(PH[i][1]-350)*q-24-Math.sin(q*Math.PI)*60)+'px';
+  const p=$('p'+i);p.style.transform=`scale(${pop(k-d)}) rotate(${Math.sin(t/90+i)*5}deg)`;
+  p.textContent=q>=1?'✅':'📱';}
+ k=scene('s6',40,48);
+ $('dr').style.transform=`translateY(${(1-cl(k/300))*300}px) rotate(${Math.sin(t/300)*2}deg)`;
+ $('sun').style.transform=`scale(${1+0.06*Math.sin(t/200)})`;
+ $('b6').style.transform=`scale(${pop(k-B(1.5))})`;
+ $('wm').style.opacity=t0>=B(48)?0:1;k=scene('s7',48,60);
+ $('e1').style.transform=`translateY(${(1-cl(k/300))*300}px)`;
+ $('e2').style.transform=`translateY(${(1-cl((k-B(1))/300))*300}px) translateY(${Math.sin(t/200)*10}px)`;
+ $('up').style.transform=`translateY(${-Math.abs(Math.sin(t/P*Math.PI))*12}px) scale(${pop(k-B(3))})`;
+ $('toi').style.transform=`scale(${pop(k-B(1))*pulse})`;
+ const c=$('cf'),x=c.getContext('2d');x.clearRect(0,0,1080,1920);
+ const cs=t>=B(48)?B(48):(t>=B(22)&&t<B(32)?B(22):-1);
+ if(cs>=0){const kk=t-cs;parts.forEach(p=>{const tt=kk-p.d;if(tt<0)return;const py=-60+tt*p.vy*1.4;const px=p.x*1080+Math.sin(tt/300+p.r)*40+p.vx*tt;if(py>1980)return;x.save();x.translate(px,py);x.rotate(p.r+p.vr*tt);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.vr*tt*3)));x.restore()})}
+ return fi;
+}
+</script></body></html>
