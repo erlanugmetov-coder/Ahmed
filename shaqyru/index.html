@@ -869,7 +869,8 @@ function renderInvite(D,paid,assets){
   const orn=(des==="ult"||des==="mer")?["tl","tr","bl","br"].map(p=>`<div class="orn ${p}">${ORN(col)}</div>`).join(""):"";
   const hero=prem&&D.photo;
   const isDemo=!!new URLSearchParams(location.search).get("demo");
-  const QP=new URLSearchParams(location.search);const guest=(QP.get("g")||"").slice(0,60), table=(QP.get("s")||"").replace(/[^0-9A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі -]/g,"").slice(0,10), host=paid&&!isDemo&&QP.get("send")==="1";
+  const QP=new URLSearchParams(location.search);let KG=["",""];try{if(QP.get("k"))KG=b64d(QP.get("k")).split("|")}catch(e){}
+  const guest=(KG[0]||QP.get("g")||"").slice(0,60), table=(KG[1]||QP.get("s")||"").replace(/[^0-9A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі -]/g,"").slice(0,10), host=paid&&!isDemo&&QP.get("send")==="1";
   const ageBlock=ev.age&&D.age?`<div class="big-age rv">${esc(D.age)}</div><div class="rv" style="letter-spacing:3px;text-transform:uppercase;font-size:13px">${langs.map(x=>IT[x].age).join(" · ")}</div>`:"";
   const AR=ART[des], bx=AR.box, ddd=new Date(D.date+"T00:00");
   const head=`<div class="art ${AR.sh?"sh":""} ${memo?"memo":""}"><img src="${AR.img}" alt="">
@@ -944,8 +945,8 @@ function renderInvite(D,paid,assets){
     $("#sendBtn").href=`https://wa.me/${CONFIG.ORDER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
   }
   if(host){$("#hgGo").onclick=()=>{const nm=$("#hgN").value.trim(),tb=$("#hgS").value.trim();if(!nm){toast(IT[l].hNeed);$("#hgN").focus();return}
-    const q=new URLSearchParams();q.set("g",nm);if(tb)q.set("s",tb);
-    const id=QP.get("id");const url=id?BASE.replace(/[^/]*$/,"")+"t/"+id+"/?"+q.toString():BASE+"?"+q.toString()+location.hash;
+    const q="k="+b64e(nm+(tb?"|"+tb:""));
+    const id=QP.get("id");const url=id?BASE.replace(/[^/]*$/,"")+"t/"+id+"/?"+q:BASE+"?"+q+location.hash;
     const msg=(tb||nm)?IT[l].hMsg.replace("{n}",nm):IT[l].hMsg0;
     window.open("https://wa.me/?text="+encodeURIComponent(msg+"\n"+url),"_blank");$("#hgN").value="";$("#hgS").value=""}}
   const reveal=()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".rv").forEach(el=>io.observe(el))};
