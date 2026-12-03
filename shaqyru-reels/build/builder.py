@@ -3,7 +3,7 @@ import json,html as H
 from PIL import Image
 HUM='/home/claude/reel/hum/'
 CLOSE={'apke_c.png':(734,-110,226),'apa_c.png':(683,-42,225),'couple_c.png':(994,-347,235),'dove_tired_c.png':(1418,-1026,221),
- 'qudagi2_c.png':(1207,-575,218),'dove_relax_c.png':(1571,-547,227),'boy_tired_c.png':(686,-127,205)}
+ 'qudagi2_c.png':(1207,-575,218),'dove_relax_c.png':(1571,-547,227),'boy_tired_c.png':(686,-127,205),'qudagi_sad_c.png':(907,-269,175)}
 def size(img):
   im=Image.open(HUM+img);return im.size
 def headx(img):

@@ -6,7 +6,14 @@ from PIL import Image
 from scipy import ndimage
 
 src, dst = sys.argv[1], sys.argv[2]
-im = Image.open(src).convert('RGB')
+src_im = Image.open(src)
+if src_im.mode == 'RGBA' and src_im.getextrema()[3][0] < 10:
+    out = src_im
+    a = np.asarray(out)[:, :, 3]
+    ys, xs = np.where(a > 20)
+    out.crop((xs.min() - 4, ys.min() - 4, xs.max() + 5, ys.max() + 5)).save(dst)
+    print(dst, 'alpha'); sys.exit()
+im = src_im.convert('RGB')
 a = np.asarray(im).astype(int)
 white = (a.min(axis=2) > 232) & ((a.max(axis=2) - a.min(axis=2)) < 22)
 lab, n = ndimage.label(white)
