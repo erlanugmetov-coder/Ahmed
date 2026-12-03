@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Поставщики для кафе и ресторанов — подборка DIGITAL FLOW</title>
+<meta name="description" content="Проверенные поставщики продуктов и напитков для кафе, ресторанов и магазинов. Откройте каталог с ценами и отправьте заказ в WhatsApp.">
+<meta name="theme-color" content="#14532d">
+<style>
+:root{--g:#14532d;--g2:#1f7a45;--ink:#1b1d1c;--mute:#6b716e;--line:#e4e8e5;--bg:#f4f6f4;--card:#fff;--wa:#1fa855}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+header{background:linear-gradient(125deg,#0d3b20,var(--g) 50%,var(--g2));color:#fff;padding:26px 16px 30px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:24px;line-height:1.2;letter-spacing:.2px}
+header p{margin-top:10px;font-size:15px;line-height:1.45;opacity:.9;max-width:620px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.steps span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;max-width:1000px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.chips button.on{background:var(--g);border-color:var(--g);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:10px 16px 40px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);aspect-ratio:3/1.15}
+.pics img{width:100%;height:100%;object-fit:cover;display:block;background:#eee}
+.body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card h2{font-size:18px;line-height:1.25}
+.city{flex:none;font-size:12px;background:#eef5f0;color:var(--g);border-radius:999px;padding:4px 9px;font-weight:600}
+.what{font-size:14px;color:var(--mute);line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:#38403c}
+.meta{font-size:13px;color:var(--mute)}
+.btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--g);color:#fff;text-decoration:none;border-radius:12px;padding:13px;font-weight:600;font-size:15px}
+.btn:active{opacity:.85}
+.join{margin-top:22px;background:#fff;border:1px dashed #b9c7be;border-radius:16px;padding:18px 16px}
+.join h3{font-size:17px}
+.join p{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.45}
+.wa{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:var(--wa);color:#fff;text-decoration:none;border-radius:12px;padding:12px 16px;font-weight:600}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 30px}
+.empty{display:none;text-align:center;color:var(--mute);padding:30px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Поставщики для кафе, ресторанов и магазинов</h1>
+<p>Подборка поставщиков с онлайн-каталогами: все товары с фото и ценами. Выбираете нужное — заказ одной кнопкой уходит поставщику в WhatsApp. Без посредников и наценки.</p>
+<div class="steps"><span>1. Открыть каталог</span><span>2. Отметить товары</span><span>3. Заказ в WhatsApp</span></div>
+</div></header>
+
+<div class="chips" id="chips"></div>
+
+<main>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">В этой категории пока никого нет.</div>
+
+<div class="join">
+<h3>Вы поставщик?</h3>
+<p>Сделаем онлайн-каталог ваших товаров с заказом в WhatsApp и добавим вас в эту подборку. Пример на ваших товарах — бесплатно.</p>
+<a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%AF%20%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D1%89%D0%B8%D0%BA%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B2%20%D0%BF%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D1%83" target="_blank" rel="noopener">Написать Ерлану в WhatsApp</a>
+</div>
+</main>
+<footer>DIGITAL FLOW · онлайн-каталоги для поставщиков · Алматы</footer>
+
+<script>
+const S=[
+ {slug:"daniyar",name:"Мясо, птица и заморозка",city:"Алматы",
+  what:"Индейка, курица, мраморная говядина, премиум-мясо, колбасы, полуфабрикаты, овощи и ягоды заморозки.",
+  cats:["Мясо и птица","Заморозка","Полуфабрикаты"],tags:["Индейка","Мраморная говядина","Колбасы","Овощи и ягоды","Опт коробками"],
+  n:224,img:["img/118.jpg","img/25.jpg","img/1.jpg"]},
+ {slug:"veliamov",name:"Котлеты для бургеров — ИП Велямов",city:"Алматы",
+  what:"Говяжьи котлеты для бургеров разных весов, фарш, полуфабрикаты из птицы, аппетайзеры.",
+  cats:["Мясо и птица","Полуфабрикаты"],tags:["Котлеты для бургеров","Фарш","Птица","Аппетайзеры"],
+  n:19,img:["img/i-001.jpg","img/i-000.jpg","img/i-025.jpg"]},
+ {slug:"susyn",name:"Susyn — напитки и снеки",city:"Алматы",
+  what:"Лимонады, газировка, вода, холодный чай, соки, энергетики, кумыс и квас, снеки. Доставка по Алматы.",
+  cats:["Напитки"],tags:["Лимонады","Вода","Холодный чай","Энергетики","Снеки"],
+  n:167,img:["img/p0_1.jpg","img/asem_voda.jpg","img/cola_zero_can.jpg"]},
+ {slug:"aijan",name:"Домашние полуфабрикаты",city:"Астана",
+  what:"Манты, пельмени, мясные блюда, выпечка и сырники домашнего приготовления.",
+  cats:["Полуфабрикаты"],tags:["Манты","Пельмени","Мясные блюда","Выпечка"],
+  n:12,img:["img/manty.jpg","img/perec.jpg","img/manty.jpg"]}
+];
+const ALL="Все",cats=[ALL,...new Set(S.flatMap(s=>s.cats))];
+let cur=ALL;
+const chips=document.getElementById("chips"),grid=document.getElementById("grid"),empty=document.getElementById("empty");
+function drawChips(){chips.innerHTML="";cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;if(c===cur)b.className="on";b.onclick=()=>{cur=c;drawChips();draw()};chips.appendChild(b)})}
+const esc=t=>String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function draw(){
+ const list=S.filter(s=>cur===ALL||s.cats.includes(cur));
+ empty.style.display=list.length?"none":"block";
+ grid.innerHTML=list.map(s=>`<article class="card">
+  <div class="pics">${s.img.map(i=>`<img loading="lazy" src="../${s.slug}/${i}" alt="">`).join("")}</div>
+  <div class="body">
+   <div class="top"><h2>${esc(s.name)}</h2><span class="city">${esc(s.city)}</span></div>
+   <div class="what">${esc(s.what)}</div>
+   <div class="tags">${s.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+   <div class="meta">${s.n} позиций с ценами</div>
+   <a class="btn" href="../${s.slug}/" data-s="${s.slug}">Открыть каталог →</a>
+  </div></article>`).join("");
+ grid.querySelectorAll(".btn").forEach(a=>a.addEventListener("click",()=>hit("go-"+a.dataset.s)));
+}
+drawChips();draw();
+/* счётчик (без личных данных) */
+const NS="dflow-kz",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+function hit(k){if(me)return;try{fetch("https://api.counterapi.dev/v1/"+NS+"/hub-"+k+"/up",{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(e){}}
+hit("open");hit("open-"+D);
+</script>
+</body>
+</html>
