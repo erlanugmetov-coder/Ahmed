@@ -52,4 +52,5 @@ den2={'shots':[
  c('jubilar_c.png','close','hall',bub='Все пришли —<br>никого не забыли! 👏',side='l',tx=160),
  c('apke_relax_c.png','full','hall',bub='Теперь можно<br>и чай попить ☕',side='r',tx=80),
 ],'end':{'chars':[ATA_L,LAMB_R],'html':END_RU}}
-build(golub,'golub8_ru.html');build(den1,'den1v4_ru.html');build(den2,'den2v4_ru.html')
+if __name__=="__main__": build(golub,"golub8_ru.html");build(den1,"den1v4_ru.html");build(den2,"den2v4_ru.html")
+#build(golub,'golub8_ru.html');build(den1,'den1v4_ru.html');build(den2,'den2v4_ru.html')

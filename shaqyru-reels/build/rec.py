@@ -12,7 +12,7 @@ async def main():
       t=i*1000/FPS
       fi=await pg.evaluate(f'render({t})')
       if fi!=last:
-        await pg.evaluate(f"(async()=>{{const im=document.getElementById('site');im.src='site/f{fi:03d}.jpg';await im.decode()}})()");last=fi
+        await pg.evaluate(f"(async()=>{{const im=document.getElementById('site');im.src=im.dataset.dir+'/f{fi:03d}.jpg';await im.decode()}})()");last=fi
       await pg.evaluate("document.getElementById('bgi').decode().catch(()=>0)")
       await pg.screenshot(path=f'{out}/{i:04d}.jpg',type='jpeg',quality=88)
     await b.close()

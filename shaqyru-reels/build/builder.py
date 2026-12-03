@@ -29,7 +29,7 @@ def charstyle(img,mode,dx=0):
   if ww>420: ww=420;hh=h*ww/w
   return f'height:{hh:.0f}px;left:{216-ww/2+dx:.0f}px;bottom:24px'
 def build(spec,out):
-  shots=spec['shots'];end=spec['end'];N=len(shots)
+  SD=spec.get('site','site');shots=spec['shots'];end=spec['end'];N=len(shots)
   endb=N*4
   css=open(HUM+'golub6_ru.html').read();head=css[:css.index('<body>')]
   head=head.replace('.bub{position:absolute;','.bub{position:absolute;width:max-content;max-width:392px;')
@@ -43,12 +43,12 @@ def build(spec,out):
       if s.get('sun'): el.append('<div id="SUN{i}" style="position:absolute;right:30px;top:180px;width:110px;height:110px;border-radius:50%;background:#ffd84d;box-shadow:0 0 60px #ffd84d"></div>'.replace('{i}',str(i)))
       if s.get('stars'): el.append(f'<div class="cap" id="ST{i}" style="top:{s["stars"][1]}px;left:{s["stars"][0]}px;right:auto;font-size:56px">💫</div>')
     elif k=='phone':
-      el.append('<div id="phone"><img id="site" src="site/f001.jpg"></div>')
+      el.append(f'<div id="phone"><img id="site" data-dir="{spec.get("site","site")}" src="{spec.get("site","site")}/f001.jpg"></div>')
     elif k=='chat':
       el.append(f'<div class="wa" id="W{i}"><div class="top">{s["title"]}</div>')
       y=70
       if s.get('link'):
-        el.append(f'<div class="msg me" id="M{i}_L" style="top:70px;width:250px"><div class="lk"><img src="site/f050.jpg" style="width:100%;height:120px;object-fit:cover;object-position:top;display:block"><div class="tt">{s["link"]}</div></div>bit.ly/toigakel…</div>');y=282
+        el.append(f'<div class="msg me" id="M{i}_L" style="top:70px;width:250px"><div class="lk"><img src="{SD}/f050.jpg" style="width:100%;height:120px;object-fit:cover;object-position:top;display:block"><div class="tt">{s["link"]}</div></div>bit.ly/toigakel…</div>');y=282
       for j,(n,t) in enumerate(s['msgs']):
         el.append(f'<div class="msg" id="M{i}_{j}" style="top:{y+j*(58 if len(s['msgs'])<5 else 54)}px"><b>{n}</b>{t}</div>')
       el.append('</div>')

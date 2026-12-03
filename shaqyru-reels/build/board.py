@@ -8,7 +8,7 @@ async def main(name):
     ims=[]
     for t in [0]+[i*1800+1100 for i in range(12)]+[25000]:
       fi=await pg.evaluate(f'render({t})')
-      await pg.evaluate(f"(async()=>{{const im=document.getElementById('site');if(im){{im.src='site/f{fi:03d}.jpg';await im.decode()}}await document.getElementById('bgi').decode().catch(()=>0)}})()")
+      await pg.evaluate(f"(async()=>{{const im=document.getElementById('site');if(im){{im.src=im.dataset.dir+'/f{fi:03d}.jpg';await im.decode()}}await document.getElementById('bgi').decode().catch(()=>0)}})()")
       await pg.evaluate(f'render({t})')
       f=f'/tmp/b_{name}_{len(ims)}.png';await pg.screenshot(path=f);ims.append(Image.open(f).resize((216,384)))
     await b.close()
