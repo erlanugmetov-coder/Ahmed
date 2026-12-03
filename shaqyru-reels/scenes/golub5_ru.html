@@ -61,7 +61,7 @@ const $=id=>document.getElementById(id);
 // [startBeat, gradient, bgImage|null, bgOffsetX, panPx]
 const BG=[[0,'linear-gradient(180deg,#89f7fe,#66a6ff)','bg_yard.jpg',-700,60],[4,'','bg_yurt.jpg',-300,-80],[8,'','bg_yurt.jpg',-600,60],[12,'','bg_yard.jpg',-200,80],[16,'','bg_yurt.jpg',-800,-60],
  [20,'linear-gradient(160deg,#fff1d6,#ffd6a5)',null],[32,'','bg_hall.jpg',-400,70],[36,'','bg_hall.jpg',-750,-60],[40,'','bg_hall.jpg',-100,60],[44,'','bg_yard.jpg',-466,0],
- [48,'linear-gradient(180deg,#4fc3f7,#b3e5fc)',null],[52,'linear-gradient(160deg,#2b1055,#7597de)',null]];
+ [48,'linear-gradient(180deg,#4fc3f7,#b3e5fc)',null],[52,'linear-gradient(160deg,#2b1055,#7597de)',null],[59,'','bg_yard.jpg',-700,0]];
 function scene(id,a,b){const e=$(id);const on=t0>=B(a)&&t0<B(b);e.style.opacity=on?1:0;return t0-B(a)}
 let t0=0;let seed=3;
 const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
