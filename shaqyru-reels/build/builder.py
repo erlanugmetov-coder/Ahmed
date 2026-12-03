@@ -3,7 +3,7 @@ import json,html as H
 from PIL import Image
 HUM='/home/claude/reel/hum/'
 CLOSE={'apke_c.png':(734,-110,226),'apa_c.png':(683,-42,225),'couple_c.png':(994,-347,235),'dove_tired_c.png':(1418,-1026,221),
- 'qudagi2_c.png':(1207,-575,218),'dove_relax_c.png':(1571,-547,227)}
+ 'qudagi2_c.png':(1207,-575,218),'dove_relax_c.png':(1571,-547,227),'boy_tired_c.png':(686,-127,205)}
 def size(img):
   im=Image.open(HUM+img);return im.size
 def headx(img):
@@ -25,6 +25,7 @@ def charstyle(img,mode,dx=0):
   if img=='dove_tired_c.png': return 'width:428px;left:2px;bottom:120px'
   if img=='dove_relax_c.png': return 'width:430px;left:1px;bottom:90px'
   if img=='couple_c.png': return 'width:420px;left:6px;bottom:20px'
+  if img in ('boy_horse_c.png','horse_sit_c.png','boy_relax_c.png'): return f'width:428px;left:{2+dx}px;bottom:70px'
   hh=520;ww=w*hh/h
   if ww>420: ww=420;hh=h*ww/w
   return f'height:{hh:.0f}px;left:{216-ww/2+dx:.0f}px;bottom:24px'
@@ -34,7 +35,7 @@ def build(spec,out):
   css=open(HUM+'golub6_ru.html').read();head=css[:css.index('<body>')]
   head=head.replace('.bub{position:absolute;','.bub{position:absolute;width:max-content;max-width:392px;')
   head=head.replace('</style>','.cap{z-index:20}\n#cf{z-index:5}\n.pl{color:#fff;-webkit-text-stroke:5px #111;paint-order:stroke fill;letter-spacing:1px;text-shadow:0 4px 0 #111}\n</style>')
-  body=['<body>\n<div id="bg"></div><img id="bgi" src="bg_yard.jpg"><div style="display:none"><img src="bg_yard.jpg"><img src="bg_hall.jpg"><img src="bg_yurt.jpg"></div>']
+  body=['<body>\n<div id="bg"></div><img id="bgi" src="bg_yard.jpg"><div style="display:none"><img src="bg_yard.jpg"><img src="bg_hall.jpg"><img src="bg_yurt.jpg"><img src="bg_yardw.jpg"><img src="bg_steppe.jpg"></div>']
   for i,s in enumerate(shots):
     el=[f'<div class="s" id="S{i}">']
     k=s['type']
@@ -80,7 +81,7 @@ const SH='''+json.dumps(meta)+''',N=SH.length,ENDB='''+str(endb)+''';
 const LOOP=!location.search.includes('noloop');
 let seed=3;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const parts=[];for(let i=0;i<220;i++){parts.push({x:R(),vx:(R()-.5)*0.5,vy:0.25+R()*0.5,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#ff8c42','#fff'][i%6],w:14+R()*16,h:9+R()*10,r:R()*6,vr:(R()-.5)*0.02,d:R()*1500})}
-const OFF={yard:[-650,-150,-450],hall:[-400,-750,-100],yurt:[-600,-250,-800]};
+const OFF={yard:[-650,-150,-450],hall:[-400,-750,-100],yurt:[-600,-250,-800],yardw:[-650,-150,-450],steppe:[-500,-150,-800]};
 function setbg(bg,i,kb){if(bg.startsWith('linear')){$('bgi').style.display='none';$('bg').style.background=bg}else{const o=OFF[bg][i%3];$('bgi').style.display='block';$('bgi').src='bg_'+bg+'.jpg';$('bgi').style.left=(o+(i%2?-60:60)*cl(kb/B(4)))+'px';$('bg').style.background='#000'}}
 window.render=function(t){
  document.querySelectorAll('.ch,.bub,.cap,#phone,.wa,.badge').forEach(e=>e.style.transform='');
