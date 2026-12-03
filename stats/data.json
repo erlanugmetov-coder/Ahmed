@@ -1,0 +1,315 @@
+{
+ "updated": "2026-12-03 11:58 (Алматы)",
+ "catalogs": {
+  "daniyar": {
+   "open_total": null,
+   "order_total": null,
+   "by_day": {
+    "20261203": {
+     "open": null,
+     "order": null
+    },
+    "20261202": {
+     "open": null,
+     "order": null
+    },
+    "20261201": {
+     "open": null,
+     "order": null
+    },
+    "20261130": {
+     "open": null,
+     "order": null
+    },
+    "20261129": {
+     "open": null,
+     "order": null
+    },
+    "20261128": {
+     "open": null,
+     "order": null
+    },
+    "20261127": {
+     "open": null,
+     "order": null
+    },
+    "20261126": {
+     "open": null,
+     "order": null
+    },
+    "20261125": {
+     "open": null,
+     "order": null
+    },
+    "20261124": {
+     "open": null,
+     "order": null
+    },
+    "20261123": {
+     "open": null,
+     "order": null
+    },
+    "20261122": {
+     "open": null,
+     "order": null
+    },
+    "20261121": {
+     "open": null,
+     "order": null
+    },
+    "20261120": {
+     "open": null,
+     "order": null
+    }
+   }
+  },
+  "veliamov": {
+   "open_total": null,
+   "order_total": null,
+   "by_day": {
+    "20261203": {
+     "open": null,
+     "order": null
+    },
+    "20261202": {
+     "open": null,
+     "order": null
+    },
+    "20261201": {
+     "open": null,
+     "order": null
+    },
+    "20261130": {
+     "open": null,
+     "order": null
+    },
+    "20261129": {
+     "open": null,
+     "order": null
+    },
+    "20261128": {
+     "open": null,
+     "order": null
+    },
+    "20261127": {
+     "open": null,
+     "order": null
+    },
+    "20261126": {
+     "open": null,
+     "order": null
+    },
+    "20261125": {
+     "open": null,
+     "order": null
+    },
+    "20261124": {
+     "open": null,
+     "order": null
+    },
+    "20261123": {
+     "open": null,
+     "order": null
+    },
+    "20261122": {
+     "open": null,
+     "order": null
+    },
+    "20261121": {
+     "open": null,
+     "order": null
+    },
+    "20261120": {
+     "open": null,
+     "order": null
+    }
+   }
+  },
+  "susyn": {
+   "open_total": null,
+   "order_total": null,
+   "by_day": {
+    "20261203": {
+     "open": null,
+     "order": null
+    },
+    "20261202": {
+     "open": null,
+     "order": null
+    },
+    "20261201": {
+     "open": null,
+     "order": null
+    },
+    "20261130": {
+     "open": null,
+     "order": null
+    },
+    "20261129": {
+     "open": null,
+     "order": null
+    },
+    "20261128": {
+     "open": null,
+     "order": null
+    },
+    "20261127": {
+     "open": null,
+     "order": null
+    },
+    "20261126": {
+     "open": null,
+     "order": null
+    },
+    "20261125": {
+     "open": null,
+     "order": null
+    },
+    "20261124": {
+     "open": null,
+     "order": null
+    },
+    "20261123": {
+     "open": null,
+     "order": null
+    },
+    "20261122": {
+     "open": null,
+     "order": null
+    },
+    "20261121": {
+     "open": null,
+     "order": null
+    },
+    "20261120": {
+     "open": null,
+     "order": null
+    }
+   }
+  },
+  "aijan": {
+   "open_total": null,
+   "order_total": null,
+   "by_day": {
+    "20261203": {
+     "open": null,
+     "order": null
+    },
+    "20261202": {
+     "open": null,
+     "order": null
+    },
+    "20261201": {
+     "open": null,
+     "order": null
+    },
+    "20261130": {
+     "open": null,
+     "order": null
+    },
+    "20261129": {
+     "open": null,
+     "order": null
+    },
+    "20261128": {
+     "open": null,
+     "order": null
+    },
+    "20261127": {
+     "open": null,
+     "order": null
+    },
+    "20261126": {
+     "open": null,
+     "order": null
+    },
+    "20261125": {
+     "open": null,
+     "order": null
+    },
+    "20261124": {
+     "open": null,
+     "order": null
+    },
+    "20261123": {
+     "open": null,
+     "order": null
+    },
+    "20261122": {
+     "open": null,
+     "order": null
+    },
+    "20261121": {
+     "open": null,
+     "order": null
+    },
+    "20261120": {
+     "open": null,
+     "order": null
+    }
+   }
+  },
+  "obedy-astana": {
+   "open_total": null,
+   "order_total": null,
+   "by_day": {
+    "20261203": {
+     "open": null,
+     "order": null
+    },
+    "20261202": {
+     "open": null,
+     "order": null
+    },
+    "20261201": {
+     "open": null,
+     "order": null
+    },
+    "20261130": {
+     "open": null,
+     "order": null
+    },
+    "20261129": {
+     "open": null,
+     "order": null
+    },
+    "20261128": {
+     "open": null,
+     "order": null
+    },
+    "20261127": {
+     "open": null,
+     "order": null
+    },
+    "20261126": {
+     "open": null,
+     "order": null
+    },
+    "20261125": {
+     "open": null,
+     "order": null
+    },
+    "20261124": {
+     "open": null,
+     "order": null
+    },
+    "20261123": {
+     "open": null,
+     "order": null
+    },
+    "20261122": {
+     "open": null,
+     "order": null
+    },
+    "20261121": {
+     "open": null,
+     "order": null
+    },
+    "20261120": {
+     "open": null,
+     "order": null
+    }
+   }
+  }
+ }
+}
