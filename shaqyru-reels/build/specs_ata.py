@@ -10,7 +10,7 @@ ata={'shots':[
  c('ata2_c.png','full','yardw',bub='Нажал «Маршрут» —<br>такси уже едет! 🚕',side='r',tx=80),
  dict(type='chat',bg=G,title=CH,link=LINK,msgs=[('Ата','Еду ✅'),('Апа','Наконец-то! 😅'),('Ерик','Ата, с навигатором? 😄')]),
  c('apke_c.png','close','hall',bub='Ата приехал<br>раньше всех?! 😲',side='r',tx=60),
- dict(type='bus',bg='yardw',bigcap='Той<br>начался! 🎉'),
+ c('lamb_c.png','full','yardw',bub='А я тоже<br>на такси! 🐑',side='l',tx=150),
  c('couple_c.png','close','hall',bub='Ата, вы где были?! 😅',side='r',tx=80),
  c('ata1_c.png','full','hall',bub='Я давно тут сижу 😌',side='r',tx=80),
 ],'end':{'chars':[('apke_relax_c.png','height:300px;left:-6px;bottom:-6px'),('kelin_c.png','height:300px;right:-10px;bottom:-6px')],'html':END_RU}}
