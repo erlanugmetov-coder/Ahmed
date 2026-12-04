@@ -55,7 +55,7 @@ def build(spec,out):
         el.append(f'<div class="msg" id="M{i}_{j}" style="top:{y+j*(58 if len(s['msgs'])<5 else 54)}px"><b>{n}</b>{t}</div>')
       el.append('</div>')
     elif k=='bus':
-      el.append('<img class="ch" id="BUS" src="bus_c.png" style="width:560px;left:440px;bottom:110px"><img class="ch" id="LAMB" src="lamb_c.png" style="width:170px;left:1010px;bottom:110px">')
+      el.append(f'<img class="ch" id="BUS{i}" src="bus_c.png" style="width:560px;left:440px;bottom:110px"><img class="ch" id="LAMB{i}" src="lamb_c.png" style="width:170px;left:1010px;bottom:110px">')
     if s.get('cap'):
       two='<br>' in s['cap'];L=len(s['cap']);fs=s.get('capfs',25 if two else (27 if L<=20 else 23))
       el.append(f'<div class="cap" id="K{i}" style="top:{22 if two else 38}px;font-size:{fs}px;{"" if two else "white-space:nowrap"}"><span class="pl">{s["cap"]}</span></div>')
@@ -107,10 +107,10 @@ window.render=function(t){
   const BD=$('BD'+si);if(BD)BD.style.transform=`scale(${pop(k)})`;
   if(s.type==='phone'){const [a,b]=s.frames||[1,110];fi=Math.max(1,Math.min(162,Math.round(a+(b-a)*cl(k/B(4)))));$('phone').style.transform=`scale(${1+0.1*cl(k/B(4))})`}
   if(s.type==='chat'){const L=$('M'+si+'_L');if(L)L.style.transform=`scale(${pop(k)})`;for(let j=0;j<s.msgs;j++){$('M'+si+'_'+j).style.transform=`scale(${pop(k-B((s.link?0.6:0.2)+j*Math.min(0.8,3/s.msgs)))})`}}
-  if(s.type==='bus'){$('BUS').style.transform=`translateX(${-cl(k/B(4))*1050}px)`;$('LAMB').style.transform=`translateX(${-cl((k-B(0.8))/B(3.2))*900}px) translateY(${-Math.abs(Math.sin(t/140))*22}px) scaleX(-1)`}
+  if(s.type==='bus'){$('BUS'+si).style.transform=`translateX(${-cl(k/B(4))*1050}px)`;$('LAMB'+si).style.transform=`translateX(${-cl((k-B(0.8))/B(3.2))*900}px) translateY(${-Math.abs(Math.sin(t/140))*22}px) scaleX(-1)`}
  }
  {const bt=(t%P)/P,bb=Math.max(0,1-bt*3.5),amp=(Math.floor(t/P)%4==0)?1.6:1;
-  document.querySelectorAll('.ch').forEach(e=>{if(e.id==='BUS')return;e.style.transform+=` translateY(${-bb*10*amp}px) scaleY(${1+0.025*bb*amp})`});
+  document.querySelectorAll('.ch').forEach(e=>{if(e.id.startsWith('BUS'))return;e.style.transform+=` translateY(${-bb*10*amp}px) scaleY(${1+0.025*bb*amp})`});
   document.querySelectorAll('.bub,.cap,.badge').forEach(e=>{e.style.transform+=` scale(${1+0.04*bb*amp})`});
   document.querySelectorAll('#phone,.wa').forEach(e=>{e.style.transform+=` translateY(${-bb*7*amp}px)`});}
  const c=$('cf'),x=c.getContext('2d');x.clearRect(0,0,1080,1920);
