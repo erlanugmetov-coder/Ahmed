@@ -30,7 +30,7 @@ html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans
 #cf{z-index:5}
 .pl{color:#fff;-webkit-text-stroke:5px #111;paint-order:stroke fill;letter-spacing:1px;text-shadow:0 4px 0 #111}
 </style></head><body>
-<div id="bg"></div><img id="bgi" src="bg_yard.jpg"><div style="display:none"><img src="bg_yard.jpg"><img src="bg_hall.jpg"><img src="bg_yurt.jpg"></div>
+<div id="bg"></div><img id="bgi" src="bg_yard.jpg"><div style="display:none"><img src="bg_yard.jpg"><img src="bg_hall.jpg"><img src="bg_yurt.jpg"><img src="bg_yardw.jpg"><img src="bg_steppe.jpg"></div>
 <div class="s" id="S0">
 <img class="ch" id="C0" src="couple_c.png" style="width:994px;left:-347px;top:235px;transform-origin:50% 20%">
 <div class="cap" id="K0" style="top:22px;font-size:25px;"><span class="pl">Тойға 2 апта қалды,<br>шақыру қайда?! 😱</span></div>
@@ -76,7 +76,7 @@ html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans
 <div class="bub l" id="B9" style="--tx:160px;left:16px;top:118px">Бәрі келді —<br>ешкім ұмытылмады! 👏</div>
 </div>
 <div class="s" id="S10">
-<img class="ch" id="BUS" src="bus_c.png" style="width:560px;left:440px;bottom:110px"><img class="ch" id="LAMB" src="lamb_c.png" style="width:170px;left:1010px;bottom:110px">
+<img class="ch" id="BUS10" src="bus_c.png" style="width:560px;left:440px;bottom:110px"><img class="ch" id="LAMB10" src="lamb_c.png" style="width:170px;left:1010px;bottom:110px">
 <div class="cap" id="K10" style="top:140px;font-size:52px"><span class="pl">Той<br>басталды! 🎉</span></div>
 </div>
 <div class="s" id="S11">
@@ -93,11 +93,11 @@ html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans
 const P=450,B=n=>n*P,cl=x=>Math.max(0,Math.min(1,x));
 const pop=k=>k<0?0:k<200?0.3+0.95*(k/200):k<360?1.25-0.25*((k-200)/160):1;
 const $=id=>document.getElementById(id);
-const SH=[{"type": "char", "mode": "close", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "phone", "mode": null, "bg": "linear-gradient(160deg,#fff1d6,#ffd6a5)", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "chat", "mode": null, "bg": "linear-gradient(160deg,#a1ffce,#2fbf71)", "frames": null, "msgs": 3, "link": true, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "hall", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "bus", "mode": null, "bg": "yard", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "hall", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}],N=SH.length,ENDB=48;
+const SH=[{"type": "char", "mode": "close", "bg": "yardw", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yardw", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yardw", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "phone", "mode": null, "bg": "linear-gradient(160deg,#fff1d6,#ffd6a5)", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "chat", "mode": null, "bg": "linear-gradient(160deg,#a1ffce,#2fbf71)", "frames": null, "msgs": 3, "link": true, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yardw", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "hall", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "bus", "mode": null, "bg": "yardw", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "hall", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}],N=SH.length,ENDB=48;
 const LOOP=!location.search.includes('noloop');
 let seed=3;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const parts=[];for(let i=0;i<220;i++){parts.push({x:R(),vx:(R()-.5)*0.5,vy:0.25+R()*0.5,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#ff8c42','#fff'][i%6],w:14+R()*16,h:9+R()*10,r:R()*6,vr:(R()-.5)*0.02,d:R()*1500})}
-const OFF={yard:[-650,-150,-450],hall:[-400,-750,-100],yurt:[-600,-250,-800]};
+const OFF={yard:[-650,-150,-450],hall:[-400,-750,-100],yurt:[-600,-250,-800],yardw:[-650,-150,-450],steppe:[-500,-150,-800]};
 function setbg(bg,i,kb){if(bg.startsWith('linear')){$('bgi').style.display='none';$('bg').style.background=bg}else{const o=OFF[bg][i%3];$('bgi').style.display='block';$('bgi').src='bg_'+bg+'.jpg';$('bgi').style.left=(o+(i%2?-60:60)*cl(kb/B(4)))+'px';$('bg').style.background='#000'}}
 window.render=function(t){
  document.querySelectorAll('.ch,.bub,.cap,#phone,.wa,.badge').forEach(e=>e.style.transform='');
@@ -123,10 +123,10 @@ window.render=function(t){
   const BD=$('BD'+si);if(BD)BD.style.transform=`scale(${pop(k)})`;
   if(s.type==='phone'){const [a,b]=s.frames||[1,110];fi=Math.max(1,Math.min(162,Math.round(a+(b-a)*cl(k/B(4)))));$('phone').style.transform=`scale(${1+0.1*cl(k/B(4))})`}
   if(s.type==='chat'){const L=$('M'+si+'_L');if(L)L.style.transform=`scale(${pop(k)})`;for(let j=0;j<s.msgs;j++){$('M'+si+'_'+j).style.transform=`scale(${pop(k-B((s.link?0.6:0.2)+j*Math.min(0.8,3/s.msgs)))})`}}
-  if(s.type==='bus'){$('BUS').style.transform=`translateX(${-cl(k/B(4))*1050}px)`;$('LAMB').style.transform=`translateX(${-cl((k-B(0.8))/B(3.2))*900}px) translateY(${-Math.abs(Math.sin(t/140))*22}px) scaleX(-1)`}
+  if(s.type==='bus'){$('BUS'+si).style.transform=`translateX(${-cl(k/B(4))*1050}px)`;$('LAMB'+si).style.transform=`translateX(${-cl((k-B(0.8))/B(3.2))*900}px) translateY(${-Math.abs(Math.sin(t/140))*22}px) scaleX(-1)`}
  }
  {const bt=(t%P)/P,bb=Math.max(0,1-bt*3.5),amp=(Math.floor(t/P)%4==0)?1.6:1;
-  document.querySelectorAll('.ch').forEach(e=>{if(e.id==='BUS')return;e.style.transform+=` translateY(${-bb*10*amp}px) scaleY(${1+0.025*bb*amp})`});
+  document.querySelectorAll('.ch').forEach(e=>{if(e.id.startsWith('BUS'))return;e.style.transform+=` translateY(${-bb*10*amp}px) scaleY(${1+0.025*bb*amp})`});
   document.querySelectorAll('.bub,.cap,.badge').forEach(e=>{e.style.transform+=` scale(${1+0.04*bb*amp})`});
   document.querySelectorAll('#phone,.wa').forEach(e=>{e.style.transform+=` translateY(${-bb*7*amp}px)`});}
  const c=$('cf'),x=c.getContext('2d');x.clearRect(0,0,1080,1920);
