@@ -144,7 +144,7 @@ function card(p){
   const pr=it.price?`<div class="pr">${fmt(it.price)}</div>`:`<div class="pr ask">Цена по запросу</div>`;
   return `<div class="card" id="c${p.id}"><div class="ph"><img loading="lazy" src="${p.img}" alt="${esc(p.name)}"></div>
   <div class="info"><div class="nm">${esc(p.name)}</div><div class="sb">${esc(p.sub||"")}</div>${vars}${pr}
-  ${q?`<div class="step"><button data-a="-" data-k="${k}">−</button><b>${q}</b><button data-a="+" data-k="${k}">+</button></div>`:`<button class="add" data-add="${k}">В корзину · 100 шт</button>`}</div></div>`;
+  ${q?`<div class="step"><button data-a="-" data-k="${k}">−</button><b>${q}</b><button data-a="+" data-k="${k}">+</button></div>`:`<button class="add" data-add="${k}">+ 100 шт</button>`}</div></div>`;
 }
 function render(){const list=P.filter(p=>cat==="all"||p.cat===cat);
   $("main").innerHTML=ORDER.map(c=>{const it=list.filter(p=>p.cat===c);if(!it.length)return"";return `<h2>${ICON[c]} ${c} <small>${it.length}</small></h2><div class="grid">${it.map(card).join("")}</div>`}).join("")}
