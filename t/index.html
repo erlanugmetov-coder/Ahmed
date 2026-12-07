@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;padding:20px;background:#fff;color:#111}b{color:#1a7f37}.bad{color:#c00}</style></head>
+<body>
+<h2>Страница открылась ✅</h2>
+<p id="js" class="bad">Скрипты: НЕ работают</p>
+<p id="err"></p>
+<p id="ua" style="font-size:13px;color:#666"></p>
+<p><a href="https://erlanugmetov-coder.github.io/Ahmed/butylki/">Открыть каталог бутылок</a></p>
+<script>
+window.onerror=function(m){document.getElementById('err').textContent='Ошибка: '+m};
+var e=document.getElementById('js');e.textContent='Скрипты: работают ✅';e.className='';
+document.getElementById('ua').textContent=navigator.userAgent;
+</script>
+</body></html>
