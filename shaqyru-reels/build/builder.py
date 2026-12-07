@@ -58,7 +58,7 @@ def build(spec,out):
       el.append(f'<img class="ch" id="BUS{i}" src="bus_c.png" style="width:560px;left:440px;bottom:110px"><img class="ch" id="LAMB{i}" src="lamb_c.png" style="width:170px;left:1010px;bottom:110px">')
     if s.get('cap'):
       two='<br>' in s['cap'];L=len(s['cap']);fs=s.get('capfs',25 if two else (27 if L<=20 else 23))
-      el.append(f'<div class="cap" id="K{i}" style="top:{22 if two else 38}px;font-size:{fs}px;{"" if two else "white-space:nowrap"}"><span class="pl">{s["cap"]}</span></div>')
+      el.append(f'<div class="cap" id="K{i}" style="top:{s.get('captop',22 if two else 38)}px;font-size:{fs}px;{"" if two else "white-space:nowrap"}"><span class="pl">{s["cap"]}</span></div>')
     if s.get('bigcap'):
       el.append(f'<div class="cap" id="K{i}" style="top:140px;font-size:52px"><span class="pl">{s["bigcap"]}</span></div>')
     if s.get('badge'):
