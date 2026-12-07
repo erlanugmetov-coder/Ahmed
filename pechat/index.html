@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Печать и переплёт — Алматы</title>
+<meta name="description" content="Печать, переплёт и ламинирование для учебных центров и преподавателей. Алматы, доставка по Казахстану. Отметьте нужное и отправьте заявку в WhatsApp.">
+<meta name="theme-color" content="#f6e9ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#d98ca1;--rose2:#c2728a;--blush:#f8ecef;--sky:#e6f0f7;--ink:#4a3f45;--mute:#8f8389;--line:#efe3e7;--bg:#fdf9f7;--card:#fff;--wa:#25b264}
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;padding-bottom:96px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{background:linear-gradient(160deg,#fbeef1 0%,#f3f0fa 55%,#e9f3f9 100%);padding:16px 16px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;margin:0 auto}
+.who b{display:block;font-size:20px;font-weight:800;color:var(--rose2)}
+.who span{font-size:13px;color:var(--mute)}
+.call{display:flex;gap:8px}
+.call a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(194,114,138,.18)}
+.call a svg{width:22px;height:22px}
+.call a.wa{background:var(--wa)}
+.hero{max-width:1100px;margin:14px auto 0;display:flex;gap:14px;align-items:center}
+.hero .tx{flex:1}
+.hero h1{font-size:24px;line-height:1.2;font-weight:800}
+.hero p{margin-top:6px;font-size:14.5px;color:var(--mute);line-height:1.45}
+.hero img{width:104px;height:140px;object-fit:cover;border-radius:22px;box-shadow:0 6px 18px rgba(194,114,138,.22);flex:0 0 auto}
+.steps{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.steps span{background:#fff;color:var(--rose2);font-weight:700;border-radius:20px;padding:6px 11px;font-size:12.5px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(253,249,247,.95);backdrop-filter:blur(8px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.chips{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;padding:9px 14px;border-radius:20px;background:#fff;border:1.5px solid var(--line);font-size:14px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.chips button.on{background:var(--rose);border-color:var(--rose);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:4px 16px 20px}
+h2{font-size:19px;margin:22px 0 10px;font-weight:800;display:flex;align-items:center;gap:8px}
+h2 small{font-size:13px;color:var(--mute);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(194,114,138,.10)}
+.ph{aspect-ratio:1/1;background:var(--blush)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:9px 11px 12px;display:flex;flex-direction:column;flex:1}
+.nm{font-size:14.5px;font-weight:800;line-height:1.25}
+.sb{font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.3}
+.vars{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.vars button{padding:5px 8px;border-radius:10px;border:1.5px solid var(--line);font-size:12px;font-weight:700;background:#fff}
+.vars button.on{border-color:var(--rose);background:var(--blush);color:var(--rose2)}
+.pr{margin-top:auto;padding-top:8px;font-size:17px;font-weight:800;color:var(--ink)}
+.pr.ask{font-size:14px;color:var(--rose2)}
+.add{margin-top:8px;height:42px;border-radius:14px;background:var(--rose);color:#fff;font-weight:800;font-size:15px;width:100%}
+.step{margin-top:8px;display:flex;align-items:center;height:42px;border-radius:14px;background:var(--blush);overflow:hidden}
+.step button{width:44px;height:42px;font-size:22px;font-weight:800;color:var(--rose2)}
+.step b{flex:1;text-align:center;font-size:16px}
+footer{max-width:1100px;margin:10px auto 0;padding:0 16px 20px;font-size:12.5px;color:var(--mute);line-height:1.5}
+footer a{color:var(--rose2)}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(253,249,247,0));transform:translateY(120%);transition:transform .25s}
+.cartbar.show{transform:none}
+.cartbar button{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;width:100%;height:58px;border-radius:18px;background:var(--wa);color:#fff;padding:0 18px;font-size:16px;font-weight:800;box-shadow:0 6px 18px rgba(37,178,100,.3)}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(74,63,69,.4);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:#fff;width:100%;max-width:640px;max-height:92vh;border-radius:24px 24px 0 0;display:flex;flex-direction:column}
+.ph2{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.ph2 b{font-size:19px}
+.x{width:38px;height:38px;border-radius:50%;background:var(--blush);font-size:18px}
+.items{overflow-y:auto;padding:6px 18px}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row img{width:52px;height:52px;object-fit:cover;border-radius:12px;flex:0 0 auto}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:14px;line-height:1.25}
+.row .t span{font-size:12.5px;color:var(--mute)}
+.row .step{margin:0;width:118px;flex:0 0 auto;height:38px}
+.row .step button{width:38px;height:38px;font-size:20px}
+.form{padding:12px 18px;display:grid;gap:8px}
+.form input,.form textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:16px;font-family:inherit;outline:none}
+.form input:focus,.form textarea:focus{border-color:var(--rose)}
+.form textarea{min-height:58px;resize:vertical}
+.tot{display:flex;justify-content:space-between;font-size:16px;font-weight:800;padding:4px 18px 0}
+.hint{font-size:12.5px;color:var(--mute);padding:4px 18px 0}
+.send{display:flex;align-items:center;justify-content:center;margin:12px 18px calc(14px + env(safe-area-inset-bottom));height:56px;border-radius:18px;background:var(--wa);color:#fff;font-size:17px;font-weight:800;text-decoration:none}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+</style>
+</head>
+<body>
+<div id="demoBar" style="background:#4a3f45;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:8px max(5vw,16px)">Демо-версия каталога от DIGITAL FLOW · работает до 14.12</div>
+<div id="demoEnd" hidden style="position:fixed;inset:0;z-index:999;background:#fff;color:#101418;align-items:center;justify-content:center;padding:24px;text-align:center;font:17px/1.5 system-ui,sans-serif"><div><b style="font-size:24px">Демо-период закончился</b><br><br>Чтобы подключить каталог, напишите Ерлану в WhatsApp:<br><a href="https://wa.me/77773666265" style="color:#1fa855;font-weight:700">+7 777 366 62 65</a></div></div>
+<script>{const DEMO_UNTIL="2026-12-14T23:59:59+05:00";if(Date.now()>Date.parse(DEMO_UNTIL)){const e=document.getElementById("demoEnd");e.hidden=false;e.style.display="flex";document.body.style.overflow="hidden"}}</script>
+<header>
+  <div class="top">
+    <div class="who"><b>Печать и переплёт</b><span>Алматы · доставка по Казахстану</span></div>
+    <div class="call">
+      <a href="tel:+77073310501" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="#c2728a"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+      <a class="wa" href="https://wa.me/77073310501" aria-label="Написать в WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.7c1.56.67 2.17.73 2.95.62a2.5 2.5 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.1-.23-.16-.48-.28z"/></svg></a>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="tx">
+      <h1>Печать для учебных центров</h1>
+      <p>Печатаем и переплетаем ваши материалы: рабочие тетради, тесты, карточки, сертификаты. Скидки на тираж.</p>
+      <div class="steps"><span>1. Выберите услуги</span><span>2. Укажите количество</span><span>3. Отправьте в WhatsApp</span></div>
+    </div>
+    <img src="img/wb.svg" alt="">
+  </div>
+</header>
+<div class="bar"><div class="chips" id="chips"></div></div>
+<main id="main"></main>
+<footer>
+  Цену и срок назовём в ответ на заявку — они зависят от тиража и бумаги. Файлы для печати можно прислать в WhatsApp.<br>
+  Телефон / WhatsApp: <a href="tel:+77073310501">8 707 331 05 01</a>
+</footer>
+<div class="cartbar" id="cartbar"><button id="openCart"><span id="cbCount">Заявка</span><span id="cbSum"></span></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Заявка">
+  <div class="panel">
+    <div class="ph2"><b>Ваша заявка</b><button class="x" id="close" aria-label="Закрыть">✕</button></div>
+    <div class="items" id="items"></div>
+    <div class="tot" style="display:none"><span>Итого</span><span id="tot"></span></div>
+    <div class="hint" id="hint"></div>
+    <div class="form">
+      <input id="fName" placeholder="Ваше имя или название центра" autocomplete="name">
+      <input id="fAddr" placeholder="Город и адрес доставки" autocomplete="street-address">
+      <textarea id="fNote" placeholder="Комментарий: сколько страниц, к какому сроку"></textarea>
+    </div>
+    <a class="send" id="send" href="#" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
+  </div>
+</div>
+<script>
+const PHONE="77073310501";
+const ORDER=["Печать","Переплёт","Для учебных центров"];
+const ICON={"Печать":"🖨️","Переплёт":"🌀","Для учебных центров":"🎓"};
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let P=[],cart={},cat="all",sel={};
+try{cart=JSON.parse(localStorage.getItem("pe-cart")||"{}")}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem("pe-cart",JSON.stringify(cart))}catch(e){}};
+const key=p=>p.var?p.id+"-"+(sel[p.id]||0):String(p.id);
+function item(k){const [id,v]=k.split("-");const p=P.find(x=>x.id==id);if(!p)return null;const vr=p.var?p.var[+v]:null;return{p,name:p.name+(vr?" ("+vr.n.toLowerCase()+")":""),price:vr?vr.price:p.price}}
+function chips(){const cats=ORDER.filter(c=>P.some(p=>p.cat===c));$("chips").innerHTML=`<button data-c="all" class="${cat==="all"?"on":""}">Все</button>`+cats.map(c=>`<button data-c="${esc(c)}" class="${cat===c?"on":""}">${ICON[c]} ${c}</button>`).join("")}
+function card(p){
+  const k=key(p),q=cart[k],it=item(k);
+  const vars=p.var?`<div class="vars">${p.var.map((v,i)=>`<button data-v="${i}" data-id="${p.id}" class="${(sel[p.id]||0)==i?"on":""}">${v.n} · ${v.price/1000} тыс</button>`).join("")}</div>`:"";
+  const pr=it.price?`<div class="pr">${fmt(it.price)}</div>`:`<div class="pr ask">Цена — в ответ на заявку</div>`;
+  return `<div class="card" id="c${p.id}"><div class="ph"><img loading="lazy" src="${p.img}" alt="${esc(p.name)}"></div>
+  <div class="info"><div class="nm">${esc(p.name)}</div><div class="sb">${esc(p.sub||"")}</div>${vars}${pr}
+  ${q?`<div class="step"><button data-a="-" data-k="${k}">−</button><b>${q}</b><button data-a="+" data-k="${k}">+</button></div>`:`<button class="add" data-add="${k}">Выбрать</button>`}</div></div>`;
+}
+function render(){const list=P.filter(p=>cat==="all"||p.cat===cat);
+  $("main").innerHTML=ORDER.map(c=>{const it=list.filter(p=>p.cat===c);if(!it.length)return"";return `<h2>${ICON[c]} ${c} <small>${it.length}</small></h2><div class="grid">${it.map(card).join("")}</div>`}).join("")}
+function totals(){let n=0,s=0,ask=false;for(const k in cart){const it=item(k);if(!it)continue;n+=cart[k];if(it.price)s+=it.price*cart[k];else ask=true}return{n,s,ask}}
+function bar(){const t=totals();$("cartbar").classList.toggle("show",t.n>0);$("cbCount").textContent=`🖨️ Заявка · ${Object.keys(cart).length} усл.`;$("cbSum").textContent="Отправить →"}
+function msg(){let L=["🖨️ *Заявка с сайта*",""],i=0,t=totals();
+  for(const k in cart){const it=item(k);if(!it)continue;i++;L.push(`${i}. ${it.name} — ${cart[k]} шт${it.price?" × "+fmt(it.price)+" = "+fmt(it.price*cart[k]):""}`)}
+  L.push("",`Прошу назвать цену и срок.`);
+  const n=$("fName").value.trim(),a=$("fAddr").value.trim(),c=$("fNote").value.trim();
+  if(n)L.push("Имя: "+n);if(a)L.push("Адрес: "+a);if(c)L.push("Комментарий: "+c);return L.join("\n")}
+function upd(){$("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg())}
+function drawCart(){const ks=Object.keys(cart);
+  $("items").innerHTML=ks.length?ks.map(k=>{const it=item(k);if(!it)return"";return `<div class="row"><img src="${it.p.img}" alt=""><div class="t"><b>${esc(it.name)}</b><span>${esc(it.p.sub||"")}</span></div><div class="step"><button data-a="-" data-k="${k}">−</button><b>${cart[k]}</b><button data-a="+" data-k="${k}">+</button></div></div>`}).join(""):`<div class="empty">Пока ничего не выбрано</div>`;
+  const t=totals();$("tot").textContent=fmt(t.s)+(t.ask?" +":"");$("hint").textContent=t.ask?"Цену и срок назовём в ответ на заявку.":"";upd()}
+function refresh(){render();bar();if($("sheet").classList.contains("open"))drawCart()}
+document.addEventListener("click",e=>{
+  const v=e.target.closest("[data-v]");if(v){sel[v.dataset.id]=+v.dataset.v;refresh();return}
+  const a=e.target.closest("[data-add]");if(a){cart[a.dataset.add]=1;save();refresh();return}
+  const b=e.target.closest("[data-a]");if(b){const k=b.dataset.k,n=(cart[k]||0)+(b.dataset.a==="+"?1:-1);if(n>0)cart[k]=n;else delete cart[k];save();refresh();return}
+  const c=e.target.closest("#chips button");if(c){cat=c.dataset.c;chips();render();window.scrollTo({top:document.querySelector(".bar").offsetTop,behavior:"smooth"})}
+});
+$("openCart").addEventListener("click",()=>{drawCart();$("sheet").classList.add("open")});
+$("close").addEventListener("click",()=>$("sheet").classList.remove("open"));
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").classList.remove("open")});
+["fName","fAddr","fNote"].forEach(id=>$(id).addEventListener("input",upd));
+$("send").addEventListener("click",e=>{if(!Object.keys(cart).length){e.preventDefault();return}upd()});
+fetch("products.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{P=d;for(const k in cart)if(!item(k))delete cart[k];chips();render();bar()});
+</script>
+<script>{/* счётчик DIGITAL FLOW: открытия и нажатия «Отправить заказ» (без личных данных) */
+const NS="dflow-kz",SL="pechat",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+const hit=k=>{if(me)return;try{fetch("https://api.counterapi.dev/v1/"+NS+"/"+SL+"-"+k+"/up",{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(e){}};
+hit("open");hit("open-"+D);
+const s=document.getElementById("send");if(s)s.addEventListener("click",e=>{if(!e.defaultPrevented){hit("order");hit("order-"+D)}});
+}</script>
+</body>
+</html>
