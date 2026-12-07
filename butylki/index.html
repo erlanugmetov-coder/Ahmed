@@ -7,7 +7,7 @@
 <meta name="description" content="ПЭТ-бутылки от 0,25 до 5 л от производителя, Астана. Выберите объёмы и отправьте заказ в WhatsApp.">
 <meta name="theme-color" content="#eaf2fb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--rose:#1f63b5;--rose2:#174f93;--blush:#eaf2fb;--sky:#e6f0f7;--ink:#17283d;--mute:#66768a;--line:#dde6f0;--bg:#f7fafd;--card:#fff;--wa:#25b264}
 *{box-sizing:border-box;margin:0}
@@ -125,6 +125,7 @@ footer a{color:var(--rose2)}
     <a class="send" id="send" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>
   </div>
 </div>
+<script id="pdata">window.PDATA=[{"id":11,"cat":"0,25–0,5 л","name":"Бутылка 0,25 л","sub":"Крышка в комплекте","img":"img/025.jpg","price":41},{"id":12,"cat":"0,25–0,5 л","name":"Бутылка 0,3 л «бочонок»","sub":"Широкое горло · крышка в комплекте","img":"img/03_bochonok.jpg","price":45},{"id":13,"cat":"0,25–0,5 л","name":"Бутылка 0,3 л квадратная","sub":"Крышка в комплекте","img":"img/03_kvadrat.jpg","price":45},{"id":1,"cat":"0,25–0,5 л","name":"Бутылка 0,33 л","sub":"Узкое горло · крышка в комплекте","img":"img/033_uzkoe.jpg","price":41},{"id":2,"cat":"0,25–0,5 л","name":"Бутылка 0,33 л «бочонок»","sub":"Широкое горло · крышка в комплекте","img":"img/033_bochonok.jpg","price":45},{"id":3,"cat":"0,25–0,5 л","name":"Бутылка 0,5 л","sub":"Для воды и напитков · крышка в комплекте","img":"img/05.jpg","price":41},{"id":4,"cat":"0,25–0,5 л","name":"Бутылка 0,5 л «бочонок»","sub":"Широкое горло · крышка в комплекте","img":"img/05_bochonok.jpg","price":45},{"id":5,"cat":"0,25–0,5 л","name":"Бутылка 0,5 л квадратная","sub":"Горло 38 мм · крышка в комплекте","img":"img/05_kvadrat.jpg","price":45},{"id":14,"cat":"0,25–0,5 л","name":"Бутылка 0,5 л (н/г)","sub":"Фигурная · крышка в комплекте","img":"img/05_ng.jpg","price":41},{"id":15,"cat":"0,25–0,5 л","name":"Бутылка 0,5 л «бочонок» (под мыло)","sub":"Широкая · крышка в комплекте","img":"img/05_bochonok_wide.jpg","price":50},{"id":10,"cat":"1–2 л","name":"Бутылка 1 л","sub":"Горло 38 мм · крышка в комплекте","img":"img/1l_38.jpg","price":50},{"id":17,"cat":"1–2 л","name":"Бутылка 1 л","sub":"Горло 28 мм · крышка в комплекте","img":"img/1l_new.jpg","price":48},{"id":18,"cat":"1–2 л","name":"Бутылка 1,5 л","sub":"Крышка в комплекте","img":"img/15l.jpg","price":50},{"id":22,"cat":"1–2 л","name":"Бутылка 2 л","sub":"Крышка в комплекте","img":"img/2l.jpg","price":53},{"id":6,"cat":"3–5 л","name":"Бутылка 3 л","sub":"Держатель и крышка в комплекте","img":"img/1l.jpg","price":82},{"id":8,"cat":"3–5 л","name":"Бутылка 4 л (горло 38)","sub":"Горло 38 мм","img":"img/3l.jpg","price":125},{"id":16,"cat":"3–5 л","name":"Бутылка 4 л (горло 48)","sub":"Держатель и крышка в комплекте","img":"img/4l_48.jpg","price":137},{"id":9,"cat":"3–5 л","name":"Бутылка 5 л","sub":"Горло 48 мм · держатель и крышка в комплекте","img":"img/5l.jpg","price":137},{"id":19,"cat":"Крышки и ручки","name":"Ручка + крышка 48 мм","sub":"Комплект · белый, синий, жёлтый","img":"img/caps.jpg","price":30},{"id":20,"cat":"Крышки и ручки","name":"Ручка + крышка 28 мм","sub":"Комплект","img":"img/caps28.jpg","price":20},{"id":21,"cat":"Преформы","name":"Преформы для ПЭТ-бутылок","sub":"Цена зависит от граммажа — напишите, какой нужен","img":"img/preform.jpg","price":0}]</script>
 <script>
 const PHONE="77057451399";
 const ORDER=["0,25–0,5 л","1–2 л","3–5 л","Крышки и ручки","Преформы"];
@@ -171,7 +172,9 @@ $("close").addEventListener("click",()=>$("sheet").classList.remove("open"));
 $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").classList.remove("open")});
 ["fName","fAddr","fNote"].forEach(id=>$(id).addEventListener("input",upd));
 $("send").addEventListener("click",e=>{if(!Object.keys(cart).length){e.preventDefault();return}upd()});
-fetch("products.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{P=d;for(const k in cart)if(!item(k))delete cart[k];chips();render();bar()});
+function start(d){P=d;for(const k in cart)if(!item(k))delete cart[k];chips();render();bar()}
+start(window.PDATA||[]);
+{const c=new AbortController();setTimeout(()=>c.abort(),4000);fetch("products.json?v="+Date.now(),{cache:"no-store",signal:c.signal}).then(r=>r.json()).then(d=>{if(JSON.stringify(d)!==JSON.stringify(P))start(d)}).catch(()=>{})}
 </script>
 <script>{/* счётчик DIGITAL FLOW: открытия и нажатия «Отправить заказ» (без личных данных) */
 const NS="dflow-kz",SL="butylki",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
