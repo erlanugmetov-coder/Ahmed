@@ -77,7 +77,7 @@ def build(spec,out):
 const P=450,B=n=>n*P,cl=x=>Math.max(0,Math.min(1,x));
 const pop=k=>k<0?0:k<200?0.3+0.95*(k/200):k<360?1.25-0.25*((k-200)/160):1;
 const $=id=>document.getElementById(id);
-const SH='''+json.dumps(meta)+''',N=SH.length,ENDB='''+str(endb)+''';
+const DURMS='''+str(int(spec.get('dur',27)*1000))+''';const SH='''+json.dumps(meta)+''',N=SH.length,ENDB='''+str(endb)+''';
 const LOOP=!location.search.includes('noloop');
 let seed=3;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const parts=[];for(let i=0;i<220;i++){parts.push({x:R(),vx:(R()-.5)*0.5,vy:0.25+R()*0.5,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#ff8c42','#fff'][i%6],w:14+R()*16,h:9+R()*10,r:R()*6,vr:(R()-.5)*0.02,d:R()*1500})}
@@ -85,7 +85,7 @@ const OFF={yard:[-650,-150,-450],hall:[-400,-750,-100],yurt:[-600,-250,-800],yar
 function setbg(bg,i,kb){if(bg.startsWith('linear')){$('bgi').style.display='none';$('bg').style.background=bg}else{const o=OFF[bg][i%3];$('bgi').style.display='block';$('bgi').src='bg_'+bg+'.jpg';$('bgi').style.left=(o+(i%2?-60:60)*cl(kb/B(4)))+'px';$('bg').style.background='#000'}}
 window.render=function(t){
  document.querySelectorAll('.ch,.bub,.cap,#phone,.wa,.badge').forEach(e=>e.style.transform='');
- let si=Math.floor(t/B(4));let loopFrame=LOOP&&t>=26550;if(loopFrame)si=0;
+ let si=Math.floor(t/B(4));let loopFrame=LOOP&&t>=DURMS-450;if(loopFrame)si=0;
  const inEnd=!loopFrame&&t>=B(ENDB);
  for(let i=0;i<N;i++)$('S'+i).style.opacity=(!inEnd&&i===si)?1:0;
  $('END').style.opacity=inEnd?1:0;$('wm').style.opacity=inEnd?0:1;

@@ -1,7 +1,7 @@
 from builder import build
 from specs import Y,G,END_RU,CH,c
 nurlan={'site':'site_date','shots':[
- c('jubilar_c.png','close','hall',cap='Когда пришёл на той<br>раньше всех 😎',bub='Я первый! 😎',side='l',tx=160),
+ c('jubilar_c.png','close','hall',cap='Пришёл на той<br>раньше всех 😎',capfs=36,captop=110,btop=225,bub='Я первый! 😎',side='l',tx=160),
  c('lamb_c.png','full','hall',bub='Вы тоже рано? 🐑',side='l',tx=150),
  c('jubilar_oops_c.png','close','hall',bub='А где все?.. 🤔',side='r',tx=80),
  c('apa_c.png','full','yurt',bub='Той через неделю! ☝️',side='r',tx=60),

@@ -1,7 +1,7 @@
 from builder import build
 from specs import Y,G,END_RU,LINK,CH,c
 qudagi={'shots':[
- c('qudagi_sad_c.png','close','yurt',cap='Когда құдағи узнала<br>о тое последней 😤',bub='А меня что,<br>не пригласили?! 😤',side='r',tx=70),
+ c('qudagi_sad_c.png','close','yurt',cap='Құдағи узнала<br>последней 😤',capfs=36,captop=110,btop=225,bub='А меня что,<br>не пригласили?! 😤',side='r',tx=70),
  c('couple_c.png','full','yardw',bub='Мы же всем<br>звонили! 😰',side='l',tx=150),
  c('apa_c.png','close','yurt',bub='Кому звонили —<br>кому забыли! ☝️',side='l',tx=150),
  c('jubilar_sad_c.png','full','yurt',bub='Даже я узнал<br>последним?! 😤',side='r',tx=80),

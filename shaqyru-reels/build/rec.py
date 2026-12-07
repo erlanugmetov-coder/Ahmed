@@ -1,7 +1,7 @@
 import asyncio,os,sys,shutil
 from playwright.async_api import async_playwright
 html,outd,q=sys.argv[1],sys.argv[2],(sys.argv[3] if len(sys.argv)>3 else '')
-FPS=30;DUR=27.0;out='/home/claude/reel/hum/'+outd
+FPS=30;DUR=float(os.environ.get('DUR','27'));out='/home/claude/reel/hum/'+outd
 shutil.rmtree(out,ignore_errors=True);os.makedirs(out)
 async def main():
   async with async_playwright() as p:

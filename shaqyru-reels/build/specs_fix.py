@@ -4,7 +4,7 @@ import specs_kz as K
 
 # Дизайнер KZ — начинается с апке (RU начинается с пары)
 den2_kz={'site':'site_kz','shots':[
- c('apke_c.png','close','yurt',cap='Тойға 2 апта —<br>шақыру жоқ! 😱',capfs=36,captop=118),
+ c('kelin_c.png','close','yurt',cap='Тойға 2 апта —<br>шақыру жоқ! 😱',capfs=36,captop=118),
  c('couple_c.png','full','yardw',bub='Дизайнер<br>«3 күн» деді! 😱',side='l',tx=150),
  c('apa_c.png','close','yurt',bub='Балам,<br>өзің жасайсың! ☝️',side='l',tx=150),
  c('kelin_c.png','full','yardw',bub='Өзім бе? Қалай? 🤔',side='r',tx=80),
