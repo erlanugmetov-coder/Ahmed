@@ -520,15 +520,23 @@ M.eng[ME]={begin:function(k){ex=k;start()},S:function(){return {st:steps[si],ex:
 var w=document.createElement("div");w.style.cssText="box-sizing:border-box;padding:12px 0 6px";var a=document.createElement("a");a.className="df-home";a.href="../";a.textContent="← В начало";a.setAttribute("aria-label","В начало — все игры");a.style.cssText="display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;background:#fff;color:#1f2937;border:2px solid rgba(0,0,0,.14);border-radius:999px;padding:7px 14px;font:800 14px/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent;pointer-events:auto";w.appendChild(a);
 function fit(){var r=root.getBoundingClientRect(),rs=getComputedStyle(root);w.style.marginLeft=(r.left+window.scrollX+parseFloat(rs.paddingLeft||0))+"px"}
 root.parentNode.insertBefore(w,root);fit();addEventListener("resize",fit)})();</script>
-<script>/* df-home-timer: отсчёт 5 минут кабинета прямо в кнопке «← В начало» */
-(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');var MIN=5*60*1000;
+<script>/* df-active: честное время — секунды идут, только когда игра на экране и ребёнок что-то нажимал за последнюю минуту */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');window.__dfLastAct=Date.now();
+function bump(){window.__dfLastAct=Date.now()}['pointerdown','keydown','touchstart','wheel'].forEach(function(e){document.addEventListener(e,bump,{capture:true,passive:true})});
 function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
-function tick(){var a=document.querySelector('.df-home');if(!a)return;var log={};try{log=JSON.parse(localStorage.getItem('skills-log')||'{}')||{}}catch(e){}
-  var d=log[key(new Date())]||{},st=d['start_'+id];
-  if(d[id]||!st){a.textContent='← В начало';a.style.background='#fff';a.style.color='#1f2937';a.style.borderColor='rgba(0,0,0,.14)';return}
-  var left=st+MIN-Date.now();
-  if(left>0){var s=Math.ceil(left/1000);a.textContent='← В начало · ⏳ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');a.style.background='#fff';a.style.color='#1f2937';a.style.borderColor='rgba(0,0,0,.14)'}
-  else{a.textContent='✓ 5 минут! В начало';a.style.background='#2fa35a';a.style.color='#fff';a.style.borderColor='#1e7340'}}
+setInterval(function(){if(document.hidden||Date.now()-window.__dfLastAct>=60000)return;try{var a=JSON.parse(localStorage.getItem('skills-active')||'{}')||{},k=key(new Date());a[k]=a[k]||{};a[k][id]=(a[k][id]||0)+1;
+  for(var x in a){if(x<key(new Date(Date.now()-30*864e5)))delete a[x]}localStorage.setItem('skills-active',JSON.stringify(a))}catch(e){}},1000)})();</script>
+<script>/* df-home-timer: честный отсчёт 5 минут в кнопке «← В начало» (по активному времени) */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');var NEED=300,SHORT=false;
+function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function paint(a,bg,c,bc){a.style.background=bg;a.style.color=c;a.style.borderColor=bc}
+function tick(){var a=document.querySelector('.df-home');if(!a)return;if(SHORT)a.style.padding='7px 10px';var log={},act={},k=key(new Date());
+  try{log=JSON.parse(localStorage.getItem('skills-log')||'{}')||{};act=JSON.parse(localStorage.getItem('skills-active')||'{}')||{}}catch(e){}
+  if((log[k]||{})[id]){a.textContent='← В начало';paint(a,'#fff','#1f2937','rgba(0,0,0,.14)');return}
+  var s=((act[k]||{})[id])||0,left=NEED-s;
+  if(left<=0){a.textContent=SHORT?'✓ В начало':'✓ 5 минут! В начало';paint(a,'#2fa35a','#fff','#1e7340');return}
+  var idle=Date.now()-(window.__dfLastAct||0)>=60000,t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  a.textContent=(SHORT?'← ':'← В начало · ')+(idle?'⏸ пауза':'⏳ '+t);paint(a,'#fff','#1f2937','rgba(0,0,0,.14)')}
 tick();setInterval(tick,1000)})();</script>
 </body>
 </html>

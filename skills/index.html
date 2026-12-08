@@ -309,7 +309,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <div class="ranks" id="ranks"></div>
   </section>
 
-  <p class="note">Нажми «Играть» — запустится таймер. Через 5 минут откроется кнопка «Позанимался» — получишь +20 XP. Заниматься дольше можно.<br>Если хотя бы один навык отмечен, день засчитан в серию.</p>
+  <p class="note">Нажми «Играть» и занимайся. Время идёт, только пока играешь. Через 5 минут игры откроется кнопка «Позанимался» — получишь +20 XP. Заниматься дольше можно.<br>Если хотя бы один навык отмечен, день засчитан в серию.</p>
 
   <section class="cta">
     <p><b>Нужна игра под тему вашего класса?</b><br>Напишите класс, предмет и тему — сделаю обучающую игру под неё.</p>
@@ -472,7 +472,8 @@ function render(){
 let toastT;
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2200)}
 
-function leftMs(sk){const d=log[todayKey()],st=d&&d["start_"+sk.id];return st?Math.max(0,st+MIN_MS-Date.now()):null}
+function actSec(id){try{const a=JSON.parse(localStorage.getItem("skills-active")||"{}")||{};return (a[todayKey()]||{})[id]||0}catch(e){return 0}}
+function leftMs(sk){const a=actSec(sk.id);return a>0?Math.max(0,MIN_MS-a*1000):null}
 function tick(){
   const d=log[todayKey()]||{};
   shown().forEach(sk=>{
@@ -480,7 +481,7 @@ function tick(){
     if(d[sk.id]){b.disabled=false;b.textContent="✓ Готово";return}
     const l=leftMs(sk);
     if(l===null){b.disabled=true;b.textContent="Сначала ▶";}
-    else if(l>0){b.disabled=true;const s=Math.ceil(l/1000);b.textContent=`⏳ ${Math.floor(s/60)}:${pad(s%60)}`}
+    else if(l>0){b.disabled=true;const s=actSec(sk.id);b.textContent=`⏳ ${Math.floor(s/60)}:${pad(s%60)} из 5:00`}
     else{b.disabled=false;b.textContent="Позанимался"}
   });
 }
