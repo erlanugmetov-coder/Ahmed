@@ -1,0 +1,15 @@
+[
+{"id":1,"cat":"Базы","name":"База","sub":"Камуфлирующая · оттенки 23–163","img":"img/baza1.jpg","price":1000,"old":1800},
+{"id":2,"cat":"Базы","name":"База цветная","sub":"Пастель · оттенки 52–158","img":"img/baza2.jpg","price":1200,"old":2100},
+{"id":3,"cat":"Базы","name":"База с поталью","sub":"Оттенки 138–143","img":"img/baza3.jpg","price":1200,"old":2100},
+{"id":4,"cat":"Базы","name":"База яркая","sub":"15 мл и 30 мл · оттенки 18–28","img":"img/baza4.jpg","price":1200,"old":2100},
+{"id":5,"cat":"Builder Gel","name":"Builder Gel с поталью","sub":"Оттенки 001–06","img":"img/bg1.jpg","price":4200,"old":5000},
+{"id":6,"cat":"Builder Gel","name":"Builder Gel нюд","sub":"Оттенки 02–06","img":"img/bg2.jpg","price":3000,"old":4700},
+{"id":7,"cat":"Builder Gel","name":"Builder Gel цветной","sub":"Оттенки 14–028","img":"img/bg3.jpg","price":3000,"old":4700},
+{"id":8,"cat":"Builder Gel","name":"Builder Gel пастель","sub":"Оттенки 48–87","img":"img/bg4.jpg","price":2500,"old":3500},
+{"id":9,"cat":"Гель-лаки","name":"Гель-лак","sub":"Оттенки 001–010","img":"img/gellak.jpg","price":490,"old":850},
+{"id":10,"cat":"Блёстки для дизайна","name":"Гель-краска для дизайна","sub":"Яркие цвета","img":"img/kraska.jpg","price":700,"old":1000},
+{"id":11,"cat":"Блёстки для дизайна","name":"Жидкая слюда","sub":"Оттенки 01–05","img":"img/sluda.jpg","price":700,"old":1600},
+{"id":12,"cat":"Блёстки для дизайна","name":"Гель с блёстками","sub":"Хлопья и глиттер","img":"img/blestki.jpg","price":700,"old":1500},
+{"id":13,"cat":"Блёстки для дизайна","name":"Illusion gel polish","sub":"Гель-лак с эффектом блеска","img":"img/illusion.jpg","price":700,"old":1500}
+]
