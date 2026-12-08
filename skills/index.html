@@ -198,6 +198,8 @@ input:focus{outline:none;border-color:var(--gold)}
 @media (max-width:380px){.show{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>/* статистика Umami: без cookies и личных данных; ?me — не считать мои визиты */try{if(/[?&]me\b/.test(location.search))localStorage.setItem("umami.disabled","1")}catch(e){}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="6d2b6a17-7912-4605-9b28-60060411b79f" data-domains="dflowkz.com"></script>
 </head>
 <body>
 <div class="wrap intro" id="intro" hidden>
@@ -578,11 +580,8 @@ document.getElementById("resetBtn").onclick=e=>{
 function waTopic(cls){const msg=`Здравствуйте, Ерлан! Увидел(а) кабинет навыков. Хочу обучающую игру под тему:\nКласс: ${cls||""}\nПредмет: \nТема: `;
   return `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`}
 
-/* анонимный счётчик: без имён и телефонов. Включается, когда задан CNT_WS (workspace counterapi v2) */
-const CNT_WS="", CNT_KEY="";
-const DAYK=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
-let cntMe=false;try{cntMe=localStorage.getItem("df-me")==="1"}catch(e){}
-function hit(k){if(!CNT_WS||cntMe)return;[k,k+"-"+DAYK].forEach(n=>{try{fetch(`https://api.counterapi.dev/v2/${CNT_WS}/skills-${n}/up`,{mode:"cors",keepalive:true,headers:CNT_KEY?{Authorization:"Bearer "+CNT_KEY}:{}}).catch(()=>{})}catch(e){}})}
+/* анонимная статистика событий (Umami): без имён и телефонов */
+function hit(k){try{if(window.umami&&umami.track)umami.track(k)}catch(e){}}
 
 /* вступление для родителей: показываем новому человеку, ребёнок с прогрессом сразу в кабинете */
 const SHOW=[["tilashar","1–6 класс","Учимся строить правильные фразы на казахском, с озвучкой. Для родителей — отчёт: что знает, что путает, сколько минут занимается"],["drobi","4–6 класс","Разбираемся с дробями вместе с роботом"],["area","3–5 класс","Чем периметр отличается от площади"],["gorod","5–8 класс","Учимся считать на примере строительства"]];
@@ -605,6 +604,7 @@ document.getElementById("wa").addEventListener("click",()=>hit("wa"));
 /* отзывы: форма Tally, игра подставляется сама */
 function revUrl(game,src){return "https://tally.so/r/LDbvd2?game="+encodeURIComponent(game)+"&src="+encodeURIComponent(src)}
 document.getElementById("revAll").href=revUrl("Весь кабинет","footer");
+document.addEventListener("click",e=>{const r=e.target.closest('a[href*="tally.so"]');if(r)hit("review")});
 /* карточка «оставьте отзыв» после 5-го и 20-го дня занятий; «Позже» — на 3 дня */
 const RK="skills-review";
 function revState(){return load(RK,{})}
