@@ -188,6 +188,9 @@ input:focus{outline:none;border-color:var(--gold)}
 .steps{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none;counter-reset:st}
 .steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px;font-weight:700;line-height:1.4;counter-increment:st}
 .steps li::before{content:counter(st);width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--on);font-family:var(--display);font-size:20px;display:grid;place-items:center}
+.steps .sub{margin:6px 0 0;padding:0;list-style:none;font-weight:600;display:flex;flex-direction:column;gap:3px;counter-reset:none}
+.steps .sub li{display:block;padding:0 0 0 16px;border:0;background:none;position:relative;counter-increment:none;font-size:15px;color:var(--muted)}
+.steps .sub li::before{content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .story{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;line-height:1.5}
 .story p{margin:0}
 .story .sig{color:var(--gold);font-weight:900}
@@ -216,7 +219,8 @@ input:focus{outline:none;border-color:var(--gold)}
   <section class="isec">
     <h2>Как это работает</h2>
     <ol class="steps">
-      <li>В ⚙️ Настройках вписываете имя и класс ребёнка, выбираете нужные игры.</li>
+      <li><div><b>Настройте кабинет под ребёнка</b> — всё в одной кнопке ⚙️:
+        <ul class="sub"><li>имя и класс</li><li>свой девиз</li><li>вид кабинета — 10 тем под настроение (космос, океан, лес…)</li><li>какие игры показывать</li><li>Зал славы — впишите его достижения</li></ul></div></li>
       <li>Ребёнок нажимает «Играть» и занимается 5 минут. Можно дольше.</li>
       <li>За занятия ребёнок получает очки, открывает новые уровни и звания. А если занимается каждый день — растёт серия дней 🔥</li>
     </ol>
