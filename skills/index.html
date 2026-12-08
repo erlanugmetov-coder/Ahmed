@@ -162,6 +162,10 @@ input:focus{outline:none;border-color:var(--gold)}
 .welc li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .welc .acts{flex-wrap:wrap;margin-top:4px}
 .welc .acts .btn{min-width:150px}
+
+/* отзывы */
+.rev{font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;align-self:flex-start;padding:2px 0}
+.revcard{border-color:var(--fire)}
 /* intro for parents */
 .intro{display:flex;flex-direction:column;gap:22px}
 .ihero{background:linear-gradient(160deg,var(--night2),var(--panel));border:2px solid var(--line);border-radius:24px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
@@ -260,6 +264,15 @@ input:focus{outline:none;border-color:var(--gold)}
     </div>
   </section>
 
+  <section class="welc revcard" id="revcard" hidden>
+    <h2 id="revTitle">Родителям: 5 дней занятий! 🔥</h2>
+    <p>Как вам игры? Ответьте за 1 минуту — это поможет сделать их лучше.</p>
+    <div class="acts">
+      <a class="btn go" id="revGo" target="_blank" rel="noopener" style="--c:var(--gold)">Оставить отзыв</a>
+      <button class="btn chk" type="button" id="revLater">Позже</button>
+    </div>
+  </section>
+
   <div class="motto"><small>Наш девиз</small><b id="motto"></b></div>
 
   <section class="hero">
@@ -305,7 +318,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <p><b>Нужна игра под тему вашего класса?</b><br>Напишите класс, предмет и тему — сделаю обучающую игру под неё.</p>
     <a class="btn wa" id="wa" target="_blank" rel="noopener">Предложить тему в WhatsApp</a>
   </section>
-  <div class="foot"><button class="about" type="button" id="aboutBtn">Что это за кабинет? — для родителей</button><br>DIGITAL FLOW · dflowkz.com</div>
+  <div class="foot"><a class="about" id="revAll" target="_blank" rel="noopener">Оставить отзыв о кабинете</a><br><button class="about" type="button" id="aboutBtn">Что это за кабинет? — для родителей</button><br>DIGITAL FLOW · dflowkz.com</div>
 </div>
 
 <div class="sheet" id="sheet" hidden>
@@ -444,7 +457,8 @@ function render(){
       <div class="power"><div class="row"><span>Сила: <em>ур. ${slvl}</em></span><span>${cnt} ${plural(cnt)}</span></div>
       <div class="pbar"><i style="width:${pct}%"></i></div></div>
       <div class="acts"><a class="btn go" href="${sk.url}">Играть ▶</a>
-      <button class="btn chk" type="button" id="chk-${sk.id}"></button></div>`;
+      <button class="btn chk" type="button" id="chk-${sk.id}"></button></div>
+      <a class="rev" href="${revUrl(sk.name,"card")}" target="_blank" rel="noopener">Оставить отзыв</a>`;
     c.querySelector(".chk").addEventListener("click",()=>toggle(sk));
     c.querySelector(".go").addEventListener("click",()=>startTimer(sk));
     box.appendChild(c);
@@ -590,6 +604,23 @@ document.getElementById("show").addEventListener("click",e=>{const a=e.target.cl
 document.getElementById("waIntro").addEventListener("click",()=>hit("wa"));
 document.getElementById("wa").addEventListener("click",()=>hit("wa"));
 
+
+/* отзывы: форма Tally, игра подставляется сама */
+function revUrl(game,src){return "https://tally.so/r/LDbvd2?game="+encodeURIComponent(game)+"&src="+encodeURIComponent(src)}
+document.getElementById("revAll").href=revUrl("Весь кабинет","footer");
+/* карточка «оставьте отзыв» после 5-го и 20-го дня занятий; «Позже» — на 3 дня */
+const RK="skills-review";
+function revState(){return load(RK,{})}
+function revCheck(){
+  const st=revState(), d=stats().days, card=document.getElementById("revcard");
+  let stage=0; if(d>=20&&!st.d20)stage=20; else if(d>=5&&!st.d5)stage=5;
+  card.hidden=!stage||(st.snooze&&Date.now()<st.snooze)||!welc.hidden;
+  if(card.hidden)return;
+  document.getElementById("revTitle").textContent=`Родителям: ${stage} дней занятий! 🔥`;
+  const go=document.getElementById("revGo");go.href=revUrl("Весь кабинет","day"+stage);
+  go.onclick=()=>{const x=revState();x["d"+stage]=1;if(stage===20)x.d5=1;delete x.snooze;store(RK,x);card.hidden=true};
+  document.getElementById("revLater").onclick=()=>{const x=revState();x.snooze=Date.now()+3*864e5;store(RK,x);card.hidden=true};
+}
 /* приветствие кабинета — один раз */
 const welc=document.getElementById("welc");
 const welcSeen=(()=>{try{return localStorage.getItem("skills-welcome")==="1"}catch(e){return false}})();
@@ -597,6 +628,7 @@ welc.hidden=!PREVIEW&&(welcSeen||!!prof.name||Object.keys(log).length>0);
 function welcDone(){try{localStorage.setItem("skills-welcome","1")}catch(e){}welc.hidden=true}
 document.getElementById("welcOk").onclick=welcDone;
 document.getElementById("welcSet").onclick=()=>{welcDone();openSet()};
+revCheck();
 document.getElementById("today").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
 render();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){log=load(LK,log);render()}});
