@@ -40,10 +40,11 @@ button,input{font:inherit}
 input[type=text],input[type=search]{background:#151a45;border:2px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font-size:16px;width:100%}
 input:focus{outline:none;border-color:var(--gold)}
 
-.motto{border:2px solid var(--gold);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(90deg,rgba(255,194,61,.14),rgba(255,107,53,.08))}
+.motto{width:100%;text-align:left;color:var(--text);cursor:pointer;font:inherit;border:2px solid var(--gold);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(90deg,rgba(255,194,61,.14),rgba(255,107,53,.08))}
 .motto small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .motto b{font-family:var(--display);font-weight:400;font-size:clamp(18px,5vw,25px);line-height:1.25;text-wrap:balance}
 .motto b span{color:var(--gold)}
+.motto .edit{float:right;text-transform:none;letter-spacing:0;color:var(--muted);font-weight:700}
 
 .hero{background:linear-gradient(160deg,var(--night2),var(--panel));border:2px solid var(--line);border-radius:22px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,61,.18),transparent 70%);pointer-events:none}
@@ -164,7 +165,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <div style="display:flex;gap:8px"><input type="text" id="wName" placeholder="Например, Айсұлу" maxlength="24" autocomplete="off"><button class="btn go" type="submit" style="flex:none;padding:12px 16px">Готово</button></div>
   </form>
 
-  <div class="motto"><small>Наш девиз</small><b id="motto"></b></div>
+  <button type="button" class="motto" id="mottoBox" aria-label="Изменить девиз"><small>Наш девиз <span class="edit">✏️ изменить</span></small><b id="motto"></b></button>
 
   <section class="hero">
     <div class="badge" id="badge"><b id="lvl">1</b><small>уровень</small></div>
@@ -422,6 +423,7 @@ function openSet(){
 }
 function closeSet(){sheet.hidden=true}
 document.getElementById("openSet").onclick=openSet;
+document.getElementById("mottoBox").onclick=()=>{openSet();const m=document.getElementById("sMotto");m.focus();m.scrollIntoView({block:"center"})};
 document.querySelectorAll("[data-open]").forEach(b=>b.onclick=openSet);
 document.getElementById("closeSet").onclick=closeSet;
 sheet.addEventListener("click",e=>{if(e.target===sheet)closeSet()});
