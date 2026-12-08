@@ -35,15 +35,15 @@ ata={'site':'site_kz','shots':[
 ],'end':end(RA)}
 stol={'site':'site_stol_kz','shots':[
  c('lamb_c.png','full','hall',cap='Тойда<br>үстел іздеу 😅',**H,bub='Менің үстелім<br>қайда? 🐑',side='l',tx=150),
- c('apke_c.png','close','hall',bub='Менің үстелім<br>қайда?! 😵',side='r',tx=60),
- c('ata1_c.png','full','hall',bub='Осында отырамын —<br>бәрібір ешкім білмейді 😌',side='r',tx=30),
+ c('apke_c.png','close','hall',bub='Менің үстелім<br>қайда? 😵',side='r',tx=60),
+ c('ata1_c.png','full','hall',bub='Осында отыра берем —<br>бәрібір емес пе?! 😌',side='r',tx=30),
  c('couple_c.png','close','hall',bub='Кім қайда отыр?! 😱',side='r',tx=80),
  c('apa_c.png','full','hall',bub='Құдағи басқа<br>үстелде отыр! ☝️',side='r',tx=60),
- c('qudagi2_c.png','close','hall',bub='Маған осы жер<br>ұнайды! 😄',side='r',tx=80),
+ c('qudagi2_c.png','close','hall',bub='Маған мына жер<br>ұнайды! 😄',side='r',tx=80),
  c('kelin_c.png','full','hall',bub='Үстел нөмірі —<br>шақыруда! 📱',side='r',tx=80),
  dict(type='phone',bg=Y,cap='Әркімге — өз үстелі! 💌',frames=[30,95]),
- c('jubilar_c.png','close','hall',bub='№5 үстел — бір<br>секундта таптым! 👏',side='l',tx=160),
- dict(type='chat',bg=G,title=CH,link=L,msgs=[('Апа','Менің үстелім №2 ✅'),('Нұрлан аға','Мен №5-те 😎'),('Сәуле апай','Қандай ыңғайлы! 👍')]),
+ c('jubilar_c.png','close','hall',bub='№5 үстел —<br>лезде таптым! 👏',side='l',tx=160),
+ dict(type='chat',bg=G,title=CH,link=L,msgs=[('Апа','Менікі 2-ші үстел екен ✅'),('Нұрлан аға','Мен 5-шідемін 😎'),('Сәуле апай','Қандай ыңғайлы! 👍')]),
  c('ata2_c.png','full','hall',bub='Міне, тәртіп! 👍',side='r',tx=80),
  c('apke_relax_c.png','close','hall',bub='Өз орнымда шай<br>ішіп отырмын ☕',side='l',tx=180),
 ],'end':end(RS)}
