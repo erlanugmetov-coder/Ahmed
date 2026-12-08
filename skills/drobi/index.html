@@ -289,7 +289,7 @@ function report(){
   var week=[];for(var i=6;i>=0;i--){var d=new Date(Date.now()-i*864e5);week.push({d:d,m:Math.round((P.time[d.toDateString()]||0)/60)})}
   var mx=Math.max(15,Math.max.apply(null,week.map(function(x){return x.m})));
   var h='<div class="bar"><button class="back" data-a="home">← Назад</button></div>';
-  h+='<section class="card rep"><h2>Для папы · время</h2><p class="hint">Сегодня: <b>'+week[6].m+' мин</b> · вчера: <b>'+week[5].m+' мин</b> · за 7 дней: <b>'+week.reduce(function(s,x){return s+x.m},0)+' мин</b></p>';
+  h+='<section class="card rep"><h2>Для родителей · время</h2><p class="hint">Сегодня: <b>'+week[6].m+' мин</b> · вчера: <b>'+week[5].m+' мин</b> · за 7 дней: <b>'+week.reduce(function(s,x){return s+x.m},0)+' мин</b></p>';
   h+='<div class="wk">'+week.map(function(x){return '<div><span>'+(x.m||'')+'</span><i style="height:'+Math.round(x.m/mx*70)+'px"></i><span>'+x.d.toLocaleDateString('ru-RU',{weekday:'short'})+'</span></div>'}).join('')+'</div>';
   h+='<p class="hint">Считается, только пока игра открыта на экране и он что-то нажимает. Если отошёл больше чем на минуту — время не идёт.</p></section>';
   var tops=Object.keys(P.st).map(function(k){return {k:+k,e:P.st[k]}}).filter(function(x){return x.e.r.length>=1&&T[x.k]}).sort(function(a,b){return pct(a.e)-pct(b.e)});
@@ -315,7 +315,7 @@ function home(){
   var h='<header class="top"><div class="bot" aria-hidden="true">🤖</div><div class="bubble" id="say">'+say+'</div></header>';
   h+='<div class="stats"><span class="pill">🏅 '+rank()+'</span><span class="pill">🪙 '+P.coins+'</span><span class="pill">🔥 серия: '+(P.last===today()||P.last===new Date(Date.now()-864e5).toDateString()?P.streak:0)+'</span></div>';
   h+='<button class="big-btn" data-a="daily">🚀 Поехали!<small>'+(P.daily===today()?'Сегодня уже пройдено ✓ Можно ещё раз':'18 задач подряд, темы идут сами одна за другой')+'</small></button>';
-  h+='<button class="pbtn" id="pbtn" type="button">🔒 Для папы — зажми и подержи</button>';
+  h+='<button class="pbtn" id="pbtn" type="button">🔒 Для родителей — зажми и подержи</button>';
   app.innerHTML=h;window.scrollTo(0,0);
   var pb=document.getElementById('pbtn'),tm=null,stop=function(){pb.classList.remove('hold');clearTimeout(tm)};
   pb.onpointerdown=function(){pb.classList.add('hold');tm=setTimeout(function(){stop();report()},1500)};
@@ -498,4 +498,14 @@ home();
 var w=document.createElement("div");w.style.cssText="box-sizing:border-box;padding:12px 0 6px";var a=document.createElement("a");a.className="df-home";a.href="../";a.textContent="← В начало";a.setAttribute("aria-label","В начало — все игры");a.style.cssText="display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;background:#fff;color:#1f2937;border:2px solid rgba(0,0,0,.14);border-radius:999px;padding:7px 14px;font:800 14px/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent;pointer-events:auto";w.appendChild(a);
 function fit(){var r=root.getBoundingClientRect(),rs=getComputedStyle(root);w.style.marginLeft=(r.left+window.scrollX+parseFloat(rs.paddingLeft||0))+"px"}
 root.parentNode.insertBefore(w,root);fit();addEventListener("resize",fit)})();</script>
+<script>/* df-home-timer: отсчёт 5 минут кабинета прямо в кнопке «← В начало» */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');var MIN=5*60*1000;
+function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function tick(){var a=document.querySelector('.df-home');if(!a)return;var log={};try{log=JSON.parse(localStorage.getItem('skills-log')||'{}')||{}}catch(e){}
+  var d=log[key(new Date())]||{},st=d['start_'+id];
+  if(d[id]||!st){a.textContent='← В начало';a.style.background='#fff';a.style.color='#1f2937';a.style.borderColor='rgba(0,0,0,.14)';return}
+  var left=st+MIN-Date.now();
+  if(left>0){var s=Math.ceil(left/1000);a.textContent='← В начало · ⏳ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');a.style.background='#fff';a.style.color='#1f2937';a.style.borderColor='rgba(0,0,0,.14)'}
+  else{a.textContent='✓ 5 минут! В начало';a.style.background='#2fa35a';a.style.color='#fff';a.style.borderColor='#1e7340'}}
+tick();setInterval(tick,1000)})();</script>
 </body></html>

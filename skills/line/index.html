@@ -418,7 +418,7 @@ function end(){
   var h='<section class="card end"><h2>Итог пройден! 🏁</h2><div class="stars" aria-label="Звёзды: '+st+' из 3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div>';
   h+='<p style="margin:0">Итог: с первого раза <b>'+ok+' из '+n+'</b></p>';
   h+='<p class="bubble" style="margin:0">🤖 '+(ok===n?'Все с первого раза! Ты отлично видишь дроби на прямой.':'Хорошая работа. Ошибки показали, что потренировать.')+'</p>';
-  h+='<p style="margin:0;color:var(--muted)">Не забудь нажать «Позанимался» в Altai Skills.</p>';
+  h+='<p style="margin:0;color:var(--muted)">Не забудь нажать «Позанимался» в кабинете.</p>';
   h+='<div class="row"><button class="btn primary" data-a="final">Ещё итог</button><button class="btn" data-a="home">В меню</button></div></section>';
   S=null;app.className='';app.innerHTML=h;window.scrollTo(0,0);
 }
@@ -446,3 +446,14 @@ home();
 var w=document.createElement("div");w.style.cssText="box-sizing:border-box;padding:12px 0 6px";var a=document.createElement("a");a.className="df-home";a.href="../";a.textContent="← В начало";a.setAttribute("aria-label","В начало — все игры");a.style.cssText="display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;background:#fff;color:#1f2937;border:2px solid rgba(0,0,0,.14);border-radius:999px;padding:7px 14px;font:800 14px/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent;pointer-events:auto";w.appendChild(a);
 function fit(){var r=root.getBoundingClientRect(),rs=getComputedStyle(root);w.style.marginLeft=(r.left+window.scrollX+parseFloat(rs.paddingLeft||0))+"px"}
 root.parentNode.insertBefore(w,root);fit();addEventListener("resize",fit)})();</script>
+
+<script>/* df-home-timer: отсчёт 5 минут кабинета прямо в кнопке «← В начало» */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');var MIN=5*60*1000;
+function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function tick(){var a=document.querySelector('.df-home');if(!a)return;var log={};try{log=JSON.parse(localStorage.getItem('skills-log')||'{}')||{}}catch(e){}
+  var d=log[key(new Date())]||{},st=d['start_'+id];
+  if(d[id]||!st){a.textContent='← В начало';a.style.background='#fff';a.style.color='#1f2937';a.style.borderColor='rgba(0,0,0,.14)';return}
+  var left=st+MIN-Date.now();
+  if(left>0){var s=Math.ceil(left/1000);a.textContent='← В начало · ⏳ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');a.style.background='#fff';a.style.color='#1f2937';a.style.borderColor='rgba(0,0,0,.14)'}
+  else{a.textContent='✓ 5 минут! В начало';a.style.background='#2fa35a';a.style.color='#fff';a.style.borderColor='#1e7340'}}
+tick();setInterval(tick,1000)})();</script>

@@ -1540,7 +1540,7 @@ function doneCard(){
   h+='</div>'+(M().board?'':'<button class="btn primary" data-a="tab" data-v="docs">🏅 Открыть удостоверение</button>');
   if(nextId())h+='<button class="newmsg" style="margin-top:0" data-a="nextmod">☀️ Наступило завтра — новый заказ →</button>';
   else h+='<p class="muted" style="margin:0">'+(canBoard()?'Новые заказы — на Доске ниже 👇':'Новые заказы скоро появятся. Отдыхай!')+'</p>';
-  h+='<p class="muted" style="margin:0">Не забудь нажать «Позанимался» в Altai Skills.</p></div>';
+  h+='<p class="muted" style="margin:0">Не забудь нажать «Позанимался» в кабинете.</p></div>';
   return h;
 }
 function chatView(){
@@ -1728,4 +1728,14 @@ if(BT)setTimeout(function(){toast('arman',{who:'them',t:'🏪 Пока тебя 
 var w=document.createElement("div");w.style.cssText="box-sizing:border-box;padding:12px 0 6px";var a=document.createElement("a");a.className="df-home";a.href="../";a.textContent="← В начало";a.setAttribute("aria-label","В начало — все игры");a.style.cssText="display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;background:#fff;color:#1f2937;border:2px solid rgba(0,0,0,.14);border-radius:999px;padding:7px 14px;font:800 14px/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent;pointer-events:auto";w.appendChild(a);
 function fit(){var r=root.getBoundingClientRect(),rs=getComputedStyle(root);w.style.marginLeft=(r.left+window.scrollX+parseFloat(rs.paddingLeft||0))+"px"}
 root.parentNode.insertBefore(w,root);fit();addEventListener("resize",fit)})();</script>
+<script>/* df-home-timer: отсчёт 5 минут кабинета прямо в кнопке «← В начало» */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');var MIN=5*60*1000;
+function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function tick(){var a=document.querySelector('.df-home');if(!a)return;var log={};try{log=JSON.parse(localStorage.getItem('skills-log')||'{}')||{}}catch(e){}
+  var d=log[key(new Date())]||{},st=d['start_'+id];
+  if(d[id]||!st){a.textContent='← В начало';a.style.background='#fff';a.style.color='#1f2937';a.style.borderColor='rgba(0,0,0,.14)';return}
+  var left=st+MIN-Date.now();
+  if(left>0){var s=Math.ceil(left/1000);a.textContent='← В начало · ⏳ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');a.style.background='#fff';a.style.color='#1f2937';a.style.borderColor='rgba(0,0,0,.14)'}
+  else{a.textContent='✓ 5 минут! В начало';a.style.background='#2fa35a';a.style.color='#fff';a.style.borderColor='#1e7340'}}
+tick();setInterval(tick,1000)})();</script>
 </body></html>
