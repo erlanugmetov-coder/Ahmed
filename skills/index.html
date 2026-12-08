@@ -152,6 +152,16 @@ input:focus{outline:none;border-color:var(--gold)}
 .toast.show{transform:translate(-50%,0);opacity:1}
 @media (max-width:420px){.checks{grid-template-columns:1fr}.gear span{display:none}.gear{width:46px;padding:0;justify-content:center}.logo{font-size:clamp(20px,7vw,30px)}}
 
+
+/* приветствие при первом входе в кабинет */
+.welc{background:linear-gradient(160deg,var(--night2),var(--panel));border:2px solid var(--gold);border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.welc h2{margin:0;font-size:20px;line-height:1.2}
+.welc p{margin:0;line-height:1.45}
+.welc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.welc li{line-height:1.4;padding-left:18px;position:relative}
+.welc li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.welc .acts{flex-wrap:wrap;margin-top:4px}
+.welc .acts .btn{min-width:150px}
 /* intro for parents */
 .intro{display:flex;flex-direction:column;gap:22px}
 .ihero{background:linear-gradient(160deg,var(--night2),var(--panel));border:2px solid var(--line);border-radius:24px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
@@ -231,6 +241,22 @@ input:focus{outline:none;border-color:var(--gold)}
     </div>
   </div>
 
+
+
+  <section class="welc" id="welc" hidden>
+    <h2>Это личный кабинет ребёнка</h2>
+    <p>Здесь он занимается по 5 минут в день и видит свои успехи.</p>
+    <ul>
+      <li><b>Уровень и XP</b> — сколько опыта набрал</li>
+      <li><b>Дни подряд и рекорд</b> — как долго занимается без перерыва</li>
+      <li><b>Зал славы</b> — его достижения, вы вписываете их сами в ⚙️</li>
+      <li><b>Игры</b> — ниже, нажмите «Играть»</li>
+    </ul>
+    <div class="acts">
+      <button class="btn go" type="button" id="welcSet" style="--c:var(--gold)">⚙️ Вписать имя ребёнка</button>
+      <button class="btn chk" type="button" id="welcOk">Понятно, начнём!</button>
+    </div>
+  </section>
 
   <div class="motto"><small>Наш девиз</small><b id="motto"></b></div>
 
@@ -560,6 +586,14 @@ document.getElementById("aboutBtn").onclick=()=>showIntro(true);
 document.getElementById("show").addEventListener("click",e=>{const a=e.target.closest("[data-try]");if(a)hit("try-"+a.dataset.try)});
 document.getElementById("waIntro").addEventListener("click",()=>hit("wa"));
 document.getElementById("wa").addEventListener("click",()=>hit("wa"));
+
+/* приветствие кабинета — один раз */
+const welc=document.getElementById("welc");
+const welcSeen=(()=>{try{return localStorage.getItem("skills-welcome")==="1"}catch(e){return false}})();
+welc.hidden=welcSeen||!!prof.name||Object.keys(log).length>0;
+function welcDone(){try{localStorage.setItem("skills-welcome","1")}catch(e){}welc.hidden=true}
+document.getElementById("welcOk").onclick=welcDone;
+document.getElementById("welcSet").onclick=()=>{welcDone();openSet()};
 document.getElementById("today").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
 render();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){log=load(LK,log);render()}});
