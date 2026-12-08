@@ -414,7 +414,7 @@ function render(){
       <div class="name"><b>${sk.name}</b><span>${sk.sub}</span></div></div>
       <div class="power"><div class="row"><span>Сила: <em>ур. ${slvl}</em></span><span>${cnt} ${plural(cnt)}</span></div>
       <div class="pbar"><i style="width:${pct}%"></i></div></div>
-      <div class="acts"><a class="btn go" href="${sk.url}" target="_blank" rel="noopener">Играть ▶</a>
+      <div class="acts"><a class="btn go" href="${sk.url}">Играть ▶</a>
       <button class="btn chk" type="button" id="chk-${sk.id}"></button></div>`;
     c.querySelector(".chk").addEventListener("click",()=>toggle(sk));
     c.querySelector(".go").addEventListener("click",()=>startTimer(sk));
@@ -546,7 +546,7 @@ function hit(k){if(!CNT_WS||cntMe)return;[k,k+"-"+DAYK].forEach(n=>{try{fetch(`h
 /* вступление для родителей: показываем новому человеку, ребёнок с прогрессом сразу в кабинете */
 const SHOW=[["tilashar","1–6 класс","Казахский с озвучкой, по школьным учебникам"],["drobi","4–6 класс","Дроби в игре с роботом"],["area","3–5 класс","Чем периметр отличается от площади"],["gorod","5–8 класс","Математика через стройку: сметы и заказы"]];
 document.getElementById("show").innerHTML=SHOW.map(([id,cl,tx])=>{const k=SKILLS.find(x=>x.id===id);
-  return `<a class="sc" style="--c:${k.c}" href="${k.url}" target="_blank" rel="noopener" data-try="${id}"><div class="ico" style="color:${k.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${k.icon}</svg></div><b>${k.name}</b><span>${tx}</span><em>${cl}</em></a>`}).join("");
+  return `<a class="sc" style="--c:${k.c}" href="${k.url}" data-try="${id}"><div class="ico" style="color:${k.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${k.icon}</svg></div><b>${k.name}</b><span>${tx}</span><em>${cl}</em></a>`}).join("");
 document.getElementById("waIntro").href=waTopic("");
 const introEl=document.getElementById("intro"), cabEl=document.getElementById("cab");
 function showIntro(on){introEl.hidden=!on;cabEl.hidden=on;window.scrollTo(0,0);if(on)hit("intro")}
