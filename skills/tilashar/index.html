@@ -4564,11 +4564,11 @@ function intro(step){
   const pages=[
     ()=>`<div class="splash"><div class="splash-robot">${ROB.draw(12,ROB.ARKA,false,'happy')}</div><h1>Тілашар</h1><p>Казахский — как конструктор</p>${go('Ашу — открыть')}</div>`,
     ()=>`<div class="letter"><h1>Сәлем, ${(function(){try{return JSON.parse(localStorage.getItem('skills-profile')||'{}').name||'досым'}catch(e){return 'досым'}})()}!</h1>
-      <p>Это твой тренажёр казахского языка. Как Duolingo, только всё по школьным учебникам.</p> <p>Казахский ты уже знаешь. Здесь мы доведём его до автоматизма.</p> <p><b>Монеты здесь можно сделать настоящими.</b> Договорись с родителями: например, каждая монета — 1 тенге.</p> <p>Занимайся каждый день понемногу — 15 минут. У тебя получится!</p> <p class="sign">Тілашар</p>${go('Дальше')}</div>`,
+      <p>Это твой тренажёр казахского языка. Как Duolingo, только всё по школьным учебникам.</p> <p>Казахский ты уже знаешь. Здесь мы доведём его до автоматизма.</p> <p><b>Монеты здесь можно сделать настоящими.</b> Договорись с родителями: например, каждая монета — 1 тенге.</p> <p>Занимайся каждый день понемногу — 5 минут. У тебя получится!</p> <p class="sign">Тілашар</p>${go('Дальше')}</div>`,
     ()=>`<div class="card"><h2>Как тут всё устроено</h2>
       <div class="how"><div class="how-i">🛣️</div><div><b>Уроки</b><p>Проходишь уроки по порядку. Каждый — 2–3 минуты.</p></div></div>
       <div class="how"><div class="how-i">🤖</div><div><b>Роботы</b><p>Каждый урок — новая деталь робота. Собранные роботы уходят в твой гараж.</p></div></div>
-      <div class="how"><div class="how-i">🎁</div><div><b>15 минут в день</b><p>Робот с часами считает время. Набрал 15 минут — открывается сундук с деньгами и загорается огонёк 🔥.</p></div></div>
+      <div class="how"><div class="how-i">🎁</div><div><b>5 минут в день</b><p>Робот с часами считает время. Набрал 5 минут — открывается сундук с деньгами и загорается огонёк 🔥.</p></div></div>
       <div class="how"><div class="how-i">${ICON.coin}</div><div><b>Монеты = тенге</b><p>1 правильный ответ — 1 ₸, три подряд — ×2, пять подряд — ×3. В день до ${CAP} ₸ за ответы плюс сундук.</p></div></div>
       <div class="how"><div class="how-i">🔥</div><div><b>7 дней подряд</b><p>Бонус ${WEEK_BONUS} ₸. Пропустишь день — серия начнётся заново.</p></div></div>
       ${go('Бастадық! — Начали!')}</div>`
@@ -4687,7 +4687,7 @@ const CHEST=`<svg class="chest" viewBox="0 0 200 170" role="img" aria-label="С�
    <rect x="52" y="49" width="14" height="43" fill="#e8a812"/><rect x="134" y="49" width="14" height="43" fill="#e8a812"/><rect x="88" y="80" width="24" height="14" rx="4" fill="#ffd23f" stroke="#c8961a" stroke-width="2"/></g></svg>`;
 function chestScreen(){
   const already=P.chestDay===dayNum();
-  app.innerHTML=`<div class="card sum chestcard" id="cc"><div class="kind">15 минут сегодня</div><h2>День закрыт! Открой сундук</h2>
+  app.innerHTML=`<div class="card sum chestcard" id="cc"><div class="kind">5 минут сегодня</div><h2>День закрыт! Открой сундук</h2>
    <button class="chestbtn" id="chest" type="button" aria-label="Открыть сундук">${CHEST}</button>
    <div class="prize" id="prize" aria-live="polite">${already?'Сегодняшний сундук уже открыт':''}</div>
    <div id="after" hidden><div class="streakline">🔥 ${liveStreak()} ${dn(liveStreak())} подряд</div><p class="hint" id="bon"></p>
@@ -5880,7 +5880,7 @@ document.head.insertAdjacentHTML('beforeend','<style>.wdq{display:flex;align-ite
 
 <script>/* ===== 15-минутные часы: робот с часами на главной, маленькие часы в уроке ===== */
 (function(){
-const TM_GOAL=900;let lastAct=Date.now(),SPEED=window.TM_SPEED||1,tmSaveN=0;
+const TM_GOAL=300;let lastAct=Date.now(),SPEED=window.TM_SPEED||1,tmSaveN=0;
 ['pointerdown','keydown','touchstart'].forEach(e=>document.addEventListener(e,()=>{lastAct=Date.now()},{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)lastAct=Date.now()});
 const tm=()=>{const d=dayNum();if(!P.tm||P.tm.d!==d)P.tm={d,s:0,fin:0};return P.tm};
@@ -5902,7 +5902,7 @@ function paint(){const t=tm(),p=Math.min(1,t.s/TM_GOAL),left=TM_GOAL-t.s,z=idle(
   const mini=document.getElementById('tmMini');if(mini)mini.textContent=left>0?fmt(left):'✓';
   const bar=document.getElementById('tmBar');if(bar)bar.style.width=(p*100)+'%';
   const c=document.getElementById('tmcard');if(c){c.classList.toggle('zz',z);c.classList.toggle('fin',left<=0)}
-  const say=document.getElementById('tmSay');if(say)say.textContent=left<=0?'15 минут! Жарайсың! 🔥':z?'Пауза — я жду тебя, время стоит':p>=.5?`Половина позади! Ещё ${Math.ceil(left/60)} мин`:t.s<20?'Время пошло! Сегодня 15 минут':`Осталось ${Math.ceil(left/60)} мин. Погнали!`}
+  const say=document.getElementById('tmSay');if(say)say.textContent=left<=0?'5 минут! Жарайсың! 🔥':z?'Пауза — я жду тебя, время стоит':p>=.5?`Половина позади! Ещё ${Math.ceil(left/60)} мин`:t.s<20?'Время пошло! Сегодня 5 минут':`Осталось ${Math.ceil(left/60)} мин. Погнали!`}
 setInterval(()=>{const t=tm();if(!idle()&&t.s<TM_GOAL*4){t.s+=SPEED;
   if(t.s>=TM_GOAL&&!t.fin){t.fin=1;save();setTimeout(()=>{try{tmGoal()}catch(e){}},2500);try{confetti();sFanfare()}catch(e){}const c=document.getElementById('tmcard');if(c){const rb=c.querySelector('.tm-rob');rb.innerHTML=ROB.draw(12,ROB.ARKA,false,'proud')+clockSVG('tm-clock')+'<span class="tm-zz">z z</span>'}}
   if(++tmSaveN%10===0)save()}paint()},1000);
@@ -5921,7 +5921,7 @@ const st=document.createElement('style');st.textContent=`.mg,.mg-pop{display:non
 .tm-mini{gap:4px}.tm-ico{width:20px;height:20px}`;document.head.appendChild(st);
 if(document.querySelector('.trail'))home();
 })();
-/* цель дня = 15 минут: сундук и огонёк — по часам, а не за 5 уроков */
+/* цель дня = 5 минут: сундук и огонёк — по часам, а не за 5 уроков */
 (function(){
 const _cn=completeNode;completeNode=function(){const pv={last:S.last,streak:S.streak};const r=_cn.apply(this,arguments);if(r&&r.goalNow){r.goalNow=false;S.last=pv.last;S.streak=pv.streak;save()}return r};
 window.tmGoal=function(){bumpStreak();P.chestDue=dayNum();save();if(!L&&!SP&&document.querySelector('.trail'))chestScreen()};

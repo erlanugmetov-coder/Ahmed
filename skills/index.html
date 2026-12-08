@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Кабинет навыков</title>
-<meta name="description" content="Кабинет ребёнка: тренажёры по казахскому и математике, уровни, серия дней и зал славы.">
+<meta name="description" content="Бесплатные тренажёры для школьников: казахский и математика в игре, 5 минут в день, уровни и серия дней.">
 <meta property="og:title" content="Кабинет навыков ребёнка">
 <meta property="og:description" content="Казахский, дроби, соробан, игры «Город Алтая» и Diver и другие тренажёры — 5 минут в день, уровни и серия дней.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,11 +151,77 @@ input:focus{outline:none;border-color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;background:var(--gold);color:var(--on);font-weight:900;padding:12px 20px;border-radius:99px;transition:.3s;pointer-events:none;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:30}
 .toast.show{transform:translate(-50%,0);opacity:1}
 @media (max-width:420px){.checks{grid-template-columns:1fr}.gear span{display:none}.gear{width:46px;padding:0;justify-content:center}.logo{font-size:clamp(20px,7vw,30px)}}
+
+/* intro for parents */
+.intro{display:flex;flex-direction:column;gap:22px}
+.ihero{background:linear-gradient(160deg,var(--night2),var(--panel));border:2px solid var(--line);border-radius:24px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.ihero::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 22%,transparent),transparent 70%);pointer-events:none}
+.ihero .pill{align-self:flex-start;background:var(--gold);color:var(--on);font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.ihero h1{margin:0;font-size:clamp(28px,8vw,42px);line-height:1.08;text-wrap:balance}
+.ihero h1 span{color:var(--gold)}
+.ihero p{margin:0;font-size:17px;line-height:1.45;color:var(--text)}
+.ihero .sm{font-size:13px;color:var(--muted);text-align:center}
+.isec h2{font-size:20px;margin:0 0 12px}
+.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sc{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text);position:relative;overflow:hidden}
+.sc::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c)}
+.sc .ico{width:44px;height:44px}
+.sc b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.15}
+.sc span{font-size:13px;color:var(--muted);line-height:1.35}
+.sc em{font-style:normal;align-self:flex-start;font-size:12px;font-weight:900;color:var(--c);border:2px solid var(--c);border-radius:99px;padding:2px 8px}
+.more{font-size:14px;color:var(--muted);margin:12px 0 0;line-height:1.45}
+.steps{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none;counter-reset:st}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px;font-weight:700;line-height:1.4;counter-increment:st}
+.steps li::before{content:counter(st);width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--on);font-family:var(--display);font-size:20px;display:grid;place-items:center}
+.story{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;line-height:1.5}
+.story p{margin:0}
+.story .sig{color:var(--gold);font-weight:900}
+.about{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px}
+@media (max-width:380px){.show{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap intro" id="intro" hidden>
+  <section class="ihero">
+    <span class="pill">Бесплатно</span>
+    <h1>Тренажёры для школьников — <span>5 минут в день</span></h1>
+    <p>Казахский язык и математика в игре. Ребёнок занимается сам, получает уровни, звания и видит серию дней.</p>
+    <button class="btn go" type="button" data-open style="--c:var(--gold);font-size:17px;padding:15px">Открыть кабинет ▶</button>
+    <div class="sm">Без оплаты и без установки — работает в телефоне</div>
+  </section>
+
+  <section class="isec">
+    <h2>Что внутри</h2>
+    <div class="show" id="show"></div>
+    <p class="more">А ещё в кабинете: соробан (счёт в уме), числовая прямая, единицы измерения, умножение и деление столбиком, подводная игра Diver.</p>
+  </section>
+
+  <section class="isec">
+    <h2>Как это работает</h2>
+    <ol class="steps">
+      <li>В ⚙️ Настройках вписываете имя и класс ребёнка, выбираете нужные тренажёры.</li>
+      <li>Ребёнок нажимает «Играть» и занимается 5 минут. Можно дольше.</li>
+      <li>За каждый день — опыт, новые уровни и звания. Растёт серия дней 🔥</li>
+    </ol>
+  </section>
+
+  <section class="story">
+    <h2 style="margin:0;font-size:20px">Почему я это сделал</h2>
+    <p>Я Ерлан, папа школьника, композитор и дизайнер из Алматы. Делал эти тренажёры для своего сына — чтобы он сам хотел заниматься, а не из-под палки.</p>
+    <p>Получился целый кабинет. Теперь делюсь им с другими семьями.</p>
+    <p class="sig">— Ерлан</p>
+  </section>
+
+  <section class="cta">
+    <p><b>Нужен тренажёр под тему вашего класса?</b><br>Напишите класс, предмет и тему — сделаю игру именно под неё. Для родителей и учителей.</p>
+    <a class="btn wa" id="waIntro" target="_blank" rel="noopener">Предложить тему в WhatsApp</a>
+  </section>
+
+  <button class="btn go" type="button" data-open style="--c:var(--gold);font-size:17px;padding:15px">Открыть кабинет ▶</button>
+  <div class="foot">DIGITAL FLOW · dflowkz.com</div>
+</div>
+<div class="wrap" id="cab">
   <div class="top">
     <div class="logo" id="logo">МОИ <span>НАВЫКИ</span></div>
     <div class="topr">
@@ -207,10 +273,10 @@ input:focus{outline:none;border-color:var(--gold)}
   <p class="note">Нажми «Играть» — запустится таймер. Через 5 минут откроется кнопка «Позанимался» — получишь +20 XP. Заниматься дольше можно.<br>Если хотя бы один навык отмечен, день засчитан в серию.</p>
 
   <section class="cta">
-    <p><b>Для родителей.</b> Хотите добавить предметы или задания под программу вашей школы — напишите, сделаем.</p>
-    <a class="btn wa" id="wa" target="_blank" rel="noopener">Написать Ерлану в WhatsApp</a>
+    <p><b>Нужен тренажёр под тему вашего класса?</b><br>Напишите класс, предмет и тему — сделаю игру под неё.</p>
+    <a class="btn wa" id="wa" target="_blank" rel="noopener">Предложить тему в WhatsApp</a>
   </section>
-  <div class="foot">DIGITAL FLOW · dflowkz.com</div>
+  <div class="foot"><button class="about" type="button" id="aboutBtn">Что это за кабинет? — для родителей</button><br>DIGITAL FLOW · dflowkz.com</div>
 </div>
 
 <div class="sheet" id="sheet" hidden>
@@ -310,8 +376,7 @@ function renderHead(){
   const mt=(prof.motto||"").trim()||DEF_MOTTO, parts=mt.split("→");
   document.getElementById("motto").innerHTML=parts.length>1?parts.slice(0,-1).map(s=>esc(s.trim())).join(" → ")+" → <span>"+esc(parts[parts.length-1].trim())+"</span>":esc(mt);
   document.title=nm?`${nm} — кабинет навыков`:"Кабинет навыков";
-  const msg=`Здравствуйте, Ерлан! Посмотрел(а) кабинет навыков${nm?" для ребёнка ("+nm+")":""}. Хочу узнать подробнее.`;
-  document.getElementById("wa").href=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+  document.getElementById("wa").href=waTopic(prof.cls.trim());
 }
 
 function render(){
@@ -383,7 +448,7 @@ setInterval(tick,1000);
 function startTimer(sk){
   const t=todayKey(), day=Object.assign({},log[t]||{});
   if(day["start_"+sk.id]||day[sk.id]) return;
-  day["start_"+sk.id]=Date.now(); log[t]=day; tick(); store(LK,log);
+  day["start_"+sk.id]=Date.now(); log[t]=day; tick(); store(LK,log); hit("play-"+sk.id);
 }
 function toggle(sk){
   const t=todayKey(), before=stats(), day=Object.assign({},log[t]||{});
@@ -391,6 +456,7 @@ function toggle(sk){
   day[sk.id]=!day[sk.id]; log[t]=day; render();
   const after=stats();
   if(day[sk.id]){
+    hit("done-"+sk.id);
     const lu=Math.floor(after.xp/XP_LVL)>Math.floor(before.xp/XP_LVL);
     toast(lu?`Новый уровень ${Math.floor(after.xp/XP_LVL)+1}! 🏆`:after.streak>before.streak?`+20 XP · серия ${after.streak} 🔥`:"+20 XP");
   }
@@ -466,6 +532,33 @@ document.getElementById("resetBtn").onclick=e=>{
   log={}; store(LK,log); e.target.textContent="Сбросить прогресс"; closeSet(); render(); toast("Прогресс сброшен");
 };
 
+
+/* тема на заказ — шаблон сообщения */
+function waTopic(cls){const msg=`Здравствуйте, Ерлан! Увидел(а) кабинет навыков. Хочу тренажёр под тему:\nКласс: ${cls||""}\nПредмет: \nТема: `;
+  return `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`}
+
+/* анонимный счётчик: без имён и телефонов. Включается, когда задан CNT_WS (workspace counterapi v2) */
+const CNT_WS="", CNT_KEY="";
+const DAYK=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let cntMe=false;try{cntMe=localStorage.getItem("df-me")==="1"}catch(e){}
+function hit(k){if(!CNT_WS||cntMe)return;[k,k+"-"+DAYK].forEach(n=>{try{fetch(`https://api.counterapi.dev/v2/${CNT_WS}/skills-${n}/up`,{mode:"cors",keepalive:true,headers:CNT_KEY?{Authorization:"Bearer "+CNT_KEY}:{}}).catch(()=>{})}catch(e){}})}
+
+/* вступление для родителей: показываем новому человеку, ребёнок с прогрессом сразу в кабинете */
+const SHOW=[["tilashar","1–6 класс","Казахский с озвучкой, по школьным учебникам"],["drobi","4–6 класс","Дроби в игре с роботом"],["area","3–5 класс","Чем периметр отличается от площади"],["gorod","5–8 класс","Математика через стройку: сметы и заказы"]];
+document.getElementById("show").innerHTML=SHOW.map(([id,cl,tx])=>{const k=SKILLS.find(x=>x.id===id);
+  return `<a class="sc" style="--c:${k.c}" href="${k.url}" target="_blank" rel="noopener" data-try="${id}"><div class="ico" style="color:${k.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${k.icon}</svg></div><b>${k.name}</b><span>${tx}</span><em>${cl}</em></a>`}).join("");
+document.getElementById("waIntro").href=waTopic("");
+const introEl=document.getElementById("intro"), cabEl=document.getElementById("cab");
+function showIntro(on){introEl.hidden=!on;cabEl.hidden=on;window.scrollTo(0,0);if(on)hit("intro")}
+const seen=(()=>{try{return localStorage.getItem("skills-intro")==="1"}catch(e){return false}})();
+const fresh=!prof.name&&!Object.keys(log).length;
+showIntro(location.hash==="#about"||(!seen&&fresh));
+if(cabEl.hidden===false)hit("cab");
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("skills-intro","1")}catch(e){}if(location.hash)history.replaceState(null,"",location.pathname+location.search);showIntro(false);hit("cab")});
+document.getElementById("aboutBtn").onclick=()=>showIntro(true);
+document.getElementById("show").addEventListener("click",e=>{const a=e.target.closest("[data-try]");if(a)hit("try-"+a.dataset.try)});
+document.getElementById("waIntro").addEventListener("click",()=>hit("wa"));
+document.getElementById("wa").addEventListener("click",()=>hit("wa"));
 document.getElementById("today").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
 render();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){log=load(LK,log);render()}});
