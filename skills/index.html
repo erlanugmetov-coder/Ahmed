@@ -583,7 +583,7 @@ function hit(k){if(!CNT_WS||cntMe)return;[k,k+"-"+DAYK].forEach(n=>{try{fetch(`h
 /* вступление для родителей: показываем новому человеку, ребёнок с прогрессом сразу в кабинете */
 const SHOW=[["tilashar","1–6 класс","Учимся строить правильные фразы на казахском, с озвучкой"],["drobi","4–6 класс","Разбираемся с дробями вместе с роботом"],["area","3–5 класс","Чем периметр отличается от площади"],["gorod","5–8 класс","Учимся считать на примере строительства"]];
 document.getElementById("show").innerHTML=SHOW.map(([id,cl,tx])=>{const k=SKILLS.find(x=>x.id===id);
-  return `<a class="sc" style="--c:${k.c}" href="${k.url}" data-try="${id}"><div class="ico" style="color:${k.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${k.icon}</svg></div><b>${k.name}</b><span>${tx}</span><em>${cl}</em></a>`}).join("");
+  return `<div class="sc" style="--c:${k.c}"><div class="ico" style="color:${k.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${k.icon}</svg></div><b>${k.name}</b><span>${tx}</span><em>${cl}</em></div>`}).join("");
 document.getElementById("waIntro").href=waTopic("");
 const introEl=document.getElementById("intro"), cabEl=document.getElementById("cab");
 function showIntro(on){introEl.hidden=!on;cabEl.hidden=on;window.scrollTo(0,0);if(on)hit("intro")}
@@ -594,7 +594,6 @@ showIntro(PREVIEW||location.hash==="#about"||(!seen&&fresh));
 if(cabEl.hidden===false)hit("cab");
 document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("skills-intro","1")}catch(e){}if(location.hash)history.replaceState(null,"",location.pathname+location.search);showIntro(false);if(PREVIEW)welc.hidden=false;hit("cab")});
 document.getElementById("aboutBtn").onclick=()=>showIntro(true);
-document.getElementById("show").addEventListener("click",e=>{const a=e.target.closest("[data-try]");if(a)hit("try-"+a.dataset.try)});
 document.getElementById("waIntro").addEventListener("click",()=>hit("wa"));
 document.getElementById("wa").addEventListener("click",()=>hit("wa"));
 
