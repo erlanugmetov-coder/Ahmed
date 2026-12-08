@@ -202,7 +202,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <ol class="steps">
       <li>В ⚙️ Настройках вписываете имя и класс ребёнка, выбираете нужные тренажёры.</li>
       <li>Ребёнок нажимает «Играть» и занимается 5 минут. Можно дольше.</li>
-      <li>За каждый день — опыт, новые уровни и звания. Растёт серия дней 🔥</li>
+      <li>За занятия ребёнок получает очки, открывает новые уровни и звания. А если занимается каждый день — растёт серия дней 🔥</li>
     </ol>
   </section>
 
@@ -214,7 +214,8 @@ input:focus{outline:none;border-color:var(--gold)}
   </section>
 
   <section class="cta">
-    <p><b>Нужен тренажёр под тему вашего класса?</b><br>Напишите класс, предмет и тему — сделаю игру именно под неё. Для родителей и учителей.</p>
+    <p><b>Хотите игру по теме, которую сейчас изучает ваш ребёнок?</b><br>Напишите класс, предмет и тему. Я подготовлю игровой тренажёр специально для неё.</p>
+    <p style="font-size:14px;color:var(--muted)">Можно и для всего класса — для учителей и родительских комитетов.</p>
     <a class="btn wa" id="waIntro" target="_blank" rel="noopener">Предложить тему в WhatsApp</a>
   </section>
 
@@ -544,7 +545,7 @@ let cntMe=false;try{cntMe=localStorage.getItem("df-me")==="1"}catch(e){}
 function hit(k){if(!CNT_WS||cntMe)return;[k,k+"-"+DAYK].forEach(n=>{try{fetch(`https://api.counterapi.dev/v2/${CNT_WS}/skills-${n}/up`,{mode:"cors",keepalive:true,headers:CNT_KEY?{Authorization:"Bearer "+CNT_KEY}:{}}).catch(()=>{})}catch(e){}})}
 
 /* вступление для родителей: показываем новому человеку, ребёнок с прогрессом сразу в кабинете */
-const SHOW=[["tilashar","1–6 класс","Казахский с озвучкой, по школьным учебникам"],["drobi","4–6 класс","Дроби в игре с роботом"],["area","3–5 класс","Чем периметр отличается от площади"],["gorod","5–8 класс","Математика через стройку: сметы и заказы"]];
+const SHOW=[["tilashar","1–6 класс","Учимся строить правильные фразы на казахском, с озвучкой"],["drobi","4–6 класс","Разбираемся с дробями вместе с роботом"],["area","3–5 класс","Чем периметр отличается от площади"],["gorod","5–8 класс","Учимся считать на примере строительства"]];
 document.getElementById("show").innerHTML=SHOW.map(([id,cl,tx])=>{const k=SKILLS.find(x=>x.id===id);
   return `<a class="sc" style="--c:${k.c}" href="${k.url}" data-try="${id}"><div class="ico" style="color:${k.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${k.icon}</svg></div><b>${k.name}</b><span>${tx}</span><em>${cl}</em></a>`}).join("");
 document.getElementById("waIntro").href=waTopic("");
