@@ -584,7 +584,7 @@ let cntMe=false;try{cntMe=localStorage.getItem("df-me")==="1"}catch(e){}
 function hit(k){if(!CNT_WS||cntMe)return;[k,k+"-"+DAYK].forEach(n=>{try{fetch(`https://api.counterapi.dev/v2/${CNT_WS}/skills-${n}/up`,{mode:"cors",keepalive:true,headers:CNT_KEY?{Authorization:"Bearer "+CNT_KEY}:{}}).catch(()=>{})}catch(e){}})}
 
 /* вступление для родителей: показываем новому человеку, ребёнок с прогрессом сразу в кабинете */
-const SHOW=[["tilashar","1–6 класс","Учимся строить правильные фразы на казахском, с озвучкой"],["drobi","4–6 класс","Разбираемся с дробями вместе с роботом"],["area","3–5 класс","Чем периметр отличается от площади"],["gorod","5–8 класс","Учимся считать на примере строительства"]];
+const SHOW=[["tilashar","1–6 класс","Учимся строить правильные фразы на казахском, с озвучкой. Для родителей — отчёт: что знает, что путает, сколько минут занимается"],["drobi","4–6 класс","Разбираемся с дробями вместе с роботом"],["area","3–5 класс","Чем периметр отличается от площади"],["gorod","5–8 класс","Учимся считать на примере строительства"]];
 document.getElementById("show").innerHTML=SHOW.map(([id,cl,tx])=>{const k=SKILLS.find(x=>x.id===id);
   return `<div class="sc" style="--c:${k.c}"><div class="ico" style="color:${k.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${k.icon}</svg></div><b>${k.name}</b><span>${tx}</span><em>${cl}</em></div>`}).join("");
 document.getElementById("waIntro").href=waTopic("");

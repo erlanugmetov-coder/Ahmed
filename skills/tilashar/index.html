@@ -3280,14 +3280,14 @@ function home(){
    ${started?`<button class="btn wide" id="daily" type="button" style="font-size:18px;padding:16px">Бүгінгі жаттығу — занятие на сегодня</button>`:''}
    ${blocks}
    <p class="foot">Звёзды: 7 из 10 — одна, 8 — две, без ошибок — три. Каждый день — несколько новых слов, а ошибки возвращаются, пока не запомнятся.<br>
-   <button class="link" id="hello" type="button">Письмо от папы</button> · <button class="link" id="mute" type="button">${S.mute?'Звук: выкл':'Звук: вкл'}</button> · <button class="link" id="reset" type="button">Начать заново</button> · <button class="link" id="allopen" type="button">${S.allOpen?'Вернуть порядок':'Открыть всё (для родителей)'}</button></p>`;
+   <button class="link" id="mute" type="button">${S.mute?'Звук: выкл':'Звук: вкл'}</button> · <button class="link" id="reset" type="button">Начать заново</button> · <button class="link" id="allopen" type="button">${S.allOpen?'Вернуть порядок':'Открыть всё (для родителей)'}</button></p>`;
   const blById=id=>BLOCKS.find(x=>x.id===id);
   app.querySelectorAll('[data-start]').forEach(el=>el.onclick=()=>{const [id,i]=el.dataset.start.split(':');start(blById(id),+i)});
   app.querySelectorAll('[data-secret]').forEach(el=>el.onclick=()=>{const [id,i]=el.dataset.secret.split(':');secret(blById(id),+i)});
   app.querySelectorAll('[data-speed]').forEach(el=>el.onclick=()=>speedStart(blById(el.dataset.speed)));
   app.querySelectorAll('[data-expand]').forEach(el=>el.onclick=()=>{S.expand[el.dataset.expand]=!S.expand[el.dataset.expand];save();home()});
   const dl=document.getElementById('daily'); if(dl) dl.onclick=daily;
-  document.getElementById('hello').onclick=()=>letter(curBlock());
+  {const h=document.getElementById('hello');if(h)h.onclick=()=>letter(curBlock())}
   document.getElementById('mute').onclick=()=>{S.mute=!S.mute;save();home()};
   document.getElementById('allopen').onclick=()=>{S.allOpen=!S.allOpen;save();home()};
   const rs=document.getElementById('reset'); rs.onclick=()=>{if(rs.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,fresh());home()}else{rs.dataset.sure=1;rs.textContent='Точно? Весь прогресс сотрётся — нажми ещё раз'}};
@@ -3826,7 +3826,7 @@ const P=S.path||(S.path={});
 Object.entries({done:{},cur:0,today:{d:0,n:0},money:{d:0,n:0},wallet:{earned:0,paid:0,pays:[]},chestDay:0,bonusDays:[],log:[],intro:false,built:{}}).forEach(([k,v])=>{if(P[k]==null)P[k]=v});
 const todayN=()=>P.today.d===dayNum()?P.today.n:0;
 const moneyToday=()=>P.money.d===dayNum()?P.money.n:0;
-const fmt=n=>n.toLocaleString('ru-RU')+' ₸';
+const fmt=n=>n.toLocaleString('ru-RU')+' монет';
 const TYPES={letter:'✉️',secret:'📖',lesson:'⭐',mix:'🔀',speed:'🎮',boss:'🏆',words:'📚'};
 
 /* ---------- the path: one robot = one module (12 steps), then endless training ---------- */
@@ -4476,10 +4476,10 @@ function completeNode(i,stars){
 
 /* ---------- screens ---------- */
 const miniGoal=(tn,mt)=>`<button class="mg${tn>=GOAL?' done':''}" id="mg" type="button" style="--p:${Math.min(1,tn/GOAL)}" aria-label="Цель на сегодня"><b>${Math.min(tn,GOAL)}/${GOAL}</b></button>
- <div class="mg-pop" id="mgpop"><b>${tn>=GOAL?'День закрыт! 🔥':`Цель дня: ещё ${GOAL-tn} — и сундук`}</b><span>Копилка сегодня: ${mt} из ${CAP} ₸</span></div>`;
+ <div class="mg-pop" id="mgpop"><b>${tn>=GOAL?'День закрыт! 🔥':`Цель дня: ещё ${GOAL-tn} — и сундук`}</b><span>Монеты сегодня: ${mt} из ${CAP}</span></div>`;
 const topBarP=()=>`<div class="top"><div class="brand">Тілашар</div>
   <div class="stat sk-top${(P.tm&&P.tm.d===dayNum()&&P.tm.fin)?' lit':''}" title="Дней подряд">${ICON.fire}<span>${liveStreak()}</span></div>
-  <div class="stat" title="Теңге">${ICON.coin}<span id="coinn">${S.coins}</span> ₸</div></div>`;
+  <div class="stat" title="Монеты">${ICON.coin}<span id="coinn">${S.coins}</span></div></div>`;
 /* ---------- bottom menu (hidden inside lessons) ---------- */
 function nav(active){
   const it=(id,ico,label,badge)=>`<button class="nv${active===id?' on':''}" data-nav="${id}" type="button"${active===id?' aria-current="page"':''}><span class="ni">${ico}${badge?`<i>${badge}</i>`:''}</span><span class="nl">${label}</span></button>`;
@@ -4512,7 +4512,7 @@ function home(){
   const tn=todayN(), mt=moneyToday();
   const goal=`<div class="goal${tn>=GOAL?' done':''}"><div class="goal-ring" style="--p:${Math.min(1,tn/GOAL)}"><b>${Math.min(tn,GOAL)}/${GOAL}</b></div><div class="goal-txt">
      <div class="kind">Цель на сегодня</div><h2>${tn>=GOAL?'День закрыт! 🔥':`Ещё ${GOAL-tn} — и откроется сундук`}</h2>
-     <p class="hint">Копилка сегодня: <b>${mt} из ${CAP} ₸</b>${mt>=CAP?' — полна!':''}</p></div></div>`;
+     <p class="hint">Монеты сегодня: <b>${mt} из ${CAP}</b>${mt>=CAP?' — на сегодня всё!':''}</p></div></div>`;
   const last=Math.max(P.cur+4,MODS[0].steps.length-1,...Object.keys(P.done).map(x=>+x+1).filter(x=>x<NODES.length+64));
   let html='';const FOC=focusIdx();
   for(let i=0;i<=last;i++){
@@ -4564,13 +4564,13 @@ function intro(step){
   const pages=[
     ()=>`<div class="splash"><div class="splash-robot">${ROB.draw(12,ROB.ARKA,false,'happy')}</div><h1>Тілашар</h1><p>Казахский — как конструктор</p>${go('Ашу — открыть')}</div>`,
     ()=>`<div class="letter"><h1>Сәлем, ${(function(){try{return JSON.parse(localStorage.getItem('skills-profile')||'{}').name||'досым'}catch(e){return 'досым'}})()}!</h1>
-      <p>Это твой тренажёр казахского языка. Как Duolingo, только всё по школьным учебникам.</p> <p>Казахский ты уже знаешь. Здесь мы доведём его до автоматизма.</p> <p><b>Монеты здесь можно сделать настоящими.</b> Договорись с родителями: например, каждая монета — 1 тенге.</p> <p>Занимайся каждый день понемногу — 5 минут. У тебя получится!</p> <p class="sign">Тілашар</p>${go('Дальше')}</div>`,
+      <p>Это твой тренажёр казахского языка. Как Duolingo, только всё по школьным учебникам.</p> <p>Казахский ты уже знаешь. Здесь мы доведём его до автоматизма.</p> <p><b>За правильные ответы — монеты.</b> Копи их и покупай своим роботам новые эмоции в Гараже!</p> <p>Занимайся каждый день понемногу — 5 минут. У тебя получится!</p> <p class="sign">Тілашар</p>${go('Дальше')}</div>`,
     ()=>`<div class="card"><h2>Как тут всё устроено</h2>
       <div class="how"><div class="how-i">🛣️</div><div><b>Уроки</b><p>Проходишь уроки по порядку. Каждый — 2–3 минуты.</p></div></div>
       <div class="how"><div class="how-i">🤖</div><div><b>Роботы</b><p>Каждый урок — новая деталь робота. Собранные роботы уходят в твой гараж.</p></div></div>
-      <div class="how"><div class="how-i">🎁</div><div><b>5 минут в день</b><p>Робот с часами считает время. Набрал 5 минут — открывается сундук с деньгами и загорается огонёк 🔥.</p></div></div>
-      <div class="how"><div class="how-i">${ICON.coin}</div><div><b>Монеты = тенге</b><p>1 правильный ответ — 1 ₸, три подряд — ×2, пять подряд — ×3. В день до ${CAP} ₸ за ответы плюс сундук.</p></div></div>
-      <div class="how"><div class="how-i">🔥</div><div><b>7 дней подряд</b><p>Бонус ${WEEK_BONUS} ₸. Пропустишь день — серия начнётся заново.</p></div></div>
+      <div class="how"><div class="how-i">🎁</div><div><b>5 минут в день</b><p>Робот с часами считает время. Набрал 5 минут — открывается сундук с монетами и загорается огонёк 🔥.</p></div></div>
+      <div class="how"><div class="how-i">${ICON.coin}</div><div><b>Монеты</b><p>1 правильный ответ — 1 монета, три подряд — ×2, пять подряд — ×3. Копи и покупай роботам новые эмоции в Гараже.</p></div></div>
+      <div class="how"><div class="how-i">🔥</div><div><b>7 дней подряд</b><p>Бонус ${WEEK_BONUS} монет. Пропустишь день — серия начнётся заново.</p></div></div>
       ${go('Бастадық! — Начали!')}</div>`
   ];
   app.innerHTML=pages[step](); window.scrollTo(0,0);
@@ -4625,7 +4625,7 @@ function summary(out){
   const res=pass?completeNode(i,stars):(save(),{});
   app.innerHTML=`<div class="card sum"><h2>${out?'Сердечки закончились':!pass?'Почти! Ещё разок':r>=1?'Мінсіз! Без ошибок':'Жарайсың!'}</h2>
    <div class="big">${score}/${base}</div>${starsHTML(stars)}
-   <div class="grid3"><div class="cell"><b>+${L.coins} ₸</b><span>заработал</span></div><div class="cell"><b>${L.best}</b><span>лучшее комбо</span></div><div class="cell"><b>${Math.min(15,Math.floor(((P.tm&&P.tm.d===dayNum())?P.tm.s:0)/60))}/15</b><span>минут сегодня</span></div></div>
+   <div class="grid3"><div class="cell"><b>+${L.coins}</b><span>монет</span></div><div class="cell"><b>${L.best}</b><span>лучшее комбо</span></div><div class="cell"><b>${Math.min(15,Math.floor(((P.tm&&P.tm.d===dayNum())?P.tm.s:0)/60))}/15</b><span>минут сегодня</span></div></div>
    ${moneyToday()>=CAP?`<p class="hint">Копилка на сегодня полна. Звёзды и детали робота идут дальше.</p>`:''}
    ${pass?`<div class="newpart robotpop">${ROB.draw(ro.stage,ro.sc)}</div><p class="burst"><b>${esc(ro.name)}: ${esc(n.part)}!</b></p>`
          :`<p class="hint">Нужно ${Math.ceil(base*L.pass)} из ${base} с первого раза. Деталь ждёт тебя.</p>`}
@@ -4644,7 +4644,7 @@ function speedEnd(){
   endLog({score:20-SP.errors.length,base:20,pass:true,sec:Math.round(t),mist:SP.errors});
   const res=completeNode(i,stars); confetti(); sFanfare();
   app.innerHTML=`<div class="card sum"><h2>${rec?'Жаңа рекорд! Новый рекорд!':'Жарайсың!'}</h2><div class="big">${t.toFixed(1)} с</div>${starsHTML(stars)}
-   <p class="foot">Ошибок: ${SP.errors.length} (каждая +3 с) · Рекорд: ${b.best.toFixed(1)} с · <b>+${SP.coins||0} ₸</b><br>Три звезды — 20 за 60 секунд без ошибок.</p>
+   <p class="foot">Ошибок: ${SP.errors.length} (каждая +3 с) · Рекорд: ${b.best.toFixed(1)} с · <b>+${SP.coins||0} монет</b><br>Три звезды — 20 за 60 секунд без ошибок.</p>
    <div class="newpart robotpop">${ROB.draw(ro.stage,ro.sc)}</div><p class="burst"><b>${esc(ro.name)}: ${esc(n.part)}!</b></p>
    ${SP.errors.length?`<div class="mist"><b>Повтори:</b><br>${SP.errors.map(w=>'• '+esc(w)).join('<br>')}</div>`:''}
    <div class="row2"><button class="btn sun" id="go" type="button">Жалғастыру — дальше</button><button class="btn ghost" id="again" type="button">Ещё раз на скорость</button></div></div>`;
@@ -4700,8 +4700,8 @@ function chestScreen(){
     setTimeout(()=>{svg.classList.remove('shake');svg.classList.add('open');
       const n=20+Math.floor(Math.random()*21); gift(n); P.chestDay=dayNum();
       let bonus=0; const sk=liveStreak(); if(sk>0&&sk%7===0&&!P.bonusDays.includes(dayNum())){bonus=gift(WEEK_BONUS);P.bonusDays.push(dayNum())}
-      save(); document.getElementById('prize').textContent=`+${n} ₸!`;
-      if(bonus) document.getElementById('bon').innerHTML=`<b>7 дней подряд! Бонус +${bonus} ₸</b>`;
+      save(); document.getElementById('prize').textContent=`+${n} монет!`;
+      if(bonus) document.getElementById('bon').innerHTML=`<b>7 дней подряд! Бонус +${bonus} монет</b>`;
       sFanfare(); confetti(); burstCoins(ch); finish()},520)};
 }
 const dn=n=>n%10===1&&n%100!==11?'день':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'дня':'дней';
@@ -4874,9 +4874,9 @@ function awards(){
   const tile=(ico,v,l)=>`<div class="atile"><span class="ai">${ico}</span><b>${v}</b><span>${l}</span></div>`;
   app.innerHTML=`${topBarP()}<div class="card"><h2>Награды</h2>
    <div class="agrid">${tile('🔥',liveStreak(),'дней подряд')}${tile(ICON.coin,fmt(P.wallet.earned),'заработано всего')}${tile('⭐',stars,'звёзд')}${tile('📚',lessons,'уроков пройдено')}
-    ${tile('🤖',mods+pros,'роботов собрано')}${tile('🦾',titans,'титанов')}${tile('📅',days,'дней занятий')}${tile('🎁',moneyToday()+' / '+CAP+' ₸','копилка сегодня')}</div>
+    ${tile('🤖',mods+pros,'роботов собрано')}${tile('🦾',titans,'титанов')}${tile('📅',days,'дней занятий')}${tile('🎁',moneyToday()+' / '+CAP,'монет сегодня')}</div>
    <div class="gsec">Рекорды скорости</div>${rec}
-   <p class="hint">7 дней подряд — бонус ${WEEK_BONUS} ₸. Сейчас: ${liveStreak()%7} из 7.</p></div>${nav('awards')}`;
+   <p class="hint">7 дней подряд — бонус ${WEEK_BONUS} монет. Сейчас: ${liveStreak()%7} из 7.</p></div>${nav('awards')}`;
   window.scrollTo(0,0); wireNav();
 }
 /* ---------- parents: wallet + journal ---------- */
@@ -4896,26 +4896,21 @@ function parent(){
       <table><thead><tr><th>Время</th><th>Урок</th><th>Итог</th><th>Длит.</th></tr></thead><tbody>${es.map(e=>`<tr>
         <td>${tm(e.s)}–${tm(e.e)}</td><td>${TYPES[e.type]||''} ${esc(e.title)}${e.mist&&e.mist.length?`<div class="jm">ошибки: ${e.mist.map(esc).join(', ')}</div>`:''}</td>
         <td>${e.quit?'вышел':e.read?'прочитал':`${e.score}/${e.base}${e.pass?' ✓':' ✗'}`}</td><td>${mins(e.act)}</td></tr>`).join('')}</tbody></table></details>`}).join('');
-  app.innerHTML=`<div class="card"><div class="kind">Для родителей</div><h2>Кошелёк</h2>
-    <div class="grid3"><div class="cell"><b>${fmt(W.earned)}</b><span>заработано</span></div><div class="cell"><b>${fmt(W.paid)}</b><span>выдано</span></div><div class="cell due"><b>${fmt(due)}</b><span>к выдаче</span></div></div>
-    ${due>0?`<button class="btn sun wide" id="pay" type="button">Я выдал ${fmt(due)}</button>`:''}
-    ${W.pays.length?`<p class="hint">Выдачи: ${W.pays.slice(-5).map(p=>`${new Date(p.t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})} — ${fmt(p.n)}`).join(' · ')}</p>`:''}</div>
+  app.innerHTML=`<div class="kind" style="padding:0 4px">Для родителей</div>
    ${typeof reportHTML==='function'?reportHTML():''}
    <div class="card"><h2>Минут в день</h2><p class="hint">Сегодня: <b>${week[6].m} мин</b> · вчера: <b>${week[5].m} мин</b> · за 7 дней: <b>${week.reduce((s,x)=>s+x.m,0)} мин</b></p>${bars}</div>
    ${errsHTML()}
    <div class="card"><h2>Журнал занятий</h2>${dayHTML||'<p class="hint">Пока пусто. Здесь появится каждый урок: когда начал, когда закончил, сколько занимался и где ошибся.</p>'}
     <p class="hint">Время считается только пока приложение открыто на экране. Журнал хранится на этом устройстве.</p></div>
    <div class="card"><h2>Настройки</h2><div class="setrow">
-    <button class="btn ghost" id="letter" type="button">Письмо от папы</button>
-    <button class="btn ghost" id="allopen" type="button">${S.allOpen?'Вернуть порядок':'Открыть все уроки'}</button>
+        <button class="btn ghost" id="allopen" type="button">${S.allOpen?'Вернуть порядок':'Открыть все уроки'}</button>
     <button class="btn ghost" id="reset" type="button">Начать заново</button></div></div>
    <div class="card"><h2>Звук</h2><button class="btn ghost" id="mute2" type="button">${S.mute?'Звук: выкл — включить':'Звук: вкл — выключить'}</button></div>${nav('parent')}`;
   window.scrollTo(0,0); wireNav();
   document.getElementById('mute2').onclick=()=>{S.mute=!S.mute;save();parent()};
-  document.getElementById('letter').onclick=()=>{P.intro=false;intro(1)};
-  document.getElementById('allopen').onclick=()=>{S.allOpen=!S.allOpen;save();parent()};
+    document.getElementById('allopen').onclick=()=>{S.allOpen=!S.allOpen;save();parent()};
   const pay=document.getElementById('pay'); if(pay) pay.onclick=()=>{if(pay.dataset.sure){W.pays.push({t:Date.now(),n:due});W.paid+=due;save();parent()}else{pay.dataset.sure=1;pay.textContent=`Точно выдал ${fmt(due)}? Нажми ещё раз`}};
-  const rs=document.getElementById('reset'); rs.onclick=()=>{if(rs.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{rs.dataset.sure=1;rs.textContent='Точно? Сотрётся всё, включая кошелёк'}};
+  const rs=document.getElementById('reset'); rs.onclick=()=>{if(rs.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{rs.dataset.sure=1;rs.textContent='Точно? Сотрётся всё: уроки, монеты и роботы'}};
 }
 LETTERS.uaqyt=()=>`<p>Мен — <b>Уақыт</b>, робот-часовщик! У меня на груди часы и три кнопки: <b>было</b>, <b>сейчас</b>, <b>будет</b>.</p>
  <p style="text-align:center">⏪ <b>Кеше</b> мен мектепке <b>бардым</b>.<br>▶️ <b>Қазір</b> мен мектепке <b>бара жатырмын</b>.<br>⏩ <b>Ертең</b> мен мектепке <b>барамын</b>.</p>
@@ -5978,4 +5973,72 @@ const st=document.createElement('style');st.textContent=`
 (function(){function put(){document.querySelectorAll(".top").forEach(function(t){if(t.querySelector(".df-home"))return;
 var w=document.createElement("div");w.className="df-home-row";w.style.cssText="flex:none;order:-1;display:flex";var a=document.createElement("a");a.className="df-home";a.href="../";a.textContent="← В начало";a.setAttribute("aria-label","В начало — все игры");a.style.cssText="display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;background:#fff;color:#1f2937;border:2px solid rgba(0,0,0,.14);border-radius:999px;padding:7px 14px;font:800 14px/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent;pointer-events:auto";w.appendChild(a);t.insertBefore(w,t.firstChild)})}
 put();new MutationObserver(put).observe(document.getElementById("app")||document.body,{childList:true,subtree:true})})();</script>
+<script>/* df-emo-shop: эмоции роботов за монеты + Титаны из модулей 7–12 и 13–18 (демо, 08.12) */
+(function(){
+/* ---------- 1) покупка эмоций: 3 сразу, остальные — за монеты, у каждого робота отдельно ---------- */
+const PRICE={wink:30,love:60,super:100};
+const own=(r,k)=>!!(S.emo&&S.emo[r]&&S.emo[r][k]);
+const _rs=robotShow;
+robotShow=function(r){
+  _rs.apply(this,arguments);
+  try{
+    const ov=[...document.querySelectorAll('.gfx')].pop();if(!ov||!r)return;
+    const say=ov.querySelector('.gfx-say');
+    ov.querySelectorAll('[data-a]').forEach(btn=>{
+      const a=ACTS[+btn.dataset.a];if(!a||!PRICE[a.k])return;
+      const orig=btn.onclick;
+      const paint=()=>{const lk=!own(r.name,a.k);btn.classList.toggle('lock',lk);let i=btn.querySelector('i.df-p');
+        if(lk&&!i){i=document.createElement('i');i.className='df-p';btn.appendChild(i)}if(i){i.textContent=lk?'🪙'+PRICE[a.k]:'';if(!lk)i.remove()}};
+      paint();
+      btn.onclick=function(ev){
+        if(own(r.name,a.k))return orig&&orig.call(this,ev);
+        const p=PRICE[a.k],have=S.coins||0;
+        if(have<p){say.innerHTML=`🔒 <b>${a.ru[0].toUpperCase()+a.ru.slice(1)}</b> — ${p} монет. У тебя ${have}. Ещё ${p-have} — занимайся, и накопишь! 💪`;try{tone(220,.15,0,'triangle',.05)}catch(e){};return}
+        say.innerHTML=`<b>${a.ru[0].toUpperCase()+a.ru.slice(1)}</b> за ${p} монет? У тебя ${have}. <button type="button" class="df-buy">Купить</button>`;
+        say.querySelector('.df-buy').onclick=e=>{e.stopPropagation();
+          if((S.coins||0)<p)return;S.coins-=p;S.emo=S.emo||{};(S.emo[r.name]=S.emo[r.name]||{})[a.k]=1;save();
+          const nn=document.getElementById('coinn');if(nn)nn.textContent=S.coins;
+          paint();say.innerHTML=`✨ Куплено! Теперь ${esc(r.name)} умеет: <b>${a.ru}</b>. Нажми на кружочек!`;
+          try{tone(523,.1,0,'triangle',.06);tone(784,.14,.1,'triangle',.06)}catch(e){}};
+      };
+    });
+  }catch(e){}
+};
+const st=document.createElement('style');st.textContent=`.gfx-b i.df-p{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:900;background:#fff;color:#1f2937;border-radius:99px;padding:1px 6px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.df-buy{margin-left:6px;border:0;border-radius:99px;padding:6px 14px;font-weight:900;background:#f5b915;color:#2b1d00;cursor:pointer}`;
+document.head.appendChild(st);
+
+/* ---------- 2) Титаны из главных роботов модулей 7–12 и 13–18 ---------- */
+const G=[{key:'tmod2',name:'Титан Қыран',from:6,plate:'sky'},{key:'tmod3',name:'Титан Барыс',from:12,plate:'white'}];
+const MG=g=>MODS.slice(g.from,g.from+6);
+const haveG=g=>MG(g).filter(m=>P.built[m.key]).length;
+const PARTSN=['левая нога','правая нога','корпус','левая рука','правая рука','голова'];
+const spec=g=>{const [a,b,c,d,e,f]=MG(g).map(m=>m.sc);
+  return {label:'',plate:g.plate,legs:a.legs,feet:a.feet,body2:b.body,body:c.body,bodyT:c.bodyT==='slim'||c.bodyT==='ball'?'box':c.bodyT,emblem:'reactor',
+    extras:(c.extras||[]).filter(x=>x!=='tail'&&x!=='wings'),arm:d.arm,armL:d.armL,armR:e.armR,acc:e.acc||e.arm,head:f.head||'box',headC:f.headC||'white',face:f.face||'visor',top:f.top||'antenna',mood:'proud',pads:true,padC:g.plate,rank:2}};
+G.forEach(g=>{if(MG(g).length===6&&haveG(g)===6&&!P.built[g.key]){P.built[g.key]=Date.now();try{save()}catch(e){}}});
+const _c=completeNode;completeNode=function(){const r=_c.apply(this,arguments);
+  try{if(r&&r.builtNow&&r.ro&&r.ro.mod){G.forEach((g,gi)=>{if(MG(g).length===6&&haveG(g)===6&&!P.built[g.key]){P.built[g.key]=Date.now();save();if(!r.titanNow)r.titanNow={modg:gi}}})}}catch(e){}
+  return r};
+const _t=titanScreen;titanScreen=function(T,goalNext){if(!T||T.modg==null)return _t.apply(this,arguments);
+  const g=G[T.modg];confetti();sFanfare();setTimeout(()=>{confetti();sFanfare()},900);
+  app.innerHTML=`<div class="card sum titan"><div class="kind">Ещё 6 главных роботов собраны!</div><h2>${g.name} ожил!</h2>
+   <div class="tmembers">${MG(g).map((m,k)=>`<div class="tm" style="--k:${k}">${ROB.draw(12,m.sc,false,'happy')}</div>`).join('')}</div>
+   <div class="newpart robotpop big-robot tbig">${ROB.draw(12,spec(g),false,'proud')}</div>
+   <p>Шесть роботов соединились в одного! ${MG(g).map((m,i)=>`${PARTSN[i]} — от «${m.name}»`).join(', ').replace(/^./,c=>c.toUpperCase())}.</p>
+   <button class="btn sun wide" id="go" type="button">${goalNext?'Дальше — сундук!':'В гараж к Титану'}</button></div>`;
+  window.scrollTo(0,0);document.getElementById('go').onclick=()=>goalNext?chestScreen():home()};
+const MYST=`<svg viewBox="0 0 120 140" class="myst" aria-hidden="true"><rect x="38" y="14" width="44" height="34" rx="8"/><rect x="56" y="4" width="8" height="12" rx="3"/><rect x="28" y="52" width="64" height="46" rx="10"/><rect x="12" y="56" width="14" height="34" rx="6"/><rect x="94" y="56" width="14" height="34" rx="6"/><rect x="38" y="100" width="16" height="28" rx="5"/><rect x="66" y="100" width="16" height="28" rx="5"/><text x="60" y="88" text-anchor="middle">?</text></svg>`;
+const _g=garage;garage=function(){const res=_g.apply(this,arguments);try{
+  const first=document.getElementById('tmodcard')||[...document.querySelectorAll('.gcard.mystery')].find(x=>/главных роботов/.test(x.textContent));
+  if(!first)return res;let prev=first,prevBuilt=!!P.built['tmod'];
+  G.forEach((g,gi)=>{let html;const built=P.built[g.key];
+    if(built)html=`<button class="gcard tap" type="button" data-dft="${gi}">${ROB.draw(12,spec(g),false,'proud')}<b>${g.name}</b><span>собран из роботов модулей ${g.from+1}–${g.from+6}</span><small>${new Date(built).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</small></button>`;
+    else if(prevBuilt||haveG(g)>0){const lst=MG(g).map(m=>`${P.built[m.key]?'✅':'▫️'} ${m.name}`).join('<br>');
+      html=`<div class="gcard mystery">${MYST}<b>Титан ???</b><span>Собирается из <em class="tt">6 главных роботов</em> модулей ${g.from+1}–${g.from+6}:<br>${lst}<br><em class="tt">Собрано ${haveG(g)} из 6</em></span></div>`}
+    if(html){prev.insertAdjacentHTML('afterend',html);prev=prev.nextElementSibling}
+    prevBuilt=!!built});
+  document.querySelectorAll('[data-dft]').forEach(b=>b.onclick=()=>{const g=G[+b.dataset.dft];robotShow({name:g.name,sc:spec(g),mood:'proud'})});
+}catch(e){}return res};
+})();</script>
 </body></html>
