@@ -48,11 +48,11 @@ stol={'site':'site_stol_kz','shots':[
  c('apke_relax_c.png','close','hall',bub='Өз орнымда шай<br>ішіп отырмын ☕',side='l',tx=180),
 ],'end':end(RS)}
 aul={'site':'site_kz','dur':18,'shots':[
- dict(type='bus',bg='yardw',bigcap='Автобус<br>№5 😂'),
- c('ata2_c.png','close','yurt',bub='Бәріне жібердім! 😌',side='r',tx=80),
- dict(type='chat',bg=G,title='🏡 Ауыл · 1 500 қатысушы',link=L,msgs=[('Болат','Келемін! ✅'),('Гүлназ апай','Келеміз, 12 адам! ✅'),('Ерік','Біз де келеміз! ✅')]),
+ dict(type='bus',bg='yardw',cap='Ата сілтеме жіберді 😅',capfs=26,captop=36,bigcap='Автобус<br>№5 😂'),
+ c('ata2_c.png','close','yurt',bub='Шақыртуды бәріне<br>жібердім! 😌',side='r',tx=80),
+ dict(type='chat',bg=G,title='🏡 Ауыл · 1 500 қатысушы',link=L,msgs=[('Болат','Барамын! ✅'),('Гүлназ апай','Барамыз, 12 адам! ✅'),('Ерік','Біз де келеміз! ✅')]),
  c('couple_c.png','full','yurt',bub='Ата, кімге<br>жібердіңіз?! 😱',side='l',tx=150),
- dict(type='phone',bg=Y,cap='Қалай келмейсің? 💌'),
+ dict(type='phone',bg=Y,cap='Шақырса, неге бармасқа? 💌'),
  c('jubilar_oops_c.png','close','hall',bub='Үстел<br>жетпейді! 😅',side='r',tx=80),
  c('lamb_c.png','full','hall',bub='Мен де ауылданмын! 🐑',side='l',tx=150),
 ],'end':end(RL)}
