@@ -164,7 +164,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <div style="display:flex;gap:8px"><input type="text" id="wName" placeholder="Например, Айсұлу" maxlength="24" autocomplete="off"><button class="btn go" type="submit" style="flex:none;padding:12px 16px">Готово</button></div>
   </form>
 
-  <div class="motto"><small>Наш девиз</small><b>Нашли причину → устранили → <span>двигаемся дальше!</span></b></div>
+  <div class="motto"><small>Наш девиз</small><b id="motto"></b></div>
 
   <section class="hero">
     <div class="badge" id="badge"><b id="lvl">1</b><small>уровень</small></div>
@@ -218,6 +218,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <h2><span id="setTitle">Настройки</span><button class="x" type="button" id="closeSet" aria-label="Закрыть">×</button></h2>
     <div class="fld"><label for="sName">Имя ребёнка</label><input type="text" id="sName" maxlength="24" autocomplete="off" placeholder="Например, Айсұлу"></div>
     <div class="fld"><label for="sCls">Возраст или класс</label><input type="text" id="sCls" maxlength="30" autocomplete="off" placeholder="Например, 10 лет · 4 класс"></div>
+    <div class="fld"><label for="sMotto">Девиз</label><input type="text" id="sMotto" maxlength="80" autocomplete="off" placeholder="Например: Каждый день — шаг вперёд!"><span style="font-size:13px;color:var(--muted)">Можно со стрелками →, последняя часть будет золотой.</span></div>
     <div class="fld"><span class="lb">Какие тренажёры показывать</span><div class="checks" id="sSkills"></div></div>
     <div class="fld"><span class="lb">Зал славы — достижения ребёнка</span><div id="sFame" style="display:flex;flex-direction:column;gap:8px"></div><button class="add" type="button" id="addFame">+ Добавить достижение</button></div>
     <button class="btn save" type="submit">Сохранить</button>
@@ -257,7 +258,8 @@ const LK="skills-log", PK="skills-profile";
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v&&typeof v==="object"?v:d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 let log=load(LK,{});
-let prof=Object.assign({name:"",cls:"",skills:SKILLS.map(s=>s.id),fame:null},load(PK,{}));
+const DEF_MOTTO="Нашли причину → устранили → двигаемся дальше!";
+let prof=Object.assign({name:"",cls:"",motto:"",skills:SKILLS.map(s=>s.id),fame:null},load(PK,{}));
 
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
@@ -285,6 +287,8 @@ function renderHead(){
   document.getElementById("kid").textContent=nm||"Ученик";
   const c=document.getElementById("cls"); c.textContent=prof.cls.trim(); c.hidden=!prof.cls.trim();
   document.getElementById("welcome").hidden=!!nm;
+  const mt=(prof.motto||"").trim()||DEF_MOTTO, parts=mt.split("→");
+  document.getElementById("motto").innerHTML=parts.length>1?parts.slice(0,-1).map(s=>esc(s.trim())).join(" → ")+" → <span>"+esc(parts[parts.length-1].trim())+"</span>":esc(mt);
   document.title=nm?`${nm} — кабинет навыков`:"Кабинет навыков";
   const msg=`Здравствуйте, Ерлан! Посмотрел(а) кабинет навыков${nm?" для ребёнка ("+nm+")":""}. Хочу узнать подробнее.`;
   document.getElementById("wa").href=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
@@ -410,6 +414,7 @@ function fameRow(f){
 function openSet(){
   document.getElementById("sName").value=prof.name;
   document.getElementById("sCls").value=prof.cls;
+  document.getElementById("sMotto").value=prof.motto||"";
   document.getElementById("sSkills").innerHTML=SKILLS.map(s=>`<label><input type="checkbox" value="${s.id}" ${prof.skills.includes(s.id)?"checked":""}>${s.name}</label>`).join("");
   const fb=document.getElementById("sFame"); fb.innerHTML="";
   (Array.isArray(prof.fame)&&prof.fame.length?prof.fame:[{em:"⭐",big:"",what:"",tag:""}]).forEach(f=>fb.appendChild(fameRow(f)));
@@ -426,6 +431,7 @@ document.getElementById("setForm").addEventListener("submit",e=>{
   e.preventDefault();
   prof.name=document.getElementById("sName").value.trim();
   prof.cls=document.getElementById("sCls").value.trim();
+  prof.motto=document.getElementById("sMotto").value.trim();
   prof.skills=[...document.querySelectorAll("#sSkills input:checked")].map(i=>i.value);
   prof.fame=[...document.querySelectorAll("#sFame .frow")].map(r=>{const v=[...r.querySelectorAll("input")].map(i=>i.value.trim());return {em:v[0]||"⭐",big:v[1],what:v[2],tag:v[3]}}).filter(f=>f.big||f.what);
   store(PK,prof); closeSet(); render(); toast("Сохранено ✓");
