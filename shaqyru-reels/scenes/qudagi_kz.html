@@ -1,0 +1,138 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="file:///root/.fonts" rel="stylesheet">
+<style>
+@font-face{font-family:M;src:url("file:///root/.fonts/Montserrat[wght].ttf")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:432px;height:768px;overflow:hidden;font-family:M,Montserrat,sans-serif}
+#bg{position:absolute;inset:0}
+#bgi{position:absolute;top:0;height:768px;width:1365px;left:0;display:none}
+.s{position:absolute;inset:0;opacity:0}
+.ch{position:absolute;transform-origin:50% 100%}
+.bub{position:absolute;width:max-content;max-width:392px;background:#fff;border:4px solid #111;border-radius:26px;padding:14px 18px;font-weight:850;font-size:25px;line-height:1.2;color:#111;text-align:center;box-shadow:5px 6px 0 #111;transform-origin:50% 100%}
+.bub:before,.bub:after{content:"";position:absolute;width:0;height:0;border-style:solid;border-color:transparent}
+.bub:before{left:var(--tx,40px);bottom:-27px;border-width:26px 15px 0 15px;border-top-color:#111}
+.bub:after{left:calc(var(--tx,40px) + 5px);bottom:-18px;border-width:19px 10px 0 10px;border-top-color:#fff}
+.cap{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.45);line-height:1.1}
+#phone{position:absolute;left:66px;top:150px;width:300px;height:560px;border-radius:40px;background:#111;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+#cf{position:absolute;inset:0;pointer-events:none}
+.wa{position:absolute;left:30px;right:30px;top:112px;height:478px;background:#efe7dd;border-radius:26px;border:6px solid #111;overflow:hidden;box-shadow:8px 10px 0 #111}
+.wa .top{background:#075e54;color:#fff;font-weight:800;font-size:19px;padding:14px 16px}
+.msg{position:absolute;left:14px;max-width:80%;background:#fff;border-radius:12px;padding:8px 12px;font-size:17px;box-shadow:0 1px 2px rgba(0,0,0,.2);transform-origin:0 50%}
+.msg b{display:block;font-size:13px;color:#d35400}
+.msg.me{left:auto;right:14px;background:#dcf8c6;transform-origin:100% 50%}
+.lk{border-radius:10px;overflow:hidden;background:#f3efe6;margin-bottom:6px}
+.lk .tt{font-weight:800;font-size:15px;padding:6px 8px}
+
+.ph{position:absolute;width:76px;height:76px;font-size:60px;display:flex;align-items:center;justify-content:center;background:#fff;border:4px solid #111;border-radius:20px;box-shadow:4px 5px 0 #111}
+.fly{position:absolute;font-size:44px;opacity:0}
+.cap{z-index:20}
+#cf{z-index:5}
+.pl{color:#fff;-webkit-text-stroke:5px #111;paint-order:stroke fill;letter-spacing:1px;text-shadow:0 4px 0 #111}
+</style></head><body>
+<div id="bg"></div><img id="bgi" src="bg_yard.jpg"><div style="display:none"><img src="bg_yard.jpg"><img src="bg_hall.jpg"><img src="bg_yurt.jpg"><img src="bg_yardw.jpg"><img src="bg_steppe.jpg"></div>
+<div class="s" id="S0">
+<img class="ch" id="C0" src="jubilar_sad_c.png" style="height:1300px;left:-122px;top:212px;transform-origin:50% 20%">
+<div class="cap" id="K0" style="top:110px;font-size:36px;"><span class="pl">Тойды соңғы<br>болып білдім 😤</span></div>
+<div class="bub r" id="B0" style="--tx:50px;right:14px;top:225px">Мен де соңғы<br>болып білдім бе?! 😤</div>
+</div>
+<div class="s" id="S1">
+<img class="ch" id="C1" src="couple_c.png" style="width:420px;left:6px;bottom:20px">
+<div class="bub l" id="B1" style="--tx:120px;left:16px;top:118px">Біз бәріне қоңырау<br>шалдық қой! 😰</div>
+</div>
+<div class="s" id="S2">
+<img class="ch" id="C2" src="apa_c.png" style="width:683px;left:-42px;top:225px;transform-origin:50% 20%">
+<div class="bub l" id="B2" style="--tx:130px;left:16px;top:118px">Біреуге шалдық,<br>біреуді ұмыттық! ☝️</div>
+</div>
+<div class="s" id="S3">
+<img class="ch" id="C3" src="qudagi_sad_c.png" style="height:520px;left:59px;bottom:24px">
+<div class="bub r" id="B3" style="--tx:40px;right:14px;top:118px">Мені шақырмадыңдар<br>ма?! 😤</div>
+</div>
+<div class="s" id="S4">
+<img class="ch" id="C4" src="kelin_c.png" style="height:1300px;left:-264px;top:212px;transform-origin:50% 20%">
+<div class="bub l" id="B4" style="--tx:200px;left:16px;top:118px">Бір сілтеме —<br>бәрі хабардар! 📱</div>
+</div>
+<div class="s" id="S5">
+<div id="phone"><img id="site" data-dir="site_kz" src="site_kz/f001.jpg"></div>
+<div class="cap" id="K5" style="top:38px;font-size:23px;white-space:nowrap"><span class="pl">Бәріне бірден жетеді! 💌</span></div>
+</div>
+<div class="s" id="S6">
+<img class="ch" id="C6" src="ata2_c.png" style="height:520px;left:18px;bottom:24px">
+<div class="bub r" id="B6" style="--tx:80px;right:14px;top:118px">Құдаларға да<br>жібердік! 👍</div>
+</div>
+<div class="s" id="S7">
+<div class="wa" id="W7"><div class="top">👨‍👩‍👧‍👦 Туыстар · 214 қатысушы</div>
+<div class="msg me" id="M7_L" style="top:70px;width:250px"><div class="lk"><img src="site_kz/f050.jpg" style="width:100%;height:120px;object-fit:cover;object-position:top;display:block"><div class="tt">💌 Үйлену тойы · Ерлан & Айнаш</div></div>bit.ly/toigakel…</div>
+<div class="msg" id="M7_0" style="top:282px"><b>Құдағи</b>Келемін! ✅ Рахмет!</div>
+<div class="msg" id="M7_1" style="top:340px"><b>Нұрлан аға</b>Келеміз ✅</div>
+<div class="msg" id="M7_2" style="top:398px"><b>Сәуле апай</b>Картасы да бар! 📍</div>
+</div>
+</div>
+<div class="s" id="S8">
+<img class="ch" id="C8" src="apke_c.png" style="width:734px;left:-110px;top:226px;transform-origin:50% 20%">
+<div class="bub r" id="B8" style="--tx:40px;right:14px;top:118px">Құдағи бірінші<br>жауап берді ме?! 😲</div>
+</div>
+<div class="s" id="S9">
+<img class="ch" id="BUS9" src="bus_c.png" style="width:560px;left:440px;bottom:110px"><img class="ch" id="LAMB9" src="lamb_c.png" style="width:170px;left:1010px;bottom:110px">
+<div class="cap" id="K9" style="top:140px;font-size:52px"><span class="pl">Той<br>басталды! 🎉</span></div>
+</div>
+<div class="s" id="S10">
+<img class="ch" id="C10" src="qudagi2_c.png" style="width:1207px;left:-575px;top:218px;transform-origin:50% 20%">
+<div class="bub r" id="B10" style="--tx:80px;right:14px;top:118px">Ал мен бірінші<br>келдім! 😄</div>
+</div>
+<div class="s" id="S11">
+<img class="ch" id="C11" src="lamb_c.png" style="height:273px;left:6px;bottom:24px">
+<div class="bub l" id="B11" style="--tx:150px;left:16px;top:118px">Мені шақырды ма? 🐑</div>
+</div>
+<div class="s" id="END"><img class="ch" id="E1" src="ata1_c.png" style="height:290px;left:-10px;bottom:-6px"><img class="ch" id="E2" src="kelin_c.png" style="height:300px;right:-10px;bottom:-6px">
+ <div class="cap" id="E3" style="top:78px;font-size:32px">Шақыруды</div>
+ <div class="cap" id="TOI" style="top:118px;font-size:82px;color:#ffd84d">ӨЗІҢІЗ<div style="font-size:34px;color:#fff;margin-top:6px">жасаңыз!</div></div>
+ <div class="cap" id="UP" style="top:262px;font-size:26px">👆 Сілтеме — профиль<br>басында</div>
+ <div class="cap" id="SLOG" style="top:350px;font-size:50px;color:#ffd84d">Тойға кел! 💌</div></div>
+<div id="wm" style="position:absolute;left:0;right:0;top:86px;text-align:center;z-index:500;font-family:M,Montserrat,sans-serif;font-weight:700;font-size:14px;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.6);letter-spacing:.4px">💌 @toiga.kel.kz</div>
+<canvas id="cf" width="1080" height="1920"></canvas><script>
+const P=450,B=n=>n*P,cl=x=>Math.max(0,Math.min(1,x));
+const pop=k=>k<0?0:k<200?0.3+0.95*(k/200):k<360?1.25-0.25*((k-200)/160):1;
+const $=id=>document.getElementById(id);
+const DURMS=27000;const SH=[{"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yardw", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "phone", "mode": null, "bg": "linear-gradient(160deg,#fff1d6,#ffd6a5)", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "chat", "mode": null, "bg": "linear-gradient(160deg,#a1ffce,#2fbf71)", "frames": null, "msgs": 3, "link": true, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "yurt", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "bus", "mode": null, "bg": "yardw", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "close", "bg": "hall", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}, {"type": "char", "mode": "full", "bg": "hall", "frames": null, "msgs": 0, "link": false, "extra": null, "stars": false, "badge": false}],N=SH.length,ENDB=48;
+const LOOP=!location.search.includes('noloop');
+let seed=3;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const parts=[];for(let i=0;i<220;i++){parts.push({x:R(),vx:(R()-.5)*0.5,vy:0.25+R()*0.5,c:['#ffd84d','#ff5c8a','#3ec1a8','#6c8cff','#ff8c42','#fff'][i%6],w:14+R()*16,h:9+R()*10,r:R()*6,vr:(R()-.5)*0.02,d:R()*1500})}
+const OFF={yard:[-650,-150,-450],hall:[-400,-750,-100],yurt:[-600,-250,-800],yardw:[-650,-150,-450],steppe:[-500,-150,-800]};
+function setbg(bg,i,kb){if(bg.startsWith('linear')){$('bgi').style.display='none';$('bg').style.background=bg}else{const o=OFF[bg][i%3];$('bgi').style.display='block';$('bgi').src='bg_'+bg+'.jpg';$('bgi').style.left=(o+(i%2?-60:60)*cl(kb/B(4)))+'px';$('bg').style.background='#000'}}
+window.render=function(t){
+ document.querySelectorAll('.ch,.bub,.cap,#phone,.wa,.badge').forEach(e=>e.style.transform='');
+ let si=Math.floor(t/B(4));let loopFrame=LOOP&&t>=DURMS-450;if(loopFrame)si=0;
+ const inEnd=!loopFrame&&t>=B(ENDB);
+ for(let i=0;i<N;i++)$('S'+i).style.opacity=(!inEnd&&i===si)?1:0;
+ $('END').style.opacity=inEnd?1:0;$('wm').style.opacity=inEnd?0:1;
+ const kb=loopFrame?B(4):t-B(si*4);const k=si===0?kb+500:kb;
+ const punch=1+0.07*Math.max(0,1-kb/180);document.body.style.transform=loopFrame?'':`scale(${punch})`;
+ let fi=1;
+ if(inEnd){$('bgi').style.display='none';$('bg').style.background='linear-gradient(160deg,#2b1055,#7597de)';const ke=t-B(ENDB);
+   $('E1').style.transform=`translateY(${(1-cl(ke/300))*300}px)`;$('E2').style.transform=`translateY(${(1-cl((ke-B(1))/300))*300}px)`;
+   ['E3','TOI','UP','SLOG'].forEach((id,j)=>{const e=$(id);if(e)e.style.transform=`scale(${pop(ke-B([0,1,3,5][j]))})`});
+ } else {
+  const s=SH[si];setbg(s.bg,si,kb);
+  const C=$('C'+si);
+  if(C){ if(s.mode==='close')C.style.transform=`scale(${1+0.05*cl(k/B(4))})`; else if(s.type==='char'&&s.extra!=='walk')C.style.transform=`translateY(${(1-cl(k/250))*400}px)`; }
+  if(s.extra==='walk'&&C)C.style.transform=`translateX(${(1-cl(k/500))*-420}px)`;
+  const X=$('X'+si);if(X)X.style.transform=`translateX(${(1-cl(k/500))*300}px) translateY(${Math.sin(t/120)*12}px)`;
+  const ST=$('ST'+si);if(ST)ST.style.transform=`rotate(${t/4}deg) scale(${cl((k-300)/200)})`;
+  const Bb=$('B'+si);if(Bb)Bb.style.transform=`scale(${pop(k)})`;
+  const K=$('K'+si);if(K)K.style.transform=`scale(${pop(k)})`;
+  const BD=$('BD'+si);if(BD)BD.style.transform=`scale(${pop(k)})`;
+  if(s.type==='phone'){const [a,b]=s.frames||[1,110];fi=Math.max(1,Math.min(162,Math.round(a+(b-a)*cl(k/B(4)))));$('phone').style.transform=`scale(${1+0.1*cl(k/B(4))})`}
+  if(s.type==='chat'){const L=$('M'+si+'_L');if(L)L.style.transform=`scale(${pop(k)})`;for(let j=0;j<s.msgs;j++){$('M'+si+'_'+j).style.transform=`scale(${pop(k-B((s.link?0.6:0.2)+j*Math.min(0.8,3/s.msgs)))})`}}
+  if(s.type==='bus'){$('BUS'+si).style.transform=`translateX(${-cl(k/B(4))*1050}px)`;$('LAMB'+si).style.transform=`translateX(${-cl((k-B(0.8))/B(3.2))*900}px) translateY(${-Math.abs(Math.sin(t/140))*22}px) scaleX(-1)`}
+ }
+ {const bt=(t%P)/P,bb=Math.max(0,1-bt*3.5),amp=(Math.floor(t/P)%4==0)?1.6:1;
+  document.querySelectorAll('.ch').forEach(e=>{if(e.id.startsWith('BUS'))return;e.style.transform+=` translateY(${-bb*10*amp}px) scaleY(${1+0.025*bb*amp})`});
+  document.querySelectorAll('.bub,.cap,.badge').forEach(e=>{e.style.transform+=` scale(${1+0.04*bb*amp})`});
+  document.querySelectorAll('#phone,.wa').forEach(e=>{e.style.transform+=` translateY(${-bb*7*amp}px)`});}
+ const c=$('cf'),x=c.getContext('2d');x.clearRect(0,0,1080,1920);
+ let cs=-1;if(inEnd)cs=B(ENDB);else if(!loopFrame&&SH[si].type==='phone')cs=B(si*4)+250;
+ if(cs>=0&&t>=cs){const kk=t-cs;parts.forEach(p=>{const tt=kk-p.d;if(tt<0)return;const py=-60+tt*p.vy*1.4;const px=p.x*1080+Math.sin(tt/300+p.r)*40+p.vx*tt;if(py>1980)return;x.save();x.translate(px,py);x.rotate(p.r+p.vr*tt);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.vr*tt*3)));x.restore()})}
+ window.__fi=fi;return fi;
+}
+</script></body></html>
