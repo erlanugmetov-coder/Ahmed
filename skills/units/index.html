@@ -543,4 +543,11 @@ document.getElementById('home').onclick=()=>{resetT();V={screen:'home'};render()
 render();
 </script>
 
+<script>/* ссылка «← Кабинет навыков» — в потоке страницы, стилем самой игры */
+(function(){var root=document.querySelector(".wrap");if(!root||document.getElementById("df-home"))return;
+var a=document.createElement("a");a.id="df-home";a.href="../";a.textContent="← Кабинет навыков";
+var cs=getComputedStyle(document.documentElement),c=(cs.getPropertyValue("--muted")||"").trim()||"#6b6b6b";
+a.style.cssText="display:block;box-sizing:border-box;font-family:inherit;font-size:14px;font-weight:700;line-height:1.2;color:"+c+";text-decoration:none;padding:12px 0 4px;-webkit-tap-highlight-color:transparent";
+function fit(){var r=root.getBoundingClientRect(),rs=getComputedStyle(root);a.style.marginLeft=(r.left+window.scrollX+parseFloat(rs.paddingLeft||0))+"px";a.style.maxWidth=Math.max(120,r.width-parseFloat(rs.paddingLeft||0))+"px"}
+root.parentNode.insertBefore(a,root);fit();addEventListener("resize",fit)})();</script>
 </body></html>

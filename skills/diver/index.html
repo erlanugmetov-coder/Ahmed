@@ -1314,5 +1314,10 @@ else if (done.includes('m1')) {
 requestAnimationFrame(loop);
 }
 </script>
+<script>/* кнопка «🏠» в верхней панели Diver — того же вида, что «Карта» */
+(function(){var h=document.querySelector(".hud");if(!h||document.getElementById("df-home"))return;
+var a=document.createElement("a");a.id="df-home";a.href="../";a.className="pill";a.textContent="🏠";a.title="В кабинет навыков";a.setAttribute("aria-label","В кабинет навыков");
+a.style.cssText="pointer-events:auto;text-decoration:none;cursor:pointer;margin-right:auto";
+h.insertBefore(a,h.children[1]||null)})();</script>
 </body>
 </html>
