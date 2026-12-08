@@ -8,15 +8,15 @@ CH=K.CH; L=K.LINK
 nurlan={'site':'site_date_kz','shots':[
  c('lamb_c.png','full','hall',cap='Залда<br>ешкім жоқ 😳',**H,bub='Мен бірінші<br>келдім! 🐑',side='l',tx=150),
  c('jubilar_c.png','close','hall',bub='Жоқ, мен<br>бірінші! 😎',side='l',tx=160),
- c('jubilar_oops_c.png','full','hall',bub='Бәрі қайда?.. 🤔',side='r',tx=80),
+ c('jubilar_oops_c.png','full','hall',bub='Жұрт қайда?.. 🤔',side='r',tx=80),
  c('apa_c.png','close','yurt',bub='Той бір аптадан<br>кейін! ☝️',side='l',tx=150),
- c('apke_c.png','full','yurt',bub='Нұрлан тойда<br>отыр ма?! 😲',side='r',tx=40),
- dict(type='chat',bg=G,title=CH,msgs=[('Апке','Нұрлан тойда отыр 😂'),('Ерік','Бір апта ерте ме? 😄'),('Сәуле апай','Шақыруды ашып көрдің бе? 🤭')]),
- c('jubilar_oops_c.png','close','hall',bub='Сілтемені…<br>ашпаппын 😅',side='r',tx=80),
+ c('apke_c.png','full','yurt',bub='Нұрлан мейрамханада<br>жүр ме?! 😲',side='r',tx=40),
+ dict(type='chat',bg=G,title=CH,msgs=[('Апке','Нұрлан мейрамханада жүр 😂'),('Ерік','Бір апта бұрын ба? 😄'),('Сәуле апай','Нұреке, сілтемені ашпадың ба? 🤭')]),
+ c('jubilar_oops_c.png','close','hall',bub='Соны…<br>ашпаппын 😅',side='r',tx=80),
  dict(type='phone',bg=Y,cap='Күні мен уақыты — ішінде 📅',frames=[55,88]),
  c('ata2_c.png','full','yurt',bub='Сілтемені ашу<br>керек, балам 😌',side='r',tx=80),
- c('jubilar_c.png','close','hall',cap='Бір аптадан кейін… 📅',bub='Енді уақытында! 👍',side='l',tx=160),
- c('qudagi2_c.png','full','hall',bub='Нұрлан, тағы<br>бірінші ме? 😄',side='r',tx=60),
+ c('jubilar_c.png','close','hall',cap='Бір аптадан кейін… 📅',bub='Енді уақытылы<br>келдім! 👍',side='l',tx=160),
+ c('qudagi2_c.png','full','hall',bub='Нұрлан тағы<br>бірінші ме? 😄',side='r',tx=60),
  c('lamb_c.png','close','hall',bub='Мен өткен аптадан<br>бері осындамын 🐑',side='l',tx=150),
 ],'end':end(RN)}
 ata={'site':'site_kz','shots':[
@@ -70,5 +70,8 @@ qudagi={'site':'site_kz','shots':[
  c('qudagi2_c.png','close','hall',bub='Ал мен бірінші<br>келдім! 😄',side='r',tx=80),
  c('lamb_c.png','full','hall',bub='Мені шақырды ма? 🐑',side='l',tx=150),
 ],'end':end(RQ)}
+import sys
 if __name__=="__main__":
-  for n,s in [('nurlan',nurlan),('ata',ata),('stol',stol),('aul18',aul),('qudagi',qudagi)]: build(s,n+'_kz.html')
+  W=sys.argv[1:] or ['nurlan','ata','stol','aul18','qudagi']
+  for n,s in [('nurlan',nurlan),('ata',ata),('stol',stol),('aul18',aul),('qudagi',qudagi)]:
+   if n in W: build(s,n+'_kz.html')
