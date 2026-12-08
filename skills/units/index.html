@@ -1,0 +1,546 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Лесенка единиц</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=PT+Sans:wght@400;700&family=PT+Mono&display=swap">
+<style>
+/* Layout: squared notebook paper, one column; each task card shows the "box" figure and the steps under it */
+:root{
+  --paper:#f3f6fb; --grid:#dde5f1; --card:#ffffff; --line:#cfd9e8;
+  --text:#18213a; --muted:#59667f; --ink:#1f45a3; --inkSoft:#e6edfb;
+  --mark:#ffe46b; --markText:#18213a;
+  --ok:#1b8a4c; --okBg:#e3f4e9; --bad:#c3352a; --badBg:#fbe8e5;
+  --f-display:"Rubik","PT Sans",system-ui,sans-serif;
+  --f-body:"PT Sans","Segoe UI",system-ui,sans-serif;
+  --f-num:"PT Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0e1421; --grid:#182133; --card:#141c2b; --line:#273347;
+  --text:#e5eaf5; --muted:#97a3ba; --ink:#93b4ff; --inkSoft:#1c2943;
+  --mark:#6a5a17; --markText:#fff6cf;
+  --ok:#52cc8d; --okBg:#123022; --bad:#ff8273; --badBg:#3a1b18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e1421; --grid:#182133; --card:#141c2b; --line:#273347;
+  --text:#e5eaf5; --muted:#97a3ba; --ink:#93b4ff; --inkSoft:#1c2943;
+  --mark:#6a5a17; --markText:#fff6cf;
+  --ok:#52cc8d; --okBg:#123022; --bad:#ff8273; --badBg:#3a1b18; color-scheme:dark}
+
+html,body{min-height:100%}
+body{background-color:var(--paper);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:640px;margin:0 auto;padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:18px}
+header{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;color:inherit;padding:0}
+.logo{width:34px;height:34px;flex:none}
+.brand b{font-family:var(--f-display);font-weight:700;font-size:21px}
+h1{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:500;font-size:19px;margin:0}
+.muted{color:var(--muted)}
+.col{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.lvl{display:flex;flex-direction:column;gap:8px}
+.lvl .lab{font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 6px;cursor:pointer;font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px}
+.seg button b{font-family:var(--f-display);font-weight:500;font-size:15px}
+.seg button span{font-size:13px;color:var(--muted);line-height:1.3}
+.seg button.on{border:2px solid var(--ink);background:var(--inkSoft)}
+.modes{display:grid;gap:10px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;color:inherit;font:inherit}
+.mode:hover{border-color:var(--ink)}
+.mode.main{border:2px solid var(--ink)}
+.mode .ic{flex:none;width:46px;height:46px;border-radius:8px;background:var(--inkSoft);color:var(--ink);display:grid;place-items:center;font:700 16px var(--f-num)}
+.mode .tt{font-family:var(--f-display);font-weight:500;font-size:17px;display:block}
+.mode .dd{color:var(--muted);font-size:15px}
+.last{font-size:15px;color:var(--muted)}
+.prog{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.prog span{aspect-ratio:1;max-width:100%;border:1.5px solid var(--line);border-radius:3px;background:var(--card)}
+.prog span.cur{border-color:var(--ink);background:var(--mark)}
+.prog span.ok{background:var(--ok);border-color:var(--ok)}
+.prog span.bad{background:var(--bad);border-color:var(--bad)}
+.tag{display:inline-block;font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.head .tl{min-width:0;flex:1 1 220px}
+.fig{width:150px;max-width:100%;flex:none}
+.expr{font-family:var(--f-num);font-size:24px;line-height:1.35;margin:6px 0 0;word-break:break-word}
+.steps{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.done{display:flex;gap:10px;align-items:baseline;font-size:15.5px;padding:6px 10px;border-radius:6px;background:var(--paper)}
+.done .mk{font-weight:700;flex:none}
+.done.ok .mk{color:var(--ok)} .done.bad .mk{color:var(--bad)}
+.done b{font-family:var(--f-num)} .done.bad b{color:var(--bad)}
+.now{border:2px solid var(--ink);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.now .q{font-size:18px;font-weight:700}
+.now .q .n{font-family:var(--f-num);font-weight:400;background:var(--mark);color:var(--markText);padding:0 4px;border-radius:3px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:700 17px var(--f-num);min-width:64px;padding:10px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--ink)}
+.opt.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inp{font:400 22px var(--f-num);width:190px;max-width:100%;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+.inp:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--inkSoft)}
+.unit{font:400 20px var(--f-num);color:var(--muted)}
+.btn{font:700 16px var(--f-body);padding:11px 20px;border-radius:8px;border:0;background:var(--ink);color:var(--card);cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+button:focus-visible,.inp:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.fb{font-size:15.5px;padding:10px 12px;border-radius:8px}
+.fb.bad{background:var(--badBg);color:var(--bad)}
+.fb.ok{background:var(--okBg);color:var(--ok);font-weight:700}
+.chain{margin-top:14px;padding:14px;border-radius:10px;background:var(--okBg);display:flex;flex-direction:column;gap:6px}
+.chain.badc{background:var(--badBg)}
+.chain .h{font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.chain div.l{font-family:var(--f-num);font-size:16px;word-break:break-word}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+.score{font-family:var(--f-display);font-weight:700;font-size:56px;line-height:1;color:var(--ink)}
+.res{display:flex;flex-direction:column;gap:8px}
+.ri{display:flex;gap:10px;align-items:baseline;font-size:15.5px}
+.ri .mk{font-weight:700} .ri.ok .mk{color:var(--ok)} .ri.bad .mk{color:var(--bad)}
+.ri .t{font-family:var(--f-num);word-break:break-word;min-width:0}
+.rule p{margin:0}
+.ladder{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--f-num);font-size:17px}
+.ladder .u{background:var(--inkSoft);color:var(--ink);font-weight:700;padding:6px 10px;border-radius:6px}
+.ladder .s{color:var(--muted);font-size:14px}
+.figs{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.figs>div{flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.figs svg{width:150px;max-width:100%}
+.big{font-family:var(--f-num);font-size:19px;font-weight:700;color:var(--ink)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:var(--f-num);font-size:15px;font-variant-numeric:tabular-nums}
+th{font-family:var(--f-body);text-align:left;color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tip{border-left:4px solid var(--ink);padding:10px 12px;background:var(--inkSoft);border-radius:0 8px 8px 0}
+
+.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.pb{display:flex;gap:12px;align-items:center;padding:10px 0;position:relative}
+.pb:not(:last-child)::after{content:"";position:absolute;left:17px;top:46px;bottom:-10px;width:2px;background:var(--line)}
+.pb.ok:not(:last-child)::after{background:var(--ok)}
+.pn{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--f-num);border:2px solid var(--line);background:var(--card);color:var(--muted);position:relative;z-index:1}
+.pb.ok .pn{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.pb.cur .pn{background:var(--mark);border-color:var(--ink);color:var(--markText)}
+.pt{display:flex;flex-direction:column;min-width:0}
+.pt b{font-family:var(--f-display);font-weight:500;font-size:16px}
+.pt span{font-family:var(--f-num);font-size:14px;color:var(--muted)}
+.pb.lock .pt b{color:var(--muted)}
+.prog9{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.prog9 span{height:8px;border-radius:4px;background:var(--line)}
+.prog9 span.ok{background:var(--ok)} .prog9 span.cur{background:var(--ink)}
+.reset{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.link{background:none;border:0;padding:4px 0;color:var(--muted);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;align-self:flex-start}
+</style>
+
+<div class="wrap">
+  <header>
+    <button class="brand" id="home" type="button" aria-label="Дорожка">
+      <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 31h9v-9h9v-9h9V3" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>
+      <b>Лесенка единиц</b>
+    </button>
+  </header>
+  <main id="app"></main>
+</div>
+<script>
+/* ---------- helpers ---------- */
+const NB=' ';
+const fmt=n=>{const r=Math.round(n*1000)/1000;return r.toLocaleString('ru-RU').replace(/[  \s]/g,NB);};
+const parse=s=>Number(String(s).replace(/[\s  ]/g,'').replace(',','.'));
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(){try{return JSON.parse(localStorage.getItem('lesenka.v1')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('lesenka.v1',JSON.stringify(o))}catch(e){}}};
+const zeros=n=>String(n).length-1;
+const word=(n,a,b,c)=>{const m=n%10,h=n%100;if(m===1&&h!==11)return a;if(m>=2&&m<=4&&(h<12||h>14))return b;return c;};
+const POW={1:'',2:'²',3:'³'};
+
+/* ---------- unit pairs ----------
+   L = во сколько раз отличаются единицы ДЛИНЫ (сторона "коробки"). Множитель = L^dim */
+const LEN=[{b:'см',s:'мм',L:10},{b:'дм',s:'см',L:10},{b:'м',s:'дм',L:10},{b:'м',s:'см',L:100},{b:'дм',s:'мм',L:100},{b:'м',s:'мм',L:1000},{b:'км',s:'м',L:1000}];
+const AREA=[{b:'см²',s:'мм²',L:10},{b:'дм²',s:'см²',L:10},{b:'м²',s:'дм²',L:10},{b:'м²',s:'см²',L:100},{b:'км²',s:'м²',L:1000},
+  {b:'а',s:'м²',L:10,q:'Ар (сотка) — это квадрат со стороной ? м',side:'10 м',sideLine:'1 а — квадрат 10 м × 10 м'},
+  {b:'га',s:'м²',L:100,q:'Гектар — это квадрат со стороной ? м',side:'100 м',sideLine:'1 га — квадрат 100 м × 100 м'},
+  {b:'га',s:'а',L:10,q:'Сторона гектара — 100 м, сторона ара — 10 м. Во сколько раз больше?',side:'10 сторон ара',sideLine:'сторона га : сторона а = 100 : 10 = 10'}];
+const VOL=[{b:'см³',s:'мм³',L:10},{b:'дм³',s:'см³',L:10},{b:'м³',s:'дм³',L:10},{b:'м³',s:'см³',L:100}];
+const dimOf=u=>u.endsWith('³')?3:(u.endsWith('²')||u==='а'||u==='га')?2:1;
+const base=u=>u.replace(/[²³]/g,'');
+const F=p=>Math.pow(p.L,dimOf(p.b));
+const ALL=[...LEN,...AREA,...VOL];
+const findPair=(b,s)=>ALL.find(p=>p.b===b&&p.s===s);
+
+const LADDER_HINT='Лесенка длины: 1 км = 1000 м · 1 м = 10 дм = 100 см = 1000 мм · 1 дм = 10 см = 100 мм · 1 см = 10 мм.';
+const AR_HINT='Ар (сотка) — квадрат 10 м × 10 м. Гектар — квадрат 100 м × 100 м.';
+
+/* steps that derive the multiplier: length step → how many times → multiply */
+function deriveSteps(p){
+  const d=dimOf(p.b), f=F(p), steps=[];
+  const lenQ=p.q||(d===1?`1 ${p.b} = ? ${p.s}`:`Сначала длина: 1 ${base(p.b)} = ? ${base(p.s)}`);
+  steps.push({type:'choice',q:lenQ,opts:['10','100','1000'],ans:['10','100','1000'].indexOf(String(p.L)),hint:p.q?AR_HINT:LADDER_HINT});
+  if(d>1){
+    steps.push({type:'choice',q:`Это ${d===2?'площадь (²)':'объём (³)'}. Сколько раз умножаем ${fmt(p.L)}?`,
+      opts:[`1 раз: ${fmt(p.L)}`,`2 раза: ${fmt(p.L)} × ${fmt(p.L)}`,`3 раза: ${fmt(p.L)} × ${fmt(p.L)} × ${fmt(p.L)}`],ans:d-1,
+      hint:d===2?'Квадрат — это длина и ширина, две стороны. Значит, 2 раза.':'Куб — это длина, ширина и высота, три стороны. Значит, 3 раза.'});
+    const z=zeros(p.L);
+    steps.push({type:'num',q:'Посчитай:',qn:`1 ${p.b} = ${Array(d).fill(fmt(p.L)).join(' × ')} = ?`,ans:f,unit:p.s,
+      hint:`Считай нули: у ${fmt(p.L)} ${z} ${word(z,'нуль','нуля','нулей')}. Умножаем ${d} раза — нулей станет ${z} × ${d}.`});
+  }
+  const lines=[];
+  if(p.sideLine) lines.push(p.sideLine); else lines.push(`1 ${base(p.b)} = ${fmt(p.L)} ${base(p.s)}`);
+  if(d>1) lines.push(`1 ${p.b} = ${Array(d).fill(fmt(p.L)).join(' × ')} = ${fmt(f)} ${p.s}`);
+  return {steps,lines,f};
+}
+
+/* level 1–2: conversion */
+function convTask(p,N){
+  const r=deriveSteps(p), d=dimOf(p.b);
+  if(N>1){
+    r.steps.push({type:'num',q:'Теперь переведи:',qn:`${fmt(N)} ${p.b} = ${fmt(N)} × ${fmt(r.f)} = ?`,ans:N*r.f,unit:p.s,
+      hint:`Умножь ${fmt(N)} на ${fmt(r.f)}: допиши к ${fmt(N)} столько нулей, сколько их у ${fmt(r.f)}.`});
+    r.lines.push(`${fmt(N)} ${p.b} = ${fmt(N)} × ${fmt(r.f)} = ${fmt(N*r.f)} ${p.s}`);
+  }
+  return {topic:['Длина','Площадь','Объём'][d-1],fig:d>1?p:null,title:`${fmt(N)} ${p.b} = ? ${p.s}`,steps:r.steps,chain:r.lines};
+}
+
+/* level 3: actions and comparisons */
+const OPS={'+':'+','-':'−'};
+function prepMixed(a,u1,b,u2){
+  const p=findPair(u1,u2)||findPair(u2,u1); const big=p.b, small=p.s;
+  const r=deriveSteps(p);
+  const steps=[
+    {type:'choice',q:'Единицы одинаковые?',opts:['Да','Нет'],ans:1,hint:`Посмотри на единицы слева и справа: ${u1} и ${u2}.`},
+    {type:'choice',q:'Во что переводим?',opts:[u1,u2],ans:small===u1?0:1,hint:'Переводим в более мелкую единицу — тогда не будет дробей.'},
+    ...r.steps];
+  const bv=big===u1?a:b;
+  steps.push({type:'num',q:'Переведи:',qn:`${fmt(bv)} ${big} = ?`,ans:bv*r.f,unit:small,hint:`Умножь ${fmt(bv)} на ${fmt(r.f)}.`});
+  const x=big===u1?a*r.f:a, y=big===u2?b*r.f:b;
+  r.lines.push(`${fmt(bv)} ${big} = ${fmt(bv)} × ${fmt(r.f)} = ${fmt(bv*r.f)} ${small}`);
+  return {p,steps,lines:r.lines,x,y,small};
+}
+function actTask(a,u1,op,b,u2){
+  const title=`${fmt(a)} ${u1} ${OPS[op]} ${fmt(b)} ${u2} = ?`, d=dimOf(u1);
+  if(u1===u2){
+    const r=op==='+'?a+b:a-b;
+    return {topic:'Внимательность',fig:null,title,steps:[
+      {type:'choice',q:'Единицы одинаковые?',opts:['Да','Нет'],ans:0,hint:`Посмотри на единицы слева и справа: ${u1} и ${u2}.`},
+      {type:'num',q:'Единицы одинаковые — просто считаем:',qn:`${fmt(a)} ${OPS[op]} ${fmt(b)} = ?`,ans:r,unit:u1,hint:'Ничего не переводим. Посчитай числа, единица остаётся та же.'}
+    ],chain:[`Единицы одинаковые → ${fmt(a)} ${OPS[op]} ${fmt(b)} = ${fmt(r)} ${u1}`]};
+  }
+  const m=prepMixed(a,u1,b,u2), r=op==='+'?m.x+m.y:m.x-m.y;
+  m.steps.push({type:'num',q:'Теперь единицы одинаковые. Посчитай:',qn:`${fmt(m.x)} ${OPS[op]} ${fmt(m.y)} = ?`,ans:r,unit:m.small,hint:'Оба числа в одной единице — посчитай.'});
+  m.lines.push(`${fmt(m.x)} ${OPS[op]} ${fmt(m.y)} = ${fmt(r)} ${m.small}`);
+  return {topic:['Длина','Площадь','Объём'][d-1]+' · действия',fig:null,title,steps:m.steps,chain:m.lines};
+}
+function cmpTask(a,u1,b,u2){
+  const m=prepMixed(a,u1,b,u2), sign=m.x>m.y?'>':m.x<m.y?'<':'=', d=dimOf(u1);
+  m.steps.push({type:'choice',q:'Выбери знак:',qn:`${fmt(m.x)} ${m.small} ○ ${fmt(m.y)} ${m.small}`,opts:['>','<','='],ans:['>','<','='].indexOf(sign),hint:'Теперь оба в одной единице. Какое число больше?'});
+  m.lines.push(`${fmt(m.x)} ${m.small} ${sign} ${fmt(m.y)} ${m.small}`,`${fmt(a)} ${u1} ${sign} ${fmt(b)} ${u2}`);
+  return {topic:['Длина','Площадь','Объём'][d-1]+' · сравни',fig:null,title:`${fmt(a)} ${u1} ○ ${fmt(b)} ${u2}`,steps:m.steps,chain:m.lines};
+}
+
+/* ---------- generators ---------- */
+const POOL={len:LEN,area:AREA,vol:VOL};
+const Ns=[2,3,4,5,6,7,8,9,12,15,20,25];
+function niceSmall(f){if(f<=10)return rand(1,9);if(f<=100)return rand(5,95);return rand(1,9)*(f/10);}
+function genConv(sec,level){const p=pick(POOL[sec]);return convTask(p,level===1?1:(p.b==='км²'?rand(2,9):pick(Ns)));}
+function genAct(sec){
+  const p=pick(POOL[sec]), f=F(p), a=p.b==='км²'?rand(1,5):rand(2,30), b=niceSmall(f), op=pick(['+','-']);
+  if(op==='+'&&Math.random()<0.5) return actTask(b,p.s,'+',a,p.b);
+  return actTask(a,p.b,op,b,p.s);
+}
+function genCmp(sec){
+  const p=pick(POOL[sec].filter(q=>q.b!=='км²')), f=F(p), a=rand(2,9);
+  const b=pick([a*f,a*f,a*p.L,(a+1)*f,(a-1)*f,a*f+f/2].filter(x=>x>0&&Number.isInteger(x)));
+  return Math.random()<0.5?cmpTask(a,p.b,b,p.s):cmpTask(b,p.s,a,p.b);
+}
+function genSame(sec){const u=pick(POOL[sec]).b;const a=rand(20,900);return actTask(a,u,pick(['+','-']),rand(5,a-1),u);}
+const SHEET={area:[()=>actTask(20,'см²','-',20,'мм²'),()=>actTask(1,'км²','-',300000,'м²'),()=>actTask(200,'м²','+',5,'а'),()=>actTask(1,'дм²','-',1,'см²'),
+  ()=>cmpTask(20000,'м²',2,'га'),()=>cmpTask(7,'дм²',700,'см²'),()=>cmpTask(20,'м²',1000,'см²'),()=>cmpTask(8,'га',70000,'м²'),()=>cmpTask(5,'м²',50,'см²')],
+  vol:[()=>actTask(4000,'дм³','+',400,'м³')],len:[]};
+
+function build(sec,level){
+  const secs=sec==='mix'?['len','area','area','area','vol','vol']:[sec];
+  const out=[];
+  if(level<3){
+    // all pairs at least once where possible, interleaved
+    const ps=shuffle(sec==='mix'?[...shuffle(LEN).slice(0,2),...shuffle(AREA).slice(0,5),...shuffle(VOL).slice(0,3)]:POOL[sec]);
+    while(out.length<10){const p=ps[out.length%ps.length];out.push(convTask(p,level===1?1:(p.b==='км²'?rand(2,9):pick(Ns))));}
+  }else{
+    const sh=shuffle(sec==='mix'?[...SHEET.area,...SHEET.vol]:SHEET[sec]).slice(0,3).map(f=>f());
+    out.push(...sh);
+    out.push(genSame(pick(secs)));
+    while(out.length<10){const s=pick(secs);out.push(Math.random()<0.55?genAct(s):genCmp(s));}
+  }
+  return shuffle(out);
+}
+
+/* ---------- figures ---------- */
+function figSvg(p){
+  if(!p) return '';
+  const d=dimOf(p.b);
+  const lab=p.side||`1 ${base(p.b)} = ${fmt(p.L)} ${base(p.s)}`;
+  if(d===2){
+    let g='';for(let k=1;k<10;k++){g+=`<line x1="${22+k*12}" y1="26" x2="${22+k*12}" y2="146"/><line x1="22" y1="${26+k*12}" x2="142" y2="${26+k*12}"/>`;}
+    return `<svg class="fig" viewBox="0 0 160 156" role="img" aria-label="${esc(p.b)}">
+      <rect x="22" y="26" width="120" height="120" fill="var(--inkSoft)" stroke="var(--ink)" stroke-width="2.5"/>
+      <g stroke="var(--ink)" stroke-width=".8" opacity=".45">${g}</g>
+      <rect x="22" y="26" width="12" height="12" fill="var(--mark)" stroke="var(--ink)"/>
+      <text x="82" y="18" text-anchor="middle" font-family="PT Mono,monospace" font-size="11" fill="var(--text)">${esc(lab)}</text>
+      <text x="14" y="86" text-anchor="middle" font-family="PT Mono,monospace" font-size="11" fill="var(--text)" transform="rotate(-90 14 86)">${esc(lab)}</text>
+    </svg>`;
+  }
+  // cube
+  return `<svg class="fig" viewBox="0 0 160 156" role="img" aria-label="${esc(p.b)}">
+    <path d="M20 56h84v84H20z" fill="var(--inkSoft)" stroke="var(--ink)" stroke-width="2.5"/>
+    <path d="M20 56l32-32h84l-32 32z" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>
+    <path d="M104 56l32-32v84l-32 32z" fill="var(--grid)" stroke="var(--ink)" stroke-width="2.5"/>
+    <rect x="20" y="128" width="12" height="12" fill="var(--mark)" stroke="var(--ink)"/>
+    <text x="62" y="152" text-anchor="middle" font-family="PT Mono,monospace" font-size="10" fill="var(--text)">${esc(lab)}</text>
+    <text x="12" y="98" text-anchor="middle" font-family="PT Mono,monospace" font-size="10" fill="var(--text)" transform="rotate(-90 12 98)">${esc(lab)}</text>
+    <text x="128" y="96" text-anchor="middle" font-family="PT Mono,monospace" font-size="10" fill="var(--text)" transform="rotate(-62 128 96)">${esc(lab)}</text>
+  </svg>`;
+}
+
+/* ---------- the path: 9 blocks from simple to hard ---------- */
+const STEP2=[{b:'м²',s:'см²',L:100},{b:'дм²',s:'мм²',L:100},{b:'м²',s:'мм²',L:1000}];
+ALL.push(...STEP2.filter(p=>!findPair(p.b,p.s)));
+const byB=(arr,b,s)=>arr.find(p=>p.b===b&&p.s===s);
+const nBig=p=>p.b==='км²'?rand(2,9):pick(Ns);
+const conv1=p=>convTask(p,1), convN=p=>convTask(p,nBig(p));
+const AG=[byB(AREA,'а','м²'),byB(AREA,'га','м²'),byB(AREA,'га','а')];
+const ADJ=AREA.slice(0,3);
+
+function review(upTo){
+  const pools=[LEN,ADJ,STEP2,[byB(AREA,'км²','м²')],AG,VOL].slice(0,upTo);
+  const p=pick(pick(pools));
+  const t=convTask(p,Math.random()<0.5?1:nBig(p));t.topic='Повторение';return t;
+}
+const BLOCKS=[
+  {t:'Лесенка длины',ex:'1 км = ? м',gen:()=>shuffle(LEN).slice(0,6).map(conv1),
+   intro:()=>`<p>Всё начинается с длины. Каждая ступенька вниз мельче в 10 раз. Километр — большая ступенька, в 1000 раз.</p>
+     <div class="ladder"><span class="u">км</span><span class="s">×1000</span><span class="u">м</span><span class="s">×10</span><span class="u">дм</span><span class="s">×10</span><span class="u">см</span><span class="s">×10</span><span class="u">мм</span></div>
+     <p>Если шагаешь через ступеньку, шаги перемножаются:</p><p class="big">1 м = 10 × 10 = 100 см<br>1 м = 10 × 10 × 10 = 1000 мм</p>`},
+  {t:'Площадь: квадратики',ex:'1 см² = ? мм²',gen:()=>[...shuffle(ADJ).map(conv1),...shuffle(ADJ).map(p=>convTask(p,rand(2,9)))],
+   intro:()=>`<div class="figs"><div>${figSvg(AREA[0])}</div><div><p>1 см² — это квадрат со стороной 1 см. Сторона = 10 мм, значит внутри 10 рядов по 10 квадратиков.</p><p class="big" style="margin-top:8px">1 см² = 10 × 10 = 100 мм²</p></div></div>
+     <div class="tip"><b>Правило:</b> узнай шаг по длине и умножь его 2 раза — на длину и на ширину.</div>
+     <p class="muted" style="font-size:15px">Ловушка: 20 см² — это не 20 × 20. Это 20 маленьких квадратиков по 1 см².</p>`},
+  {t:'Через ступеньку',ex:'1 м² = ? см²',gen:()=>[...shuffle(STEP2).map(conv1),review(2)],
+   intro:()=>`<p>Между м и см две ступеньки: 1 м = 100 см. Поэтому:</p><p class="big">1 м² = 100 × 100 = 10 000 см²</p>
+     <div class="tip"><b>Секрет нулей:</b> у 100 два нуля. Умножаем 2 раза — нулей станет 2 × 2 = 4. Это 10 000.</div>`},
+  {t:'Километры',ex:'1 км² = ? м²',gen:()=>{const p=byB(AREA,'км²','м²');return [conv1(p),convTask(p,rand(2,4)),convTask(p,rand(5,9)),review(3)];},
+   intro:()=>`<p>Между км и м шаг не 10, а 1000. Логика та же:</p><p class="big">1 км² = 1000 × 1000 = 1 000 000 м²</p>
+     <div class="tip"><b>Секрет нулей:</b> у 1000 три нуля. Умножаем 2 раза — нулей 3 × 2 = 6. Это миллион.</div>`},
+  {t:'Ар и гектар',ex:'1 га = ? м²',gen:()=>[...AG.map(conv1),...shuffle(AG).slice(0,2).map(convN),review(4)],
+   intro:()=>`<p>Ар и гектар — тоже квадраты. Их не надо зубрить, они выводятся:</p>
+     <div class="tbl"><table><thead><tr><th>Единица</th><th>Квадрат</th><th>Площадь</th></tr></thead><tbody>
+     <tr><td>1 а (сотка)</td><td>10 м × 10 м</td><td>100 м²</td></tr><tr><td>1 га</td><td>100 м × 100 м</td><td>10 000 м²</td></tr></tbody></table></div>
+     <p>В гектаре 100 аров: сторона гектара больше в 10 раз, а 10 × 10 = 100.</p>`},
+  {t:'Объём: кубики',ex:'1 см³ = ? мм³',gen:()=>[...shuffle(VOL).map(conv1),convN(pick(VOL)),review(5)],
+   intro:()=>`<div class="figs"><div>${figSvg(VOL[0])}</div><div><p>1 см³ — кубик со стороной 1 см. У куба три стороны: длина, ширина и высота.</p><p class="big" style="margin-top:8px">1 см³ = 10 × 10 × 10 = 1000 мм³</p></div></div>
+     <div class="tip"><b>Правило:</b> для объёма шаг по длине умножаем 3 раза.</div>`},
+  {t:'Перевод с числом',ex:'3 га = ? м²',gen:()=>{const ps=shuffle([...shuffle(LEN).slice(0,1),...shuffle(ADJ).slice(0,2),...STEP2.slice(0,1),byB(AREA,'км²','м²'),...shuffle(AG).slice(0,2),pick(VOL)]);return ps.map(convN);},
+   intro:()=>`<p>Сначала узнаём, сколько в одной единице. Потом умножаем на число.</p><p class="big">1 га = 10 000 м²<br>3 га = 3 × 10 000 = 30 000 м²</p>
+     <div class="tip"><b>Быстро:</b> умножить на 10 000 — значит дописать четыре нуля.</div>`},
+  {t:'Задачи с листка: действия',ex:'1 км² − 300 000 м²',gen:()=>{const sh=shuffle([...SHEET.area.slice(0,4),...SHEET.vol]).slice(0,3).map(f=>f());const r=[genSame(pick(['area','vol']))];while(sh.length+r.length<8)r.push(genAct(pick(['area','area','vol','len'])));return shuffle([...sh,...r]);},
+   intro:()=>`<p>Теперь то, что задают в школе. Порядок всегда один:</p>
+     <ol style="margin:0;padding-left:22px"><li>Единицы одинаковые? Тогда просто считаем.</li><li>Разные? Переводим в более мелкую.</li><li>Считаем. Единица в ответе — мелкая.</li></ol>
+     <p class="big">1 км² − 300 000 м²<br>= 1 000 000 − 300 000<br>= 700 000 м²</p>`},
+  {t:'Сравнение',ex:'8 га ○ 70 000 м²',gen:()=>{const sh=shuffle(SHEET.area.slice(4)).slice(0,3).map(f=>f());while(sh.length<7)sh.push(genCmp(pick(['area','area','vol','len'])));return shuffle(sh);},
+   intro:()=>`<p>Чтобы сравнить, переводим обе части в одну единицу. Потом сравниваем числа.</p>
+     <p class="big">8 га ○ 70 000 м²<br>80 000 м² > 70 000 м²<br>8 га > 70 000 м²</p>
+     <p class="muted" style="font-size:15px">Осторожно с ловушками вроде 5 м² и 50 см². Кажется, что «5 и 50», но 5 м² = 50 000 см².</p>`}
+];
+const allowed=n=>n>=8?2:1;
+
+/* ---------- state ---------- */
+const app=document.getElementById('app');
+const PRAISE=['Отлично!','Верно!','Супер!','Точно!','Молодец!'];
+let P=loadP();   // persistent progress
+let V={screen:'home'}; // view
+function loadP(){const st=store.get();return st.path||{b:0,i:0,tasks:null,res:[],passed:[],tries:{},done:false,startedAt:null};}
+function saveP(){const st=store.get();st.path=P;store.set(st);}
+function newBlockTasks(){P.tasks=BLOCKS[P.b].gen();P.i=0;P.res=[];saveP();}
+
+function render(){({rule:renderRule,home:renderHome,intro:renderIntro,task:renderTask,block:renderBlock,final:renderFinal,free:renderTask,freeSum:renderFreeSum})[V.screen]();}
+
+function renderHome(){
+  const fresh=P.b===0&&!P.tasks&&!P.done;
+  const list=BLOCKS.map((B,k)=>{
+    const st=P.done||k<P.b?'ok':k===P.b?'cur':'lock';
+    const mark=st==='ok'?'✓':String(k+1);
+    const extra=k===P.b&&P.tasks&&!P.done?` · задача ${P.i+1} из ${P.tasks.length}`:'';
+    return `<li class="pb ${st}"><span class="pn">${mark}</span><span class="pt"><b>${B.t}</b><span>${esc(B.ex)}${extra}</span></span></li>`;}).join('');
+  app.innerHTML=`<div class="col">
+    <div><h1>${P.done?'Дорожка пройдена!':fresh?'Дорожка из 9 шагов':'Продолжаем'}</h1>
+    <p class="muted" style="margin:6px 0 0">${P.done?'Все блоки пройдены. Можно повторять вразброс.':'От простого к сложному. Занимайся сколько успеешь — место сохранится, завтра продолжишь отсюда.'}</p></div>
+    <div class="actions" style="margin:0">${P.done?`<button class="btn" id="free" type="button">10 задач вразброс</button>`:`<button class="btn" id="go" type="button">${fresh?'Начать':'Продолжить'}</button>`}<button class="btn ghost" id="rule" type="button">Правило</button></div>
+    <ol class="path">${list}</ol>
+    <div class="reset" id="rs">${V.confirm?`<span>Начать дорожку с самого начала? Прогресс сотрётся.</span><button class="btn" id="rsy" type="button">Да, сначала</button><button class="btn ghost" id="rsn" type="button">Отмена</button>`:`<button class="link" id="rsa" type="button">Начать дорожку заново</button>`}</div>
+  </div>`;
+  const go=document.getElementById('go');
+  if(go)go.onclick=()=>{if(!P.startedAt){P.startedAt=Date.now();}if(!P.tasks){V={screen:'intro'};}else if(P.res.length>=P.tasks.length&&P.res.every(Boolean)){V={screen:'block'};}else V={screen:'task'};render();scrollTo(0,0);};
+  const fr=document.getElementById('free');if(fr)fr.onclick=()=>{startFree();render();scrollTo(0,0);};
+  document.getElementById('rule').onclick=()=>{V={screen:'rule'};renderRule();scrollTo(0,0);};
+  const a=document.getElementById('rsa');if(a)a.onclick=()=>{V.confirm=true;render();};
+  const y=document.getElementById('rsy');if(y)y.onclick=()=>{P={b:0,i:0,tasks:null,res:[],passed:[],tries:{},done:false,startedAt:null};saveP();V={screen:'home'};render();};
+  const n=document.getElementById('rsn');if(n)n.onclick=()=>{V.confirm=false;render();};
+}
+function renderIntro(){
+  const B=BLOCKS[P.b];
+  app.innerHTML=`<div class="col">
+    <div class="prog9">${BLOCKS.map((_,k)=>`<span class="${k<P.b?'ok':k===P.b?'cur':''}"></span>`).join('')}</div>
+    <div class="card col rule"><span class="tag">Шаг ${P.b+1} из ${BLOCKS.length} · объяснение</span><h1>${B.t}</h1>${B.intro()}</div>
+    <div class="actions" style="margin:0"><button class="btn" id="st" type="button">Понятно, к задачам</button><button class="btn ghost" id="hm" type="button">Дорожка</button></div>
+  </div>`;
+  document.getElementById('st').onclick=()=>{newBlockTasks();V={screen:'task'};render();scrollTo(0,0);};
+  document.getElementById('hm').onclick=()=>{V={screen:'home'};render();scrollTo(0,0);};
+}
+
+/* task runner works for both the path (P) and free practice (FR) */
+let FR=null;
+function ctx(){return V.screen==='free'?FR:P;}
+function startFree(){
+  const pools=[()=>convN(pick([...LEN,...ADJ,...STEP2,...AG,...VOL])),()=>genAct(pick(['area','vol','len'])),()=>genCmp(pick(['area','vol','len']))];
+  const tasks=[];while(tasks.length<10)tasks.push(pick(pools)());
+  FR={tasks:shuffle(tasks),i:0,res:[]};V={screen:'free'};
+}
+let T={step:0,tries:0,log:[],fb:null,wrongOpt:null};
+function resetT(){T={step:0,tries:0,log:[],fb:null,wrongOpt:null};}
+function renderTask(){
+  const C=ctx(), t=C.tasks[C.i], done=T.step>=t.steps.length, free=V.screen==='free';
+  const prog=C.tasks.map((_,k)=>`<span class="${k<C.i?(C.res[k].ok?'ok':'bad'):k===C.i?'cur':''}"></span>`).join('');
+  const doneHtml=T.log.map(l=>`<div class="done ${l.ok?'ok':'bad'}"><span class="mk">${l.ok?'✓':'✗'}</span><span>${esc(l.q)}${l.qn?' '+esc(l.qn):''} → <b>${esc(l.a)}</b></span></div>`).join('');
+  let now='';
+  if(!done){
+    const s=t.steps[T.step];
+    const q=`<div class="q">${esc(s.q)}${s.qn?` <span class="n">${esc(s.qn)}</span>`:''}</div>`;
+    const body=s.type==='choice'
+      ?`<div class="opts">${s.opts.map((o,k)=>`<button type="button" class="opt${T.wrongOpt===k?' wrong':''}" data-k="${k}">${esc(o)}</button>`).join('')}</div>`
+      :`<form class="row" id="nf"><input class="inp" id="ans-${C.i}-${T.step}" inputmode="decimal" autocomplete="off" placeholder="Впиши число" aria-label="Ответ"><span class="unit">${esc(s.unit)}</span><button class="btn" type="submit">Проверить</button></form>`;
+    now=`<div class="now" id="now">${q}${body}${T.fb?`<div class="fb ${T.fb.ok?'ok':'bad'}">${T.fb.html}</div>`:''}</div>`;
+  }
+  const r=C.res[C.i], last=C.i===C.tasks.length-1;
+  const chain=done?`<div class="chain${r&&!r.ok?' badc':''}"><span class="h">Решение</span>${t.chain.map(c=>`<div class="l">${esc(c)}</div>`).join('')}</div>
+    <div class="actions"><button class="btn" id="nx" type="button">${last?'Итог блока':'Следующая задача'}</button></div>`:'';
+  const label=free?'Повторение вразброс':`Шаг ${P.b+1} · ${BLOCKS[P.b].t}`;
+  app.innerHTML=`<div class="col">
+    ${free?'':`<div class="prog9">${BLOCKS.map((_,k)=>`<span class="${k<P.b?'ok':k===P.b?'cur':''}"></span>`).join('')}</div>`}
+    <div class="card">
+      <span class="tag">${esc(label)}</span>
+      <div class="prog" style="grid-template-columns:repeat(${C.tasks.length},1fr);margin:10px 0 4px">${prog}</div>
+      <div class="head"><div class="tl"><span class="muted" style="font-size:14px">Задача ${C.i+1} из ${C.tasks.length} · ${esc(t.topic)}</span><p class="expr">${esc(t.title)}</p></div>${figSvg(t.fig)}</div>
+      <div class="steps">${doneHtml}${now}</div>${chain}
+    </div>
+    <button class="link" id="hm" type="button">← Дорожка</button></div>`;
+  document.getElementById('hm').onclick=()=>{resetT();V={screen:'home'};render();scrollTo(0,0);};
+  if(!done){
+    const s=t.steps[T.step];
+    if(s.type==='choice') app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+    else{const f=document.getElementById('nf'),inp=f.querySelector('input');f.onsubmit=e=>{e.preventDefault();if(inp.value.trim()==='')return;answer(parse(inp.value));};inp.focus({preventScroll:true});}
+  }else{
+    const nx=document.getElementById('nx');
+    nx.onclick=()=>{
+      resetT();
+      if(last){ if(free)V={screen:'freeSum'}; else V={screen:'block'}; }
+      else {C.i++; if(!free)saveP();}
+      render();scrollTo(0,0);
+    };
+    nx.focus({preventScroll:true});
+  }
+}
+const labelOf=(s,v)=>s.type==='choice'?s.opts[v]:`${fmt(v)} ${s.unit}`;
+function answer(v){
+  const C=ctx(), t=C.tasks[C.i], s=t.steps[T.step];
+  const ok=s.type==='choice'?v===s.ans:Math.abs(v-s.ans)<1e-9;
+  if(!C.res[C.i]) C.res[C.i]={ok:true,hinted:false};
+  if(ok){
+    T.log.push({q:s.q,qn:s.qn,a:labelOf(s,s.ans),ok:true});
+    T.step++;T.tries=0;T.wrongOpt=null;
+    T.fb=T.step<t.steps.length?{ok:true,html:pick(PRAISE)}:null;
+  }else if(T.tries===0){
+    T.tries=1;C.res[C.i].hinted=true;
+    if(s.type==='choice')T.wrongOpt=v;
+    T.fb={ok:false,html:`<b>Не так. Подсказка:</b> ${esc(s.hint)}`};
+    render();const n=document.getElementById('now');if(n)n.classList.add('shake');
+    return;
+  }else{
+    C.res[C.i].ok=false;
+    T.log.push({q:s.q,qn:s.qn,a:`Правильный ответ: ${labelOf(s,s.ans)}`,ok:false});
+    T.step++;T.tries=0;T.wrongOpt=null;T.fb=null;
+  }
+  if(T.step>=t.steps.length&&V.screen!=='free')saveP();
+  render();
+}
+function errorsHtml(C){
+  const bad=C.tasks.map((t,k)=>({t,r:C.res[k]})).filter(x=>!x.r.ok);
+  return bad.length?`<div class="card"><h2>Разбор ошибок</h2>${bad.map(x=>`<div class="chain badc"><span class="h">${esc(x.t.title)}</span>${x.t.chain.map(c=>`<div class="l">${esc(c)}</div>`).join('')}</div>`).join('')}</div>`:'';
+}
+function renderBlock(){
+  const n=P.tasks.length, fails=P.res.filter(r=>!r.ok).length, ok=n-fails, pass=fails<=allowed(n), B=BLOCKS[P.b];
+  app.innerHTML=`<div class="col">
+    <div class="card col"><span class="tag">Шаг ${P.b+1} · ${B.t}</span>
+      <div class="score">${ok}<span style="font-size:28px;color:var(--muted)"> / ${n}</span></div>
+      <p style="margin:0">${pass?(fails?'Шаг пройден! Одну ошибку разбери ниже.':'Шаг пройден без ошибок!'):`Ошибок многовато (${fails}). Повторим этот шаг с новыми числами — так закрепится.`}</p>
+    </div>
+    ${errorsHtml(P)}
+    <div class="actions" style="margin:0">${pass?`<button class="btn" id="nx" type="button">${P.b===BLOCKS.length-1?'Завершить дорожку':'Следующий шаг'}</button>`:`<button class="btn" id="rp" type="button">Повторить шаг</button>`}<button class="btn ghost" id="hm" type="button">Дорожка</button></div>
+  </div>`;
+  if(pass){
+    if(!P.passed.includes(P.b))P.passed.push(P.b);
+    document.getElementById('nx').onclick=()=>{
+      if(P.b===BLOCKS.length-1){P.done=true;P.tasks=null;saveP();V={screen:'final'};}
+      else{P.b++;P.tasks=null;P.i=0;P.res=[];saveP();V={screen:'intro'};}
+      render();scrollTo(0,0);};
+  }else{
+    P.tries[P.b]=(P.tries[P.b]||0)+1;
+    document.getElementById('rp').onclick=()=>{V={screen:'intro'};render();scrollTo(0,0);};
+  }
+  saveP();
+  document.getElementById('hm').onclick=()=>{
+    if(pass&&P.b<BLOCKS.length-1){P.b++;P.tasks=null;P.i=0;P.res=[];}
+    else if(pass){P.done=true;P.tasks=null;}
+    else{P.tasks=null;P.i=0;P.res=[];}
+    saveP();V={screen:'home'};render();scrollTo(0,0);};
+}
+function renderFinal(){
+  const days=P.startedAt?Math.max(1,Math.round((Date.now()-P.startedAt)/86400000)+1):1;
+  app.innerHTML=`<div class="col">
+    <div class="card col" style="text-align:left"><span class="tag">Финиш</span><h1>Вся лесенка пройдена!</h1>
+    <p style="margin:0">Теперь ты знаешь главный секрет: шаг по длине умножаем столько раз, сколько показывает цифра над единицей. Это работает для см², км², гектаров и кубов.</p>
+    <p class="muted" style="margin:0">Дней на дорожке: ${days}.</p></div>
+    <div class="actions" style="margin:0"><button class="btn" id="free" type="button">10 задач вразброс</button><button class="btn ghost" id="hm" type="button">Дорожка</button></div></div>`;
+  document.getElementById('free').onclick=()=>{startFree();render();scrollTo(0,0);};
+  document.getElementById('hm').onclick=()=>{V={screen:'home'};render();scrollTo(0,0);};
+}
+function renderFreeSum(){
+  const ok=FR.res.filter(r=>r.ok).length;
+  app.innerHTML=`<div class="col"><div class="card col"><span class="tag">Повторение</span><div class="score">${ok}<span style="font-size:28px;color:var(--muted)"> / 10</span></div></div>
+    ${errorsHtml(FR)}
+    <div class="actions" style="margin:0"><button class="btn" id="ag" type="button">Ещё 10 задач</button><button class="btn ghost" id="hm" type="button">Дорожка</button></div></div>`;
+  document.getElementById('ag').onclick=()=>{startFree();render();scrollTo(0,0);};
+  document.getElementById('hm').onclick=()=>{V={screen:'home'};render();scrollTo(0,0);};
+}
+function renderRule(){
+  app.innerHTML=`<div class="col rule">
+    <h1>Правило</h1>
+    <div class="card col"><h2>Лесенка длины</h2>
+      <div class="ladder"><span class="u">км</span><span class="s">×1000</span><span class="u">м</span><span class="s">×10</span><span class="u">дм</span><span class="s">×10</span><span class="u">см</span><span class="s">×10</span><span class="u">мм</span></div></div>
+    <div class="card col"><h2>Главный секрет</h2><p>Узнай шаг по длине и умножь его <b>столько раз, сколько показывает цифра</b> над единицей: ² — 2 раза, ³ — 3 раза.</p>
+      <div class="figs"><div>${figSvg(AREA[0])}<span class="big">1 см² = 10 × 10 = 100 мм²</span></div><div>${figSvg(VOL[0])}<span class="big">1 см³ = 10 × 10 × 10 = 1000 мм³</span></div></div></div>
+    <div class="card col"><h2>Вся таблица</h2>
+      <div class="tbl"><table><thead><tr><th>Шаг длины</th><th>Площадь ²</th><th>Объём ³</th></tr></thead><tbody>
+        <tr><td>1 см = 10 мм</td><td>1 см² = 100 мм²</td><td>1 см³ = 1 000 мм³</td></tr>
+        <tr><td>1 дм = 10 см</td><td>1 дм² = 100 см²</td><td>1 дм³ = 1 000 см³</td></tr>
+        <tr><td>1 м = 10 дм</td><td>1 м² = 100 дм²</td><td>1 м³ = 1 000 дм³</td></tr>
+        <tr><td>1 м = 100 см</td><td>1 м² = 10 000 см²</td><td>1 м³ = 1 000 000 см³</td></tr>
+        <tr><td>1 км = 1000 м</td><td>1 км² = 1 000 000 м²</td><td>—</td></tr>
+      </tbody></table></div>
+      <p><b>Ар и гектар:</b> 1 а = 10 м × 10 м = 100 м² · 1 га = 100 м × 100 м = 10 000 м² = 100 а</p></div>
+    <button class="btn ghost" id="hm" type="button" style="align-self:flex-start">← Дорожка</button></div>`;
+  document.getElementById('hm').onclick=()=>{V={screen:'home'};render();scrollTo(0,0);};
+}
+document.getElementById('home').onclick=()=>{resetT();V={screen:'home'};render();scrollTo(0,0);};
+render();
+</script>
+
+</body></html>

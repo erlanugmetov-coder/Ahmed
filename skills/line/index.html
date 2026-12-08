@@ -1,0 +1,435 @@
+<title>Числовая прямая</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* One column like Дроби-квест: header + progress, one task card with a tappable number line drawn in SVG. */
+:root{
+  --font-display:'Unbounded','Onest',system-ui,sans-serif;
+  --font-body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#fff6e8; --panel:#ffffff; --ink:#2a1d14; --muted:#7a6454; --line:#ecd9c3;
+  --accent:#e0452f; --on-accent:#ffffff; --good:#1d8a55; --bad:#c23a3a; --chip:#fbead3; --gold:#d99a10;
+  --teal:#157f86; --field:#fffaf2; --seg:rgba(224,69,47,.28); --blue:#2f6fd6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1410; --panel:#261d17; --ink:#f6e9da; --muted:#b9a592; --line:#3b2e24;
+    --accent:#ff6a50; --on-accent:#220a05; --good:#4cc38a; --bad:#f08080; --chip:#32261d; --gold:#f0b53a;
+    --teal:#4fc3c9; --field:#1f1712; --seg:rgba(255,106,80,.32); --blue:#7aa8ff; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1410; --panel:#261d17; --ink:#f6e9da; --muted:#b9a592; --line:#3b2e24;
+  --accent:#ff6a50; --on-accent:#220a05; --good:#4cc38a; --bad:#f08080; --chip:#32261d; --gold:#f0b53a;
+  --teal:#4fc3c9; --field:#1f1712; --seg:rgba(255,106,80,.32); --blue:#7aa8ff; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.45;
+  padding-block:14px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit}
+main{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+main.wide{max-width:980px}
+.playgrid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media (min-width:760px){.playgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.draft,.howto{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.draft .dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.draft b,.howto b{font-family:var(--font-display);font-size:.95rem}
+.draft textarea{width:100%;min-height:200px;resize:vertical;font-family:var(--font-display);font-size:1.15rem;line-height:1.6;border-radius:10px;border:2px solid var(--line);background:var(--field);color:var(--ink);padding:10px}
+.draft textarea:focus{border-color:var(--accent);outline:none}
+.draft small{color:var(--muted);font-size:.85rem}
+.gstep{background:var(--chip);border-radius:10px;padding:8px 12px;line-height:1.6}
+.gstep.ok{color:var(--good)}
+.gcur{border:2px solid var(--teal);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;line-height:2}
+.gcur input.gin{width:3.4rem;min-height:44px;font-size:1.25rem;vertical-align:middle}
+.gfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;gap:2px;margin:0 2px}
+.gfrac hr{width:100%;border:0;border-top:2px solid var(--ink);margin:0}
+.howto ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;line-height:1.4}
+.howto li small{display:block;color:var(--muted)}
+h1{font-family:var(--font-display);font-weight:700;font-size:1.3rem;margin:0}
+.top{display:flex;align-items:center;gap:12px}
+.bot{font-size:2.4rem;line-height:1}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:500;flex:1;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;align-items:center;gap:10px}
+.back{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.prog{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.step{margin:0;color:var(--muted);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.q{font-family:var(--font-display);font-weight:500;font-size:1.25rem;line-height:1.4;margin:0;text-wrap:balance}
+.q b{font-family:var(--font-display);font-weight:700;font-size:1.5em;color:var(--accent);white-space:nowrap}
+.nl{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.nl.tap{cursor:pointer}
+.nl .ax{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.nl .tk{stroke:var(--ink);stroke-width:3}
+.nl .tkb{stroke:var(--ink);stroke-width:5}
+.nl .lab{fill:var(--ink);font-family:'Unbounded','Onest',sans-serif;font-size:42px;font-weight:700}
+.nl .seg{fill:var(--seg)}
+.nl .pt{stroke:var(--panel);stroke-width:4}
+.nl .pt.me{fill:var(--blue)} .nl .pt.ok{fill:var(--good)} .nl .pt.no{fill:var(--bad)} .nl .pt.a{fill:var(--accent)} .nl .pt.b{fill:var(--teal)}
+.nl .tag{font-family:'Onest',sans-serif;font-size:40px;font-weight:700}
+.nl .tag.me{fill:var(--blue)} .nl .tag.ok{fill:var(--good)} .nl .tag.no{fill:var(--bad)} .nl .tag.a{fill:var(--accent)} .nl .tag.b{fill:var(--teal)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;font-size:.72em;margin-left:.28em}
+.fr i{font-style:normal;padding:0 .15em}
+.fr i:first-child{border-bottom:.09em solid currentColor}
+.mxn{display:inline-block}
+.tip .fr{font-size:.85em}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:50px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-family:var(--font-display);font-weight:700}
+.btn.arrow{min-width:64px;font-size:1.4rem}
+.btn:disabled{opacity:.45;cursor:default}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:58px;min-width:96px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--chip);cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:1.35rem}
+.opt.small{font-family:var(--font-body);font-size:1.05rem;font-weight:600}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--chip))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--chip))}
+.opt:disabled{cursor:default}
+.frin{display:flex;flex-direction:column;align-items:center;gap:4px}
+.frin hr{width:100%;border:0;border-top:3px solid var(--ink);margin:0}
+input[type=text]{font:inherit;font-family:var(--font-display);font-size:1.5rem;width:4.4rem;min-height:50px;text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--field);color:var(--ink)}
+input[type=text]:focus{border-color:var(--accent);outline:none}
+.fb{margin:0;font-weight:600;min-height:1.3em}
+.fb.good{color:var(--good)} .fb.bad{color:var(--bad)} .fb.try{color:var(--teal)}
+.tip{margin:0;padding:10px 12px;border-radius:10px;background:var(--chip);line-height:1.7}
+.tip b{font-size:1.1em}
+.start{display:flex;flex-direction:column;gap:12px}
+.plan{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.plan li.done{color:var(--good)}
+.big-btn{min-height:60px;border:none;border-radius:16px;background:var(--accent);color:var(--on-accent);font-family:var(--font-display);font-weight:700;font-size:1.05rem;cursor:pointer;padding:0 16px;width:100%}
+.end h2{font-family:var(--font-display);margin:0;font-size:1.3rem}
+.stars{font-size:2.2rem;color:var(--gold);letter-spacing:.15em}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.cele{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}
+.cele .word{font-family:var(--font-display);font-weight:700;font-size:clamp(2.2rem,10vw,4rem);color:var(--accent);text-shadow:0 4px 0 var(--ink);text-align:center;line-height:1.05;padding:0 16px;animation:celeIn 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
+.cele .word small{display:block;font-size:.42em;color:var(--gold);text-shadow:0 2px 0 var(--ink);margin-top:6px}
+@keyframes celeIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}25%{transform:scale(1.12) rotate(3deg);opacity:1}45%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.05) translateY(-30px);opacity:0}}
+.cele i{position:absolute;left:50%;top:50%;width:10px;height:14px;border-radius:2px;animation:conf 1.2s ease-out forwards}
+@keyframes conf{0%{transform:translate(-50%,-50%);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion: reduce){.cele i{display:none}.cele .word{animation:none}.prog i{transition:none}}
+</style>
+
+<main id="app"></main>
+
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app');
+var rnd=function(a,b){return a+Math.floor(Math.random()*(b-a+1))};
+var pick=function(a){return a[rnd(0,a.length-1)]};
+var gcd=function(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1};
+var lcm=function(a,b){return a/gcd(a,b)*b};
+/* fraction text, in a line: 3/4 or 1 2/3 */
+function ftH(n,d){if(n>d&&n%d)return '<span class="mxn">'+Math.floor(n/d)+'</span><span class="fr"><i>'+(n%d)+'</i><i>'+d+'</i></span>';return ft(n,d)}
+function ft(n,d){if(n>d&&n%d){return Math.floor(n/d)+' '+(n%d)+'/'+d}if(n%d===0)return String(n/d);return n+'/'+d}
+
+/* ---------- number line (SVG) ---------- */
+var L0=50,LW=900;
+function X(v,max){return L0+v/max*LW}
+function lineSVG(o){
+  var max=o.max,d=o.d,h='<svg class="nl'+(o.tap?' tap':'')+'" id="nl" viewBox="0 0 1000 180" role="img" aria-label="Числовая прямая от 0 до '+max+'">';
+  if(o.hl)h+='<rect class="seg" x="'+X(o.hl[0]/d,max)+'" y="88" width="'+(X(o.hl[1]/d,max)-X(o.hl[0]/d,max))+'" height="24" rx="4"/>';
+  h+='<line class="ax" x1="'+L0+'" y1="100" x2="'+(L0+LW)+'" y2="100"/>';
+  if(d){for(var k=0;k<=max*d;k++){var x=X(k/d,max),big=k%d===0;
+    h+='<line class="'+(big?'tkb':'tk')+'" x1="'+x+'" x2="'+x+'" y1="'+(big?84:90)+'" y2="'+(big?116:110)+'"/>';
+    if(big)h+='<text class="lab" x="'+x+'" y="165" text-anchor="middle">'+(k/d)+'</text>'}}
+  else{for(var w=0;w<=max;w++){var xw=X(w,max);h+='<line class="tkb" x1="'+xw+'" x2="'+xw+'" y1="84" y2="116"/><text class="lab" x="'+xw+'" y="165" text-anchor="middle">'+w+'</text>'}}
+  (o.pts||[]).forEach(function(p){var x=X(p.v,max);
+    h+='<circle class="pt '+p.c+'" cx="'+x+'" cy="100" r="15"/>';
+    if(p.t){var parts=String(p.t).split(' '),body=parts.length>1?parts[0]+'<tspan dx="14" font-size="32">'+parts[1]+'</tspan>':parts[0];
+      h+='<text class="tag '+p.c+'" x="'+Math.min(960,Math.max(40,x))+'" y="'+(p.up?38:72)+'" text-anchor="middle">'+body+'</text>'}});
+  if(o.tap)h+='<rect x="0" y="0" width="1000" height="180" fill="transparent"/>';
+  return h+'</svg>';
+}
+
+/* ---------- lesson ---------- */
+var TITLES=['Отрезок от 0 до 1','Ставим дробь на прямую','Дроби больше 1','Смешанные числа','Что правее?','Что между двумя дробями','Итог без подсказок'];
+function lbl(n,d,mixed){return mixed?ft(n,d):n+'/'+d}
+function place(st,max,d,n,q,mixed){return {st:st,type:'place',max:max,d:d,n:n,mixed:!!mixed,q:q||('Поставь точку на <b>'+(mixed?ftH(n,d):n+'/'+d)+'</b>')}}
+function cmp(st,a,b,c,dd){return {st:st,type:'cmp',a:a,b:b,c:c,dd:dd}}
+function betw(st,a,b,c,dd){return {st:st,type:'between',a:a,b:b,c:c,dd:dd}}
+var LESSON=[
+ {st:0,type:'choice',line:{max:1,d:4},q:'На сколько равных частей разделён отрезок от <b>0</b> до <b>1</b>?',o:['3','4','5'],a:1,
+  after:'Да, 4 части. Это число пишут <b>внизу</b> дроби — знаменатель.'},
+ {st:0,type:'choice',line:{max:1,d:4,hl:[0,1]},q:'Закрашена одна часть. Какая это доля?',o:['1/4','1/3','4'],a:0,
+  after:'Верно: одна часть из четырёх — <b>1/4</b>.',hint:'Сколько всего частей? Сколько закрашено?'},
+ {st:0,type:'choice',line:{max:1,d:4,hl:[0,3]},q:'Закрашено 3 части. Какая это дробь?',o:['3/4','4/3','1/3'],a:0,
+  after:'Да! <b>Верх</b> — сколько частей отсчитали. <b>Низ</b> — на сколько частей разделили.',hint:'Внизу — на сколько частей разделили. Вверху — сколько частей закрашено.'},
+ place(1,1,4,3),
+ place(1,1,5,2,'Где <b>2/5</b>?'),
+ place(2,2,4,5,'Где <b>5/4</b>?'),
+ place(2,2,3,4,'Где <b>4/3</b>?'),
+ place(3,2,3,5,'Где <b>'+ftH(5,3)+'</b>?',1),
+ place(3,3,4,9,'Где <b>'+ftH(9,4)+'</b>?',1),
+ cmp(4,2,3,3,4),
+ cmp(4,3,5,1,2),
+ betw(5,1,4,1,2),
+ betw(5,1,3,1,2)
+];
+/* random tasks for the final */
+function gProper(){var d=pick([3,4,5,6,8]);return place(6,1,d,rnd(1,d-1))}
+function gImproper(){var d=pick([2,3,4]);return place(6,2,d,rnd(d+1,2*d-1))}
+function gMixed(){var d=pick([3,4,5]),w=rnd(1,2);return place(6,w+1,d,w*d+rnd(1,d-1),0,1)}
+function gCmp(){var a,b,c,dd;do{b=rnd(2,8);dd=rnd(2,8);a=rnd(1,b-1);c=rnd(1,dd-1)}while(b===dd||a*dd===c*b);return cmp(6,a,b,c,dd)}
+function gBetw(){var d=pick([3,4,5]),a=rnd(1,d-2);var g1=gcd(a,d),g2=gcd(a+1,d);return betw(6,a/g1,d/g1,(a+1)/g2,d/g2)}
+function finalTasks(){var t=[gProper(),gImproper(),gMixed(),gCmp(),gBetw()];for(var i=t.length-1;i>0;i--){var j=rnd(0,i),x=t[i];t[i]=t[j];t[j]=x}return t}
+
+var KEY='chislovaya-pryamaya-v1',saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+
+var S=null;
+var GOOD=['Чётко!','Верно!','Точно!','Так держать!','Да!'];
+var WOW=['Красавчик! 😎','Молодец! 💪','Огонь! 🔥','Точно в цель! 🎯','Чётко! 👌','Внимательно! 👀'];
+var FIX=['Исправил! 🔥','Сам нашёл ошибку! 🔍','Не сдался! 💪'];
+
+function home(){
+  S=null;app.className='';var at=saved.i||0,h='';
+  h+='<header class="top"><div class="bot" aria-hidden="true">🤖</div><div class="bubble">Привет! Я Дробот. Сегодня учимся ставить дроби на прямую. Нажимай на прямую пальцем, а стрелками двигай точнее.</div></header>';
+  h+='<section class="card start"><h1>Числовая прямая</h1><ol class="plan">'+TITLES.map(function(t,k){var done=at>0&&k<LESSON.concat([{st:6}])[Math.min(at,LESSON.length)].st;return '<li class="'+(done?'done':'')+'">'+t+(done?' ✓':'')+'</li>'}).join('')+'</ol>';
+  if(at>0&&at<LESSON.length)h+='<button class="big-btn" data-a="go">Продолжить: шаг '+(LESSON[at].st+1)+'</button><button class="btn" data-a="restart">Начать урок сначала</button>';
+  else if(at>=LESSON.length)h+='<button class="big-btn" data-a="final">Итог: 5 новых заданий</button><button class="btn" data-a="restart">Пройти урок сначала</button>';
+  else h+='<button class="big-btn" data-a="go">Начать урок</button>';
+  h+='<button class="btn" data-a="train" style="min-height:56px;font-weight:700">🧭 Тренировка: дробь между двумя дробями · по шагам</button>';
+  h+='</section>';
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function start(list,isFinal,from){S={list:list,i:from||0,fin:!!isFinal,tries:0,done:false,pos:null,msg:'',mcls:'',tip:'',first:0,combo:0,show:null};show()}
+
+var HOWTO='<div class="howto"><b>🧭 Как решать</b><ol>'+
+  '<li>Приведи обе дроби к <b>общему знаменателю</b>.<small>Верх и низ умножаем на одно и то же число.</small></li>'+
+  '<li><b>Сложи</b> их.</li>'+
+  '<li><b>Раздели на 2</b>.<small>Знаменатель умножь на 2.</small></li>'+
+  '<li>Впиши ответ слева и нажми «Проверить».</li>'+
+  '<li><b>Проверь себя</b>: приведи все три дроби к знаменателю ответа и сравни верх.<small>Твой верх должен быть между двумя другими.</small></li></ol></div>';
+function show(){
+  var t=S.list[S.i],h='',pct=Math.round(S.i/S.list.length*100);
+  var keep={},focusDraft=false;
+  var dEl=document.getElementById('draft');if(dEl){S.draftKeep=dEl.value;S.draftI=S.lastI===-1?S.i:S.lastI}
+  if(S.lastI===S.i){document.querySelectorAll('#app input[id],#app textarea[id]').forEach(function(e){keep[e.id]=e.value});var ae=document.activeElement;focusDraft=!!(ae&&ae.id==='draft')}
+  S.lastI=S.i;app.className='wide';
+  h+='<div class="bar"><button class="back" data-a="home">← Меню</button><div class="prog"><i style="width:'+pct+'%"></i></div><span class="step">'+(S.i+1)+'/'+S.list.length+'</span></div>';
+  h+='<div class="playgrid"><section class="card"><p class="step">'+(S.fin?'🏁 Итог · задание '+(S.i+1)+' из '+S.list.length+' · без подсказок':S.train?'🧭 Тренировка · задача '+(S.i+1)+' из '+S.list.length+(t.type==='guided'?' · по шагам':' · сам, без шагов'):'Шаг '+(t.st+1)+' · '+TITLES[t.st])+'</p>';
+  if(t.type==='choice'){
+    h+='<p class="q">'+t.q+'</p>'+lineSVG(t.line);
+    if(!S.done)h+='<div class="opts">'+t.o.map(function(x,k){return '<button class="opt" data-a="opt" data-v="'+k+'"'+(S.bad&&S.bad.indexOf(k)>=0?' disabled':'')+'>'+x+'</button>'}).join('')+'</div>';
+  }
+  if(t.type==='place'){
+    h+='<p class="q">'+t.q+'</p><div id="nlbox"></div>';
+    if(!S.done)h+='<div class="row"><button class="btn arrow" data-a="left" aria-label="Левее">◀</button><button class="btn arrow" data-a="right" aria-label="Правее">▶</button><button class="btn primary" data-a="check">Проверить</button></div>';
+  }
+  if(t.type==='cmp'){
+    h+='<p class="q">Что правее на прямой: <b>'+t.a+'/'+t.b+'</b> или <b>'+t.c+'/'+t.dd+'</b>?</p><div id="nlbox"></div>';
+    if(!S.done)h+='<div class="opts"><button class="opt" data-a="cmp" data-v="1">'+t.a+'/'+t.b+'</button><button class="opt" data-a="cmp" data-v="2">'+t.c+'/'+t.dd+'</button><button class="opt small" data-a="cmp" data-v="0">Одинаково</button></div>';
+  }
+  if(t.type==='guided')h+=gRender(t);
+  if(t.type==='between'){
+    h+='<p class="q">Найди дробь <b>между</b> <b>'+t.a+'/'+t.b+'</b> и <b>'+t.c+'/'+t.dd+'</b></p><div id="nlbox"></div>';
+    if(!S.done){h+='<div class="row"><div class="frin"><input id="bn" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="числитель"><hr><input id="bd" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="знаменатель"></div>'+
+      '<div class="row" style="flex-direction:column;align-items:stretch"><button class="btn primary" data-a="bcheck">Проверить</button>'+(!S.fin&&!S.tip?'<button class="btn" data-a="how">Не знаю как</button>':'')+'</div></div>'}
+  }
+  h+='<p class="fb '+S.mcls+'" aria-live="polite">'+S.msg+'</p>';
+  if(S.tip)h+='<p class="tip">'+S.tip+'</p>';
+  if(S.done)h+='<div class="row"><button class="btn primary" data-a="next">'+(S.i===S.list.length-1?'Закончить':'Дальше →')+'</button></div>';
+  h+='</section><aside class="side">';
+  if((t.type==='between'||t.type==='guided')&&!S.fin&&!S.done)h+=HOWTO;
+  h+='<div class="draft"><div class="dh"><b>✏️ Черновик</b><button class="btn" data-a="clrdraft" style="min-height:38px">Стереть</button></div>'+
+     '<textarea id="draft" placeholder="Пиши здесь шаги. Например: 1/3 = 2/6, 1/2 = 3/6" autocomplete="off" spellcheck="false" aria-label="Черновик"></textarea>'+
+     '<small>Черновик не проверяется. Очистится сам на следующем задании.</small></div></aside></div>';
+  app.innerHTML=h;
+  Object.keys(keep).forEach(function(k){var e=document.getElementById(k);if(e)e.value=keep[k]});
+  if(S.draftKeep!=null&&S.draftI===S.i){var dr0=document.getElementById('draft');if(dr0&&!dr0.value)dr0.value=S.draftKeep}
+  drawLine();
+  if(focusDraft){document.getElementById('draft').focus();return}
+  var bn=document.getElementById('bn')||document.querySelector('#app .gin');if(bn&&!S.done&&!bn.value)bn.focus();
+}
+
+function drawLine(){
+  var t=S.list[S.i],box=document.getElementById('nlbox');if(!box)return;
+  if(t.type==='place'){
+    var pts=[];
+    var tl=lbl(t.n,t.d,t.mixed);
+    if(S.done&&S.ok)pts.push({v:t.n/t.d,c:'ok',t:tl,up:1});
+    else if(S.done){pts.push({v:t.n/t.d,c:'ok',t:tl,up:1});if(S.pos!==null&&S.pos!==t.n)pts.push({v:S.pos/t.d,c:'no'})}
+    else if(S.pos!==null)pts.push({v:S.pos/t.d,c:'me'});
+    box.innerHTML=lineSVG({max:t.max,d:t.d,pts:pts,tap:!S.done});
+    if(!S.done){var svg=document.getElementById('nl');svg.addEventListener('pointerdown',function(e){
+      var r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1000,k=Math.round((x-L0)/LW*t.max*t.d);
+      S.pos=Math.max(0,Math.min(t.max*t.d,k));drawLine()})}
+  }
+  if(t.type==='cmp'){
+    var D=lcm(t.b,t.dd),pc=S.done?[{v:t.a/t.b,c:'a',t:t.a+'/'+t.b,up:t.a/t.b>t.c/t.dd},{v:t.c/t.dd,c:'b',t:t.c+'/'+t.dd,up:t.c/t.dd>=t.a/t.b}]:[];
+    box.innerHTML=lineSVG({max:1,d:S.done&&D<=24?D:0,pts:pc});
+  }
+  if(t.type==='between'){
+    var D2=lcm(t.b,t.dd),pb=[{v:t.a/t.b,c:'a',t:t.a+'/'+t.b,up:1},{v:t.c/t.dd,c:'a',t:t.c+'/'+t.dd,up:1}];
+    if(S.show){var sv=S.show.n/S.show.d,same=Math.abs(sv-t.a/t.b)<1e-9||Math.abs(sv-t.c/t.dd)<1e-9;pb.push({v:sv,c:S.show.ok?'ok':'no',t:same?'':S.show.n+'/'+S.show.d})}
+    box.innerHTML=lineSVG({max:1,d:D2,pts:pb});
+  }
+}
+
+/* ---------- answers ---------- */
+function right(tip){
+  var t=S.list[S.i];S.done=true;S.ok=true;
+  if(S.tries===0){S.first++;S.combo++}else S.combo=0;
+  S.msg='✓ '+pick(GOOD);S.mcls='good';S.tip=tip||t.after||'';
+  show();celebrate(S.tries>0);
+}
+function wrong(hint,reveal){
+  S.tries++;S.combo=0;
+  if(S.tries===1&&!S.fin){S.msg=pick(['🔍 Ищем, где сбился.','🔍 Стоп, проверим.','🔍 Почти. Подумай ещё.']);S.mcls='try';S.tip=hint?'<b>Подсказка.</b> '+hint:'';show();return}
+  if(S.tries===1&&S.fin){S.msg='🔍 Не то. Попробуй ещё раз.';S.mcls='try';S.tip='';show();return}
+  S.done=true;S.ok=false;S.msg='Разберём 👇';S.mcls='bad';S.tip=reveal;show();
+}
+function placeHint(t){
+  var w=Math.floor(t.n/t.d),r=t.n%t.d;
+  if(t.n<t.d)return 'Внизу '+t.d+' — значит от 0 до 1 прямая разделена на '+t.d+' частей. Отсчитай от 0 столько частей, сколько вверху.';
+  if(t.mixed)return 'Это '+w+' целых и '+r+'/'+t.d+'. Сначала дойди до '+w+'. Потом отсчитай ещё '+r+' части по 1/'+t.d+'.';
+  return t.d+'/'+t.d+' — это 1. Сколько раз '+t.d+' помещается в '+t.n+'? Столько целых, а остаток — ещё части после них.';
+}
+function placeReveal(t){
+  var w=Math.floor(t.n/t.d),r=t.n%t.d;
+  if(t.n<t.d)return 'Прямая разделена на '+t.d+' частей до 1. Отсчитываем от 0 '+t.n+' → это <b>'+t.n+'/'+t.d+'</b>. Зелёная точка — правильное место.';
+  return t.d+'/'+t.d+' = 1. '+t.n+' частей = '+w+' целых и ещё '+r+' → <b>'+ftH(t.n,t.d)+'</b> ('+w+' целых и '+r+'/'+t.d+'): дошли до '+w+' и отсчитали ещё '+r+'. Зелёная точка — правильное место.';
+}
+function cmpHint(t){return 'Сколько не хватает каждой дроби до 1? У '+t.a+'/'+t.b+' не хватает '+(t.b-t.a)+'/'+t.b+', у '+t.c+'/'+t.dd+' — '+(t.dd-t.c)+'/'+t.dd+'. Чем меньше не хватает, тем ближе к 1 — значит правее.'}
+function betwHow(t){return 'Сложи две дроби и раздели на 2 — получишь середину. Сначала приведи их к общему знаменателю.'}
+function betwReveal(t){
+  var L=lcm(t.b,t.dd),x=t.a*L/t.b,y=t.c*L/t.dd,s=x+y,g=gcd(s,2*L);
+  var one=t.b===t.dd?'1) Знаменатели уже одинаковые ('+L+') — шаг 1 пропускаем.':'1) Общий знаменатель '+L+': '+t.a+'/'+t.b+' = '+x+'/'+L+', '+t.c+'/'+t.dd+' = '+y+'/'+L;
+  return one+'<br>2) Складываем: '+x+'/'+L+' + '+y+'/'+L+' = '+s+'/'+L+'<br>3) Делим на 2: '+s+'/'+L+' ÷ 2 = '+s+'/'+(2*L)+(g>1?' = '+(s/g)+'/'+(2*L/g)+' (сократили)':'')+'<br>Ответ, например: <b>'+(s/g)+'/'+(2*L/g)+'</b>';
+}
+
+/* ---------- guided training: fraction between two fractions, step by step ---------- */
+function gt(a,b,c,dd){return {st:5,type:'guided',a:a,b:b,c:c,dd:dd,gs:0,err:0}}
+function trainTasks(){return [gt(1,3,1,2),gt(1,4,1,3),gt(1,2,2,3),gt(1,3,2,3),gBetw()]}
+function gSteps(t){
+  var a=t.a,b=t.b,c=t.c,dd=t.dd,L=lcm(b,dd),x=a*L/b,y=c*L/dd,s=x+y,H=2*L,g=gcd(s,H),st=[];
+  var mx=Math.max(b,dd),mn=Math.min(b,dd);
+  if(b===dd)st.push({auto:1,done:'1) Знаменатели уже одинаковые ('+b+') — шаг 1 пропускаем.'});
+  else{
+    st.push({q:'<b>Шаг 1.</b> Какой общий знаменатель? Самое маленькое число, которое делится и на '+b+', и на '+dd+': [L]',f:{L:L},
+      hint:'Перебирай числа, которые делятся на '+mx+': '+mx+', '+(2*mx)+', '+(3*mx)+'… Какое из них делится и на '+mn+'?',done:'1) Общий знаменатель: '+L});
+    st.push({q:'<b>Шаг 1.</b> Переведи обе дроби: '+a+'/'+b+' = {x/'+L+'}, '+c+'/'+dd+' = {y/'+L+'}',f:{x:x,y:y},
+      hint:'Во сколько раз вырос низ? '+L+' ÷ '+b+' = '+(L/b)+'. Верх умножь на то же число. Со второй дробью так же: '+L+' ÷ '+dd+' = '+(L/dd)+'.',done:'&nbsp;&nbsp;&nbsp;'+a+'/'+b+' = '+x+'/'+L+', '+c+'/'+dd+' = '+y+'/'+L});
+  }
+  st.push({q:'<b>Шаг 2.</b> Сложи: '+x+'/'+L+' + '+y+'/'+L+' = {s/'+L+'}',f:{s:s},hint:'Низ одинаковый — складываем только верх: '+x+' + '+y+'.',done:'2) Сложили: '+x+'/'+L+' + '+y+'/'+L+' = '+s+'/'+L});
+  st.push({q:'<b>Шаг 3.</b> Раздели на 2: '+s+'/'+L+' ÷ 2 = {n/d}',f:{n:s,d:H},hint:'Верх остаётся '+s+', а низ умножь на 2.',done:'3) Разделили на 2: '+s+'/'+L+' ÷ 2 = '+s+'/'+H});
+  if(g>1)st.push({q:'<b>Шаг 4.</b> Сократи: '+s+'/'+H+' = {m/k}',f:{m:s/g,k:H/g},hint:'И '+s+', и '+H+' делятся на '+g+'.',done:'4) Сократили: '+s+'/'+H+' = '+(s/g)+'/'+(H/g)});
+  else st.push({auto:1,done:'4) '+s+'/'+H+' — сократить нельзя.'});
+  st.push({q:'<b>Шаг 5. Проверь себя.</b> Приведи края к знаменателю '+H+': '+a+'/'+b+' = {p/'+H+'}, '+c+'/'+dd+' = {r/'+H+'}',f:{p:a*H/b,r:c*H/dd},
+    hint:H+' ÷ '+b+' = '+(H/b)+' — верх '+a+' умножь на это число. Со второй дробью так же: '+H+' ÷ '+dd+' = '+(H/dd)+'.',
+    done:'5) Проверка: '+(a*H/b)+'/'+H+' &lt; '+s+'/'+H+' &lt; '+(c*H/dd)+'/'+H+' → <b>'+(a*H/b)+' &lt; '+s+' &lt; '+(c*H/dd)+'</b> ✓'});
+  return {steps:st,ans:(s/g)+'/'+(H/g)};
+}
+function gIn(k,lab){return '<input class="gin" id="g_'+k+'" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="'+lab+'">'}
+function gInputs(q){
+  q=q.replace(/\[(\w+)\]/g,function(_,k){return gIn(k,'ответ')});
+  return q.replace(/\{(\w+)\/(\w+)\}/g,function(_,n,d){
+    var bot=/^\d+$/.test(d)?'<span>'+d+'</span>':gIn(d,'знаменатель');
+    return '<span class="gfrac">'+gIn(n,'числитель')+'<hr>'+bot+'</span>'});
+}
+function gRender(t){
+  var G=gSteps(t),st=G.steps,h='';
+  while(t.gs<st.length&&st[t.gs].auto)t.gs++;
+  h+='<p class="q">Найди дробь <b>между</b> <b>'+t.a+'/'+t.b+'</b> и <b>'+t.c+'/'+t.dd+'</b></p>';
+  h+=lineSVG({max:1,d:lcm(t.b,t.dd),pts:[{v:t.a/t.b,c:'a',t:t.a+'/'+t.b,up:1},{v:t.c/t.dd,c:'a',t:t.c+'/'+t.dd,up:1}].concat(S.done?[{v:(t.a/t.b+t.c/t.dd)/2,c:'ok',t:G.ans}]:[])});
+  for(var k=0;k<Math.min(t.gs,st.length);k++)h+='<div class="gstep ok">'+st[k].done+'</div>';
+  if(t.gs<st.length&&!S.done)h+='<div class="gcur">'+gInputs(st[t.gs].q)+'<div class="row"><button class="btn primary" data-a="gcheck">Проверить</button></div></div>';
+  if(S.done)h+='<div class="gstep ok" style="font-size:1.15em">Ответ: <b>'+G.ans+'</b></div>';
+  return h;
+}
+function gCheck(){
+  var t=S.list[S.i],G=gSteps(t),cur=G.steps[t.gs],ok=true,empty=false;
+  for(var k in cur.f){var e=document.getElementById('g_'+k),v=e?parseInt(e.value,10):NaN;if(isNaN(v))empty=true;else if(v!==cur.f[k])ok=false}
+  if(empty){S.msg='Заполни все окошки.';S.mcls='try';show();return}
+  if(ok){t.gs++;S.tries=0;S.tip='';
+    while(t.gs<G.steps.length&&G.steps[t.gs].auto)t.gs++;
+    if(t.gs>=G.steps.length){S.done=true;S.ok=true;if(!t.err){S.first++;S.combo++}else S.combo=0;S.msg='✓ '+pick(GOOD)+' Все шаги пройдены!';S.mcls='good';show();celebrate(!!t.err);return}
+    S.msg='✓ '+pick(['Верно!','Да!','Точно!','Чётко!'])+' Следующий шаг.';S.mcls='good';S.lastI=-1;show();return}
+  S.tries++;t.err=1;
+  if(S.tries===1){S.msg='🔍 Почти. Посмотри подсказку.';S.mcls='try';S.tip='<b>Подсказка.</b> '+cur.hint;show();return}
+  S.tries=0;S.tip='';t.gs++;S.msg='Ничего, я показал этот шаг 👆 Идём дальше.';S.mcls='try';S.lastI=-1;
+  while(t.gs<G.steps.length&&G.steps[t.gs].auto)t.gs++;
+  if(t.gs>=G.steps.length){S.done=true;S.ok=true;S.combo=0}
+  show();
+}
+function trainEnd(){
+  var ok=S.first,n=S.list.length;S=null;app.className='';
+  var h='<section class="card end"><h2>Тренировка пройдена! 🧭</h2>';
+  h+='<p style="margin:0">Без единой ошибки: <b>'+ok+' из '+n+'</b> задач.</p>';
+  h+='<p class="bubble" style="margin:0">🤖 Помни: <b>общий знаменатель → сложить → разделить на 2 → проверить</b>.</p>';
+  h+='<div class="row"><button class="btn primary" data-a="train">Ещё раз</button><button class="btn" data-a="home">В меню</button></div></section>';
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(a==='home'){home();return}
+  if(a==='go'){var at=saved.i||0;start(LESSON,false,at<LESSON.length?at:0);return}
+  if(a==='restart'){saved.i=0;save();start(LESSON,false,0);return}
+  if(a==='final'){start(finalTasks(),true,0);return}
+  if(a==='train'){start(trainTasks(),false,0);S.train=1;show();return}
+  if(!S)return;var t=S.list[S.i];
+  if(a==='clrdraft'){var dr=document.getElementById('draft');if(dr){dr.value='';dr.focus()}return}
+  if(a==='next'){
+    if(S.i<S.list.length-1){S.i++;S.tries=0;S.done=false;S.ok=false;S.pos=null;S.msg='';S.mcls='';S.tip='';S.bad=null;S.show=null;
+      if(!S.fin&&!S.train){saved.i=S.i;save()}show()}
+    else{if(S.train)trainEnd();else if(!S.fin){saved.i=LESSON.length;save();lessonDone()}else end()}
+    return}
+  if(S.done)return;
+  if(a==='opt'){var v=+b.dataset.v;if(v===t.a)right();else{S.bad=(S.bad||[]).concat(v);wrong(t.hint||'Посчитай части ещё раз.','Правильно: <b>'+t.o[t.a]+'</b>. '+(t.after||''))}}
+  if(a==='left'||a==='right'){var mx=t.max*t.d;S.pos=S.pos===null?(a==='right'?1:0):Math.max(0,Math.min(mx,S.pos+(a==='right'?1:-1)));drawLine()}
+  if(a==='check'){if(S.pos===null){S.msg='Нажми на прямую, чтобы поставить точку.';S.mcls='try';show();return}
+    if(S.pos===t.n)right();else wrong(placeHint(t),placeReveal(t))}
+  if(a==='cmp'){var v1=t.a*t.dd,v2=t.c*t.b,ans=v1>v2?1:v1<v2?2:0,vv=+b.dataset.v;
+    var big=ans===1?t.a+'/'+t.b:ans===2?t.c+'/'+t.dd:'';
+    if(vv===ans){right(ans?'Правее — значит больше: <b>'+big+'</b>.':'Они равны.')}
+    else wrong(cmpHint(t),ans?'Правее <b>'+big+'</b>, значит она больше. Посмотри на точки на прямой.':'Они равны.')}
+  if(a==='gcheck'){gCheck();return}
+  if(a==='how'){S.tries=Math.max(S.tries,1);S.tip='<b>Как найти.</b> '+betwHow(t);S.msg='';show()}
+  if(a==='bcheck'){var n=parseInt(document.getElementById('bn').value,10),d=parseInt(document.getElementById('bd').value,10);
+    if(!(n>=0)||!(d>0)){S.msg='Впиши дробь: и верх, и низ.';S.mcls='try';show();return}
+    var gt=n*t.b>t.a*d,lt=n*t.dd<t.c*d;S.show={n:n,d:d,ok:gt&&lt};
+    if(gt&&lt){right('<b>'+n+'/'+d+'</b> — между ними, правильно. Таких дробей бесконечно много!')}
+    else wrong(betwHow(t),'<b>'+n+'/'+d+'</b> не между ними. '+betwReveal(t))}
+});
+document.addEventListener('keydown',function(e){
+  if(!S)return;var t=S.list[S.i];
+  if(e.target&&e.target.id==='draft')return;
+  if(e.key==='Enter'){if(S.done){var nb=document.querySelector('[data-a="next"]');if(nb)nb.click()}else if(t.type==='between'){document.querySelector('[data-a="bcheck"]').click()}else if(t.type==='guided'){var gc=document.querySelector('[data-a="gcheck"]');if(gc)gc.click()}else if(t.type==='place'){document.querySelector('[data-a="check"]').click()}}
+  if(t.type==='place'&&!S.done&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){document.querySelector('[data-a="'+(e.key==='ArrowLeft'?'left':'right')+'"]').click()}
+});
+
+function lessonDone(){
+  var ok=S.first,n=S.list.length;S=null;app.className='';
+  var h='<section class="card end"><h2>Урок пройден! 🎉</h2>';
+  h+='<p style="margin:0">Ты прошёл все 6 шагов.</p>';
+  h+='<p class="bubble" style="margin:0">🤖 Осталось последнее испытание — <b>итог: 5 заданий без подсказок</b>.</p>';
+  h+='<div class="row"><button class="btn primary" data-a="final">Начать итог</button><button class="btn" data-a="home">В меню</button></div></section>';
+  app.innerHTML=h;window.scrollTo(0,0);celebrate(false);
+}
+function end(){
+  var n=S.list.length,ok=S.first,st=ok>=5?3:ok>=4?2:ok>=3?1:0;
+  var h='<section class="card end"><h2>Итог пройден! 🏁</h2><div class="stars" aria-label="Звёзды: '+st+' из 3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div>';
+  h+='<p style="margin:0">Итог: с первого раза <b>'+ok+' из '+n+'</b></p>';
+  h+='<p class="bubble" style="margin:0">🤖 '+(ok===n?'Все с первого раза! Ты отлично видишь дроби на прямой.':'Хорошая работа. Ошибки показали, что потренировать.')+'</p>';
+  h+='<p style="margin:0;color:var(--muted)">Не забудь нажать «Позанимался» в Altai Skills.</p>';
+  h+='<div class="row"><button class="btn primary" data-a="final">Ещё итог</button><button class="btn" data-a="home">В меню</button></div></section>';
+  S=null;app.className='';app.innerHTML=h;window.scrollTo(0,0);
+}
+
+var lastW=-1;
+function celebrate(fix){
+  var old=document.querySelector('.cele');if(old)old.remove();
+  var list=fix?FIX:WOW,k;do{k=rnd(0,list.length-1)}while(!fix&&k===lastW);if(!fix)lastW=k;
+  var c=S&&S.combo||0,sub=fix?'<small>Вот так и учатся!</small>':c>=3?'<small>Комбо ×'+c+'!</small>':'';
+  var el=document.createElement('div');el.className='cele';el.setAttribute('aria-hidden','true');
+  var cols=['#e0452f','#d99a10','#1d8a55','#157f86','#ffc914','#7b5cff'],h='';
+  for(var j=0;j<(fix?40:24);j++){var a=Math.random()*Math.PI*2,r=120+Math.random()*170;
+    h+='<i style="background:'+cols[j%cols.length]+';--x:'+Math.round(Math.cos(a)*r)+'px;--y:'+Math.round(Math.sin(a)*r)+'px;--r:'+rnd(-540,540)+'deg"></i>'}
+  el.innerHTML=h+'<div class="word">'+list[k]+sub+'</div>';document.body.appendChild(el);
+  setTimeout(function(){el.remove()},1400);
+}
+home();
+})();
+</script>

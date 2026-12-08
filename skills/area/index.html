@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Периметр и площадь</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Same family as «Числовая прямая»: task card on the left, memo + draft on the right. Squared-notebook grid in SVG. Area = blue cells inside, perimeter = orange ant along the edge. */
+:root{
+  --font-display:'Unbounded','Onest',system-ui,sans-serif;
+  --font-body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#fff6e8; --panel:#ffffff; --ink:#2a1d14; --muted:#7a6454; --line:#ecd9c3;
+  --accent:#e0452f; --on-accent:#ffffff; --good:#1d8a55; --bad:#c23a3a; --chip:#fbead3; --gold:#d99a10;
+  --teal:#157f86; --field:#fffaf2; --grid:#e9dcc8; --area:#5b8def; --areaF:rgba(91,141,239,.28); --per:#f08a24;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1a1410; --panel:#261d17; --ink:#f6e9da; --muted:#b9a592; --line:#3b2e24;
+  --accent:#ff6a50; --on-accent:#220a05; --good:#4cc38a; --bad:#f08080; --chip:#32261d; --gold:#f0b53a;
+  --teal:#4fc3c9; --field:#1f1712; --grid:#3b2e24; --area:#8fb2ff; --areaF:rgba(143,178,255,.3); --per:#ffaa55; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1410; --panel:#261d17; --ink:#f6e9da; --muted:#b9a592; --line:#3b2e24;
+  --accent:#ff6a50; --on-accent:#220a05; --good:#4cc38a; --bad:#f08080; --chip:#32261d; --gold:#f0b53a;
+  --teal:#4fc3c9; --field:#1f1712; --grid:#3b2e24; --area:#8fb2ff; --areaF:rgba(143,178,255,.3); --per:#ffaa55; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.45;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit}
+main{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-block:14px 32px}
+main.wide{max-width:980px}
+h1{font-family:var(--font-display);font-weight:700;font-size:1.3rem;margin:0}
+.top{display:flex;align-items:center;gap:12px}
+.bot{font-size:2.4rem;line-height:1}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:500;flex:1;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.bar{display:flex;align-items:center;gap:10px}
+.back{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.prog{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.step{margin:0;color:var(--muted);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.q{font-family:var(--font-display);font-weight:500;font-size:1.2rem;line-height:1.45;margin:0;text-wrap:balance}
+.q b{font-weight:700;color:var(--accent)}
+.q .A{color:var(--area);font-weight:700} .q .P{color:var(--per);font-weight:700}
+.fig{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fig .gl{stroke:var(--grid);stroke-width:1.5}
+.fig .cell{fill:var(--areaF)}
+.fig .cell.tap{cursor:pointer}
+.fig .edge{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.fig .lab{fill:var(--ink);font-family:'Onest',sans-serif;font-weight:700;font-size:20px}
+.fig .ant{fill:var(--per)}
+.fig .cnt{fill:var(--per);font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px}
+.fig .num{fill:var(--area);font-family:'Onest',sans-serif;font-weight:700;font-size:15px}
+.live{display:flex;gap:10px;flex-wrap:wrap}
+.live span{background:var(--chip);border-radius:99px;padding:6px 12px;font-weight:700}
+.live .A{color:var(--area)} .live .P{color:var(--per)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:50px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-family:var(--font-display);font-weight:700}
+.btn.ant{background:var(--per);color:#fff;border-color:var(--per);font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:56px;min-width:90px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--chip);cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:1.2rem}
+.opt.small{font-family:var(--font-body);font-size:1rem;font-weight:600}
+.opt:disabled{opacity:.5;cursor:default}
+.eq{font-family:var(--font-display);font-size:1.3rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input[type=text]{font:inherit;font-family:var(--font-display);font-size:1.4rem;width:5rem;min-height:50px;text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--field);color:var(--ink)}
+input[type=text]:focus{border-color:var(--accent);outline:none}
+.unit{color:var(--muted);font-weight:700}
+.fb{margin:0;font-weight:600;min-height:1.3em}
+.fb.good{color:var(--good)} .fb.bad{color:var(--bad)} .fb.try{color:var(--teal)}
+.tip{margin:0;padding:10px 12px;border-radius:10px;background:var(--chip);line-height:1.6}
+.playgrid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media (min-width:760px){.playgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.memo,.draft{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.memo b,.draft b{font-family:var(--font-display);font-size:.95rem}
+.mrow{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;line-height:1.4}
+.mrow .ic{font-size:1.4rem}
+.mrow .A{color:var(--area);font-weight:700} .mrow .P{color:var(--per);font-weight:700}
+.draft .dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.draft textarea{width:100%;min-height:170px;resize:vertical;font-family:var(--font-display);font-size:1.1rem;line-height:1.6;border-radius:10px;border:2px solid var(--line);background:var(--field);color:var(--ink);padding:10px}
+.draft textarea:focus{border-color:var(--accent);outline:none}
+.draft small{color:var(--muted);font-size:.85rem}
+.start{display:flex;flex-direction:column;gap:12px}
+.plan{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.plan li.done{color:var(--good)}
+.big-btn{min-height:60px;border:none;border-radius:16px;background:var(--accent);color:var(--on-accent);font-family:var(--font-display);font-weight:700;font-size:1.05rem;cursor:pointer;padding:0 16px;width:100%}
+.end h2{font-family:var(--font-display);margin:0;font-size:1.3rem}
+.stars{font-size:2.2rem;color:var(--gold);letter-spacing:.15em}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.cele{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}
+.cele .word{font-family:var(--font-display);font-weight:700;font-size:clamp(2.2rem,10vw,4rem);color:var(--accent);text-shadow:0 4px 0 var(--ink);text-align:center;line-height:1.05;padding:0 16px;animation:celeIn 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
+.cele .word small{display:block;font-size:.42em;color:var(--gold);text-shadow:0 2px 0 var(--ink);margin-top:6px}
+@keyframes celeIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}25%{transform:scale(1.12) rotate(3deg);opacity:1}45%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.05) translateY(-30px);opacity:0}}
+.cele i{position:absolute;left:50%;top:50%;width:10px;height:14px;border-radius:2px;animation:conf 1.2s ease-out forwards}
+@keyframes conf{0%{transform:translate(-50%,-50%);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion: reduce){.cele i{display:none}.cele .word{animation:none}.prog i{transition:none}}
+</style>
+</head><body>
+<main id="app"></main>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app');
+var rnd=function(a,b){return a+Math.floor(Math.random()*(b-a+1))};
+var pick=function(a){return a[rnd(0,a.length-1)]};
+
+/* ---------- shapes ---------- */
+function rect(w,h){var c=[];for(var r=0;r<h;r++)for(var k=0;k<w;k++)c.push([r,k]);return c}
+function lshape(W,H,cw,ch){return rect(W,H).filter(function(p){return !(p[0]<ch&&p[1]>=W-cw)})}
+function key(r,c){return r+','+c}
+function setOf(cells){var s={};cells.forEach(function(p){s[key(p[0],p[1])]=1});return s}
+function areaOf(cells){return cells.length}
+function perimOf(cells){var s=setOf(cells),n=0;cells.forEach(function(p){[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){if(!s[key(p[0]+d[0],p[1]+d[1])])n++})});return n}
+function isRect(cells){if(!cells.length)return false;var r0=1e9,r1=-1,c0=1e9,c1=-1;cells.forEach(function(p){r0=Math.min(r0,p[0]);r1=Math.max(r1,p[0]);c0=Math.min(c0,p[1]);c1=Math.max(c1,p[1])});return (r1-r0+1)*(c1-c0+1)===cells.length}
+/* outline: list of unit edges [x1,y1,x2,y2] in cell units, in walking order for rectangles (clockwise from top-left) */
+function rectPath(w,h){var pts=[];for(var i=0;i<=w;i++)pts.push([i,0]);for(var j=1;j<=h;j++)pts.push([w,j]);for(i=w-1;i>=0;i--)pts.push([i,h]);for(j=h-1;j>=0;j--)pts.push([0,j]);return pts}
+
+/* ---------- SVG figure ---------- */
+var C=40,OX=78,OY=36;
+function figSVG(o){
+  var cols=o.cols,rows=o.rows,W=OX*2+cols*C,H=OY+rows*C+40,h='<svg class="fig" id="fig" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Клетчатое поле">';
+  for(var i=0;i<=cols;i++)h+='<line class="gl" x1="'+(OX+i*C)+'" y1="'+OY+'" x2="'+(OX+i*C)+'" y2="'+(OY+rows*C)+'"/>';
+  for(var j=0;j<=rows;j++)h+='<line class="gl" x1="'+OX+'" y1="'+(OY+j*C)+'" x2="'+(OX+cols*C)+'" y2="'+(OY+j*C)+'"/>';
+  var cells=o.cells||[],s=setOf(cells);
+  if(o.tap){for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)h+='<rect class="cell tap" data-rc="'+r+','+c+'" x="'+(OX+c*C+1)+'" y="'+(OY+r*C+1)+'" width="'+(C-2)+'" height="'+(C-2)+'" style="fill:'+(s[key(r,c)]?'var(--areaF)':'transparent')+'"/>'}
+  else cells.forEach(function(p){h+='<rect class="cell" x="'+(OX+p[1]*C)+'" y="'+(OY+p[0]*C)+'" width="'+C+'" height="'+C+'"/>'});
+  if(o.nums)cells.forEach(function(p,k){h+='<text class="num" x="'+(OX+p[1]*C+C/2)+'" y="'+(OY+p[0]*C+C/2+5)+'" text-anchor="middle">'+(k+1)+'</text>'});
+  cells.forEach(function(p){var y=OY+p[0]*C,x=OX+p[1]*C;
+    if(!s[key(p[0]-1,p[1])])h+='<line class="edge" x1="'+x+'" y1="'+y+'" x2="'+(x+C)+'" y2="'+y+'"/>';
+    if(!s[key(p[0]+1,p[1])])h+='<line class="edge" x1="'+x+'" y1="'+(y+C)+'" x2="'+(x+C)+'" y2="'+(y+C)+'"/>';
+    if(!s[key(p[0],p[1]-1)])h+='<line class="edge" x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y+C)+'"/>';
+    if(!s[key(p[0],p[1]+1)])h+='<line class="edge" x1="'+(x+C)+'" y1="'+y+'" x2="'+(x+C)+'" y2="'+(y+C)+'"/>'});
+  (o.labels||[]).forEach(function(L){h+='<text class="lab" x="'+(OX+L[0]*C)+'" y="'+(OY+L[1]*C)+'" text-anchor="'+(L[3]||'middle')+'" dominant-baseline="middle">'+L[2]+'</text>'});
+  h+='<g id="antg"></g></svg>';
+  return h;
+}
+function rectLabels(w,h){return [[w/2,-.45,w+' см'],[-.25,h/2,h+' см','end']]}
+function figRect(w,h,lab,nums){return {cols:Math.max(w+1,6),rows:h,cells:rect(w,h),labels:lab===false?[]:rectLabels(w,h),nums:nums}}
+/* L-shape: W×H with top-right cw×ch removed; all six sides labeled */
+function figL(W,H,cw,ch,lab){var L=lab===false?[]:[[(W-cw)/2,-.45,(W-cw)+' см'],[-.25,H/2,H+' см','end'],[W/2,H+.5,W+' см'],[W+.25,ch+(H-ch)/2,(H-ch)+' см','start'],[W-cw+cw/2,ch-.35,cw+' см'],[W-cw-.15,ch/2,ch+' см','end']];
+  return {cols:W+2,rows:H,cells:lshape(W,H,cw,ch),labels:L}}
+
+/* ---------- lesson ---------- */
+var TITLES=['Площадь — клетки внутри','Площадь = длина × ширина','Периметр — шаги вокруг','Периметр = (длина + ширина) × 2','Не перепутай!','Строим сами','Составные фигуры','Итог без подсказок'];
+var LESSON=[
+ {st:0,type:'choice',fig:figRect(4,3,false),q:'Сколько клеток <span class="A">внутри</span> фигуры?',o:['7','12','14'],a:1,hint:'Посчитай клетки по рядам: сколько в одном ряду и сколько рядов?',
+  after:'Да! Это и есть <b>площадь</b> — сколько клеток помещается внутри. Если клетка 1 см на 1 см, площадь — <b>12 см²</b> (квадратных сантиметров).'},
+ {st:1,type:'num',fig:figRect(5,2,true,true),q:'В ряду 5 клеток, рядов 2. <span class="A">Площадь</span> = 5 × 2 = ?',ans:10,unit:'см²',kind:'S',
+  hint:'Длина × ширина: 5 × 2.',after:'Верно! Не надо считать каждую клетку: <b>длина × ширина</b>.'},
+ {st:1,type:'num',fig:figRect(6,4),q:'Найди <span class="A">площадь</span> прямоугольника.',ans:24,unit:'см²',kind:'S',hint:'Площадь = длина × ширина: 6 × 4.'},
+ {st:2,type:'ant',fig:figRect(4,3,false),w:4,h:3,q:'Муравей идёт по краю фигуры. Сколько шагов он сделает, чтобы обойти её <span class="P">вокруг</span>? Нажми «🐜 Пусть идёт» и считай.',ans:14,unit:'см',kind:'P',
+  hint:'Сверху 4, справа 3, снизу 4, слева 3. Сложи.',after:'Да! Это <b>периметр</b> — длина всей границы. 4 + 3 + 4 + 3 = 14 см.'},
+ {st:3,type:'num',fig:figRect(5,2),q:'<span class="P">Периметр</span> = (длина + ширина) × 2. Найди: (5 + 2) × 2 = ?',ans:14,unit:'см',kind:'P',
+  hint:'Сначала скобки: 5 + 2 = 7. Потом × 2.',after:'Верно! Две длины и две ширины — поэтому × 2.'},
+ {st:3,type:'num',fig:figRect(6,3),q:'Найди <span class="P">периметр</span> прямоугольника.',ans:18,unit:'см',kind:'P',hint:'(6 + 3) × 2.'},
+ {st:4,type:'num',fig:figRect(3,3),q:'Найди <span class="A">площадь</span>.',ans:9,unit:'см²',kind:'S',hint:'Площадь — клетки внутри: 3 × 3.'},
+ {st:4,type:'num',fig:figRect(3,3),q:'Найди <span class="P">периметр</span> этого же квадрата.',ans:12,unit:'см',kind:'P',hint:'Периметр — вокруг: (3 + 3) × 2. Или 3 + 3 + 3 + 3.'},
+ {st:4,type:'num',fig:figRect(7,2),q:'Найди <span class="P">периметр</span>.',ans:18,unit:'см',kind:'P',hint:'Периметр — вокруг, значит плюс: (7 + 2) × 2.'},
+ {st:4,type:'num',fig:figRect(7,2),q:'А теперь <span class="A">площадь</span> того же прямоугольника.',ans:14,unit:'см²',kind:'S',hint:'Площадь — внутри, значит умножить: 7 × 2.'},
+ {st:5,type:'build',q:'Закрась прямоугольник с <span class="A">площадью 12</span>. Нажимай на клетки.',S:12,hint:'12 = 3 × 4 или 2 × 6. Закрась 3 ряда по 4 клетки.'},
+ {st:5,type:'build',q:'Теперь другой прямоугольник: <span class="A">площадь 12</span>, а <span class="P">периметр 16</span>.',S:12,P:16,hint:'Попробуй узкий и длинный: 2 ряда по 6.'},
+ {st:5,type:'choice',fig:null,figs:[figRect(4,3,true),figRect(6,2,true)],q:'У прямоугольников 4×3 и 6×2 <span class="A">площадь</span> одинаковая — 12. А <span class="P">периметр</span>?',o:['Одинаковый','Разный'],a:1,
+  hint:'Посчитай: (4 + 3) × 2 и (6 + 2) × 2.',after:'Да! 14 и 16. <b>Площадь одинаковая, а периметр разный</b> — длинная фигура «длиннее вокруг».'},
+ {st:6,type:'num',fig:figL(5,4,2,2),q:'Найди <span class="A">площадь</span> фигуры. Разрежь её на два прямоугольника.',ans:16,unit:'см²',kind:'S',
+  hint:'Левая часть: 3 × 4 = 12. Правая нижняя: 2 × 2 = 4. Сложи.',after:'Отлично! Сложную фигуру режем на прямоугольники и складываем площади.'},
+ {st:6,type:'num',fig:figL(5,4,2,2),q:'Найди <span class="P">периметр</span> этой фигуры. Сложи все стороны.',ans:18,unit:'см',kind:'P',
+  hint:'Сторон шесть: 3, 2, 2, 2, 5, 4. Сложи все.',after:'Да! У такой фигуры периметр, как у целого прямоугольника 5×4: (5 + 4) × 2 = 18. Интересно, правда?'}
+];
+function gRect(kind){var w=rnd(2,8),h=rnd(2,6);if(w===h)w++;return kind==='S'?
+  {st:7,type:'num',fig:figRect(w,h),q:'Найди <span class="A">площадь</span>.',ans:w*h,unit:'см²',kind:'S',hint:'Площадь = длина × ширина.'}:
+  {st:7,type:'num',fig:figRect(w,h),q:'Найди <span class="P">периметр</span>.',ans:2*(w+h),unit:'см',kind:'P',hint:'Периметр = (длина + ширина) × 2.'}}
+function gSide(){var w=rnd(2,7),h=rnd(2,5);return {st:7,type:'num',fig:{cols:Math.max(w+1,6),rows:h,cells:rect(w,h),labels:[[w/2,-.45,w+' см'],[-.25,h/2,'? см','end']]},q:'<span class="A">Площадь</span> прямоугольника '+(w*h)+' см², длина '+w+' см. Найди ширину.',ans:h,unit:'см',kind:'S',hint:'Площадь = длина × ширина. Значит ширина = '+(w*h)+' ÷ '+w+'.'}}
+function gL(){var W=rnd(4,6),H=rnd(3,5),cw=rnd(1,W-2),ch=rnd(1,H-1);return {st:7,type:'num',fig:figL(W,H,cw,ch),q:'Найди <span class="A">площадь</span> фигуры.',ans:W*H-cw*ch,unit:'см²',kind:'S',hint:'Разрежь на два прямоугольника.'}}
+function finalTasks(){var t=[gRect('S'),gRect('P'),gRect(pick(['S','P'])),gSide(),gL()];for(var i=t.length-1;i>0;i--){var j=rnd(0,i),x=t[i];t[i]=t[j];t[j]=x}return t}
+
+var KEY='perimetr-ploshad-v1',saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+var S=null;
+var GOOD=['Чётко!','Верно!','Точно!','Так держать!','Да!'];
+var WOW=['Красавчик! 😎','Молодец! 💪','Огонь! 🔥','Точно в цель! 🎯','Чётко! 👌','Внимательно! 👀'];
+var FIX=['Исправил! 🔥','Сам нашёл ошибку! 🔍','Не сдался! 💪'];
+
+var MEMO='<div class="memo"><b>📌 Памятка</b>'+
+ '<div class="mrow"><span class="ic">🟦</span><span><span class="A">Площадь</span> — клетки <b>внутри</b>.<br>длина <b>×</b> ширина · ответ в <b>см²</b></span></div>'+
+ '<div class="mrow"><span class="ic">🐜</span><span><span class="P">Периметр</span> — путь <b>вокруг</b>.<br>(длина <b>+</b> ширина) × 2 · ответ в <b>см</b></span></div>'+
+ '<div class="mrow"><span class="ic">🧩</span><span>Сложная фигура: <b>разрежь</b> на прямоугольники.</span></div></div>';
+
+function home(){
+  S=null;app.className='';var at=saved.i||0,h='';
+  h+='<header class="top"><div class="bot" aria-hidden="true">🐜</div><div class="bubble">Привет! Я муравей Тим. Площадь — это то, что <b>внутри</b> фигуры. Периметр — мой путь <b>вокруг</b>. Не перепутаешь?</div></header>';
+  var cur=at<LESSON.length?LESSON[at].st:TITLES.length-1;
+  h+='<section class="card start"><h1>Периметр и площадь</h1><ol class="plan">'+TITLES.map(function(t,k){var d=k<cur||at>=LESSON.length&&k<TITLES.length-1;return '<li class="'+(d?'done':'')+'">'+t+(d?' ✓':'')+'</li>'}).join('')+'</ol>';
+  if(at>0&&at<LESSON.length)h+='<button class="big-btn" data-a="go">Продолжить: шаг '+(LESSON[at].st+1)+'</button><button class="btn" data-a="restart">Начать урок сначала</button>';
+  else if(at>=LESSON.length)h+='<button class="big-btn" data-a="final">Итог: 5 новых заданий</button><button class="btn" data-a="restart">Пройти урок сначала</button>';
+  else h+='<button class="big-btn" data-a="go">Начать урок</button>';
+  h+='</section>';app.innerHTML=h;window.scrollTo(0,0);
+}
+function start(list,fin,from){S={list:list,i:from||0,fin:!!fin,tries:0,done:false,msg:'',mcls:'',tip:'',first:0,combo:0,cells:[],lastI:-1};show()}
+
+function show(){
+  var t=S.list[S.i],h='',pct=Math.round(S.i/S.list.length*100),keep={},focusDraft=false;
+  var dEl=document.getElementById('draft');if(dEl){S.draftKeep=dEl.value;S.draftI=S.lastI}
+  if(S.lastI===S.i){document.querySelectorAll('#app input[id]').forEach(function(e){keep[e.id]=e.value});var ae=document.activeElement;focusDraft=!!(ae&&ae.id==='draft')}
+  S.lastI=S.i;app.className='wide';
+  h+='<div class="bar"><button class="back" data-a="home">← Меню</button><div class="prog"><i style="width:'+pct+'%"></i></div><span class="step">'+(S.i+1)+'/'+S.list.length+'</span></div>';
+  h+='<div class="playgrid"><section class="card"><p class="step">'+(S.fin?'🏁 Итог · задание '+(S.i+1)+' из '+S.list.length+' · без подсказок':'Шаг '+(t.st+1)+' · '+TITLES[t.st])+'</p>';
+  h+='<p class="q">'+t.q+'</p>';
+  if(t.type==='build'){
+    h+=figSVG({cols:8,rows:6,cells:S.cells,tap:!S.done});
+    h+='<div class="live"><span class="A">Площадь: '+areaOf(S.cells)+' см²</span><span class="P">Периметр: '+(S.cells.length?perimOf(S.cells):0)+' см</span></div>';
+    if(!S.done)h+='<div class="row"><button class="btn primary" data-a="bcheck">Проверить</button><button class="btn" data-a="clear">Очистить</button></div>';
+  }else if(t.figs){h+='<div class="row" style="justify-content:space-around">'+t.figs.map(function(f){return '<div style="flex:1 1 200px;min-width:0">'+figSVG(f)+'</div>'}).join('')+'</div>'}
+  else h+=figSVG(t.fig);
+  if(t.type==='choice'&&!S.done)h+='<div class="opts">'+t.o.map(function(x,k){return '<button class="opt'+(x.length>4?' small':'')+'" data-a="opt" data-v="'+k+'"'+(S.bad&&S.bad.indexOf(k)>=0?' disabled':'')+'>'+x+'</button>'}).join('')+'</div>';
+  if((t.type==='num'||t.type==='ant')&&!S.done){
+    if(t.type==='ant')h+='<div class="row"><button class="btn ant" data-a="walk">🐜 Пусть идёт</button></div>';
+    h+='<div class="eq"><span>'+(t.kind==='S'?'S':'P')+' =</span><input id="ans" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="ответ"><span class="unit">'+t.unit+'</span><button class="btn primary" data-a="check">Проверить</button></div>';
+  }
+  h+='<p class="fb '+S.mcls+'" aria-live="polite">'+S.msg+'</p>';
+  if(S.tip)h+='<p class="tip">'+S.tip+'</p>';
+  if(S.done)h+='<div class="row"><button class="btn primary" data-a="next">'+(S.i===S.list.length-1?'Закончить':'Дальше →')+'</button></div>';
+  h+='</section><aside class="side">'+(S.fin?'':MEMO)+
+    '<div class="draft"><div class="dh"><b>✏️ Черновик</b><button class="btn" data-a="clrdraft" style="min-height:38px">Стереть</button></div>'+
+    '<textarea id="draft" placeholder="Пиши здесь вычисления. Например: (5 + 2) × 2 = 14" autocomplete="off" spellcheck="false" aria-label="Черновик"></textarea>'+
+    '<small>Черновик не проверяется. Очистится сам на следующем задании.</small></div></aside></div>';
+  app.innerHTML=h;
+  Object.keys(keep).forEach(function(k){var e=document.getElementById(k);if(e)e.value=keep[k]});
+  if(S.draftKeep!=null&&S.draftI===S.i)document.getElementById('draft').value=S.draftKeep;
+  if(focusDraft){document.getElementById('draft').focus();return}
+  var a=document.getElementById('ans');if(a&&!a.value&&t.type!=='ant')a.focus({preventScroll:true});
+}
+
+/* ant walks around a rectangle, counting steps */
+var walking=null;
+function walk(){
+  var t=S.list[S.i];if(walking)return;var pts=rectPath(t.w,t.h),g=document.getElementById('antg'),k=0;
+  var btn=document.querySelector('[data-a="walk"]');if(btn)btn.disabled=true;
+  function stepA(){
+    if(!document.getElementById('antg')){walking=null;return}
+    var p=pts[k],x=OX+p[0]*C,y=OY+p[1]*C,h='';
+    for(var i=1;i<=k;i++){var q=pts[i],pr=pts[i-1];var mx=OX+(q[0]+pr[0])/2*C,my=OY+(q[1]+pr[1])/2*C;
+      var ox=pr[1]===q[1]?0:(q[0]===0?-14:14),oy=pr[0]===q[0]?0:(q[1]===0?-12:16);
+      h+='<text class="cnt" x="'+(mx+ox)+'" y="'+(my+oy+5)+'" text-anchor="middle">'+i+'</text>'}
+    h+='<circle class="ant" cx="'+x+'" cy="'+y+'" r="9"/><text x="'+x+'" y="'+(y-14)+'" text-anchor="middle" font-size="20">🐜</text>';
+    g.innerHTML=h;k++;
+    if(k<pts.length)walking=setTimeout(stepA,reduce?60:380);else{walking=null;if(btn)btn.disabled=false}
+  }
+  stepA();
+}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function right(tip){
+  var t=S.list[S.i];S.done=true;if(S.tries===0){S.first++;S.combo++}else S.combo=0;
+  S.msg='✓ '+pick(GOOD);S.mcls='good';S.tip=tip||t.after||'';show();celebrate(S.tries>0);
+}
+function wrong(hint,reveal){
+  S.tries++;S.combo=0;
+  if(S.tries===1){S.msg=S.fin?'🔍 Не то. Попробуй ещё раз.':pick(['🔍 Ищем, где сбился.','🔍 Стоп, проверим.','🔍 Почти. Подумай ещё.']);S.mcls='try';S.tip=S.fin?'':'<b>Подсказка.</b> '+hint;show();return}
+  S.done=true;S.msg='Разберём 👇';S.mcls='bad';S.tip=reveal;show();
+}
+function mixHint(t,v){
+  if(t.kind==='S'&&t.fig&&isRect(t.fig.cells)){var w=0,h=0,r={};t.fig.cells.forEach(function(p){r[p[0]]=(r[p[0]]||0)+1});h=Object.keys(r).length;w=t.fig.cells.length/h;
+    if(v===2*(w+h))return 'Ты нашёл периметр — путь вокруг. А спрашивают <b>площадь</b> — клетки внутри: длина × ширина.'}
+  if(t.kind==='P'&&t.fig&&isRect(t.fig.cells)){var r2={};t.fig.cells.forEach(function(p){r2[p[0]]=(r2[p[0]]||0)+1});var hh=Object.keys(r2).length,ww=t.fig.cells.length/hh;
+    if(v===ww*hh)return 'Ты нашёл площадь — клетки внутри. А спрашивают <b>периметр</b> — путь вокруг: (длина + ширина) × 2.';
+    if(v===ww+hh)return 'Ты сложил одну длину и одну ширину. А сторон четыре — значит ещё × 2.'}
+  return null;
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a],[data-rc]');if(!b)return;
+  if(b.dataset.rc){if(!S||S.done)return;var rc=b.dataset.rc.split(',').map(Number),k=key(rc[0],rc[1]),i=S.cells.findIndex(function(p){return key(p[0],p[1])===k});
+    if(i>=0)S.cells.splice(i,1);else S.cells.push(rc);S.msg='';S.mcls='';show();return}
+  var a=b.dataset.a;
+  if(a==='home'){clearTimeout(walking);walking=null;home();return}
+  if(a==='go'){var at=saved.i||0;start(LESSON,false,at<LESSON.length?at:0);return}
+  if(a==='restart'){saved.i=0;save();start(LESSON,false,0);return}
+  if(a==='final'){start(finalTasks(),true,0);return}
+  if(!S)return;var t=S.list[S.i];
+  if(a==='clrdraft'){var dr=document.getElementById('draft');if(dr){dr.value='';dr.focus()}return}
+  if(a==='next'){clearTimeout(walking);walking=null;
+    if(S.i<S.list.length-1){S.i++;S.tries=0;S.done=false;S.msg='';S.mcls='';S.tip='';S.bad=null;S.cells=[];if(!S.fin){saved.i=S.i;save()}show()}
+    else{if(!S.fin){saved.i=LESSON.length;save();lessonDone()}else end()}return}
+  if(S.done)return;
+  if(a==='walk'){walk();return}
+  if(a==='opt'){var v=+b.dataset.v;if(v===t.a)right();else{S.bad=(S.bad||[]).concat(v);wrong(t.hint,'Правильно: <b>'+t.o[t.a]+'</b>. '+(t.after||''))}return}
+  if(a==='check'){var inp=document.getElementById('ans'),n=parseInt(inp.value,10);
+    if(isNaN(n)){S.msg='Впиши число.';S.mcls='try';show();return}
+    if(n===t.ans)right();else{var mh=mixHint(t,n);wrong(mh||t.hint,(mh?mh+'<br>':'')+'Ответ: <b>'+t.ans+' '+t.unit+'</b>. '+(t.hint||''))}return}
+  if(a==='clear'){S.cells=[];S.msg='';show();return}
+  if(a==='bcheck'){var c=S.cells;
+    if(!isRect(c)){S.msg='Это не прямоугольник. Закрась ровные ряды одинаковой длины без дырок.';S.mcls='try';show();return}
+    var A=areaOf(c),P=perimOf(c);
+    if(A===t.S&&(!t.P||P===t.P))right('Площадь '+A+' см², периметр '+P+' см. '+(t.P?'Узкая и длинная фигура — периметр больше!':'Ты построил это сам!'));
+    else{S.tries++;S.combo=0;S.msg='🔍 '+(A!==t.S?'Площадь '+A+', а нужно '+t.S+'.':'Площадь верная, а периметр '+P+', нужно '+t.P+'.');S.mcls='try';
+      S.tip=S.tries>=1&&!S.fin?'<b>Подсказка.</b> '+t.hint:'';show()}
+    return}
+});
+document.addEventListener('keydown',function(e){
+  if(!S)return;if(e.target&&e.target.id==='draft')return;
+  if(e.key==='Enter'){if(S.done){var nb=document.querySelector('[data-a="next"]');if(nb)nb.click()}else{var cb=document.querySelector('[data-a="check"]');if(cb)cb.click()}}
+});
+
+function lessonDone(){
+  S=null;app.className='';
+  var h='<section class="card end"><h2>Урок пройден! 🎉</h2><p style="margin:0">Ты прошёл все 7 шагов.</p>'+
+    '<p class="bubble" style="margin:0">🐜 Осталось последнее испытание — <b>итог: 5 заданий без подсказок</b>.</p>'+
+    '<div class="row"><button class="btn primary" data-a="final">Начать итог</button><button class="btn" data-a="home">В меню</button></div></section>';
+  app.innerHTML=h;window.scrollTo(0,0);celebrate(false);
+}
+function end(){
+  var n=S.list.length,ok=S.first,st=ok>=5?3:ok>=4?2:ok>=3?1:0;
+  var h='<section class="card end"><h2>Итог пройден! 🏁</h2><div class="stars" aria-label="Звёзды: '+st+' из 3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div>'+
+    '<p style="margin:0">С первого раза: <b>'+ok+' из '+n+'</b></p>'+
+    '<p class="bubble" style="margin:0">🐜 '+(ok===n?'Ни разу не перепутал площадь и периметр!':'Хорошая работа. Помни: внутри — умножаем, вокруг — складываем.')+'</p>'+
+    '<p style="margin:0;color:var(--muted)">Не забудь нажать «Позанимался» в Altai Skills.</p>'+
+    '<div class="row"><button class="btn primary" data-a="final">Ещё итог</button><button class="btn" data-a="home">В меню</button></div></section>';
+  S=null;app.className='';app.innerHTML=h;window.scrollTo(0,0);
+}
+var lastW=-1;
+function celebrate(fix){
+  var old=document.querySelector('.cele');if(old)old.remove();
+  var list=fix?FIX:WOW,k;do{k=rnd(0,list.length-1)}while(!fix&&k===lastW);if(!fix)lastW=k;
+  var c=S&&S.combo||0,sub=fix?'<small>Вот так и учатся!</small>':c>=3?'<small>Комбо ×'+c+'!</small>':'';
+  var el=document.createElement('div');el.className='cele';el.setAttribute('aria-hidden','true');
+  var cols=['#e0452f','#d99a10','#1d8a55','#157f86','#5b8def','#f08a24'],h='';
+  for(var j=0;j<(fix?40:24);j++){var an=Math.random()*Math.PI*2,r=120+Math.random()*170;
+    h+='<i style="background:'+cols[j%cols.length]+';--x:'+Math.round(Math.cos(an)*r)+'px;--y:'+Math.round(Math.sin(an)*r)+'px;--r:'+rnd(-540,540)+'deg"></i>'}
+  el.innerHTML=h+'<div class="word">'+list[k]+sub+'</div>';document.body.appendChild(el);
+  setTimeout(function(){el.remove()},1400);
+}
+
+home();
+})();
+</script>
+</body></html>

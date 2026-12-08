@@ -1,0 +1,496 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.pbtn{display:block;margin:28px auto 0;background:none;border:0;color:var(--muted);font-size:.85rem;padding:10px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.pbtn.hold{color:var(--accent)}
+.rep h2{margin:0 0 6px;font-size:1.15rem}.rep .hint{color:var(--muted);font-size:.85rem;margin:4px 0 10px}
+.wk{display:flex;align-items:flex-end;gap:6px;height:100px;margin-top:6px}.wk div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:.75rem;color:var(--muted)}
+.wk i{display:block;width:100%;max-width:28px;background:var(--accent);border-radius:5px 5px 0 0;min-height:3px}
+.trow{display:grid;grid-template-columns:1fr 90px 44px;gap:8px;align-items:center;font-size:.9rem;padding:4px 0}.tbar{height:8px;background:var(--chip);border-radius:4px;overflow:hidden}.tbar i{display:block;height:100%}
+.c-ok{background:var(--good)}.c-mid{background:var(--gold)}.c-low{background:var(--bad)}.t-ok{color:var(--good)}.t-mid{color:var(--gold)}.t-low{color:var(--bad)}
+.weak{background:var(--chip);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.9rem}
+.err{border-top:1px solid var(--line);padding:8px 0;font-size:.9rem;line-height:1.4}.err:first-of-type{border-top:0}.err small{color:var(--muted)}
+.err .got{color:var(--bad);font-weight:700}.err .ok{color:var(--good);font-weight:700}
+</style></head><body>
+<title>Дроби-квест</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* One column: header with mascot and stats, then the level map (18 tiles); play screen shows one task card at a time. */
+:root{
+  --font-display:'Unbounded','Onest',system-ui,sans-serif;
+  --font-body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#fff6e8; --panel:#ffffff; --ink:#2a1d14; --muted:#7a6454; --line:#ecd9c3;
+  --accent:#e0452f; --on-accent:#ffffff; --good:#1d8a55; --bad:#c23a3a; --chip:#fbead3; --gold:#d99a10;
+  --teal:#157f86; --field:#fffaf2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1410; --panel:#261d17; --ink:#f6e9da; --muted:#b9a592; --line:#3b2e24;
+    --accent:#ff6a50; --on-accent:#220a05; --good:#4cc38a; --bad:#f08080; --chip:#32261d; --gold:#f0b53a;
+    --teal:#4fc3c9; --field:#1f1712; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1410; --panel:#261d17; --ink:#f6e9da; --muted:#b9a592; --line:#3b2e24;
+  --accent:#ff6a50; --on-accent:#220a05; --good:#4cc38a; --bad:#f08080; --chip:#32261d; --gold:#f0b53a;
+  --teal:#4fc3c9; --field:#1f1712; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.45;
+  padding-block:14px 32px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+button{font:inherit; color:inherit}
+main{max-width:520px; margin:0 auto; display:flex; flex-direction:column; gap:14px}
+h1{font-family:var(--font-display); font-weight:700; font-size:1.3rem; margin:0}
+.top{display:flex; align-items:center; gap:12px}
+.bot{font-size:2.6rem; line-height:1}
+.bubble{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 12px; font-weight:500; flex:1; min-width:0}
+.stats{display:flex; flex-wrap:wrap; gap:8px}
+.pill{background:var(--chip); border-radius:999px; padding:6px 12px; font-weight:600; font-size:.92rem; font-variant-numeric:tabular-nums}
+.big-btn{min-height:60px; border:none; border-radius:16px; background:var(--accent); color:var(--on-accent); font-family:var(--font-display); font-weight:700; font-size:1.02rem; cursor:pointer; padding:0 16px; width:100%}
+.big-btn small{display:block; font-family:var(--font-body); font-weight:500; font-size:.82rem; opacity:.9}
+.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.tile{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 12px; min-height:84px; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:4px}
+.tile b{font-size:.95rem; line-height:1.2}
+.tile .ic{font-size:1.5rem; line-height:1}
+.tile .st{font-size:.95rem; color:var(--gold); letter-spacing:.1em}
+.sec{font-family:var(--font-display); font-size:.85rem; color:var(--muted); margin:6px 0 0; letter-spacing:.04em; text-transform:uppercase}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:14px}
+.bar{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.back{min-height:42px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:transparent; cursor:pointer; font-weight:600}
+.dots{display:flex; gap:4px; flex-wrap:wrap; flex:1; justify-content:center}
+.dots i{width:10px; height:10px; border-radius:50%; background:var(--line)}
+.dots i.d{background:var(--good)} .dots i.x{background:var(--bad)} .dots i.c{outline:2px solid var(--accent); outline-offset:1px}
+.tname{margin:0; color:var(--muted); font-size:.9rem; font-weight:600}
+.q{font-family:var(--font-display); font-weight:500; font-size:1.9rem; line-height:1.6; margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:.2em .35em}
+.q .lead{font-family:var(--font-body); font-size:1rem; font-weight:500; flex-basis:100%; color:var(--muted); line-height:1.3}
+.fr{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.15; margin:0 .08em}
+.fr i{font-style:normal; padding:0 .2em; font-variant-numeric:tabular-nums}
+.fr i:first-child{border-bottom:.08em solid currentColor}
+.mx{font-variant-numeric:tabular-nums; margin-right:.05em}
+.ans{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.ans label{font-size:.8rem; color:var(--muted); display:block; text-align:center}
+.ans .col{display:flex; flex-direction:column; align-items:center; gap:2px}
+.ans .stack{display:flex; flex-direction:column; align-items:center; gap:4px}
+.ans .stack hr{width:100%; border:0; border-top:3px solid var(--ink); margin:0}
+input[type=text]{font:inherit; font-family:var(--font-display); font-size:1.5rem; font-weight:500; width:4.2rem; min-height:50px; text-align:center; border-radius:10px; border:2px solid var(--line); background:var(--field); color:var(--ink); font-variant-numeric:tabular-nums}
+input[type=text]:focus{border-color:var(--accent)}
+.opts{display:flex; flex-wrap:wrap; gap:10px}
+.opt{min-height:56px; min-width:84px; padding:0 18px; border-radius:12px; border:2px solid var(--line); background:var(--chip); cursor:pointer; font-family:var(--font-display); font-weight:700; font-size:1.4rem}
+.opt.wide{font-family:var(--font-body); font-size:1rem; font-weight:600}
+.row{display:flex; flex-wrap:wrap; gap:8px}
+.btn{min-height:48px; padding:0 18px; border-radius:12px; border:1px solid var(--line); background:var(--chip); cursor:pointer; font-weight:600}
+.btn.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.fb{margin:0; font-weight:600; min-height:1.3em}
+.fb.good{color:var(--good)} .fb.bad{color:var(--bad)} .fb.try{color:var(--teal)}
+.tip{margin:0; padding:10px 12px; border-radius:10px; background:var(--chip); font-size:.98rem}
+.tip .fr{font-size:1.15em}
+.tip.steps{line-height:1.9}
+.pies{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.pies svg{width:44px; height:44px}
+.pies .gap{width:12px}
+.pie-bg{fill:var(--field); stroke:var(--ink); stroke-width:1.5}
+.pie-on{fill:var(--accent); stroke:var(--ink); stroke-width:1.5}
+.end h2{font-family:var(--font-display); margin:0; font-size:1.3rem}
+.stars{font-size:2.2rem; color:var(--gold); letter-spacing:.15em}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+main.wide{max-width:960px}
+.rule{margin:0;padding:10px 12px;border-radius:12px;font-weight:700;font-size:1.05rem;line-height:1.35;display:flex;gap:10px;align-items:center;border:2px solid}
+.rule .ri{font-size:1.6rem;line-height:1}
+.rule.div{background:color-mix(in srgb,var(--teal) 14%,transparent);border-color:var(--teal)}
+.rule.mul{background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:var(--accent)}
+.rule u{text-decoration:none;font-family:var(--font-display);font-weight:700}
+.playgrid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media (min-width:760px){.playgrid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}}
+.draft{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.draft .dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.draft b{font-family:var(--font-display);font-size:.95rem}
+.draft textarea{width:100%;min-height:220px;resize:vertical;font-family:var(--font-display);font-size:1.25rem;line-height:1.6;border-radius:10px;border:2px solid var(--line);background:var(--field);color:var(--ink);padding:10px;font-variant-numeric:tabular-nums}
+.draft textarea:focus{border-color:var(--accent);outline:none}
+.draft small{color:var(--muted);font-size:.85rem}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal); outline-offset:2px}
+.cele{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}
+.cele .word{font-family:var(--font-display);font-weight:700;font-size:clamp(2.4rem,11vw,4.2rem);color:var(--accent);text-shadow:0 4px 0 var(--ink),0 0 24px rgba(255,201,20,.6);text-align:center;line-height:1.05;padding:0 16px;animation:celeIn 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
+.cele .word small{display:block;font-size:.42em;color:var(--gold);text-shadow:0 2px 0 var(--ink);margin-top:6px}
+@keyframes celeIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}25%{transform:scale(1.12) rotate(3deg);opacity:1}45%{transform:scale(1) rotate(0)}80%{opacity:1}100%{transform:scale(1.05) translateY(-30px);opacity:0}}
+.cele i{position:absolute;left:50%;top:50%;width:10px;height:14px;border-radius:2px;animation:conf 1.2s ease-out forwards}
+@keyframes conf{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion: reduce){.pop{animation:none}.cele i{display:none}.cele .word{animation:celeFade 1.3s forwards}}
+@keyframes celeFade{0%,80%{opacity:1}100%{opacity:0}}
+</style>
+
+<main id="app"></main>
+
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app');
+var rnd=function(a,b){return a+Math.floor(Math.random()*(b-a+1))};
+var gcd=function(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1};
+var lcm=function(a,b){return a/gcd(a,b)*b};
+var red=function(n,d){var g=gcd(n,d);return {n:n/g,d:d/g}};
+var F=function(n,d){return '<span class="fr"><i>'+n+'</i><i>'+d+'</i></span>'};
+var MX=function(w,n,d){return '<span class="mx">'+w+'</span>'+F(n,d)};
+/* a number as it should be written: whole, proper fraction, or mixed */
+var NUM=function(n,d){var r=red(n,d);n=r.n;d=r.d;if(d===1)return '<b>'+n+'</b>';if(n<d)return F(n,d);var w=Math.floor(n/d),m=n%d;return m?MX(w,m,d):'<b>'+w+'</b>'};
+var ANSN=function(a){return NUM(a.n,a.d)};
+
+/* ---------- topics ---------- */
+var T=[
+ null,
+ {n:'Сократи дробь',ic:'✂️',h:'Найди число, на которое делятся и верхнее, и нижнее. Раздели на него оба.'},
+ {n:'Что больше?',ic:'⚖️',h:''},
+ {n:'Сложи дроби',ic:'➕',h:'Найди общий знаменатель, приведи обе дроби к нему и сложи только числители.'},
+ {n:'Вычти дроби',ic:'➖',h:'Общий знаменатель, потом вычитаем только числители.'},
+ {n:'Правильная?',ic:'❓',h:'Верх меньше низа — правильная. Верх больше низа — неправильная: в ней спрятаны целые.',pie:1},
+ {n:'В смешанное',ic:'📦',h:'3/3 = 1 целое. Сколько раз знаменатель помещается в числителе — столько целых. Остаток — дробь.',pie:1},
+ {n:'В неправильную',ic:'🔧',h:'Целое × знаменатель + числитель = новый числитель. Знаменатель не меняется.'},
+ {n:'Сложи смешанные',ic:'🧩',h:'Целые к целым, дроби к дробям. Если дробь стала больше 1 — добавь целую.'},
+ {n:'Вычти смешанные',ic:'🍕',h:'Сначала дроби. Если кусков не хватает — займи одну целую. Потом целые, и помни: целых стало на 1 меньше.'},
+ {n:'Целое минус дробь',ic:'🥧',h:'Займи одну целую: она превращается в знаменатель/знаменатель, а целых становится на 1 меньше.'},
+ {n:'Умножь дроби',ic:'✖️',h:'Верх × верх, низ × низ.'},
+ {n:'Умножь и сократи',ic:'🎯',h:'Умножай прямо: верх × верх, низ × низ. Потом сократи ответ: найди число, на которое делятся и верх, и низ.'},
+ {n:'Целое × дробь',ic:'🔢',h:'Целое × числитель, знаменатель остаётся. Попробуй сократить целое со знаменателем.'},
+ {n:'Умножь смешанные',ic:'🎲',h:'Оба числа сделай неправильными дробями. Умножай прямо: верх × верх, низ × низ. Потом сократи и сделай смешанным.'},
+ {n:'Дробь ÷ дробь',ic:'➗',h:'Крест-накрест: верхнее первой × нижнее второй — это верх ответа. Нижнее первой × верхнее второй — низ.'},
+ {n:'Целое ÷ дробь',ic:'🪄',h:'Целое — это дробь с 1 внизу. Потом крест-накрест.'},
+ {n:'Дробь ÷ целое',ic:'🍰',h:'Целое — это дробь с 1 внизу. Потом крест-накрест.'},
+ {n:'Смешанное ÷ смешанное',ic:'🚀',h:'Оба в неправильные дроби, потом крест-накрест.'}
+];
+
+function pizzas(n,d){
+  var cnt=Math.max(1,Math.ceil(n/d)),left=n,h='<div class="pies">';
+  for(var p=0;p<Math.min(cnt,4);p++){
+    var fill=Math.min(left,d);left-=fill;
+    h+='<svg viewBox="0 0 60 60" aria-hidden="true">';
+    for(var k=0;k<d;k++){
+      var a1=(-90+k*360/d)*Math.PI/180,a2=(-90+(k+1)*360/d)*Math.PI/180;
+      var x1=30+26*Math.cos(a1),y1=30+26*Math.sin(a1),x2=30+26*Math.cos(a2),y2=30+26*Math.sin(a2);
+      h+='<path class="'+(k<fill?'pie-on':'pie-bg')+'" d="M30 30 L'+x1.toFixed(1)+' '+y1.toFixed(1)+' A26 26 0 '+(360/d>180?1:0)+' 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+' Z"/>';
+    }
+    h+='</svg>';
+  }
+  return h+'</div>';
+}
+
+/* ---------- generators; each returns a task ---------- */
+function fracPair(){ // two proper fractions with different denominators
+  var b,d,a,c;do{b=rnd(2,9);d=rnd(2,9)}while(b===d);
+  a=rnd(1,b-1);c=rnd(1,d-1);return [a,b,c,d];
+}
+var BR='<br>';
+function ex(a,b,L){var k=L/b;return k===1?F(a,b)+' — знаменатель уже '+L:F(a,b)+': '+L+' ÷ '+b+' = '+k+'; верх и низ × '+k+': '+a+' × '+k+' = '+(a*k)+' → '+F(a*k,L)}
+var G={
+ 1:function(){var a,b;do{b=rnd(3,10);a=rnd(1,b-1)}while(gcd(a,b)!==1);var k=rnd(2,6);
+   return {kind:'frac',strict:'reduced',lead:'Сократи дробь',q:F(a*k,b*k)+' = ?',ans:{n:a,d:b},
+     steps:'1) Ищем число, на которое делятся и '+a*k+', и '+b*k+': это '+k+'.'+BR+'2) Верх: '+a*k+' ÷ '+k+' = '+a+BR+'3) Низ: '+b*k+' ÷ '+k+' = '+b+BR+'Ответ: '+F(a,b)}},
+ 2:function(){var p,a,b,c,d;
+   if(Math.random()<.12){b=rnd(2,6);a=rnd(1,b-1);var k=rnd(2,3);c=a*k;d=b*k}else{p=fracPair();a=p[0];b=p[1];c=p[2];d=p[3]}
+   var x=a*d,y=c*b,s=x>y?'>':x<y?'<':'=';
+   return {kind:'cmp',lead:'Поставь знак',q:F(a,b)+' <span style="color:var(--muted)">?</span> '+F(c,d),ans:s,
+     pies:[a,b,c,d],steps:'1) '+a+' × '+d+' = '+x+BR+'2) '+c+' × '+b+' = '+y+BR+'3) '+x+' '+s+' '+y+BR+'Ответ: '+F(a,b)+' '+s+' '+F(c,d)}},
+ 3:function(){var p=fracPair(),a=p[0],b=p[1],c=p[2],d=p[3],L=lcm(b,d),n=a*L/b+c*L/d;
+   return {kind:'frac',lead:'Сложи',q:F(a,b)+' + '+F(c,d)+' = ?',ans:red(n,L),
+     steps:'1) Общий знаменатель: '+L+BR+'2) '+ex(a,b,L)+BR+'3) '+ex(c,d,L)+BR+'4) Складываем верх: '+a*L/b+' + '+c*L/d+' = '+n+BR+'5) '+F(n,L)+(red(n,L).d!==L||n>L?' = '+NUM(n,L):'')+BR+'Ответ: '+NUM(n,L)}},
+ 4:function(){var p=fracPair(),a=p[0],b=p[1],c=p[2],d=p[3],t;
+   if(a*d<c*b){t=a;a=c;c=t;t=b;b=d;d=t}
+   var L=lcm(b,d),n=a*L/b-c*L/d;
+   return {kind:'frac',lead:'Вычти',q:F(a,b)+' − '+F(c,d)+' = ?',ans:red(n,L),
+     steps:'1) Общий знаменатель: '+L+BR+'2) '+ex(a,b,L)+BR+'3) '+ex(c,d,L)+BR+'4) Вычитаем верх: '+a*L/b+' − '+c*L/d+' = '+n+BR+'5) '+F(n,L)+(red(n,L).d!==L?' = '+NUM(n,L):'')+BR+'Ответ: '+NUM(n,L)}},
+ 5:function(){var d=rnd(2,12),pr=Math.random()<.5,n=pr?rnd(1,d-1):rnd(d+1,2*d+3);
+   return {kind:'cls',lead:'Какая это дробь?',q:F(n,d),ans:pr?'p':'i',pies:[n,d],
+     steps:'1) Верх: '+n+', низ: '+d+BR+'2) '+n+(pr?' меньше ':' больше ')+d+BR+'Ответ: '+(pr?'правильная (меньше целой)':'неправильная (больше целой, в ней спрятаны целые)')}},
+ 6:function(){
+   if(Math.random()<.2){
+     if(Math.random()<.4){var m=rnd(2,9);
+       return {kind:'frac',strict:'mixed',lead:'Запиши как смешанное или целое число',q:F(m,1)+' = ?',ans:{n:m,d:1,w:m},
+         steps:'1) Внизу 1 — значит это целое число'+BR+'2) '+m+' ÷ 1 = '+m+BR+'Ответ: <b>'+m+'</b> (только в окошко «целое»)'}}
+     var dd=rnd(2,6),ww=rnd(2,6),nn=dd*ww;
+     return {kind:'frac',strict:'mixed',lead:'Запиши как смешанное или целое число',q:F(nn,dd)+' = ?',ans:{n:nn,d:dd,w:ww},pies:[nn,dd],
+       steps:'1) '+nn+' ÷ '+dd+' = '+ww+' — без остатка'+BR+'2) Остатка нет — дробь не нужна, это целое число'+BR+'Ответ: <b>'+ww+'</b> (только в окошко «целое»)'}}
+   var d=rnd(2,9),w=rnd(1,5),r=rnd(1,d-1),n=w*d+r;
+   return {kind:'frac',strict:'mixed',lead:'Запиши как смешанное или целое число',q:F(n,d)+' = ?',ans:{n:n,d:d,w:w},pies:[n,d],
+     steps:'1) Сколько раз '+d+' помещается в '+n+'? '+d+' × '+w+' = '+w*d+' (это '+w+' целых)'+BR+'2) Остаток: '+n+' − '+w*d+' = '+r+BR+'3) Остаток над знаменателем: '+F(r,d)+BR+'Ответ: '+MX(w,r,d)}},
+ 7:function(){var w=rnd(1,6),d=rnd(2,9),r=rnd(1,d-1);
+   return {kind:'frac',strict:'improper',lead:'Сделай неправильную дробь',q:MX(w,r,d)+' = ?',ans:{n:w*d+r,d:d},
+     steps:'1) Целое × знаменатель: '+w+' × '+d+' = '+w*d+BR+'2) Прибавляем верх: '+w*d+' + '+r+' = '+(w*d+r)+BR+'3) Знаменатель не меняется: '+d+BR+'Ответ: '+F(w*d+r,d)}},
+ 8:function(){var p=fracPair(),a=p[0],b=p[1],c=p[2],d=p[3],w1=rnd(1,4),w2=rnd(1,4),L=lcm(b,d),fs=a*L/b+c*L/d,tot=(w1+w2)*L+fs;
+   return {kind:'frac',lead:'Сложи',q:MX(w1,a,b)+' + '+MX(w2,c,d)+' = ?',ans:red(tot,L),
+     steps:'1) Целые: '+w1+' + '+w2+' = '+(w1+w2)+BR+'2) Общий знаменатель дробей: '+L+BR+'3) '+ex(a,b,L)+BR+'4) '+ex(c,d,L)+BR+'5) Дроби: '+a*L/b+' + '+c*L/d+' = '+fs+' → '+F(fs,L)+(fs>=L?' = '+NUM(fs,L)+' (это больше целой — добавляем её к целым)':'')+BR+'6) Складываем целые и дробь: '+(w1+w2)+' и '+F(fs,L)+BR+'Ответ: '+NUM(tot,L)}},
+ 9:function(){var p=fracPair(),a=p[0],b=p[1],c=p[2],d=p[3];
+   if(Math.random()<.65&&a*d>c*b){var t=a;a=c;c=t;t=b;b=d;d=t}
+   var w1=rnd(3,7),w2=rnd(1,w1-1),L=lcm(b,d),x=a*L/b,y=c*L/d,tot=(w1*L+x)-(w2*L+y),s;
+   s='1) Общий знаменатель дробей: '+L+BR+'2) '+ex(a,b,L)+BR+'3) '+ex(c,d,L)+BR+'4) Сравним дроби: '+x+'/'+L+' и '+y+'/'+L+BR;
+   if(x<y)s+='5) '+x+' меньше '+y+' — кусков не хватает. Занимаем одну целую: '+w1+' → '+(w1-1)+', а к дроби добавляем '+L+'/'+L+': '+x+' + '+L+' = '+(x+L)+' → '+F(x+L,L)+BR+'6) Дроби: '+(x+L)+' − '+y+' = '+(x+L-y)+' → '+F(x+L-y,L)+BR+'7) Целые (помни, одну заняли): '+(w1-1)+' − '+w2+' = '+(w1-1-w2)+BR;
+   else s+='5) Дроби: '+x+' − '+y+' = '+(x-y)+' → '+F(x-y,L)+BR+'6) Целые: '+w1+' − '+w2+' = '+(w1-w2)+BR;
+   return {kind:'frac',lead:'Вычти',q:MX(w1,a,b)+' − '+MX(w2,c,d)+' = ?',ans:red(tot,L),steps:s+'Ответ: '+NUM(tot,L)}},
+ 10:function(){var w=rnd(2,9),b=rnd(3,12),a=rnd(1,b-1),n=w*b-a;
+   return {kind:'frac',lead:'Вычти дробь из целого',q:w+' − '+F(a,b)+' = ?',ans:red(n,b),
+     steps:'1) Занимаем одну целую: '+w+' = '+(w-1)+' и '+F(b,b)+BR+'2) Вычитаем дроби: '+b+' − '+a+' = '+(b-a)+' → '+F(b-a,b)+BR+'3) Целых осталось: '+(w-1)+BR+'Ответ: '+NUM(n,b)}},
+ 11:function(){var b=rnd(2,9),d=rnd(2,9),a=rnd(1,b-1),c=rnd(1,d-1);
+   return {kind:'frac',lead:'Умножь',q:F(a,b)+' × '+F(c,d)+' = ?',ans:red(a*c,b*d),
+     steps:'1) Верх × верх: '+a+' × '+c+' = '+a*c+BR+'2) Низ × низ: '+b+' × '+d+' = '+b*d+BR+'3) '+F(a*c,b*d)+(red(a*c,b*d).d!==b*d?' — сокращаем на '+gcd(a*c,b*d)+' → '+NUM(a*c,b*d):'')+BR+'Ответ: '+NUM(a*c,b*d)}},
+ 12:function(){var a,b,c,d,g1,g2;
+   do{b=rnd(2,9);d=rnd(2,9);a=rnd(1,b-1);c=rnd(1,d-1);g1=gcd(a,d);g2=gcd(c,b)}while(g1===1&&g2===1);
+   var N=a*c,D=b*d,g=gcd(N,D);
+   var s='1) Верх × верх: '+a+' × '+c+' = '+N+BR+'2) Низ × низ: '+b+' × '+d+' = '+D+BR+'3) Получилось '+F(N,D)+'. Сокращаем: и '+N+', и '+D+' делятся на '+g+BR+'4) '+N+' ÷ '+g+' = '+(N/g)+', '+D+' ÷ '+g+' = '+(D/g)+' → '+F(N/g,D/g)+BR;
+   return {kind:'frac',lead:'Умножь и сократи ответ',q:F(a,b)+' × '+F(c,d)+' = ?',ans:red(N,D),
+     steps:s+'Ответ: '+NUM(N,D)}},
+ 13:function(){var w,b,a,g;do{w=rnd(2,9);b=rnd(3,10);a=rnd(1,b-1);g=gcd(w,b)}while(g===1&&Math.random()<.65);
+   var n=1,s='';
+   if(g>1)s+=(n++)+') Сначала сокращаем '+w+' и '+b+' на '+g+' → '+(w/g)+' и '+(b/g)+BR;
+   s+=(n++)+') Целое × верх: '+(w/g)+' × '+a+' = '+(w/g*a)+BR+(n++)+') Низ остаётся: '+(b/g)+BR+(n++)+') '+F(w/g*a,b/g)+BR;
+   return {kind:'frac',lead:'Умножь целое на дробь',q:w+' × '+F(a,b)+' = ?',ans:red(w*a,b),steps:s+'Ответ: '+NUM(w*a,b)}},
+ 14:function(){var b=rnd(2,6),d=rnd(2,6),a=rnd(1,b-1),c=rnd(1,d-1),w1=rnd(1,3),w2=rnd(1,3),N1=w1*b+a,N2=w2*d+c;
+   return {kind:'frac',lead:'Умножь',q:MX(w1,a,b)+' × '+MX(w2,c,d)+' = ?',ans:red(N1*N2,b*d),
+     steps:'1) Первое число: '+w1+' × '+b+' + '+a+' = '+N1+' → '+F(N1,b)+BR+'2) Второе число: '+w2+' × '+d+' + '+c+' = '+N2+' → '+F(N2,d)+BR+'3) Верх × верх: '+N1+' × '+N2+' = '+N1*N2+BR+'4) Низ × низ: '+b+' × '+d+' = '+b*d+BR+'5) '+F(N1*N2,b*d)+(red(N1*N2,b*d).d!==b*d?' — сокращаем на '+gcd(N1*N2,b*d):'')+BR+'Ответ: '+NUM(N1*N2,b*d)}},
+ 15:function(){var p=fracPair(),a=p[0],b=p[1],c=p[2],d=p[3];
+   return {kind:'frac',lead:'Раздели',q:F(a,b)+' ÷ '+F(c,d)+' = ?',ans:red(a*d,b*c),
+     steps:'1) Верх ответа: верх первой × низ второй: '+a+' × '+d+' = '+a*d+BR+'2) Низ ответа: низ первой × верх второй: '+b+' × '+c+' = '+b*c+BR+'3) '+F(a*d,b*c)+(red(a*d,b*c).d!==b*c?' — сокращаем на '+gcd(a*d,b*c):'')+BR+'Ответ: '+NUM(a*d,b*c)}},
+ 16:function(){var w=rnd(2,9),d=rnd(2,9),c=rnd(1,d-1);
+   return {kind:'frac',lead:'Раздели целое на дробь',q:w+' ÷ '+F(c,d)+' = ?',ans:red(w*d,c),
+     steps:'1) Целое записываем дробью: '+w+' = '+F(w,1)+' (внизу 1 — это просто целое)'+BR+'2) Верх: '+w+' × '+d+' = '+w*d+BR+'3) Низ: 1 × '+c+' = '+c+BR+'4) '+F(w*d,c)+(red(w*d,c).d===1?' = '+(w*d/c)+' — делится без остатка, это целое число':'')+BR+'Ответ: '+NUM(w*d,c)}},
+ 17:function(){var b=rnd(2,9),a=rnd(1,b-1),k=rnd(2,6);
+   return {kind:'frac',lead:'Раздели дробь на целое',q:F(a,b)+' ÷ '+k+' = ?',ans:red(a,b*k),
+     steps:'1) Целое записываем дробью: '+k+' = '+F(k,1)+' (внизу 1 — это просто целое)'+BR+'2) Верх: '+a+' × 1 = '+a+BR+'3) Низ: '+b+' × '+k+' = '+b*k+BR+'4) '+F(a,b*k)+BR+'Ответ: '+NUM(a,b*k)}},
+ 18:function(){var b=rnd(2,5),d=rnd(2,5),a=rnd(1,b-1),c=rnd(1,d-1),w1=rnd(1,3),w2=rnd(1,3),N1=w1*b+a,N2=w2*d+c;
+   return {kind:'frac',lead:'Раздели',q:MX(w1,a,b)+' ÷ '+MX(w2,c,d)+' = ?',ans:red(N1*d,b*N2),
+     steps:'1) Первое число: '+w1+' × '+b+' + '+a+' = '+N1+' → '+F(N1,b)+BR+'2) Второе число: '+w2+' × '+d+' + '+c+' = '+N2+' → '+F(N2,d)+BR+'3) Верх: '+N1+' × '+d+' = '+N1*d+BR+'4) Низ: '+b+' × '+N2+' = '+b*N2+BR+'5) '+F(N1*d,b*N2)+(red(N1*d,b*N2).d!==b*N2?' — сокращаем на '+gcd(N1*d,b*N2):'')+BR+'Ответ: '+NUM(N1*d,b*N2)}}
+};
+function mk(t){var x=G[t]();x.topic=t;return x}
+
+/* ---------- progress (light per-viewer convenience) ---------- */
+var KEY='drobi-quest-v1',P={coins:0,xp:0,streak:0,last:'',daily:'',stars:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object')for(var k in o)P[k]=o[k]}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+var RANKS=[[0,'Новичок'],[30,'Пицца-повар'],[100,'Дробный ниндзя'],[250,'Мастер дробей'],[500,'Титан Дробей']];
+function rank(){var r=RANKS[0][1];RANKS.forEach(function(x){if(P.xp>=x[0])r=x[1]});return r}
+function starsStr(n){return n?'★'.repeat(n)+'☆'.repeat(3-n):'☆☆☆'}
+var today=function(){return new Date().toDateString()};
+
+
+/* ---------- report for dad: active time, topics, mistakes (this device) ---------- */
+P.time=P.time||{};P.st=P.st||{};P.errs=P.errs||[];
+var lastAct=Date.now();['pointerdown','keydown','input'].forEach(function(ev){document.addEventListener(ev,function(){lastAct=Date.now()},true)});
+setInterval(function(){if(!document.hidden&&Date.now()-lastAct<60000){var k=today();P.time[k]=(P.time[k]||0)+5;if(P.time[k]%30===0)save()}},5000);
+document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
+function qText(h){return String(h).replace(/<span class="mx">(\d+)<\/span>/g,'$1 ').replace(/<span class="fr"><i>(\d+)<\/i><i>(\d+)<\/i><\/span>/g,'$1/$2').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()}
+function gotText(t,v){if(t.kind==='cmp')return v||'—';if(t.kind==='cls')return v==='p'?'правильная':v==='i'?'неправильная':'—';
+  var w=val('iw'),n=val('in'),d=val('id');var s=(w?w:'')+(n||d?(w?' ':'')+(n||'?')+'/'+(d||'?'):'');return s||'—'}
+function statAdd(t,ok){var e=P.st[t.topic]=P.st[t.topic]||{n:0,ok:0,r:''};e.n++;if(ok)e.ok++;e.r=(e.r+(ok?'1':'0')).slice(-20)}
+function errAdd(t,got){P.errs.push({t:Date.now(),tp:t.topic,q:qText(t.q),got:got,ans:qText(ansText(t))});if(P.errs.length>60)P.errs.splice(0,P.errs.length-60);save()}
+var pct=function(e){var r=e.r||'';return r.length?Math.round(r.split('').filter(function(c){return c==='1'}).length/r.length*100):0};
+var col=function(p){return p>=85?'ok':p>=65?'mid':'low'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function report(){
+  S=null;app.className='';
+  var week=[];for(var i=6;i>=0;i--){var d=new Date(Date.now()-i*864e5);week.push({d:d,m:Math.round((P.time[d.toDateString()]||0)/60)})}
+  var mx=Math.max(15,Math.max.apply(null,week.map(function(x){return x.m})));
+  var h='<div class="bar"><button class="back" data-a="home">← Назад</button></div>';
+  h+='<section class="card rep"><h2>Для папы · время</h2><p class="hint">Сегодня: <b>'+week[6].m+' мин</b> · вчера: <b>'+week[5].m+' мин</b> · за 7 дней: <b>'+week.reduce(function(s,x){return s+x.m},0)+' мин</b></p>';
+  h+='<div class="wk">'+week.map(function(x){return '<div><span>'+(x.m||'')+'</span><i style="height:'+Math.round(x.m/mx*70)+'px"></i><span>'+x.d.toLocaleDateString('ru-RU',{weekday:'short'})+'</span></div>'}).join('')+'</div>';
+  h+='<p class="hint">Считается, только пока игра открыта на экране и он что-то нажимает. Если отошёл больше чем на минуту — время не идёт.</p></section>';
+  var tops=Object.keys(P.st).map(function(k){return {k:+k,e:P.st[k]}}).filter(function(x){return x.e.r.length>=1&&T[x.k]}).sort(function(a,b){return pct(a.e)-pct(b.e)});
+  h+='<section class="card rep"><h2>Где спотыкается</h2><p class="hint">Верно с первой попытки, последние 20 задач по каждой теме. Сверху — самые трудные. Серое число — сколько задач было. «Где помочь» появится, когда по теме наберётся 3+ задачи.</p>';
+  if(tops.length){h+=tops.map(function(x){var p=pct(x.e);return '<div class="trow"><span>'+T[x.k].ic+' '+T[x.k].n+' <small style="color:var(--muted)">'+x.e.r.length+'</small></span><span class="tbar"><i class="c-'+col(p)+'" style="width:'+p+'%"></i></span><b class="t-'+col(p)+'">'+p+'%</b></div>'}).join('');
+    var weak=tops.filter(function(x){return pct(x.e)<65&&x.e.r.length>=3}).slice(0,3);
+    h+=weak.length?'<div class="weak"><b>Где помочь:</b><br>'+weak.map(function(x){return '• '+T[x.k].n+(T[x.k].h?' — <small>'+T[x.k].h+'</small>':'')}).join('<br>')+'</div>':'<div class="weak">👍 Слабых тем сейчас нет.</div>'}
+  else h+='<p class="hint">Появится после первой тренировки .</p>';
+  h+='</section>';
+  var E=P.errs.slice(-10).reverse();
+  h+='<section class="card rep"><h2>Последние ошибки</h2>'+(E.length?E.map(function(e){var d=new Date(e.t);return '<div class="err"><small>'+d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+' '+d.toTimeString().slice(0,5)+' · '+(T[e.tp]?T[e.tp].n:'')+'</small><br>'+esc(e.q)+'<br>Ответил: <span class="got">'+esc(e.got)+'</span> · Правильно: <span class="ok">'+esc(e.ans)+'</span></div>'}).join(''):'<p class="hint">Пока ошибок нет. Здесь будут 10 последних: задача, что он ответил и как правильно.</p>')+'</section>';
+  h+='<p class="hint" style="text-align:center;color:var(--muted);font-size:.8rem">Отчёт хранится на этом устройстве.</p>';
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+/* ---------- state ---------- */
+var S=null,say='Привет! Я Дробот. Выбери уровень или начни тренировку дня.';
+var GOOD=['Класс!','Верно! Так держать!','Точно!',(function(){try{return 'Отлично, '+(JSON.parse(localStorage.getItem('skills-profile')||'{}').name||'чемпион')+'!'}catch(e){return 'Отлично!'}})(),'Правильно! Ты быстрый!','Супер!','В десятку!'];
+var TRY=['🔍 Ищем, на каком шаге сбился.','🔍 Ошибка показывает, где тренироваться. Проверь шаги.','🔍 Стоп, проверим шаги. Где сбился?'];
+var pick=function(a){return a[rnd(0,a.length-1)]};
+
+function home(){
+  S=null;app.className='';
+  var h='<header class="top"><div class="bot" aria-hidden="true">🤖</div><div class="bubble" id="say">'+say+'</div></header>';
+  h+='<div class="stats"><span class="pill">🏅 '+rank()+'</span><span class="pill">🪙 '+P.coins+'</span><span class="pill">🔥 серия: '+(P.last===today()||P.last===new Date(Date.now()-864e5).toDateString()?P.streak:0)+'</span></div>';
+  h+='<button class="big-btn" data-a="daily">🚀 Поехали!<small>'+(P.daily===today()?'Сегодня уже пройдено ✓ Можно ещё раз':'18 задач подряд, темы идут сами одна за другой')+'</small></button>';
+  h+='<button class="pbtn" id="pbtn" type="button">🔒 Для папы — зажми и подержи</button>';
+  app.innerHTML=h;window.scrollTo(0,0);
+  var pb=document.getElementById('pbtn'),tm=null,stop=function(){pb.classList.remove('hold');clearTimeout(tm)};
+  pb.onpointerdown=function(){pb.classList.add('hold');tm=setTimeout(function(){stop();report()},1500)};
+  pb.onpointerup=pb.onpointerleave=pb.onpointercancel=stop;pb.oncontextmenu=function(e){e.preventDefault()};
+}
+
+function startRun(mode,t){
+  var tasks=[];
+  if(mode==='daily'){for(var i=1;i<=18;i++)tasks.push(mk(i))}
+  else{for(var j=0;j<5;j++)tasks.push(mk(t))}
+  S={mode:mode,topic:t,tasks:tasks,i:0,ok:0,res:[],coins:0,tries:0,phase:'ask',msg:'',note:'',showHint:false,draft:''};
+  play();
+}
+
+function dots(){
+  var h='<div class="dots" aria-label="Прогресс">';
+  S.tasks.forEach(function(_,i){h+='<i class="'+(S.res[i]===1?'d':S.res[i]===0?'x':'')+(i===S.i?' c':'')+'"></i>'});
+  return h+'</div>';
+}
+
+function play(){
+  var t=S.tasks[S.i],ti=T[t.topic],h='';app.className='wide';
+  h+='<div class="bar"><button class="back" data-a="home">← Назад</button>'+dots()+'<span class="pill">🪙 '+(P.coins)+'</span></div>';
+  h+='<div class="playgrid"><section class="card'+(S.phase==='right'?' pop':'')+'">';
+  h+='<p class="tname">'+ti.ic+' '+(S.mode==='daily'?'Задача '+(S.i+1)+' из 18 · ':'Задача '+(S.i+1)+' из 5 · ')+ti.n+'</p>';
+  h+='<p class="q"><span class="lead">'+t.lead+'</span>'+t.q+'</p>';
+  var done=(S.phase==='right'||S.phase==='reveal');
+  var RULE={11:['mul','✖️','Умножение — <u>ПРЯМО</u>: верх × верх, низ × низ'],12:['mul','✖️','Умножение — <u>ПРЯМО</u>: верх × верх, низ × низ. Потом сократи ответ'],13:['mul','✖️','Умножение — <u>ПРЯМО</u>: целое × верх, низ остаётся'],14:['mul','✖️','<u>Сначала переведи в неправильную дробь</u> оба числа.<br>Потом умножай ПРЯМО: верх × верх, низ × низ'],15:['div','➗','Деление — умножаем <u>КРЕСТ-НАКРЕСТ</u>'],16:['div','➗','Деление — целое запиши дробью и умножай <u>КРЕСТ-НАКРЕСТ</u>'],17:['div','➗','Деление — целое запиши дробью и умножай <u>КРЕСТ-НАКРЕСТ</u>'],18:['div','➗','<u>Сначала переведи в неправильную дробь</u> оба числа.<br>Потом деление — умножай КРЕСТ-НАКРЕСТ']}[t.topic];
+  if(RULE&&!done)h+='<p class="rule '+RULE[0]+'"><span class="ri" aria-hidden="true">'+RULE[1]+'</span><span>'+RULE[2]+'</span></p>';
+  if(!done){
+    if(t.kind==='cmp'){h+='<div class="opts">'+['<','=','>'].map(function(s){return '<button class="opt" data-a="pick" data-v="'+s+'">'+s+'</button>'}).join('')+'</div>'}
+    else if(t.kind==='cls'){h+='<div class="opts"><button class="opt wide" data-a="pick" data-v="p">Правильная</button><button class="opt wide" data-a="pick" data-v="i">Неправильная</button></div>'}
+    else{
+      h+='<div class="ans"><div class="col"><label for="iw">целое</label><input id="iw" type="text" inputmode="numeric" autocomplete="off" maxlength="3"></div>'+
+         '<div class="stack"><input id="in" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="числитель"><hr><input id="id" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="знаменатель"></div></div>';
+      h+='<div class="row"><button class="btn primary" data-a="check">Проверить</button><button class="btn" data-a="idk">Не знаю</button></div>';
+    }
+    if(t.kind!=='frac')h+='<div class="row"><button class="btn" data-a="idk">Не знаю</button></div>';
+  }
+  h+='<p class="fb '+(S.phase==='right'?'good':S.phase==='reveal'?'bad':S.msg?'try':'')+'" aria-live="polite">'+S.msg+'</p>';
+  if(S.note)h+='<p class="tip">'+S.note+'</p>';
+  if(S.showHint&&!done&&ti.h){
+    h+='<p class="tip"><b>Подсказка.</b> '+ti.h;
+    if(ti.pie&&t.pies){h+=t.kind==='cmp'?pizzas(t.pies[0],t.pies[1])+'<div class="pies"><span class="gap"></span></div>'+pizzas(t.pies[2],t.pies[3]):pizzas(t.pies[0],t.pies[1])}
+    h+='</p>';
+  }
+  if(S.phase==='reveal')h+='<p class="tip steps"><b>Разбор:</b><br>'+t.steps+'</p>';
+  if(done){
+    var last=S.i===S.tasks.length-1;
+    h+='<div class="row"><button class="btn primary" data-a="next">'+(last?'Закончить':'Дальше →')+'</button></div>';
+  }
+  h+='</section>';
+  h+='<aside class="draft"><div class="dh"><b>✏️ Черновик</b><button class="btn" data-a="clrdraft" style="min-height:38px">Стереть</button></div>'+
+     '<textarea id="draft" placeholder="Пиши здесь промежуточные шаги. Например: 1 3/5 = 8/5" autocomplete="off" spellcheck="false"></textarea>'+
+     '<small>Черновик не проверяется. Очистится сам на следующей задаче.</small></aside></div>';
+  var keepFocus=document.activeElement&&document.activeElement.id==='draft';
+  app.innerHTML=h;
+  var dr=document.getElementById('draft');dr.value=S.draft||'';dr.addEventListener('input',function(){S.draft=dr.value});
+  if(keepFocus){dr.focus();return}
+  if(S.vals)['iw','in','id'].forEach(function(k){var e=document.getElementById(k);if(e&&S.vals[k]!=null)e.value=S.vals[k]});
+  var f=document.getElementById('in');if(f)f.focus();
+}
+
+/* ---------- checking ---------- */
+function val(id){var e=document.getElementById(id);return e?e.value.replace(/\D/g,''):''}
+function checkFrac(t){
+  var ws=val('iw'),ns=val('in'),ds=val('id'),a=t.ans;
+  var w=ws===''?null:parseInt(ws,10),n,d,N,D;
+  if(ns===''&&ds===''){if(w===null)return {s:'inc',m:'Впиши ответ.'};N=w;D=1;n=0;d=1}
+  else if(ns===''||ds==='')return {s:'inc',m:'Заполни и верх, и низ дроби.'};
+  else{n=parseInt(ns,10);d=parseInt(ds,10);if(d===0)return {s:'inc',m:'Внизу не может быть 0.'};N=(w||0)*d+n;D=d}
+  var eq=(N*a.d===a.n*D);
+  if(!eq)return {s:'bad'};
+  var hasF=(ns!==''&&ds!=='');
+  var whole=(a.n%a.d===0);
+  if(hasF&&d===1)return {s:'near',m:'Внизу 1 — значит это целое число. Запиши просто '+N+' в окошко «целое», а дробь оставь пустой.'};
+  if(whole&&hasF)return {s:'near',m:'Тут делится без остатка — значит ответ целое число. Запиши его в окошко «целое», а дробь оставь пустой.'};
+  if(t.strict==='reduced'){if(w!==null||gcd(n,d)>1)return {s:'near',m:'Верно, но дробь ещё можно сократить. Дели дальше!'}}
+  if(t.strict==='mixed'&&!whole){if(w===null||!hasF)return {s:'near',m:'Нужно смешанное число: целая часть и дробь рядом.'}}
+  if(t.strict==='improper'){if(w!==null)return {s:'near',m:'Запиши одной дробью, без целой части.'}}
+  var note='';
+  if(!t.strict){
+    if(hasF&&n>0&&gcd(n,d)>1)return {s:'near',m:'Так, а можно ли тут сократить? Найди число, на которое делятся и верх, и низ, сократи и нажми «Проверить».'};
+    if(w===null&&hasF&&N>D&&N%D!==0)note='Можно записать смешанным числом: '+NUM(N,D)+'.';
+  }
+  return {s:'ok',note:note};
+}
+function finish(ok){
+  var i=S.i;S.res[i]=ok?1:0;if(!S.counted){S.counted=1;statAdd(S.tasks[i],ok&&S.tries===0)}
+  if(ok){S.ok++;S.combo=(S.combo||0)+1;var c=S.tries===0?10:5;S.coins+=c;P.coins+=c;P.xp+=1;S.phase='right';S.msg='✓ '+pick(GOOD)+' +'+c+' 🪙'}
+  else{S.combo=0;S.phase='reveal';S.msg='Правильный ответ: '}
+  save();
+}
+function apply(res){
+  var t=S.tasks[S.i];
+  S.vals={};['iw','in','id'].forEach(function(k){var e=document.getElementById(k);if(e)S.vals[k]=e.value});
+  if(res.s==='inc'||res.s==='near'){S.msg=res.m;S.note='';play();return}
+  if(res.s==='ok'){S.note=res.note||'';finish(true);say=pick(GOOD);play();celebrate();return}
+  errAdd(t,gotText(t,res.v));if(!S.counted){S.counted=1;statAdd(t,false)}
+  S.tries++;S.combo=0;
+  if(S.tries===1){S.showHint=true;S.msg=pick(TRY)+(T[S.tasks[S.i].topic].h?' Подсказка ниже.':' Попробуй ещё раз.');S.note='';play()}
+  else{finish(false);S.msg='Разберём по шагам 👇 Ответ: '+ansText(t);S.note='';play()}
+}
+function ansText(t){return t.kind==='cmp'?t.ans:t.kind==='cls'?(t.ans==='p'?'правильная':'неправильная'):ANSN(t.ans).replace(/<\/?b>/g,'')}
+function next(){
+  if(S.i<S.tasks.length-1){S.i++;S.tries=0;S.counted=0;S.phase='ask';S.msg='';S.note='';S.showHint=false;S.draft='';S.vals=null;play()}
+  else end();
+}
+function end(){
+  var n=S.tasks.length,ok=S.ok,st,bonus=0,h;
+  if(S.mode==='level'){
+    st=ok>=5?3:ok>=4?2:ok>=3?1:0;
+    if(st>(P.stars[S.topic]||0))P.stars[S.topic]=st;
+  }else{
+    st=ok>=17?3:ok>=13?2:ok>=9?1:0;
+    if(P.daily!==today()){
+      bonus=50;P.coins+=bonus;
+      P.streak=(P.last===new Date(Date.now()-864e5).toDateString())?P.streak+1:1;
+      P.last=today();P.daily=today();
+    }
+  }
+  save();
+  say=ok===n?'Всё верно! Ты машина!':ok>=n*0.7?'Отличная работа!':'Хорошая тренировка. Завтра будет легче.';
+  h='<section class="card end"><h2>'+(S.mode==='daily'?'Тренировка дня готова':'Уровень пройден')+'</h2>';
+  h+='<div class="stars" aria-label="Звёзды: '+st+' из 3">'+starsStr(st)+'</div>';
+  h+='<p style="margin:0;font-size:1.1rem">Верно: <b>'+ok+' из '+n+'</b></p>';
+  h+='<p style="margin:0;color:var(--muted)">Монеты за забег: +'+(S.coins+bonus)+' 🪙'+(bonus?' (в том числе бонус за тренировку дня +50)':'')+'</p>';
+  if(S.mode==='daily'&&bonus)h+='<p style="margin:0">🔥 Серия: '+P.streak+'</p>';
+  h+='<p class="bubble" style="margin:0">🤖 '+say+'</p>';
+  h+='<div class="row"><button class="btn primary" data-a="again">Ещё раз</button><button class="btn" data-a="home">На карту</button></div></section>';
+  var m=S.mode,t=S.topic;S.endInfo={m:m,t:t};
+  app.className='';app.innerHTML=h;window.scrollTo(0,0);
+}
+
+/* ---------- celebration after a correct answer ---------- */
+var WOW=['Красавчик! 😎','Молодец! 💪','Огонь! 🔥','Чётко посчитал! 👌','Внимательно! 🎯','Так держать! ⭐','Вот это да! 🚀','Аккуратно решил! ✍️','Ровно по шагам! 🪜'];
+var FIX=['Исправил! 🔥','Сам нашёл ошибку! 🔍','Не сдался! 💪'];
+var lastWow=-1;
+function celebrate(){
+  var old=document.querySelector('.cele');if(old)old.remove();
+  var fix=S&&S.tries>0,list=fix?FIX:WOW,k;
+  if(fix)k=rnd(0,FIX.length-1);else{do{k=rnd(0,WOW.length-1)}while(k===lastWow);lastWow=k}
+  var c=S&&S.combo||0, sub=fix?'<small>Вот так и учатся!</small>':c>=3?'<small>Комбо ×'+c+'!</small>':'';
+  var el=document.createElement('div');el.className='cele';el.setAttribute('aria-hidden','true');
+  var cols=['#e0452f','#d99a10','#1d8a55','#157f86','#ffc914','#7b5cff'],h='';
+  for(var j=0;j<(fix?44:26);j++){var a=Math.random()*Math.PI*2,r=120+Math.random()*180;
+    h+='<i style="background:'+cols[j%cols.length]+';--x:'+Math.round(Math.cos(a)*r)+'px;--y:'+Math.round(Math.sin(a)*r)+'px;--r:'+rnd(-540,540)+'deg;animation-delay:'+(Math.random()*.12).toFixed(2)+'s"></i>'}
+  el.innerHTML=h+'<div class="word">'+list[k]+sub+'</div>';
+  document.body.appendChild(el);
+  setTimeout(function(){el.remove()},1400);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;
+  var a=b.dataset.a,v=b.dataset.v;
+  if(a==='home'){home()}
+  else if(a==='daily'){startRun('daily',0)}
+  else if(a==='level'){startRun('level',+v)}
+  else if(a==='again'){startRun(S.endInfo.m,S.endInfo.t)}
+  else if(!S)return;
+  else if(a==='check'){if(S.phase==='ask')apply(checkFrac(S.tasks[S.i]))}
+  else if(a==='pick'){if(S.phase==='ask'){var t=S.tasks[S.i];apply({s:v===t.ans?'ok':'bad',v:v})}}
+  else if(a==='idk'){if(S.phase==='ask'){var ti=S.tasks[S.i];errAdd(ti,'не знаю');S.tries=2;S.phase='reveal';finish(false);S.msg='Разберём по шагам 👇 Ответ: '+ansText(S.tasks[S.i]);play()}}
+  else if(a==='next'){next()}
+  else if(a==='clrdraft'){S.draft='';var d=document.getElementById('draft');if(d){d.value='';d.focus()}}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'||!S||!S.tasks)return;
+  if(e.target&&e.target.id==='draft')return;
+  if(S.phase==='ask'&&S.tasks[S.i].kind==='frac')apply(checkFrac(S.tasks[S.i]));
+  else if(S.phase==='right'||S.phase==='reveal')next();
+});
+home();
+})();
+</script>
+
+</body></html>

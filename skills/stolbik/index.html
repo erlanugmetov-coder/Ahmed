@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Умножение и деление</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Plan: one column. Big long-division board on top, one short question under it, big digit keypad. Palette matches Дроби-квест. */
+:root{
+  --font-display:'Unbounded','Onest',system-ui,sans-serif;
+  --font-body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#fff6e8; --panel:#ffffff; --ink:#2a1d14; --muted:#7a6454; --line:#ecd9c3;
+  --accent:#e0452f; --on-accent:#ffffff; --good:#1d8a55; --bad:#c23a3a; --chip:#fbead3;
+  --hl:#ffe27a; --hl-ink:#2a1d14; --key:#fbead3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1410; --panel:#261d17; --ink:#f6e9da; --muted:#b9a592; --line:#3b2e24;
+    --accent:#ff6a50; --on-accent:#220a05; --good:#4cc38a; --bad:#f08080; --chip:#32261d;
+    --hl:#7a6414; --hl-ink:#fff3c4; --key:#32261d; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1410; --panel:#261d17; --ink:#f6e9da; --muted:#b9a592; --line:#3b2e24;
+  --accent:#ff6a50; --on-accent:#220a05; --good:#4cc38a; --bad:#f08080; --chip:#32261d;
+  --hl:#7a6414; --hl-ink:#fff3c4; --key:#32261d; color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.4;
+  padding-block:14px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;align-items:center;gap:10px}
+.title{font-family:var(--font-display);font-weight:700;font-size:1rem;margin:0;flex:none}
+.prog{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.cnt{font-size:.85rem;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.board{display:flex;justify-content:center;align-items:flex-start;gap:calc(var(--cell,40px)*.3);font-family:var(--font-display);font-weight:500;padding:6px 0}
+.rows{display:flex;flex-direction:column;padding-left:calc(var(--cell,40px)*.6)}
+.row{display:grid;position:relative}
+.row.mn::before{content:'−';position:absolute;left:calc(var(--cell,40px)*-.6);top:0;height:calc(var(--cell,40px)*1.2);width:calc(var(--cell,40px)*.6);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--cell,40px)*.8);color:var(--accent)}
+.c{display:flex;flex-direction:column;align-items:stretch}
+.wl{position:relative;height:calc(var(--cell,40px)*1.1)}
+.wc{position:absolute;top:0;height:100%;width:var(--cell,40px);display:flex;align-items:center;justify-content:center;font-size:calc(var(--cell,40px)*.72);color:var(--ink)}
+.wc.b{color:var(--accent)}
+.wt{position:absolute;top:0;height:100%;display:flex;align-items:center;white-space:nowrap;font-size:calc(var(--cell,40px)*.62);color:var(--muted);padding-left:calc(var(--cell,40px)*.2)}
+.wt b{color:var(--accent);font-weight:700;padding-left:.25em}
+.wt b.ok{color:var(--good)}
+.mk{font-family:var(--font-body);font-weight:700;font-size:calc(var(--cell,40px)*.5);color:var(--accent);line-height:1;padding-bottom:2px}
+.dg{height:calc(var(--cell,40px)*1.2);display:flex;align-items:center;justify-content:center;font-size:calc(var(--cell,40px)*.78);font-variant-numeric:tabular-nums;border-radius:6px}
+.dg.ul{box-shadow:inset 0 -3px 0 var(--ink);border-radius:0}
+.dg.hi{background:var(--hl);color:var(--hl-ink)}
+.dg.br{color:var(--accent)}
+.right{display:flex;flex-direction:column}
+.div{display:flex;border-left:4px solid var(--ink);border-bottom:4px solid var(--ink);padding-left:calc(var(--cell,40px)*.25);height:calc(var(--cell,40px)*1.2)}
+.quo{display:flex;padding-left:calc(var(--cell,40px)*.25);height:calc(var(--cell,40px)*1.2);margin-top:2px}
+.d{width:var(--cell,40px);display:flex;align-items:center;justify-content:center;font-size:calc(var(--cell,40px)*.78);border-radius:6px;font-variant-numeric:tabular-nums}
+.d.hi{background:var(--hl);color:var(--hl-ink)}
+.quo .d{color:var(--good);font-weight:700}
+.q{font-family:var(--font-display);font-weight:700;font-size:1.9rem;margin:0;text-align:center;line-height:1.2;font-variant-numeric:tabular-nums}
+.qs{font-size:1.1rem;font-weight:500;line-height:1.6;font-family:inherit}
+.qs .nn{font-family:var(--font-display);font-weight:700;font-size:1.7rem;white-space:nowrap}
+.say{margin:0;text-align:center;font-size:1.05rem;font-weight:500}
+.ansbox{min-height:60px;border:3px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:2rem;font-variant-numeric:tabular-nums;background:var(--bg)}
+.ansbox.bad{border-color:var(--bad)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.k{min-height:58px;border-radius:14px;border:1px solid var(--line);background:var(--key);cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:1.5rem}
+.k:active{transform:scale(.97)}
+.k.f{font-family:var(--font-body);font-size:1rem;font-weight:600}
+.k.go{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-family:var(--font-body);font-size:1.05rem}
+.btn{min-height:54px;border-radius:14px;border:none;background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:1.05rem;padding:0 18px}
+.btn.alt{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.tip{margin:0;padding:10px 12px;border-radius:12px;background:var(--chip);font-size:1rem;line-height:1.5}
+.tip.bad{border-left:5px solid var(--bad)}
+.end{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.end h2{font-family:var(--font-display);margin:0;font-size:1.3rem}
+.big{font-family:var(--font-display);font-weight:700;font-size:1.6rem;color:var(--good);margin:0}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.grid{display:grid}
+.g{display:flex;align-items:center;justify-content:center;font-size:calc(var(--cell,40px)*.78);font-variant-numeric:tabular-nums;height:calc(var(--cell,40px)*1.1);border-radius:6px}
+.g.lane{height:calc(var(--cell,40px)*.6);align-items:flex-end}
+.g.cr{color:var(--accent);font-family:var(--font-body);font-weight:700;font-size:calc(var(--cell,40px)*.5);padding-bottom:2px}
+.g.sg{color:var(--accent);font-weight:700}
+.g.ul{box-shadow:inset 0 -3px 0 var(--ink);border-radius:0}
+.g.z{color:var(--muted)}
+.g.hi{background:var(--hl);color:var(--hl-ink)}
+.g.fin{color:var(--good);font-weight:700}
+
+.card{gap:8px;padding:10px 14px 14px}
+.q{font-size:1.6rem}
+.ansbox{min-height:50px;font-size:1.7rem}
+.k{min-height:48px;font-size:1.35rem}
+.pad{gap:6px}
+.btn{min-height:50px}
+@media (min-width:640px) and (min-aspect-ratio:23/20){
+  body{padding-block:8px 12px}
+  #app{max-width:1100px;margin:0 auto}
+  .card{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px 24px;padding:12px 20px}
+  .card .board{align-self:center}
+  .ctl{display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:0}
+  .ctl .q{margin:0;font-size:2.2rem}
+  .ctl .q.qs{font-size:1.5rem}
+  .k{min-height:52px}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+window.M={land:function(){return window.innerWidth>=640&&window.innerWidth>window.innerHeight*1.15},active:'mul',tot:0,eng:{},go:function(n){M.active=n;M.eng[n].begin(0);window.scrollTo(0,0)},restart:function(){M.tot=0;M.go('mul')}};
+</script>
+<script>
+
+(function(){
+'use strict';
+var EX=[[4235,312],[6784,245],[3126,478],[5942,136],[7813,529]];var OFF=0,TOT=10,ME='mul';
+var PRAISE=['Молодец!','Отлично!','Верно!','Здорово!','Так держать!','Класс!'];
+var PL=['','десятки','сотни','тысячи'];
+var app=document.getElementById('app');
+var ex=0,A,Bn,ad,bd,la,lb,W,C,R,G,steps,si,typed,wrong,mistakes,tip='';
+
+function fmt(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
+function col(k){return C-1-k}
+function put(r,c,ch,cls){G[r][c]={ch:ch,cls:cls||''}}
+function keepUl(r,c){return G[r][c].cls.indexOf('ul')>-1}
+function setDigit(r,c,ch,cls){var u=keepUl(r,c);G[r][c]={ch:ch,cls:(cls||'')+(u?' ul':'')}}
+function clearLane(r){for(var c=0;c<C;c++)G[r][c]={ch:'',cls:G[r][c].cls.indexOf('lane')>-1?'lane':''}}
+function lanePut(r,c,ch){G[r][c]={ch:ch,cls:'lane cr'}}
+function load(k){
+  A=EX[k][0];Bn=EX[k][1];ad=String(A).split('').map(Number);bd=String(Bn).split('').map(Number);
+  la=ad.length;lb=bd.length;W=String(A*Bn).length;C=W+1;R=5+lb;
+  G=[];for(var r=0;r<R;r++){var row=[];for(var c=0;c<C;c++)row.push({ch:'',cls:''});G.push(row)}
+  for(var c=0;c<C;c++){G[0][c].cls='lane';G[3][c].cls='lane';G[2][c].cls='ul';G[3+lb][c].cls='ul'}
+  for(var p=0;p<la;p++)G[1][col(p)]={ch:String(ad[la-1-p]),cls:''};
+  for(var q=0;q<lb;q++)G[2][col(q)]={ch:String(bd[lb-1-q]),cls:'ul'};
+  G[2][0]={ch:'×',cls:'sg ul'};G[3+lb][0]={ch:'+',cls:'sg ul'};
+}
+function bdig(j){return bd[lb-1-j]}
+function adig(p){return ad[la-1-p]}
+
+function plan(){
+  var S=[];
+  S.push({kind:'info',text:fmt(A)+' × '+fmt(Bn)+'. Умножаем верхнее число по очереди на каждую цифру нижнего, справа налево. Потом складываем.',hi:[],btn:'Поехали'});
+  var P=[];
+  for(var j=0;j<lb;j++){
+    (function(j){
+      var b=bdig(j),row=4+j;
+      if(j>0){
+        S.push({kind:'info',text:'Теперь на '+b+' — это '+PL[j]+'. Сначала пишем '+new Array(j+1).join('0')+' в конце.',hi:[[2,col(j)]],
+          run:function(){for(var z=0;z<j;z++)setDigit(row,col(z),'0','z')}});
+      }
+      var carry=0;
+      for(var p=0;p<la;p++){
+        (function(p,carryIn){
+          var a=adig(p),val=b*a+carryIn,co=Math.floor(val/10),last=p===la-1;
+          S.push({kind:'ask',ask:b+' × '+a+(carryIn?' + '+carryIn:'')+' = ?',ans:val,hi:[[1,col(p)],[2,col(j)]],
+            hint:function(){return 'Умножаем цифру на цифру'+(carryIn?', потом прибавляем '+carryIn+', которое держим в уме':'')+'.'},
+            explain:function(){return b+' × '+a+(carryIn?' + '+carryIn:'')+' = '+val+'.'+(last?' Пишем '+val+'.':' Пишем '+(val%10)+(co?', а '+co+' держим в уме.':'.'))},
+            run:function(){
+              clearLane(0);
+              if(last){var vs=String(val);for(var t=0;t<vs.length;t++)setDigit(row,col(j+p+(vs.length-1-t)),vs[t],'')}
+              else{setDigit(row,col(j+p),String(val%10),'');if(co)lanePut(0,col(p+1),String(co))}
+            }});
+          carry=co;
+        })(p,carry);
+      }
+      P.push(A*b);
+    })(j);
+  }
+  if(lb>1){
+    S.push({kind:'info',text:'Теперь складываем строки. Идём справа налево, по колонкам.',hi:[],btn:'Дальше'});
+    var maxP=0,rows=[];
+    for(var j2=0;j2<lb;j2++){var s=String(P[j2]);rows.push(s);if(j2+s.length>maxP)maxP=j2+s.length}
+    var carry2=0,sumRow=4+lb;
+    for(var k=0;k<maxP;k++){
+      (function(k,cin){
+        var real=[],hi=[];
+        for(var j=0;j<lb;j++){var L=rows[j].length;if(k>=j&&k-j<L){real.push(Number(rows[j][L-1-(k-j)]));hi.push([4+j,col(k)])}}
+        var val=cin,i2;for(i2=0;i2<real.length;i2++)val+=real[i2];
+        var co=Math.floor(val/10),last=k===maxP-1;
+        var wr=function(){clearLane(3);
+          if(last){var vs=String(val);for(var t=0;t<vs.length;t++)setDigit(sumRow,col(k+(vs.length-1-t)),vs[t],'')}
+          else{setDigit(sumRow,col(k),String(val%10),'');if(co)lanePut(3,col(k+1),String(co))}};
+        if(real.length+(cin?1:0)<=1){S.push({kind:'auto',run:wr})}
+        else{
+          var ex2=real.join(' + ')+(cin?' + '+cin:'');
+          S.push({kind:'ask',ask:ex2+' = ?',ans:val,hi:hi,
+            hint:function(){return 'Складываем цифры в этой колонке'+(cin?' и то, что держим в уме ('+cin+')':'')+'.'},
+            explain:function(){return ex2+' = '+val+'.'+(last?' Пишем '+val+'.':' Пишем '+(val%10)+(co?', а '+co+' держим в уме.':'.'))},
+            run:wr});
+        }
+        carry2=co;
+      })(k,carry2);
+    }
+  }
+  S.push({kind:'end'});
+  return S;
+}
+
+function start(){load(ex);steps=plan();si=0;typed='';wrong=0;mistakes=0;tip='';settle();render()}
+function settle(){while(steps[si]&&steps[si].kind==='auto'){steps[si].run();si++}}
+function advance(){var st=steps[si];if(st.run)st.run();si++;typed='';wrong=0;tip='';settle();render()}
+function totalAsk(){var t=0;steps.forEach(function(s){if(s.kind!=='auto')t++});return t}
+function doneAsk(){var t=0;for(var i=0;i<si;i++)if(steps[i].kind!=='auto')t++;return t}
+function cellSize(){var H=window.innerHeight||800,fh=(R-2)*1.1+1.2;
+  if(M.land()){var Wl=Math.floor((Math.min(app.clientWidth||900,1100)-80)*0.5/(C+0.2));return Math.max(22,Math.min(60,Wl,Math.floor((H-150)/fh)))}
+  var Wd=Math.min(app.clientWidth||360,520)-60;var byW=Math.floor(Wd/(C+0.2));var byH=Math.floor((H-490)/fh);return Math.max(24,Math.min(40,byW,byH))}
+
+function boardHTML(st){
+  var hs={};(st.hi||[]).forEach(function(p){hs[p[0]+','+p[1]]=1});
+  var h='<div class="board" style="--cell:'+cellSize()+'px"><div class="grid" style="grid-template-columns:repeat('+C+',var(--cell))">';
+  for(var r=0;r<R;r++)for(var c=0;c<C;c++){
+    var g=G[r][c],cls='g'+(g.cls?' '+g.cls:'')+(hs[r+','+c]?' hi':'')+((st.kind==='end'&&r===R-1&&g.ch)?' fin':'');
+    h+='<div class="'+cls+'">'+g.ch+'</div>';
+  }
+  return h+'</div></div>';
+}
+function resultStr(){var s='';for(var c=0;c<C;c++)s+=G[R-1][c].ch;return s}
+function render(){
+  var st=steps[si],h='';
+  var pct=doneAsk()/Math.max(1,totalAsk());
+  var done=ex+(st.kind==='end'?1:pct);
+  h+='<div class="bar"><h1 class="title">Умножение столбиком</h1><div class="prog"><i style="width:'+Math.round((OFF+done)/TOT*100)+'%"></i></div><span class="cnt">'+(OFF+ex+1)+'/'+TOT+'</span></div>';
+  h+='<section class="card">'+boardHTML(st)+'<div class="ctl">';
+  if(st.kind==='info'){
+    h+='<p class="say">'+st.text+'</p><button class="btn" data-a="next">'+(st.btn||'Дальше')+'</button>';
+  }else if(st.kind==='end'){
+    var last=OFF+ex===TOT-1;
+    h+='<div class="end"><h2>'+(last?'Все '+TOT+' примеров решены!':PRAISE[ex%PRAISE.length])+'</h2><p class="big">'+fmt(A)+' × '+fmt(Bn)+' = '+fmt(A*Bn)+'</p>'+(last?'<p class="say">Всего ошибок: '+(M.tot+mistakes)+'</p><button class="btn" data-a="again">Начать заново</button>':'<button class="btn" data-a="nextEx">Следующий пример</button>')+'</div>';
+  }else{
+    h+='<p class="q">'+st.ask+'</p>';
+    h+='<div class="ansbox'+(wrong?' bad':'')+'" aria-live="polite">'+(typed||'&nbsp;')+'</div>';
+    if(tip)h+='<p class="tip bad">'+tip+'</p>';
+    h+='<div class="pad">';
+    for(var d=1;d<=9;d++)h+='<button class="k" data-a="key" data-v="'+d+'">'+d+'</button>';
+    h+='<button class="k f" data-a="del">Стереть</button><button class="k" data-a="key" data-v="0">0</button><button class="k go" data-a="ok">Готово</button></div>';
+  }
+  h+='</div></section>';
+  app.innerHTML=h;
+}
+function submit(){
+  var st=steps[si];if(!st||st.kind!=='ask'||typed==='')return;
+  var v=Number(typed);
+  if(v===st.ans){advance();return}
+  mistakes++;wrong++;tip=wrong===1?st.hint(v):st.explain(v);typed='';render();
+}
+document.addEventListener('click',function(e){
+  if(e._h||M.active!==ME)return;e._h=true;
+  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(a==='key'){if(typed.length<7){typed+=b.dataset.v;tip=wrong?tip:'';render()}}
+  else if(a==='del'){typed=typed.slice(0,-1);render()}
+  else if(a==='ok')submit();
+  else if(a==='next')advance();
+  else if(a==='nextEx'){M.tot+=mistakes;if(ex===EX.length-1)M.go('div');else{ex++;start()}}
+  else if(a==='again'){M.restart()}
+});
+document.addEventListener('keydown',function(e){
+  if(e._h||M.active!==ME)return;e._h=true;
+  var st=steps[si];if(!st)return;
+  if(st.kind==='ask'){
+    if(/^[0-9]$/.test(e.key)&&typed.length<7){typed+=e.key;render()}
+    else if(e.key==='Backspace'){typed=typed.slice(0,-1);render()}
+    else if(e.key==='Enter')submit();
+  }else if(e.key==='Enter'&&st.kind==='info')advance();
+});
+window.addEventListener('resize',function(){if(M.active===ME&&steps)render()});
+M.eng[ME]={begin:function(k){ex=k;start()},S:function(){return {st:steps[si],ex:ex,res:resultStr(),exp:A*Bn}}};
+})();
+
+</script>
+<script>
+
+(function(){
+'use strict';
+/* ---- example for the test page; the engine works for any whole numbers N : D ---- */
+var EX=[[756,6],[2184,14],[7144,38],[8856,123],[17625,1175]];var OFF=5,TOT=10,ME='div';
+var ex=0,N,D;
+var PRAISE=['Молодец!','Отлично!','Верно!','Здорово!','Так держать!','Класс!'];
+
+var app=document.getElementById('app');
+var dg,n,ds,dl;
+function load(k){N=EX[k][0];D=EX[k][1];dg=String(N).split('').map(Number);n=dg.length;ds=String(D);dl=ds.length}
+load(0);
+var B,steps,si,typed,wrong,mistakes,first,rv=null,busy=false;
+
+function newBoard(){B={rows:[],q:[],hiD:null,hiQ:false,hi:[],mn:{},mul:null};setCell(0,-1)}
+function setCell(r,c,ch,cls){
+  while(B.rows.length<=r){var a=[];for(var i=0;i<n;i++)a.push({ch:'',cls:''});B.rows.push(a)}
+  if(c>=0){var old=B.rows[r][c];B.rows[r][c]={ch:ch,cls:cls||'',mk:old&&old.mk};}
+}
+function setMark(r,c,t){setCell(r,-1);if(B.rows[r]&&B.rows[r][c])B.rows[r][c].mk=t}
+function pad2(a){return a}
+
+/* ---- plan: list of steps for N : D, in the father's order ---- */
+function plan(){
+  var S=[],e=0,cur=dg[0],nextRow=1,curRow=0,firstStage=true;
+  while(cur<D&&e<n-1){e++;cur=cur*10+dg[e]}
+  if(cur<D){ // dividend smaller than divisor: answer 0
+    return [{kind:'info',text:N+' меньше, чем '+D+'. В ответе 0, остаток '+N+'.',hi:[],run:function(){B.q.push('0')}},{kind:'end',rem:N}];
+  }
+  var hi0=[];for(var i=0;i<String(cur).length;i++)hi0.push([0,e-String(cur).length+1+i]);
+  S.push({kind:'info',text:'Делим '+N+' на '+D+'. Берём цифры слева, пока число не станет не меньше '+D+': это '+cur+'.',hi:hi0,hiD:'all',btn:'Поехали'});
+  for(;;){
+    if(cur<D){
+      (function(curRow,e,cur){
+        var cs=String(cur),hh=[];for(var i=0;i<cs.length;i++)hh.push([curRow,e-cs.length+1+i]);
+        S.push({kind:'info',text:cur+' меньше '+D+'. В ответ пишем 0.',hi:hh,hiD:'all',run:function(){B.q.push('0')}});
+      })(curRow,e,cur);
+      if(e<n-1){
+        (function(curRow,e,cur){
+          S.push({kind:'info',text:'Снесём цифру '+dg[e+1]+'.',hi:[[0,e+1]],run:function(){setCell(curRow,e+1,String(dg[e+1]),'br')}});
+        })(curRow,e,cur);
+        e++;cur=cur*10+dg[e];continue;
+      }
+      S.push({kind:'end',rem:cur});break;
+    }
+    var rem=addStage(S,{e:e,cur:cur,curRow:curRow,prodRow:nextRow,remRow:nextRow+1,last:e===n-1});
+    curRow=nextRow+1;nextRow+=2;
+    if(e<n-1){
+      (function(curRow,e,rem){
+        S.push({kind:'info',text:'Остаток '+rem+' меньше '+D+'. Снесём цифру '+dg[e+1]+'.',hi:remCells(curRow,e,rem),run:function(){
+          if(rem===0){setCell(curRow,e,'','')}
+          setCell(curRow,e+1,String(dg[e+1]),'br')}});
+      })(curRow,e,rem);
+      e++;cur=rem*10+dg[e];
+    }else{S.push({kind:'end',rem:rem});break}
+  }
+  return S;
+}
+function remCells(row,e,rem){var l=rem===0?1:String(rem).length,h=[];for(var i=0;i<l;i++)h.push([row,e-l+1+i]);return h}
+function roundTxt(cur){
+  var k=dl>=3?2:1,p=Math.pow(10,dl-k),Dr=Math.round(D/p)*p,Cr=Math.round(cur/p)*p;
+  return 'Округлим: '+D+' до '+Dr+', '+cur+' до '+Cr+'. Сколько раз '+Dr+' помещается в '+Cr+'?';
+}
+function addStage(S,o){
+  var e=o.e,cur=o.cur,cs=String(cur),cl=cs.length,c0=e-cl+1,qd=Math.floor(cur/D),prod=qd*D,rem=cur-prod,prs=String(prod),pl=prs.length;
+  var hiCur=[];for(var i=0;i<cl;i++)hiCur.push([o.curRow,c0+i]);
+  /* 1. pick the digit */
+  S.push({kind:'ask',ask:'Сколько раз <span class="nn">'+D+'</span> поместится в <span class="nn">'+cur+'</span>?',small:true,ans:qd,hi:hiCur,hiD:'all',
+    hint:function(v){return roundTxt(cur)},
+    explain:function(v){
+      var m=v*D>cur?'Много: '+D+' × '+v+' = '+(v*D)+', а это больше '+cur+'.':'Мало: '+D+' × '+v+' = '+(v*D)+', остаток был бы '+(cur-v*D)+', а он должен быть меньше '+D+'.';
+      return m+' Правильно: '+qd+'.'},
+    run:function(){
+      B.q.push(String(qd));
+      if(qd===1){for(var i=0;i<dl;i++)setCell(o.prodRow,e-dl+1+i,ds[i],'ul')}
+    }});
+  /* 2. multiply digit by digit (not asked when the digit is 1) */
+  if(qd>1){
+    var carry=0,pv=0;
+    for(var i=dl-1;i>=0;i--){
+      (function(i,carryIn,prevVal){
+        var val=Number(ds[i])*qd+carryIn,carryOut=Math.floor(val/10);
+        var col=e-(dl-1-i);
+        S.push({kind:'ask',ask:qd+' × '+ds[i]+(carryIn?' + '+carryIn:'')+' = ?',ans:val,hi:[],hiD:i,hiQ:true,
+          hint:function(){return 'Умножаем по цифрам справа налево: '+qd+' × '+ds[i]+(carryIn?', потом прибавляем '+carryIn+', которое держали в уме':'')+'.'},
+          explain:function(){return qd+' × '+ds[i]+(carryIn?' + '+carryIn:'')+' = '+val+'.'+(i>0?' Пишем '+(val%10)+(carryOut?', а '+carryOut+' держим в уме.':'.'):' Пишем '+val+'.')},
+          run:function(){
+            var vs0=String(val),m=[];for(var j=0;j<vs0.length;j++)m.push({c:i-(vs0.length-1)+j,ch:vs0[j],cls:j<vs0.length-1?'b':''});B.mul=m;
+            if(i>0)setCell(o.prodRow,col,String(val%10),'ul');
+            else{var vs=String(val);for(var j=0;j<vs.length;j++)setCell(o.prodRow,col-(vs.length-1)+j,vs[j],'ul')}
+          }});
+        carry=carryOut;pv=val;
+      })(i,carry,pv);
+    }
+  }
+  /* 3. subtract digit by digit */
+  S.push({kind:'auto',run:function(){B.mn[o.prodRow]=true;B.mul=null}});
+  var C=cs,P=prs;
+  if(rem===0&&cur===prod){
+    S.push({kind:'ask',ask:cur+' − '+prod+' = ?',ans:0,hi:hiCur,hiD:null,
+      work:{row:o.curRow,cells:cs.split('').map(function(d,i){return {c:c0+i,ch:d}}),tail:' − '+prod+' ='},
+      hint:function(){return 'Одинаковые числа. Что получится, если из числа отнять его самого?'},
+      explain:function(){return cur+' − '+prod+' = 0.'},
+      run:function(){setCell(o.remRow,e,'0','')}});
+    return rem;
+  }
+  var cols=[],borrow=0;
+  for(var j=cl-1;j>=0;j--){
+    var top=Number(C[j]),absent=j<cl-pl,bot=absent?0:Number(P[j-(cl-pl)]),eff=top-borrow,val,bo,res;
+    if(absent){if(eff<0){eff+=10;bo=1}else bo=0;res=eff;val=null}
+    else{if(eff<bot){val=eff+10;bo=1}else{val=eff;bo=0}res=val-bot}
+    cols.push({j:j,top:top,bot:bot,absent:absent,eff:eff,val:val,bo:bo,bi:borrow,res:res});
+    borrow=bo;
+  }
+  /* digits that are leading zeros of the remainder are skipped */
+  var lead=true;
+  for(var k=cols.length-1;k>=0;k--){if(lead&&cols[k].res===0)cols[k].skip=true;else lead=false}
+  cols.forEach(function(c){
+    var cell=[o.curRow,c0+c.j],cell2=[o.prodRow,c0+c.j],col=c0+c.j;
+    if(c.skip)return;
+    if(c.absent){S.push({kind:'auto',run:function(){setCell(o.remRow,col,String(c.res),'')}});return}
+    S.push({kind:'ask',ask:c.val+' − '+c.bot+' = ?',ans:c.res,hi:[cell,cell2],hiD:null,
+      work:{row:o.curRow,cells:c.bo?[{c:col-1,ch:'1',cls:'b'},{c:col,ch:String(c.eff)}]:[{c:col,ch:String(c.val)}],tail:' − '+c.bot+' ='},
+      hint:function(){
+        if(c.bo)return 'Сверху '+c.eff+' меньше, чем '+c.bot+', отнять нельзя. Занимаем десяток у соседней цифры слева: было '+c.eff+', стало '+c.val+'.';
+        if(c.bi)return 'У этой цифры занимали десяток, поэтому сверху теперь '+c.eff+'. Отнимаем '+c.bot+'.';
+        return 'Отнимаем: из '+c.val+' берём '+c.bot+'.'},
+      explain:function(){return c.val+' − '+c.bot+' = '+c.res+'.'+(c.bo?' У соседней цифры слева забрали один, она стала меньше на 1.':'')},
+      run:function(){setCell(o.remRow,col,String(c.res),'')}});
+  });
+  return rem;
+}
+
+/* ---- run ---- */
+function start(){
+  load(ex);newBoard();
+  for(var i=0;i<n;i++)setCell(0,i,String(dg[i]),'');
+  steps=plan();si=0;typed='';wrong=0;mistakes=0;
+  settle();render();
+}
+function settle(){
+  while(steps[si]&&steps[si].kind==='auto'){steps[si].run();si++}
+  var st=steps[si];if(st&&st.pre&&!st.preDone){st.pre();st.preDone=true}
+}
+function advance(){var st=steps[si];if(st.run)st.run();si++;typed='';wrong=0;tip='';settle();render()}
+var tip='';
+
+function totalAsk(){var t=0;steps.forEach(function(s){if(s.kind!=='auto')t++});return t}
+function doneAsk(){var t=0;for(var i=0;i<si;i++)if(steps[i].kind!=='auto')t++;return t}
+
+function cellSize(){var ql=String(Math.floor(N/D)).length,H=window.innerHeight||800,fh=(2*ql+1)*1.2+2.4;
+  if(M.land()){var Wl=Math.floor((Math.min(app.clientWidth||900,1100)-80)*0.5/(n+dl+1.6));return Math.max(22,Math.min(60,Wl,Math.floor((H-150)/fh)))}
+  var W=Math.min(app.clientWidth||360,520)-60;var byW=Math.floor(W/(n+dl+1.6));var byH=Math.floor((H-490)/fh);return Math.max(22,Math.min(40,byW,byH))}
+
+function boardHTML(st){
+  var hiSet={};(st.hi||[]).forEach(function(p){hiSet[p[0]+','+p[1]]=1});
+  var h='<div class="board" style="--cell:'+cellSize()+'px"><div class="rows">';
+  var wk=st.work,wrow=wk?wk.row:-1;
+  B.rows.forEach(function(row,r){
+    if(r===0||r===wrow){
+      h+='<div class="wl" style="width:calc(var(--cell)*'+n+')">';
+      if(wk&&wk.row===r){
+        var mx=0;wk.cells.forEach(function(c){if(c.c>mx)mx=c.c;h+='<span class="wc'+(c.cls?' '+c.cls:'')+'" style="left:calc(var(--cell)*'+c.c+')">'+c.ch+'</span>'});
+        h+='<span class="wt" style="left:calc(var(--cell)*'+(mx+1)+')">'+wk.tail+(rv!==null?'<b class="ok">'+rv+'</b>':'<b>?</b>')+'</span>';
+      }
+      h+='</div>';
+    }
+    h+='<div class="row'+(B.mn[r]?' mn':'')+'" style="grid-template-columns:repeat('+n+',var(--cell))">';
+    row.forEach(function(c,i){h+='<div class="c"><div class="dg'+(c.cls?' '+c.cls:'')+(hiSet[r+','+i]?' hi':'')+'">'+c.ch+'</div></div>'});
+    h+='</div>';
+  });
+  h+='</div><div class="right"><div class="wl" style="margin-left:calc(var(--cell)*.25 + 4px);width:calc(var(--cell)*'+dl+')">';
+  (B.mul||[]).forEach(function(m){h+='<span class="wc'+(m.cls?' '+m.cls:'')+'" style="left:calc(var(--cell)*'+m.c+')">'+m.ch+'</span>'});
+  h+='</div><div class="div">';
+  for(var i=0;i<dl;i++)h+='<div class="d'+((st.hiD==='all'||st.hiD===i)?' hi':'')+'">'+ds[i]+'</div>';
+  h+='</div><div class="quo">';
+  B.q.forEach(function(d,i){h+='<div class="d'+((st.hiQ&&i===B.q.length-1)?' hi':'')+'">'+d+'</div>'});
+  h+='</div></div></div>';
+  return h;
+}
+
+function render(){
+  var st=steps[si],h='';
+  var pct=Math.round(doneAsk()/Math.max(1,totalAsk())*100);
+  var done=OFF+ex+(st&&st.kind==='end'?1:pct/100);
+  h+='<div class="bar"><h1 class="title">Деление столбиком</h1><div class="prog"><i style="width:'+Math.round(done/TOT*100)+'%"></i></div><span class="cnt">'+(OFF+ex+1)+'/'+TOT+'</span></div>';
+  h+='<section class="card">'+boardHTML(st||{})+'<div class="ctl">';
+  if(st.kind==='info'){
+    h+='<p class="say">'+st.text+'</p><button class="btn" data-a="next">'+(st.btn||'Дальше')+'</button>';
+  }else if(st.kind==='end'){
+    var Q=B.q.join('');
+    var last=OFF+ex===TOT-1;
+    h+='<div class="end"><h2>'+(last?'Все '+TOT+' примеров решены!':PRAISE[ex%PRAISE.length])+'</h2><p class="big">'+N+' : '+D+' = '+Q+(st.rem?' (остаток '+st.rem+')':'')+'</p>'+(last?'<p class="say">Всего ошибок: '+(M.tot+mistakes)+'</p><button class="btn" data-a="again">Начать заново</button>':'<button class="btn" data-a="nextEx">Следующий пример</button>')+'</div>';
+  }else{
+    h+=(st.note?'<p class="say">'+st.note+'</p>':'')+(st.work?'':'<p class="q'+(st.small?' qs':'')+'">'+st.ask+'</p>');
+    h+='<div class="ansbox'+(wrong?' bad':'')+'" aria-live="polite">'+(typed||'&nbsp;')+'</div>';
+    if(tip)h+='<p class="tip bad">'+tip+'</p>';
+    h+='<div class="pad">';
+    for(var d=1;d<=9;d++)h+='<button class="k" data-a="key" data-v="'+d+'">'+d+'</button>';
+    h+='<button class="k f" data-a="del">Стереть</button><button class="k" data-a="key" data-v="0">0</button><button class="k go" data-a="ok">Готово</button></div>';
+  }
+  h+='</div></section>';
+  app.innerHTML=h;
+}
+
+function submit(){
+  if(busy)return;
+  var st=steps[si];if(!st||st.kind!=='ask'||typed==='')return;
+  var v=Number(typed);
+  if(v===st.ans){
+    if(st.work){rv=v;busy=true;render();setTimeout(function(){busy=false;rv=null;advance()},800);return}
+    advance();return}
+  mistakes++;wrong++;
+  tip=wrong===1?st.hint(v):st.explain(v);
+  typed='';render();
+}
+
+document.addEventListener('click',function(e){
+  if(e._h||M.active!==ME)return;e._h=true;
+  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(busy&&a!=='again')return;
+  if(a==='key'){if(typed.length<6){typed+=b.dataset.v;tip=wrong?tip:'';render()}}
+  else if(a==='del'){typed=typed.slice(0,-1);render()}
+  else if(a==='ok')submit();
+  else if(a==='next')advance();
+  else if(a==='nextEx'){M.tot+=mistakes;ex++;start()}
+  else if(a==='again'){M.restart()}
+});
+document.addEventListener('keydown',function(e){
+  if(e._h||M.active!==ME)return;e._h=true;
+  var st=steps[si];if(!st||busy)return;
+  if(st.kind==='ask'){
+    if(/^[0-9]$/.test(e.key)&&typed.length<6){typed+=e.key;render()}
+    else if(e.key==='Backspace'){typed=typed.slice(0,-1);render()}
+    else if(e.key==='Enter')submit();
+  }else if(e.key==='Enter'&&st.kind==='info')advance();
+});
+window.addEventListener('resize',function(){if(M.active===ME&&steps)render()});
+M.eng[ME]={begin:function(k){ex=k;start()},S:function(){return {st:steps[si],ex:ex,q:B.q.join('')}}};
+})();
+</script>
+<script>M.go('mul');</script>
+</body>
+</html>
