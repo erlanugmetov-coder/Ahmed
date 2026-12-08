@@ -578,10 +578,11 @@ document.getElementById("waIntro").href=waTopic("");
 const introEl=document.getElementById("intro"), cabEl=document.getElementById("cab");
 function showIntro(on){introEl.hidden=!on;cabEl.hidden=on;window.scrollTo(0,0);if(on)hit("intro")}
 const seen=(()=>{try{return localStorage.getItem("skills-intro")==="1"}catch(e){return false}})();
+const PREVIEW=/[?&]new\b/.test(location.search); /* ?new — показать всё как новому родителю, ничего не стирая */
 const fresh=!prof.name&&!Object.keys(log).length;
-showIntro(location.hash==="#about"||(!seen&&fresh));
+showIntro(PREVIEW||location.hash==="#about"||(!seen&&fresh));
 if(cabEl.hidden===false)hit("cab");
-document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("skills-intro","1")}catch(e){}if(location.hash)history.replaceState(null,"",location.pathname+location.search);showIntro(false);hit("cab")});
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("skills-intro","1")}catch(e){}if(location.hash)history.replaceState(null,"",location.pathname+location.search);showIntro(false);if(PREVIEW)welc.hidden=false;hit("cab")});
 document.getElementById("aboutBtn").onclick=()=>showIntro(true);
 document.getElementById("show").addEventListener("click",e=>{const a=e.target.closest("[data-try]");if(a)hit("try-"+a.dataset.try)});
 document.getElementById("waIntro").addEventListener("click",()=>hit("wa"));
@@ -590,7 +591,7 @@ document.getElementById("wa").addEventListener("click",()=>hit("wa"));
 /* приветствие кабинета — один раз */
 const welc=document.getElementById("welc");
 const welcSeen=(()=>{try{return localStorage.getItem("skills-welcome")==="1"}catch(e){return false}})();
-welc.hidden=welcSeen||!!prof.name||Object.keys(log).length>0;
+welc.hidden=!PREVIEW&&(welcSeen||!!prof.name||Object.keys(log).length>0);
 function welcDone(){try{localStorage.setItem("skills-welcome","1")}catch(e){}welc.hidden=true}
 document.getElementById("welcOk").onclick=welcDone;
 document.getElementById("welcSet").onclick=()=>{welcDone();openSet()};
