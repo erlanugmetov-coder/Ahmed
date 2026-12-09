@@ -17,14 +17,20 @@
     if(!home||document.querySelector(".df-lang"))return !!home;
     var w=document.createElement("span");w.className="df-lang";w.setAttribute("role","group");w.setAttribute("aria-label","Тіл / Язык");
     w.style.cssText="display:inline-flex;vertical-align:middle;margin-left:8px;border:2px solid rgba(0,0,0,.14);border-radius:999px;overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08);flex:none";
-    [["kk","ҚАЗ"],["ru","РУС"]].forEach(function(x){
+    /* в тесной панели игры (Diver) — одна кнопка: показывает язык, на который переключит */
+    var tight=!!home.closest(".hud");
+    if(tight)w.style.marginLeft="6px";
+    [["kk","ҚАЗ"],["ru","РУС"]].filter(function(x){return !tight||x[0]!==LANG}).forEach(function(x){
       var b=document.createElement("button");b.type="button";b.textContent=x[1];b.setAttribute("data-df-skip","1");
       var on=x[0]===LANG;b.setAttribute("aria-pressed",on);
       b.style.cssText="border:0;margin:0;cursor:pointer;font:800 13px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:8px 10px;min-height:34px;"+(on?"background:#1f2937;color:#fff":"background:#fff;color:#6b7280");
+      if(tight){b.style.color="#1f2937";b.setAttribute("aria-label",x[0]==="kk"?"Қазақша":"Русский")}
       b.onclick=function(){if(x[0]===LANG)return;try{localStorage.setItem("skills-lang",x[0])}catch(e){}
         var u=location.href.replace(/([?&])lang=(kk|ru)&?/,"$1").replace(/[?&]$/,"");location.replace(u)};
       w.appendChild(b)});
-    home.insertAdjacentElement("afterend",w);
+    w.style.pointerEvents="auto";
+    var row2=tight&&document.querySelector(".hud2");
+    if(row2)row2.appendChild(w);else home.insertAdjacentElement("afterend",w);
     return true;
   }
   function trySwitch(n){if(!addSwitch()&&n>0)setTimeout(function(){trySwitch(n-1)},300)}
