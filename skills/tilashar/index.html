@@ -6049,4 +6049,4 @@ function bump(){window.__dfLastAct=Date.now()}['pointerdown','keydown','touchsta
 function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
 setInterval(function(){if(document.hidden||Date.now()-window.__dfLastAct>=60000)return;try{var a=JSON.parse(localStorage.getItem('skills-active')||'{}')||{},k=key(new Date());a[k]=a[k]||{};a[k][id]=(a[k][id]||0)+1;
   for(var x in a){if(x<key(new Date(Date.now()-30*864e5)))delete a[x]}localStorage.setItem('skills-active',JSON.stringify(a))}catch(e){}},1000)})();</script>
-</body></html>
+<script src="../bug.js"></script></body></html>
