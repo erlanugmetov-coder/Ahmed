@@ -6,7 +6,7 @@ def end(m):
   sp=[v for v in vars(m).values() if isinstance(v,dict) and 'shots' in v][0]; return {'chars':sp['end']['chars'],'html':K.END_KZ}
 CH=K.CH; L=K.LINK
 nurlan={'site':'site_date_kz','shots':[
- c('lamb_c.png','full','hall',cap='Залда<br>ешкім жоқ 😳',**H,bub='Мен бірінші<br>келдім! 🐑',side='l',tx=150),
+ c('lamb_c.png','full','hall',cap='Неге залда<br>ешкім жоқ? 😳',**H,bub='Мен бірінші<br>келдім! 🐑',side='l',tx=150),
  c('jubilar_c.png','close','hall',bub='Жоқ, мен<br>бірінші! 😎',side='l',tx=160),
  c('jubilar_oops_c.png','full','hall',bub='Жұрт қайда?.. 🤔',side='r',tx=80),
  c('apa_c.png','close','yurt',bub='Той бір аптадан<br>кейін! ☝️',side='l',tx=150),
@@ -34,7 +34,7 @@ ata={'site':'site_kz','shots':[
  c('couple_c.png','close','hall',bub='Ата, қайда<br>жүрсіз?! 😅',side='r',tx=80),
 ],'end':end(RA)}
 stol={'site':'site_stol_kz','shots':[
- c('lamb_c.png','full','hall',cap='Тойда<br>үстел іздеу 😅',**H,bub='Менің үстелім<br>қайда? 🐑',side='l',tx=150),
+ c('lamb_c.png','full','hall',cap='Менің орныма<br>кім отырды? 😵',**H,bub='Менің үстелім<br>қайда? 🐑',side='l',tx=150),
  c('apke_c.png','close','hall',bub='Менің үстелім<br>қайда? 😵',side='r',tx=60),
  c('ata1_c.png','full','hall',bub='Осында отыра берем —<br>бәрібір емес пе?! 😌',side='r',tx=30),
  c('couple_c.png','close','hall',bub='Кім қайда отыр?! 😱',side='r',tx=80),
@@ -48,7 +48,7 @@ stol={'site':'site_stol_kz','shots':[
  c('apke_relax_c.png','close','hall',bub='Өз орнымда шай<br>ішіп отырмын ☕',side='l',tx=180),
 ],'end':end(RS)}
 aul={'site':'site_kz','dur':18,'shots':[
- dict(type='bus',bg='yardw',cap='Ата сілтеме жіберді 😅',capfs=26,captop=36,bigcap='Автобус<br>№5 😂'),
+ dict(type='bus',bg='yardw',cap='Ата кімге жіберді? 😱',capfs=26,captop=100,bigcap='Автобус<br>№5 😂'),
  c('ata2_c.png','close','yurt',bub='Шақыртуды бәріне<br>жібердім! 😌',side='r',tx=80),
  dict(type='chat',bg=G,title='🏡 Ауыл · 1 500 қатысушы',link=L,msgs=[('Болат','Барамын! ✅'),('Гүлназ апай','Барамыз, 12 адам! ✅'),('Ерік','Біз де келеміз! ✅')]),
  c('couple_c.png','full','yurt',bub='Ата, кімге<br>жібердіңіз?! 😱',side='l',tx=150),
@@ -57,7 +57,7 @@ aul={'site':'site_kz','dur':18,'shots':[
  c('lamb_c.png','full','hall',bub='Мен де ауылданмын! 🐑',side='l',tx=150),
 ],'end':end(RL)}
 qudagi={'site':'site_kz','shots':[
- c('qudagi_sad_c.png','full','yurt',cap='Құдағи соңғы<br>болып естіді 😤',capfs=28,captop=24,btop=118,bub='Мені шақырмағаны<br>ма?! 😤',side='r',tx=40),
+ c('qudagi_sad_c.png','full','yurt',cap='Құдағи неге<br>ренжіді? 😤',capfs=36,captop=110,btop=310,bub='Мені шақырмағаны<br>ма?! 😤',side='r',tx=40),
  c('couple_c.png','close','yardw',bub='Бәріне айттық қой! 😰',side='l',tx=150),
  c('apa_c.png','full','yurt',bub='Біріне айтсақ —<br>бірін ұмыттық! ☝️',side='r',tx=40),
  c('jubilar_sad_c.png','close','yurt',bub='Мен де соңғы<br>болып білдім! 😤',side='r',tx=50),

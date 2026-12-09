@@ -2,7 +2,7 @@ from builder import build
 from specs import Y,G,ATA_L,LAMB_R,c
 import specs_kz as K
 gonets_kz={'site':'site_kz','shots':[
- c('horse_sit_c.png','full','steppe',cap='Ат та<br>шаршады 😮‍💨',capfs=40,captop=110),
+ c('horse_sit_c.png','full','steppe',cap='Ат неге<br>құлады? 😮‍💨',capfs=40,captop=110),
  c('apa_c.png','close','yurt',bub='Бәрін шақыр,<br>балам! ☝️',side='l',tx=150),
  c('boy_horse_c.png','full','steppe',extra='walk',bub='Шапты-ы-ық! 🐎',side='r',tx=120),
  c('boy_tired_c.png','close','yardw',bub='Әлі 5 ауыл<br>бар ма?! 😵',side='r',tx=70),

@@ -2,7 +2,7 @@ from builder import build
 from specs import Y,G,END_RU,LINK,CH,c
 APKE_L=('apke_relax_c.png','height:300px;left:-6px;bottom:-6px');ATA_R=('ata1_c.png','height:290px;right:-10px;bottom:-6px')
 stol={'site':'site_stol','shots':[
- c('apke_c.png','close','hall',cap='Ищу свой<br>стол на тое 😅',capfs=36,captop=110,btop=225,bub='Где мой стол?! 😵',side='r',tx=60),
+ c('apke_c.png','close','hall',cap='Кто сел на<br>моё место? 😵',capfs=36,captop=110,btop=225,bub='Где мой стол?! 😵',side='r',tx=60),
  c('ata1_c.png','full','hall',bub='Сяду тут — всё равно<br>никто не знает 😌',side='r',tx=80),
  c('couple_c.png','close','hall',bub='Кто где сидит?! 😱',side='r',tx=80),
  c('apa_c.png','full','hall',bub='Құдағи за чужим<br>столом сидит! ☝️',side='r',tx=60),

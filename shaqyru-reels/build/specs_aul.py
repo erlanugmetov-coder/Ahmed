@@ -1,7 +1,7 @@
 from builder import build
 from specs import Y,G,END_RU,LINK,c
 aul={'shots':[
- c('ata2_c.png','close','yurt',cap='Ата научился<br>пересылать 😅',capfs=36,captop=110,btop=225,bub='Всем переслал! 😌',side='r',tx=80),
+ c('ata2_c.png','close','yurt',cap='Кому ата<br>переслал? 😱',capfs=36,captop=110,btop=225,bub='Всем переслал! 😌',side='r',tx=80),
  dict(type='chat',bg=G,title='🏡 Аул · 1 500 участников',link=LINK,msgs=[('Болат','Келемін! ✅'),('Гульназ апай','Келеміз, 12 человек! ✅'),('Ерик','Біз де келеміз! ✅')]),
  c('couple_c.png','full','yurt',bub='Ата, кому вы<br>отправили?! 😱',side='l',tx=150),
  c('apa_c.png','close','yurt',bub='Всему аулу?! ☝️',side='l',tx=150),

@@ -1,7 +1,7 @@
 from builder import build
 from specs import Y,G,END_RU,LINK,CH,c
 ata={'shots':[
- c('ata2_c.png','close','yardw',cap='Ата едет<br>без навигатора 😅',capfs=36,captop=110,btop=225,bub='Найду сам —<br>я весь город знаю 😌',side='r',tx=70),
+ c('ata2_c.png','close','yardw',cap='Куда пропал<br>ата? 😱',capfs=36,captop=110,btop=225,bub='Найду сам —<br>я весь город знаю 😌',side='r',tx=70),
  c('couple_c.png','full','hall',bub='Ата где?!<br>Той начинается! 😱',side='l',tx=150),
  c('apa_c.png','close','hall',bub='Опять заблудился! ☝️',side='l',tx=150),
  c('jubilar_c.png','full','hall',bub='Без ата<br>не начинаем! 🙏',side='r',tx=80),
