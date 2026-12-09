@@ -378,7 +378,7 @@ const THEMES={
  robot:{n:"Робот",e:"🤖",dark:1,v:{night:"#16191e",night2:"#1f242b",panel:"#283039",line:"#3c4753",text:"#eef6fb",muted:"#a7b6c2",gold:"#38e1ff",gold2:"#4f8cff",fire:"#ffcc33",hi:"#2c3a47",deep:"#12151a",dim:"#1c2229",dimtxt:"#56687a",ring:"#2a333d",stat:"rgba(0,0,0,.35)",foot:"#6f8191",on:"#06202a"}},
  candy:{n:"Конфета",e:"🍭",dark:0,v:{night:"#fff0f6",night2:"#ffe3ef",panel:"#ffffff",line:"#f7bcd6",text:"#3b1530",muted:"#94607e",gold:"#ff4fa3",gold2:"#a66cff",fire:"#ff7a3d",hi:"#ffd6ea",deep:"#fff5fa",dim:"#ffe6f1",dimtxt:"#d48aab",ring:"#fbd0e3",stat:"rgba(255,79,163,.08)",foot:"#c07fa0",on:"#ffffff"}},
  sky:{n:"Небо",e:"☁️",dark:0,v:{night:"#eef7ff",night2:"#dceeff",panel:"#ffffff",line:"#b9d9f5",text:"#0f2a44",muted:"#56789a",gold:"#2f8cff",gold2:"#00b7d6",fire:"#ff8a1f",hi:"#cfe7ff",deep:"#f4faff",dim:"#e3f1ff",dimtxt:"#8fb2d3",ring:"#d3e6f8",stat:"rgba(47,140,255,.07)",foot:"#7d9bb8",on:"#ffffff"}},
- snow:{n:"Снежный",e:"❄️",dark:0,v:{night:"#f5f7fb",night2:"#e9eef6",panel:"#ffffff",line:"#cfd9e8",text:"#18233a",muted:"#62708a",gold:"#e63946",gold2:"#2a9d8f",fire:"#e76f51",hi:"#dde6f3",deep:"#f8fafc",dim:"#edf1f7",dimtxt:"#9aa7bc",ring:"#dfe6f0",stat:"rgba(24,35,58,.05)",foot:"#8a96ab",on:"#ffffff"}}
+ snow:{n:"Снежный",e:"❄️",dark:0,v:{night:"#f5f7fb",night2:"#e9eef6",panel:"#ffffff",line:"#cfd9e8",text:"#18233a",muted:"#62708a",gold:"#f07f1a",gold2:"#2a9d8f",fire:"#e76f51",hi:"#dde6f3",deep:"#f8fafc",dim:"#edf1f7",dimtxt:"#9aa7bc",ring:"#dfe6f0",stat:"rgba(24,35,58,.05)",foot:"#8a96ab",on:"#ffffff"}}
 };
 function applyTheme(id){const th=THEMES[id]||THEMES.night, r=document.documentElement.style;
   Object.entries(th.v).forEach(([k,v])=>r.setProperty("--"+k,v)); r.setProperty("color-scheme",th.dark?"dark":"light");
