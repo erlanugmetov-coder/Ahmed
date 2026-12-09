@@ -47,59 +47,72 @@ ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;line-he
 .btn{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:17px;border-radius:14px;padding:15px 12px;text-decoration:none;text-align:center}
 .wa{background:var(--wa);color:#06381c}
 .note{font-size:14px;color:var(--muted);text-align:center;line-height:1.5;margin:0}
+.lang{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.lang button{border:0;background:none;color:var(--muted);font:inherit;font-weight:800;font-size:14px;padding:8px 12px;cursor:pointer;min-height:40px}
+.lang button.on{background:var(--gold);color:var(--night)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .foot{font-size:12px;color:#6d71a8;text-align:center}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <a class="home" href="../#about" aria-label="В начало — все игры">← В начало</a>
+  <div class="bar"><a class="home" href="../#about" aria-label="В начало — все игры" data-kk="← Басына">← В начало</a><div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-lang="kk">ҚАЗ</button><button type="button" data-lang="ru">РУС</button></div></div>
 
-  <span class="pill">Для учителей</span>
-  <h1>Игра к открытому уроку — <span>по вашей теме</span></h1>
-  <p class="lead">Сделаю интерактивную обучающую игру под ваш класс, предмет и тему. Дети решают задания на доске или в телефонах.</p>
+  <span class="pill" data-kk="Мұғалімдерге">Для учителей</span>
+  <h1 data-kk="Ашық сабаққа арналған ойын — <span>сіздің тақырыбыңыз бойынша</span>">Игра к открытому уроку — <span>по вашей теме</span></h1>
+  <p class="lead" data-kk="Сыныбыңызға, пәніңізге және тақырыбыңызға арнап интерактивті білім беретін ойын жасаймын. Балалар тапсырмаларды тақтада немесе телефонда орындайды.">Сделаю интерактивную обучающую игру под ваш класс, предмет и тему. Дети решают задания на доске или в телефонах.</p>
 
   <section class="box">
-    <h2>Что вы получаете</h2>
+    <h2 data-kk="Сіз не аласыз">Что вы получаете</h2>
     <ul class="ok">
-      <li>Игру с заданиями именно по теме вашего урока</li>
-      <li>Работает на интерактивной доске, компьютере и телефоне — без установки</li>
-      <li>Ссылка остаётся у вас: можно использовать на других уроках и дать детям на дом</li>
-      <li>Перед уроком покажу игру и поправлю, что нужно</li>
+      <li data-kk="Дәл сабағыңыздың тақырыбы бойынша тапсырмалары бар ойын">Игру с заданиями именно по теме вашего урока</li>
+      <li data-kk="Интерактивті тақтада, компьютерде және телефонда жұмыс істейді — орнатусыз">Работает на интерактивной доске, компьютере и телефоне — без установки</li>
+      <li data-kk="Сілтеме сізде қалады: басқа сабақтарда қолдануға және балаларға үйге беруге болады">Ссылка остаётся у вас: можно использовать на других уроках и дать детям на дом</li>
+      <li data-kk="Сабаққа дейін ойынды көрсетіп, қажетін түзетемін">Перед уроком покажу игру и поправлю, что нужно</li>
     </ul>
   </section>
 
   <section class="box">
-    <h2>Посмотрите пример</h2>
+    <h2 data-kk="Мысалды қараңыз">Посмотрите пример</h2>
     <div class="ex">
-      <a class="exc" href="../drobi/" style="--c:#ff7a8a"><b>Дроби</b><span>Разбираемся с дробями вместе с роботом</span><em>4–6 класс · открыть ▶</em></a>
-      <a class="exc" href="../area/" style="--c:#8fb2ff"><b>Периметр и площадь</b><span>Чем периметр отличается от площади</span><em>3–5 класс · открыть ▶</em></a>
+      <a class="exc" href="../drobi/" style="--c:#ff7a8a"><b data-kk="Бөлшектер">Дроби</b><span data-kk="Бөлшектерді робот екеуміз бірге түсінеміз">Разбираемся с дробями вместе с роботом</span><em data-kk="4–6-сынып · ашу ▶">4–6 класс · открыть ▶</em></a>
+      <a class="exc" href="../area/" style="--c:#8fb2ff"><b data-kk="Периметр және аудан">Периметр и площадь</b><span data-kk="Периметр мен ауданның айырмашылығы неде">Чем периметр отличается от площади</span><em data-kk="3–5-сынып · ашу ▶">3–5 класс · открыть ▶</em></a>
     </div>
-    <p class="note">Ваша игра будет в таком же духе, но с заданиями по вашей теме.</p>
+    <p class="note" data-kk="Сіздің ойыныңыз да осындай болады, бірақ тапсырмалары сіздің тақырыбыңыз бойынша.">Ваша игра будет в таком же духе, но с заданиями по вашей теме.</p>
   </section>
 
   <section class="box">
-    <h2>Как заказать</h2>
+    <h2 data-kk="Қалай тапсырыс беруге болады">Как заказать</h2>
     <ol>
-      <li>Напишите в WhatsApp класс, предмет, тему и дату урока.</li>
-      <li>Через 2–3 дня пришлю ссылку на игру.</li>
-      <li>Проверяете — если нужно, поправлю до урока.</li>
+      <li data-kk="WhatsApp-қа сыныпты, пәнді, тақырыпты және сабақ күнін жазыңыз.">Напишите в WhatsApp класс, предмет, тему и дату урока.</li>
+      <li data-kk="2–3 күннен кейін ойынның сілтемесін жіберемін.">Через 2–3 дня пришлю ссылку на игру.</li>
+      <li data-kk="Тексересіз — қажет болса, сабаққа дейін түзетемін.">Проверяете — если нужно, поправлю до урока.</li>
     </ol>
   </section>
 
   <section class="box price">
-    <div class="big">от 5 000 ₸</div>
-    <p>Срок — 2–3 дня. Цена зависит от количества заданий.</p>
-    <a class="btn wa" id="wa" target="_blank" rel="noopener">Заказать в WhatsApp</a>
+    <div class="big" data-kk="5 000 ₸ бастап">от 5 000 ₸</div>
+    <p data-kk="Мерзімі — 2–3 күн. Бағасы тапсырмалар санына байланысты.">Срок — 2–3 дня. Цена зависит от количества заданий.</p>
+    <a class="btn wa" id="wa" target="_blank" rel="noopener" data-kk="WhatsApp-та тапсырыс беру">Заказать в WhatsApp</a>
   </section>
 
-  <p class="note">Родительский комитет тоже может заказать игру — для всего класса.</p>
+  <p class="note" data-kk="Ата-аналар комитеті де бүкіл сыныпқа ойынға тапсырыс бере алады.">Родительский комитет тоже может заказать игру — для всего класса.</p>
   <div class="foot">Ерлан · DIGITAL FLOW · dflowkz.com</div>
 </main>
 <script>
 const WA_NUM="77773666265";
-const msg="Здравствуйте, Ерлан! Хочу игру к уроку.\nКласс: \nПредмет: \nТема: \nДата урока: ";
+let LANG=(()=>{try{const q=(location.search.match(/[?&]lang=(kk|ru)\b/)||[])[1];if(q){localStorage.setItem("skills-lang",q);return q}return localStorage.getItem("skills-lang")==="kk"?"kk":"ru"}catch(e){return "ru"}})();
 const wa=document.getElementById("wa");
-wa.href="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(msg);
+const TITLE={ru:document.title,kk:"Ашық сабаққа арналған ойын — тапсырыспен"};
+function apply(){
+  document.documentElement.lang=LANG;document.title=TITLE[LANG];
+  document.querySelectorAll("[data-kk]").forEach(el=>{if(el.dataset.ru==null)el.dataset.ru=el.innerHTML;el.innerHTML=LANG==="kk"?el.dataset.kk:el.dataset.ru});
+  document.querySelectorAll(".lang button").forEach(b=>{const on=b.dataset.lang===LANG;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  const msg=LANG==="kk"?"Сәлеметсіз бе, Ерлан! Сабаққа арналған ойын керек.\nСынып: \nПән: \nТақырып: \nСабақ күні: ":"Здравствуйте, Ерлан! Хочу игру к уроку.\nКласс: \nПредмет: \nТема: \nДата урока: ";
+  wa.href="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(msg);
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("skills-lang",LANG)}catch(e){}apply()}));
+apply();
 wa.addEventListener("click",()=>{try{if(window.umami&&umami.track)umami.track("wa-zakaz")}catch(e){}});
 </script>
 </body>
