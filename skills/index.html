@@ -230,7 +230,7 @@ input:focus{outline:none;border-color:var(--gold)}
 
   <section class="cta">
     <p><b>Хотите игру по теме, которую сейчас изучает ваш ребёнок?</b><br>Напишите класс, предмет и тему. Я подготовлю обучающую игру специально для неё.</p>
-    <p style="font-size:14px;color:var(--muted)">Можно и для всего класса — для учителей и родительских комитетов.</p>
+    <p style="font-size:14px;color:var(--muted)">Можно и для всего класса — для учителей и родительских комитетов.<br><a href="zakaz/" id="zakazLink" style="color:var(--gold);font-weight:800">Учителям: игра к открытому уроку →</a></p>
     <a class="btn wa" id="waIntro" target="_blank" rel="noopener">Предложить тему в WhatsApp</a>
   </section>
 
@@ -588,6 +588,7 @@ const SHOW=[["tilashar","1–6 класс","Учимся строить прав
 document.getElementById("show").innerHTML=SHOW.map(([id,cl,tx])=>{const k=SKILLS.find(x=>x.id===id);
   return `<div class="sc" style="--c:${k.c}"><div class="ico" style="color:${k.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${k.icon}</svg></div><b>${k.name}</b><span>${tx}</span><em>${cl}</em></div>`}).join("");
 document.getElementById("waIntro").href=waTopic("");
+document.getElementById("zakazLink").addEventListener("click",()=>hit("zakaz"));
 const introEl=document.getElementById("intro"), cabEl=document.getElementById("cab");
 function showIntro(on){introEl.hidden=!on;cabEl.hidden=on;window.scrollTo(0,0);if(on)hit("intro")}
 const seen=(()=>{try{return localStorage.getItem("skills-intro")==="1"}catch(e){return false}})();
