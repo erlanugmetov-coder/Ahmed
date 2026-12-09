@@ -518,4 +518,5 @@ function tick(){var a=document.querySelector('.df-home');if(!a)return;if(SHORT)a
   var idle=Date.now()-(window.__dfLastAct||0)>=60000,t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
   a.textContent=(SHORT?'← ':'← В начало · ')+(idle?'⏸ пауза':'⏳ '+t);paint(a,'#fff','#1f2937','rgba(0,0,0,.14)')}
 tick();setInterval(tick,1000)})();</script>
+<script src="kk.js"></script><script src="../i18n.js"></script>
 </body></html>
