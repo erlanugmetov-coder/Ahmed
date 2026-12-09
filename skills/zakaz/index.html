@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Игра к открытому уроку — на заказ</title>
 <meta name="description" content="Интерактивная обучающая игра под тему вашего урока: для доски, компьютера и телефона. От 5 000 ₸, срок 2–3 дня.">
@@ -52,6 +53,10 @@ ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;line-he
 .lang button.on{background:var(--gold);color:var(--night)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .foot{font-size:12px;color:#6d71a8;text-align:center}
+
+/* казахский: Russo One не содержит қ ғ ү ұ і ң ө ә һ — заголовки жирным Nunito */
+html[lang=kk]{--display:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc b,.who h2,.big){font-weight:900;letter-spacing:0}
 </style>
 </head>
 <body>

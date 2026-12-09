@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Кабинет навыков</title>
 <meta name="description" content="Бесплатные обучающие игры для школьников: казахский и математика в игре, 5 минут в день, уровни и серия дней.">
@@ -206,6 +207,10 @@ input:focus{outline:none;border-color:var(--gold)}
 .lang button:focus-visible{outline:3px solid var(--text);outline-offset:-3px}
 .intro>.lang{align-self:center}
 .topr .lang button{padding:6px 9px;font-size:13px}
+
+/* казахский: Russo One не содержит қ ғ ү ұ і ң ө ә һ — заголовки жирным Nunito */
+html[lang=kk]{--display:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc b,.who h2,.big){font-weight:900;letter-spacing:0}
 </style>
 <script>/* статистика Umami: без cookies и личных данных; ?me — не считать мои визиты */try{if(/[?&]me\b/.test(location.search))localStorage.setItem("umami.disabled","1")}catch(e){}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6d2b6a17-7912-4605-9b28-60060411b79f" data-domains="dflowkz.com"></script>
