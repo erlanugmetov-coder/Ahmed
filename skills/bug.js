@@ -54,6 +54,9 @@
   /* шапку игры перерисовывают на разных экранах — следим и возвращаем кнопку */
   var busy=false;
   function check(){if(busy)return;busy=true;setTimeout(function(){busy=false;add()},120)}
-  function start(){add();new MutationObserver(check).observe(document.body,{childList:true,subtree:true})}
+  /* © внизу страницы игры — в обычном потоке, не поверх игры */
+  function copy(){if(G==="diver"||document.querySelector(".df-copy"))return;var f=document.createElement("div");f.className="df-copy";f.setAttribute("data-df-skip","1");
+    f.textContent="© 2026 Ерлан Нугметов · dflowkz.com";f.style.cssText="clear:both;text-align:center;font:600 12px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:rgba(100,100,120,.75);padding:18px 12px 22px";document.body.appendChild(f)}
+  function start(){add();copy();new MutationObserver(check).observe(document.body,{childList:true,subtree:true})}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
