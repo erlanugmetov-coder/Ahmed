@@ -41,20 +41,25 @@
   Object.keys(K.phrases||{}).forEach(function(k){PH[k]=K.phrases[k]});
   var KEYS=Object.keys(PH).sort(function(a,b){return b.length-a.length});
   var CYR=/[А-Яа-яЁё]/, L="А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі";
-  var isL=function(c){return !!c&&L.indexOf(c)>=0};
+  var LRX=new RegExp("["+L+"A-Za-z]");
+  var isL=function(c){return !!c&&LRX.test(c)};
 
-  function tr(s){
-    if(!s||!CYR.test(s))return s;
+  function tr(s0){
+    if(!s0||!CYR.test(s0))return s0;
+    var s=s0.indexOf("\u00a0")>=0?s0.replace(/\u00a0/g," "):s0, r=tr1(s);
+    return r===s?s0:r;
+  }
+  function tr1(s){
     var t=s.trim();
     if(EX[t]!=null)return s.replace(t,EX[t]);
     var out=s;
     for(var i=0;i<RX.length;i++)out=out.replace(RX[i][0],RX[i][1]);
     for(var j=0;j<KEYS.length;j++){
       var k=KEYS[j];if(out.indexOf(k)<0)continue;
-      var short=k.length<7, from=0, idx, res="";
+      /* слово целиком: если ключ начинается/кончается буквой, соседний символ не должен быть буквой («лет» не трогает «билет») */
+      var bL=isL(k.charAt(0)), bR=isL(k.charAt(k.length-1)), from=0, idx, res="";
       while((idx=out.indexOf(k,from))>=0){
-        /* короткие слова — только целиком, чтобы «из» не меняло «низ» */
-        if(short&&(isL(out.charAt(idx-1))||isL(out.charAt(idx+k.length)))){res+=out.slice(from,idx+1);from=idx+1;continue}
+        if((bL&&isL(out.charAt(idx-1)))||(bR&&isL(out.charAt(idx+k.length)))){res+=out.slice(from,idx+1);from=idx+1;continue}
         res+=out.slice(from,idx)+PH[k];from=idx+k.length}
       out=res+out.slice(from);
     }
