@@ -33,7 +33,7 @@
   if(LANG!=="kk")return;
   document.documentElement.lang="kk";
 
-  var K=window.DF_KK||{}, PH={}, EX=K.exact||{};
+  var K=window.DF_KK||{}, PH={}, EX=K.exact||{}, HM=K.html||{}, HRX=K.htmlrx||[], HAS_H=HRX.length||Object.keys(HM).length;
   /* даты вида «9 дек.» — месяц по-казахски */
   var MON={"янв.":"қаң.","февр.":"ақп.","мар.":"нау.","апр.":"сәу.","мая":"мам.","июн.":"мау.","июл.":"шіл.","авг.":"там.","сент.":"қыр.","окт.":"қаз.","нояб.":"қар.","дек.":"жел."};
   var RX=(K.rx||[]).concat([[/(\d{1,2}) (янв\.|февр\.|мар\.|апр\.|мая|июн\.|июл\.|авг\.|сент\.|окт\.|нояб\.|дек\.)/g,function(m,d,mo){return d+" "+MON[mo]}]]);
@@ -61,6 +61,17 @@
     return out;
   }
   window.DF_TR=tr;
+  /* целые предложения с выделенными словами: ключ — текст элемента, значение — готовый HTML на казахском */
+  var BLOCK="div,p,section,ul,ol,li,button,input,select,textarea,svg,table,h1,h2,h3,header,main,article";
+  function elem(n){
+    var key=n.textContent.replace(/\s+/g," ").trim();
+    if(!key||n.getAttribute("data-dfk")===key)return n.hasAttribute("data-dfk")&&n.getAttribute("data-dfk")===key;
+    if(!CYR.test(key)||n.querySelector(BLOCK))return false;
+    var v=HM[key];
+    if(v==null)for(var i=0;i<HRX.length;i++){if(HRX[i][0].test(key)){v=key.replace(HRX[i][0],HRX[i][1]);break}}
+    if(v==null)return false;
+    n.innerHTML=v;n.setAttribute("data-dfk",n.textContent.replace(/\s+/g," ").trim());return true;
+  }
   var SKIP=/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/;
   function node(n){
     if(n.nodeType===3){var p=n.parentNode;if(!p||SKIP.test(p.nodeName)||(p.getAttribute&&p.getAttribute("data-df-skip")))return;
@@ -68,6 +79,7 @@
     if(n.nodeType!==1||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.nodeName))return;
     ["placeholder","title","aria-label","alt"].forEach(function(a){var v=n.getAttribute(a);if(v&&CYR.test(v)){var t=tr(v);if(t!==v)n.setAttribute(a,t)}});
     if(n.nodeName==="TEXTAREA")return;
+    if(HAS_H&&elem(n))return;
     if(n.nodeName==="INPUT"&&(n.type==="button"||n.type==="submit")&&CYR.test(n.value))n.value=tr(n.value);
     for(var c=n.firstChild;c;c=c.nextSibling)node(c);
   }
