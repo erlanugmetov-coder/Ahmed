@@ -57,18 +57,18 @@ aul={'site':'site_kz','dur':18,'shots':[
  c('lamb_c.png','full','hall',bub='Мен де ауылданмын! 🐑',side='l',tx=150),
 ],'end':end(RL)}
 qudagi={'site':'site_kz','shots':[
- c('jubilar_sad_c.png','close','yurt',cap='Тойды соңғы<br>болып білдім 😤',**H,bub='Мен де соңғы<br>болып білдім бе?! 😤',side='r',tx=50),
- c('couple_c.png','full','yardw',bub='Біз бәріне қоңырау<br>шалдық қой! 😰',side='l',tx=120),
- c('apa_c.png','close','yurt',bub='Біреуге шалдық,<br>біреуді ұмыттық! ☝️',side='l',tx=130),
- c('qudagi_sad_c.png','full','yurt',bub='Мені шақырмадыңдар<br>ма?! 😤',side='r',tx=40),
- c('kelin_c.png','close','yurt',bub='Бір сілтеме —<br>бәрі хабардар! 📱',side='l',tx=200),
+ c('qudagi_sad_c.png','full','yurt',cap='Құдағи соңғы<br>болып естіді 😤',capfs=28,captop=24,btop=118,bub='Мені шақырмағаны<br>ма?! 😤',side='r',tx=40),
+ c('couple_c.png','close','yardw',bub='Бәріне айттық қой! 😰',side='l',tx=150),
+ c('apa_c.png','full','yurt',bub='Біріне айтсақ —<br>бірін ұмыттық! ☝️',side='r',tx=40),
+ c('jubilar_sad_c.png','close','yurt',bub='Мен де соңғы<br>болып білдім! 😤',side='r',tx=50),
+ c('kelin_c.png','full','yurt',bub='Бір сілтеме —<br>бәрі хабардар! 📱',side='r',tx=60),
  dict(type='phone',bg=Y,cap='Бәріне бірден жетеді! 💌'),
- c('ata2_c.png','full','yurt',bub='Құдаларға да<br>жібердік! 👍',side='r',tx=80),
- dict(type='chat',bg=G,title=CH,link=L,msgs=[('Құдағи','Келемін! ✅ Рахмет!'),('Нұрлан аға','Келеміз ✅'),('Сәуле апай','Картасы да бар! 📍')]),
- c('apke_c.png','close','yurt',bub='Құдағи бірінші<br>жауап берді ме?! 😲',side='r',tx=40),
+ c('ata2_c.png','close','yurt',bub='Құдаларға да<br>жібердік! 👍',side='r',tx=80),
+ dict(type='chat',bg=G,title=CH,link=L,msgs=[('Құдағи','Барамын! ✅ Рахмет!'),('Нұрлан аға','Барамыз ✅'),('Сәуле апай','Картасы да бар! 📍')]),
+ c('apke_c.png','full','yurt',bub='Құдағи бірінші<br>жауап берді ме?! 😲',side='r',tx=40),
  dict(type='bus',bg='yardw',bigcap='Той<br>басталды! 🎉'),
  c('qudagi2_c.png','close','hall',bub='Ал мен бірінші<br>келдім! 😄',side='r',tx=80),
- c('lamb_c.png','full','hall',bub='Мені шақырды ма? 🐑',side='l',tx=150),
+ c('lamb_c.png','full','hall',bub='Мен шақырылдым<br>ба? 🐑',side='l',tx=150),
 ],'end':end(RQ)}
 import sys
 if __name__=="__main__":
