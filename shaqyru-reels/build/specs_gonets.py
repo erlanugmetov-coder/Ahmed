@@ -1,7 +1,7 @@
 from builder import build
 from specs import Y,G,END_RU,ATA_L,LAMB_R,LINK,KEL,CH,c
 gonets={'shots':[
- c('apa_c.png','close','yurt',cap='Апа зовёт<br>по-старинке 😅',capfs=36,captop=110,btop=225,bub='Всех пригласи,<br>балам! ☝️',side='l',tx=150),
+ c('apa_c.png','close','yurt',cap='Зачем мальчику<br>конь? 🐎',capfs=36,captop=110,btop=225,bub='Всех пригласи,<br>балам! ☝️',side='l',tx=150),
  c('boy_horse_c.png','full','steppe',extra='walk',bub='Скачу-у-у! 🐎',side='r',tx=120),
  c('boy_tired_c.png','close','yardw',bub='Ещё 5 аулов<br>осталось?! 😵',side='r',tx=70),
  c('horse_sit_c.png','full','steppe',cap='Даже конь сдался 😮‍💨'),
