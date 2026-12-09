@@ -1586,9 +1586,10 @@ function interactHTML(s){
 }
 
 /* ---------- ответы ---------- */
-function right(){var s=cur();T.done=true;if(T.tries===0){COMBO++}else COMBO=0;T.msg='✓ '+pick(GOOD);T.mcls='good';T.tip=val(s.after)||'';render();celebrate(T.tries>0)}
+function right(){var s=cur();T.done=true;if(T.tries===0){COMBO++;try{window.DF_LOG&&DF_LOG((s.rec?val(s.rec):M().title),true)}catch(_){}}else COMBO=0;T.msg='✓ '+pick(GOOD);T.mcls='good';T.tip=val(s.after)||'';render();celebrate(T.tries>0)}
 function wrong(reveal){
   var s=cur();T.tries++;COMBO=0;
+  if(T.tries===1){try{window.DF_LOG&&DF_LOG((s.rec?val(s.rec):M().title),false,val(s.hint));window.DF_ERR&&DF_ERR((s.rec?val(s.rec):M().title),(M().title||'')+': '+(val(s.q)||''))}catch(_){}}
   if(T.tries===1){T.msg=pick(['🔍 Ищем, где ошибка.','🔍 Стоп, проверим.','🔍 Почти. Подумай ещё.']);T.mcls='try';T.tip='<b>Подсказка.</b> '+val(s.hint);render();return}
   T.done=true;T.msg='Разберём 👇';T.mcls='bad';T.tip=reveal;render();
 }

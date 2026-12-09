@@ -253,11 +253,12 @@ function walk(){
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function right(tip){
-  var t=S.list[S.i];S.done=true;if(S.tries===0){S.first++;S.combo++}else S.combo=0;
+  var t=S.list[S.i];S.done=true;if(S.tries===0){S.first++;S.combo++;try{window.DF_LOG&&DF_LOG((t.kind==='P'?'Периметр':t.kind==='S'?'Площадь':'Площадь и периметр'),true)}catch(_){}}else S.combo=0;
   S.msg='✓ '+pick(GOOD);S.mcls='good';S.tip=tip||t.after||'';show();celebrate(S.tries>0);
 }
 function wrong(hint,reveal){
   S.tries++;S.combo=0;
+  if(S.tries===1){try{var t=S.list[S.i];window.DF_LOG&&DF_LOG((t.kind==='P'?'Периметр':t.kind==='S'?'Площадь':'Площадь и периметр'),false,t.hint);window.DF_ERR&&DF_ERR((t.kind==='P'?'Периметр':t.kind==='S'?'Площадь':'Площадь и периметр'),t.q||'')}catch(_){}}
   if(S.tries===1){S.msg=S.fin?'🔍 Не то. Попробуй ещё раз.':pick(['🔍 Ищем, где сбился.','🔍 Стоп, проверим.','🔍 Почти. Подумай ещё.']);S.mcls='try';S.tip=S.fin?'':'<b>Подсказка.</b> '+hint;show();return}
   S.done=true;S.msg='Разберём 👇';S.mcls='bad';S.tip=reveal;show();
 }

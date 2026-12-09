@@ -455,6 +455,7 @@ function answer(v){
   const C=ctx(), t=C.tasks[C.i], s=t.steps[T.step];
   const ok=s.type==='choice'?v===s.ans:Math.abs(v-s.ans)<1e-9;
   if(!C.res[C.i]) C.res[C.i]={ok:true,hinted:false};
+  if(T.tries===0){try{window.DF_LOG&&DF_LOG((C===P&&BLOCKS[P.b]?BLOCKS[P.b].t:'Лесенка единиц'),ok,s.hint);if(!ok&&window.DF_ERR)DF_ERR((C===P&&BLOCKS[P.b]?BLOCKS[P.b].t:'Лесенка единиц'),(s.q||'')+' → ответил: '+labelOf(s,v)+', правильно: '+labelOf(s,s.ans))}catch(_){}}
   if(ok){
     T.log.push({q:s.q,qn:s.qn,a:labelOf(s,s.ans),ok:true});
     T.step++;T.tries=0;T.wrongOpt=null;

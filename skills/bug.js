@@ -8,6 +8,15 @@
     soroban:["Соробан","Соробан"],line:["Числовая прямая","Сан түзуі"],units:["Лесенка единиц","Бірліктер сатысы"],
     gorod:["Город Алтая","Алтай қаласы"],diver:["Diver","Diver"],tilashar:["Тілашар","Тілашар"]};
   if(!NAMES[G])return;
+  /* ---- общий дневник: каждая игра пишет сюда ответы с первой попытки и ошибки ----
+     skills-diary = { игра: { t:{тема:{r:'1011…'(последние 20), h:совет}}, e:[{d:время, tp:тема, x:что не так}] (последние 20) } } */
+  function dload(){try{return JSON.parse(localStorage.getItem("skills-diary")||"{}")||{}}catch(e){return {}}}
+  function dsave(D){try{localStorage.setItem("skills-diary",JSON.stringify(D))}catch(e){}}
+  function clean(x){return String(x==null?"":x).replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().slice(0,160)}
+  window.DF_LOG=function(topic,ok,hint){try{topic=clean(topic)||NAMES[G][0];var D=dload(),g=D[G]=D[G]||{t:{},e:[]},t=g.t[topic]=g.t[topic]||{r:""};
+    t.r=(t.r+(ok?"1":"0")).slice(-20);if(hint)t.h=clean(hint);t.d=Date.now();dsave(D)}catch(e){}};
+  window.DF_ERR=function(topic,text){try{var D=dload(),g=D[G]=D[G]||{t:{},e:[]};g.e.push({d:Date.now(),tp:clean(topic)||NAMES[G][0],x:clean(text)});
+    if(g.e.length>20)g.e.splice(0,g.e.length-20);dsave(D)}catch(e){}};
   var KK=(function(){try{var q=(location.search.match(/[?&]lang=(kk|ru)\b/)||[])[1];return (q||localStorage.getItem("skills-lang"))==="kk"}catch(e){return false}})();
   var T=KK?{btn:"Қате тапсаңыз — жазыңыз",hint:"Қате таптыңыз ба? 🐞 басыңыз",head:"🐞 Ойындағы қате: ",lang:"Тіл: ҚАЗ",what:"Не дұрыс емес: "}
           :{btn:"Сообщить об ошибке",hint:"Нашли ошибку? Жми 🐞",head:"🐞 Ошибка в игре: ",lang:"Язык: РУС",what:"Что не так: "};

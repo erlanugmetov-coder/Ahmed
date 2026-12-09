@@ -247,6 +247,7 @@ function render(){
 function submit(){
   var st=steps[si];if(!st||st.kind!=='ask'||typed==='')return;
   var v=Number(typed);
+  if(wrong===0){try{window.DF_LOG&&DF_LOG(((ME==='mul'?'Умножение':'Деление')+': '+(/поместится/.test(st.ask)?'сколько раз помещается':/\+/.test(st.ask)?'с переносом':/[−-]/.test(st.ask)?'вычитание':'таблица умножения')),v===st.ans);if(v!==st.ans&&window.DF_ERR)DF_ERR(((ME==='mul'?'Умножение':'Деление')+': '+(/поместится/.test(st.ask)?'сколько раз помещается':/\+/.test(st.ask)?'с переносом':/[−-]/.test(st.ask)?'вычитание':'таблица умножения')),st.ask+' → ответил: '+v+', правильно: '+st.ans)}catch(_){}}
   if(v===st.ans){advance();return}
   mistakes++;wrong++;tip=wrong===1?st.hint(v):st.explain(v);typed='';render();
 }
@@ -484,6 +485,7 @@ function submit(){
   if(busy)return;
   var st=steps[si];if(!st||st.kind!=='ask'||typed==='')return;
   var v=Number(typed);
+  if(wrong===0){try{window.DF_LOG&&DF_LOG(((ME==='mul'?'Умножение':'Деление')+': '+(/поместится/.test(st.ask)?'сколько раз помещается':/\+/.test(st.ask)?'с переносом':/[−-]/.test(st.ask)?'вычитание':'таблица умножения')),v===st.ans);if(v!==st.ans&&window.DF_ERR)DF_ERR(((ME==='mul'?'Умножение':'Деление')+': '+(/поместится/.test(st.ask)?'сколько раз помещается':/\+/.test(st.ask)?'с переносом':/[−-]/.test(st.ask)?'вычитание':'таблица умножения')),st.ask+' → ответил: '+v+', правильно: '+st.ans)}catch(_){}}
   if(v===st.ans){
     if(st.work){rv=v;busy=true;render();setTimeout(function(){busy=false;rv=null;advance()},800);return}
     advance();return}

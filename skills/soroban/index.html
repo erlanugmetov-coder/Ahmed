@@ -237,6 +237,7 @@ var P={lvl:0,t:0,ok:0,n:0,streak:0,st:'ask',tried:false,hint:false};
 function pNew(){P.st='ask';P.tried=false;P.hint=false;P.t=rnd(1,[9,99,999][P.lvl]);locked=false;setVal(0);drawP()}
 function pChk(){
   if(P.st==='right')return;
+  if(!P.tried){try{window.DF_LOG&&DF_LOG('Набрать число на счётах',val()===P.t);if(val()!==P.t&&window.DF_ERR)DF_ERR('Набрать число на счётах','Нужно '+P.t+', набрал '+val())}catch(_){}}
   if(val()===P.t){if(!P.tried){P.ok++;P.n++;P.streak++}P.st='right';locked=true}
   else{if(!P.tried){P.n++;P.streak=0}P.tried=true;P.st='wrong'}
   drawP();
@@ -268,6 +269,7 @@ function cNew(){
 }
 function cChk(){
   if(C.st==='right')return;
+  if(!C.tried){try{var tp_=C.op==='+'?'Сложение на счётах':'Вычитание на счётах';window.DF_LOG&&DF_LOG(tp_,val()===C.ans);if(val()!==C.ans&&window.DF_ERR)DF_ERR(tp_,C.a+' '+C.op+' '+C.b+' → получилось '+val()+', правильно '+C.ans)}catch(_){}}
   if(val()===C.ans){if(!C.tried){C.ok++;C.n++;C.streak++}C.st='right';locked=true}
   else{if(!C.tried){C.n++;C.streak=0}C.tried=true;C.st='wrong'}
   drawC();
@@ -298,6 +300,7 @@ function mStart(){
 function mSubmit(){
   var i=$('#ans');if(!i)return;var v=parseInt(i.value,10);if(isNaN(v))return;
   M.n++;M.good=(v===M.ans);if(M.good)M.ok++;M.given=v;
+  try{window.DF_LOG&&DF_LOG('Счёт в уме (ментальная арифметика)',M.good);if(!M.good&&window.DF_ERR)DF_ERR('Счёт в уме (ментальная арифметика)','Ответил '+v+', правильно '+M.ans)}catch(_){}
   wrap.classList.remove('hide');setVal(M.ans);M.ph='res';drawM();
 }
 function drawM(){

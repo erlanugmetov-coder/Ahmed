@@ -5093,6 +5093,7 @@ const RSUB=k=>{const a=String(k.ans||'').toLowerCase().trim();
   if(k.blk==='F'){if(/(ның|нің|дың|дің|тың|тің)$/.test(a))return '🔗 чей? (-ның/-тің)';if(/(мен|бен|пен)$/.test(a))return '🤝 с кем? (-мен/-пен)';if(/(ны|ні|ды|ді|ты|ті)$/.test(a))return '🎯 что? (-ны/-ті)'}
   return null};
 function statAdd(k,ok){
+  try{if(k&&k.blk&&window.DF_LOG){const M_=MODS.find(M=>M.bl&&M.bl.id===k.blk);const nm=M_?M_.name+(M_.det?' ('+String(M_.det).toLowerCase()+')':''):'Казахский';DF_LOG(nm,ok,'Скажите вместе вслух 3–4 фразы на эту тему — без экрана.');if(!ok&&window.DF_ERR&&k.ans)DF_ERR(nm,'Правильно: '+k.ans)}}catch(_){}
   try{if(!k||!k.blk)return;P.st=P.st||{};const bi=BLOCKS.findIndex(b=>b.id===k.blk);if(bi<0)return;
     const keys=['m'+bi,'m'+bi+'|'+RTYPE(k)],s=RSUB(k);if(s)keys.push('m'+bi+'|'+s);
     keys.forEach(x=>{const e=P.st[x]=P.st[x]||{n:0,ok:0,r:''};e.n++;if(ok)e.ok++;e.r=(e.r+(ok?'1':'0')).slice(-20)})}catch(e){}

@@ -278,12 +278,13 @@ function drawLine(){
 /* ---------- answers ---------- */
 function right(tip){
   var t=S.list[S.i];S.done=true;S.ok=true;
-  if(S.tries===0){S.first++;S.combo++}else S.combo=0;
+  if(S.tries===0){S.first++;S.combo++;try{window.DF_LOG&&DF_LOG((TITLES[t.st]||'Числовая прямая'),true)}catch(_){}}else S.combo=0;
   S.msg='✓ '+pick(GOOD);S.mcls='good';S.tip=tip||t.after||'';
   show();celebrate(S.tries>0);
 }
 function wrong(hint,reveal){
   S.tries++;S.combo=0;
+  if(S.tries===1){try{var t=S.list[S.i];window.DF_LOG&&DF_LOG((TITLES[t.st]||'Числовая прямая'),false,hint);window.DF_ERR&&DF_ERR((TITLES[t.st]||'Числовая прямая'),t.q||'')}catch(_){}}
   if(S.tries===1&&!S.fin){S.msg=pick(['🔍 Ищем, где сбился.','🔍 Стоп, проверим.','🔍 Почти. Подумай ещё.']);S.mcls='try';S.tip=hint?'<b>Подсказка.</b> '+hint:'';show();return}
   if(S.tries===1&&S.fin){S.msg='🔍 Не то. Попробуй ещё раз.';S.mcls='try';S.tip='';show();return}
   S.done=true;S.ok=false;S.msg='Разберём 👇';S.mcls='bad';S.tip=reveal;show();

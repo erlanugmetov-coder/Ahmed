@@ -281,8 +281,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)save(
 function qText(h){return String(h).replace(/<span class="mx">(\d+)<\/span>/g,'$1 ').replace(/<span class="fr"><i>(\d+)<\/i><i>(\d+)<\/i><\/span>/g,'$1/$2').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()}
 function gotText(t,v){if(t.kind==='cmp')return v||'—';if(t.kind==='cls')return v==='p'?'правильная':v==='i'?'неправильная':'—';
   var w=val('iw'),n=val('in'),d=val('id');var s=(w?w:'')+(n||d?(w?' ':'')+(n||'?')+'/'+(d||'?'):'');return s||'—'}
-function statAdd(t,ok){var e=P.st[t.topic]=P.st[t.topic]||{n:0,ok:0,r:''};e.n++;if(ok)e.ok++;e.r=(e.r+(ok?'1':'0')).slice(-20)}
-function errAdd(t,got){P.errs.push({t:Date.now(),tp:t.topic,q:qText(t.q),got:got,ans:qText(ansText(t))});if(P.errs.length>60)P.errs.splice(0,P.errs.length-60);save()}
+function statAdd(t,ok){try{window.DF_LOG&&DF_LOG(T[t.topic]?T[t.topic].n:'Дроби',ok,T[t.topic]&&T[t.topic].h)}catch(_){}var e=P.st[t.topic]=P.st[t.topic]||{n:0,ok:0,r:''};e.n++;if(ok)e.ok++;e.r=(e.r+(ok?'1':'0')).slice(-20)}
+function errAdd(t,got){try{window.DF_ERR&&DF_ERR(T[t.topic]?T[t.topic].n:'Дроби',qText(t.q)+' → ответил: '+got+', правильно: '+qText(ansText(t)))}catch(_){}P.errs.push({t:Date.now(),tp:t.topic,q:qText(t.q),got:got,ans:qText(ansText(t))});if(P.errs.length>60)P.errs.splice(0,P.errs.length-60);save()}
 var pct=function(e){var r=e.r||'';return r.length?Math.round(r.split('').filter(function(c){return c==='1'}).length/r.length*100):0};
 var col=function(p){return p>=85?'ok':p>=65?'mid':'low'};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
