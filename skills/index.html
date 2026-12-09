@@ -169,12 +169,15 @@ input:focus{outline:none;border-color:var(--gold)}
 /* intro for parents */
 .intro{display:flex;flex-direction:column;gap:22px}
 .ihero{background:linear-gradient(160deg,var(--night2),var(--panel));border:2px solid var(--line);border-radius:24px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
-.ihero::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 22%,transparent),transparent 70%);pointer-events:none}
 .ihero .pill{align-self:flex-start;background:var(--gold);color:var(--on);font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
-.ihero h1{margin:0;font-size:clamp(28px,8vw,42px);line-height:1.08;text-wrap:balance}
+.ihero h1{margin:0;font-size:clamp(22px,6.2vw,32px);line-height:1.2;text-wrap:balance}
 .ihero h1 span{color:var(--gold)}
 .ihero p{margin:0;font-size:17px;line-height:1.45;color:var(--text)}
-.ihero .hello{font-size:15px;line-height:1.4;color:var(--muted);font-style:italic}
+.ihero .hello{font-size:17px;line-height:1.45;color:var(--text);display:flex;gap:10px;align-items:flex-start}
+.ihero .hello::before{content:"👋";font-size:24px;line-height:1}
+.ihero .shot{margin:4px auto 0;width:min(100%,280px);border-radius:22px;border:6px solid #0d1030;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;background:#f2f5f7}
+.ihero .shot img{display:block;width:100%;height:auto}
+.ihero .cap{font-size:13px;color:var(--muted);text-align:center;margin-top:-6px}
 .ihero .sm{font-size:13px;color:var(--muted);text-align:center}
 .isec h2{font-size:20px;margin:0 0 12px}
 .show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -204,11 +207,12 @@ input:focus{outline:none;border-color:var(--gold)}
 <body>
 <div class="wrap intro" id="intro" hidden>
   <section class="ihero">
-    <span class="pill">Бесплатно</span>
-    <p class="hello">Здравствуйте! Меня зовут Ерлан. Я создал эти игры для своего сына, а теперь делюсь ими с вами 😊</p>
+    <p class="hello"><span>Здравствуйте! Меня зовут Ерлан. Я создал эти игры для своего сына, а теперь делюсь ими с вами.</span></p>
     <h1>Обучающие игры для школьников — <span>5 минут в день</span></h1>
     <p>Казахский язык и математика в игре. Ребёнок занимается сам, получает уровни, звания и видит серию дней.</p>
-    <div class="sm">Без оплаты и без установки — работает в телефоне.<br><i>Новые игры по теме вашего класса можно заказать отдельно.</i></div>
+    <div class="shot"><img src="img/tilashar-lesson.webp" width="540" height="510" alt="Урок в игре Тілашар: собрать фразу на казахском" loading="eager"></div>
+    <p class="cap">Так выглядит урок в Тілашаре</p>
+    <div class="sm">Без оплаты и без установки — работает в телефоне.</div>
   </section>
 
   <section class="isec">
