@@ -212,6 +212,7 @@ input:focus{outline:none;border-color:var(--gold)}
 html[lang=kk]{--display:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
 html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc b,.who h2,.big){font-weight:900;letter-spacing:0}
 .bugnote{margin:10px 0 0 34px;font-size:15px;line-height:1.45;color:var(--muted);background:rgba(240,127,26,.08);border-left:3px solid #f07f1a;border-radius:0 10px 10px 0;padding:8px 12px}
+.rv{margin:10px 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border-left:3px solid var(--gold);font-size:15px;line-height:1.45}.rv cite{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--muted)}
 </style>
 <script>/* статистика Umami: без cookies и личных данных; ?me — не считать мои визиты */try{if(/[?&]me\b/.test(location.search))localStorage.setItem("umami.disabled","1")}catch(e){}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6d2b6a17-7912-4605-9b28-60060411b79f" data-domains="dflowkz.com"></script>
@@ -244,6 +245,10 @@ html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc 
       <li data-kk="Бала «Ойнау» батырмасын басып, 5 минут жаттығады. Ұзағырақ та болады.">Ребёнок нажимает «Играть» и занимается 5 минут. Можно дольше.</li>
       <li data-kk="Жаттыққаны үшін бала ұпай алады, жаңа деңгейлер мен атақтар ашады. Ал күн сайын жаттықса — күндер сериясы өседі 🔥">За занятия ребёнок получает очки, открывает новые уровни и звания. А если занимается каждый день — растёт серия дней 🔥</li>
     </ol>
+  </section>
+  <section class="isec" id="reviews" hidden>
+    <h2 data-kk="Ата-аналар не дейді">Что говорят родители</h2>
+    <div id="revList"></div>
   </section>
 
 
@@ -285,8 +290,8 @@ html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc 
   </section>
 
   <section class="welc revcard" id="revcard" hidden>
-    <h2 id="revTitle">Родителям: 5 дней занятий! 🔥</h2>
-    <p data-kk="Ойындар ұнады ма? 1 минутта жауап беріңіз — бұл оларды жақсартуға көмектеседі.">Как вам игры? Ответьте за 1 минуту — это поможет сделать их лучше.</p>
+    <h2 id="revTitle">Родителям: уже 3 дня занятий! 🔥</h2>
+    <p data-kk="Балаңызда не өзгерді? Не ұнады? 1 минут — және бұл маған өте көмектеседі 🙏">Что изменилось у ребёнка? Что ему понравилось? Это 1 минута — и очень мне поможет 🙏</p>
     <div class="acts">
       <a class="btn go" id="revGo" target="_blank" rel="noopener" style="--c:var(--gold)" data-kk="Пікір қалдыру">Оставить отзыв</a>
       <button class="btn chk" type="button" id="revLater" data-kk="Кейінірек">Позже</button>
@@ -644,12 +649,12 @@ const RK="skills-review";
 function revState(){return load(RK,{})}
 function revCheck(){
   const st=revState(), d=stats().days, card=document.getElementById("revcard");
-  let stage=0; if(d>=20&&!st.d20)stage=20; else if(d>=5&&!st.d5)stage=5;
+  let stage=0; if(d>=20&&!st.d20)stage=20; else if(d>=3&&!st.d5&&!st.d3)stage=3;
   card.hidden=!stage||(st.snooze&&Date.now()<st.snooze)||!welc.hidden;
   if(card.hidden)return;
-  document.getElementById("revTitle").textContent=L(`Родителям: ${stage} дней занятий! 🔥`,`Ата-аналарға: ${stage} күн жаттығу! 🔥`);
+  document.getElementById("revTitle").textContent=L(`Родителям: уже ${stage} ${plural(stage)} занятий! 🔥`,`Ата-аналарға: ${stage} күн жаттығу! 🔥`);
   const go=document.getElementById("revGo");go.href=revUrl("Весь кабинет","day"+stage);
-  go.onclick=()=>{const x=revState();x["d"+stage]=1;if(stage===20)x.d5=1;delete x.snooze;store(RK,x);card.hidden=true};
+  go.onclick=()=>{const x=revState();x["d"+stage]=1;if(stage===20){x.d5=1;x.d3=1}delete x.snooze;store(RK,x);card.hidden=true};
   document.getElementById("revLater").onclick=()=>{const x=revState();x.snooze=Date.now()+3*864e5;store(RK,x);card.hidden=true};
 }
 /* приветствие кабинета — один раз */
@@ -659,9 +664,18 @@ welc.hidden=!PREVIEW&&(welcSeen||!!prof.name||Object.keys(log).length>0);
 function welcDone(){try{localStorage.setItem("skills-welcome","1")}catch(e){}welc.hidden=true}
 document.getElementById("welcOk").onclick=welcDone;
 document.getElementById("welcSet").onclick=()=>{welcDone();openSet()};
+
+/* «Что говорят родители»: только настоящие отзывы с согласием на показ (из формы Tally). Пока пусто — блок скрыт. */
+const REVIEWS=[
+  /* {t:"текст отзыва", tk:"казахский текст (если есть)", who:"Айгерим, мама ученика 3 класса"}, */
+];
+function renderReviews(){const box=document.getElementById("reviews");if(!box)return;box.hidden=!REVIEWS.length;if(!REVIEWS.length)return;
+  document.getElementById("revList").innerHTML=REVIEWS.slice(0,3).map(r=>`<blockquote class="rv">«${esc2(LANG==="kk"&&r.tk?r.tk:r.t)}»${r.who?`<cite>— ${esc2(r.who)}</cite>`:""}</blockquote>`).join("")}
+function esc2(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+renderReviews();
 revCheck();
 function setDate(){let t;try{t=new Date().toLocaleDateString(L("ru-RU","kk-KZ"),{weekday:"long",day:"numeric",month:"long"})}catch(e){t=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})}document.getElementById("today").textContent=t}
-function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem("skills-lang",l)}catch(e){}if(!sheet.hidden)closeSet();applyStatic();renderShow();setDate();revCheck();render();hit("lang-"+l)}
+function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem("skills-lang",l)}catch(e){}if(!sheet.hidden)closeSet();applyStatic();renderShow();setDate();revCheck();renderReviews();render();hit("lang-"+l)}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 applyStatic();setDate();
 render();
