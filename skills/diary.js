@@ -14,7 +14,7 @@
   function DAYS(){return KK?["жс","дс","сс","ср","бс","жм","сб"]:["вс","пн","вт","ср","чт","пт","сб"]}
 
   var css=document.createElement("style");
-  css.textContent=".dfd-btn{position:relative;overflow:hidden;width:100%;margin-top:12px;border:2px dashed var(--line);background:transparent;color:var(--muted);border-radius:14px;padding:12px 14px;font-weight:800;font-size:15px;text-align:left;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}"+
+  css.textContent=".dfd-btn{position:relative;overflow:hidden;width:100%;margin-top:12px;border:2px dashed var(--line);background:transparent;color:var(--muted);border-radius:14px;padding:12px 14px;font-weight:800;font-size:15px;text-align:left;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}"+
   ".dfd-btn i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,194,61,.18);transition:none}.dfd-btn small{display:block;font-weight:600;font-size:12px;margin-top:2px;opacity:.8}"+
   ".dfd{position:fixed;inset:0;z-index:9000;background:var(--night,#12163a);color:var(--text,#f3f1ff);overflow:auto;-webkit-overflow-scrolling:touch}"+
   ".dfd-in{max-width:520px;margin:0 auto;padding:16px 14px 40px}.dfd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}"+
@@ -85,8 +85,13 @@
     function fill(){return b.querySelector("i")}
     function stop(){clearTimeout(tm);cancelAnimationFrame(raf);var f=fill();if(f)f.style.width="0"}
     function step(){var k=Math.min(1,(Date.now()-t0)/700),f=fill();if(f)f.style.width=(k*100)+"%";if(k<1)raf=requestAnimationFrame(step)}
-    b.addEventListener("pointerdown",function(e){t0=Date.now();step();tm=setTimeout(function(){stop();open()},700)});
-    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,stop)});
+    var opened=false;
+    b.addEventListener("pointerdown",function(e){opened=false;t0=Date.now();step();tm=setTimeout(function(){stop();opened=true;open()},700)});
+    /* отпустили раньше — подсказка, как открыть */
+    b.addEventListener("pointerup",function(){var short=!opened&&Date.now()-t0<700;stop();if(short)nudge()});
+    ["pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,stop)});
+    function nudge(){var sm=b.querySelector("small");if(!sm)return;sm.textContent=T("👆 Нажмите и держите 1 секунду — это для родителей","👆 1 секунд басып ұстап тұрыңыз — бұл ата-аналарға");sm.style.color="var(--gold)";
+      clearTimeout(b._n);b._n=setTimeout(function(){label(b)},2600)}
     b.addEventListener("contextmenu",function(e){e.preventDefault()});
     b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
     trail.insertAdjacentElement("afterend",b);
