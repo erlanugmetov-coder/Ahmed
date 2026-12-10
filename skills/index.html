@@ -225,8 +225,10 @@ html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc 
 .trow{display:flex;align-items:center;gap:14px;margin-top:8px}
 .tic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,currentColor 18%,transparent);flex:none}.tic svg{width:30px;height:30px}
 .tic.big{width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,.35);color:#15112e}.tic.big svg{width:44px;height:44px}
-.tplay{display:block;margin-top:14px;text-align:center;background:#1b1240;color:#fff;font-weight:900;font-size:22px;border-radius:18px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.25);text-decoration:none}
-.tplay:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tplay{display:block;margin-top:14px;text-align:center;background:#fff;color:color-mix(in srgb,var(--c) 55%,#10122e);font-weight:900;font-size:22px;border-radius:999px;padding:16px;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 60%,#000),0 10px 20px rgba(0,0,0,.12);text-decoration:none;animation:tbreath 2.4s ease-in-out infinite}
+.tplay:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000);animation:none}
+@keyframes tbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.tplay{animation:none}}
 .twhy{margin-top:10px;font-size:13px;font-weight:700;opacity:.85}
 .tcard.alldone{background:linear-gradient(135deg,#7be0a4,#3fae6e)}
 .other{display:block;text-align:center;margin:12px 0 2px;color:var(--muted);font-weight:700;font-size:14px;text-decoration:none}
@@ -244,6 +246,44 @@ html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc 
 .par .pl{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--text);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .par .pl b{font-weight:800;font-size:15px}.par .pl em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
 .par .cta{margin-top:10px}.par .dfd-btn{margin-top:4px}
+
+/* ---- «Солнечный» дружелюбный стиль (по эскизу 10.12) ---- */
+.timg{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#fff}
+.timg.big{width:92px;height:92px!important;flex:none;border-radius:18px;border:3px solid rgba(255,255,255,.7)}
+html.joy .ihero .jh1{color:#1d2a6b!important}html.joy .ihero .jh1 span{color:#ff7a1a!important}.jh1{margin:18px 0 6px;font-size:clamp(32px,9.5vw,44px)!important;line-height:1.02;font-weight:900}.jh1 span{color:var(--fire)}
+.jsub{font-size:16px;font-weight:700;margin:0 0 12px;color:var(--muted)}
+.jchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.jchips b{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:800}
+.jcol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 2px 0}
+.jcol figure{margin:0;position:relative;border-radius:22px;overflow:hidden;border:4px solid #fff;background:#fff;box-shadow:0 6px 0 rgba(29,42,107,.12),0 10px 24px rgba(29,42,107,.12)}
+.jcol img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.jcol figcaption{position:absolute;left:6px;bottom:6px;font-weight:900;font-size:12px;background:#fff;color:#1d2a6b;border-radius:999px;padding:3px 8px}
+.jcol .r1{transform:rotate(-3deg)}.jcol .r2{transform:rotate(2deg)}.jcol .r3{transform:rotate(2deg)}.jcol .r4{transform:rotate(-2deg)}
+.jcta{display:block;width:100%;margin:18px 0 12px;border:0;cursor:pointer;background:#ffc23d;color:#3a2600;font:900 22px/1 var(--display,inherit);border-radius:999px;padding:18px;box-shadow:0 6px 0 #d99a00,0 12px 24px rgba(217,154,0,.3)}
+.jcta:active{transform:translateY(4px);box-shadow:0 2px 0 #d99a00}
+html.joy body{background:linear-gradient(180deg,#86d4ff 0,#c4eaff 340px,#eef8ff 700px,#fff8ec 1400px) fixed;background-color:#fff8ec}
+html.joy body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(circle at 92% 2%,#ffe36b 0 46px,#ffd23f 47px 62px,transparent 63px),
+  radial-gradient(ellipse 60px 20px at 12% 11%,#fff 98%,transparent),radial-gradient(circle 24px at 9% 9%,#fff 98%,transparent),radial-gradient(circle 18px at 15% 9.5%,#fff 98%,transparent),
+  radial-gradient(ellipse 50px 16px at 88% 19%,#fff 98%,transparent),radial-gradient(circle 20px at 86% 17.5%,#fff 98%,transparent);opacity:.95}
+html.joy .wrap{position:relative;z-index:1}
+html.joy{--display:"Nunito","Inter",system-ui,sans-serif}
+html.joy h1,html.joy h2,html.joy h3,html.joy .logo,html.joy .tday .hi b,html.joy .tcard h2{font-weight:900!important;color:#1d2a6b}
+html.joy .ihero,html.joy .isec{background:transparent;border:0;box-shadow:none}
+html.joy .ihero .hello{background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 #f1dcae}
+html.joy .tile,html.joy .hero,html.joy .motto,html.joy .day,html.joy .sec .r{background:#fff}
+html.joy .tile{border:0;border-radius:22px;padding:8px 8px 0;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 35%,#fff),0 10px 20px rgba(29,42,107,.08)}
+html.joy .tgo{padding:0 0 6px}.tile .timg+b{margin-top:8px}
+html.joy .tlv{top:14px;right:14px;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+html.joy .tchk{margin:0 2px 10px}
+html.joy .tcard{background:#fff;color:#1d2a6b;border:3px solid #ffe08a;box-shadow:0 6px 0 #ffc23d,0 14px 28px rgba(29,42,107,.12)}
+html.joy .tcard small{color:#ff8a1f;opacity:1}html.joy .tcard p,html.joy .twhy{color:#5a6aa0;opacity:1}
+html.joy .timg.big{border-color:#ffe08a}
+html.joy .tplay{background:#58cc02;color:#fff;box-shadow:0 6px 0 #3f9a00;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+html.joy .tplay:active{box-shadow:0 2px 0 #3f9a00}
+html.joy .fire2{background:#fff;border-color:#ffc9b3}
+html.joy .par{background:rgba(255,255,255,.7);border-color:#cfe6f7}
+html.joy .logo{background:#fff;border-radius:999px;padding:7px 12px;box-shadow:0 3px 0 #9fd6f2}
+html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color:#1d2a6b}html.joy .stat .lbl{color:#5a6aa0!important}html.joy .stat .num{color:#1d2a6b}html.joy .stat.fire .num{color:#ff6b35}
 </style>
 <script>/* статистика Umami: без cookies и личных данных; ?me — не считать мои визиты */try{if(/[?&]me\b/.test(location.search))localStorage.setItem("umami.disabled","1")}catch(e){}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6d2b6a17-7912-4605-9b28-60060411b79f" data-domains="dflowkz.com"></script>
@@ -252,13 +292,18 @@ html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc 
 <div class="wrap intro" id="intro" hidden>
   <div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-lang="kk">Қазақша</button><button type="button" data-lang="ru">Русский</button></div>
   <section class="ihero">
+    <h1 class="jh1" data-kk="Оқу —<br><span>ойын сияқты!</span> 🎮">Учёба —<br><span>как игра!</span> 🎮</h1>
+    <p class="jsub" data-kk="Қазақ тілі мен математика — күніне 5 минут">Казахский и математика — по 5 минут в день</p>
+    <div class="jchips"><b data-kk="🎁 9 ойын тегін">🎁 9 игр бесплатно</b><b data-kk="📱 телефоннан">📱 с телефона</b><b data-kk="🔓 тіркелусіз">🔓 без регистрации</b></div>
+    <div class="jcol">
+      <figure class="r1"><img src="img/g-tilashar.webp" width="240" height="240" alt="Тілашар"><figcaption>Тілашар</figcaption></figure>
+      <figure class="r2"><img src="img/g-gorod.webp" width="240" height="240" alt="Город мастеров" data-kk-alt="Шеберлер қаласы"><figcaption data-kk="Шеберлер қаласы">Город мастеров</figcaption></figure>
+      <figure class="r3"><img src="img/g-drobi.webp" width="240" height="240" alt="Дроби" data-kk-alt="Бөлшектер"><figcaption data-kk="Бөлшектер">Дроби</figcaption></figure>
+      <figure class="r4"><img src="img/g-soroban.webp" width="240" height="240" alt="Соробан"><figcaption>Соробан</figcaption></figure>
+    </div>
+    <button class="jcta" type="button" data-open data-kk="Тегін бастау ▶">Начать бесплатно ▶</button>
     <p class="hello"><span data-kk="Сәлеметсіз бе! Менің атым — Ерлан. Бұл ойындарды ұлыма арнап жасадым, енді сіздермен бөлісемін.">Здравствуйте! Меня зовут Ерлан. Я создал эти игры для своего сына, а теперь делюсь ими с вами.</span></p>
     <p class="bugnote" data-kk="Қате байқадыңыз ба? Ойынның оң жақ жоғарғы бұрышындағы 🐞 батырмасын басыңыз — түзетемін. Өте риза боламын, ойындарды бірге жақсартайық 🙏">Заметили ошибку? Нажмите 🐞 в правом верхнем углу игры — я исправлю. Буду очень благодарен, сделаем игры лучше вместе 🙏</p>
-    <h1 data-kk="Оқушыларға арналған білім беретін ойындар — <span>күніне 5 минут</span>">Обучающие игры для школьников — <span>5 минут в день</span></h1>
-    <p data-kk="Қазақ тілі мен математика — ойын түрінде. Бала өзі жаттығады, деңгей мен атақ алады, күндер сериясын көреді.">Казахский язык и математика в игре. Ребёнок занимается сам, получает уровни, звания и видит серию дней.</p>
-    <div class="shot"><img src="img/tilashar-lesson.webp" width="540" height="510" alt="Урок в игре Тілашар: собрать фразу на казахском" data-kk-alt="Тілашар ойынындағы сабақ: қазақша сөйлем құрау" loading="eager"></div>
-    <p class="cap" data-kk="Тілашардағы сабақ осылай көрінеді">Так выглядит урок в Тілашаре</p>
-    <div class="sm" data-kk="Төлемсіз әрі орнатусыз — телефонда жұмыс істейді.">Без оплаты и без установки — работает в телефоне.</div>
   </section>
 
   <section class="isec">
@@ -437,6 +482,7 @@ const DEMO_FAME=[
   {em:"🧮",big:"Соробан",what:"считает в уме быстрее калькулятора",tag:"Счёт",kwhat:"калькулятордан да жылдам ойша санайды",ktag:"Санау"}
 ];
 const THEMES={
+ joy:{n:"Солнечный",kn:"Күнді",e:"🌤️",dark:0,v:{night:"#e6f5ff",night2:"#fff6e3",panel:"#ffffff",line:"#cfe6f7",text:"#1d2a6b",muted:"#5a6aa0",gold:"#ff9f1c",gold2:"#58cc02",fire:"#ff6b35",hi:"#dff1ff",deep:"#f4fbff",dim:"#eaf5ff",dimtxt:"#9ab3d0",ring:"#cfe6f7"}},
  night:{n:"Ночная степь",kn:"Түнгі дала",e:"🌙",dark:1,v:{night:"#12163a",night2:"#1b2152",panel:"#20275e",line:"#323b7d",text:"#f3f1ff",muted:"#a9acd6",gold:"#ffc23d",gold2:"#ff9f1c",fire:"#ff6b35",hi:"#2a3180",deep:"#151a45",dim:"#1a2050",dimtxt:"#5a62a8",ring:"#2e3672",stat:"rgba(10,12,40,.45)",foot:"#6d71a8",on:"#12163a"}},
  space:{n:"Космос",kn:"Ғарыш",e:"🚀",dark:1,v:{night:"#0d0820",night2:"#1a1036",panel:"#251648",line:"#43307a",text:"#f7f0ff",muted:"#b9a8e0",gold:"#ff5fd2",gold2:"#a855f7",fire:"#ff8a3d",hi:"#3b1d6e",deep:"#140b2b",dim:"#1c1238",dimtxt:"#6b56a8",ring:"#33215f",stat:"rgba(5,2,18,.5)",foot:"#7a68b0",on:"#1a0630"}},
  ocean:{n:"Океан",kn:"Мұхит",e:"🐬",dark:1,v:{night:"#062a33",night2:"#0b3a46",panel:"#0f4a58",line:"#1d6b7c",text:"#eafcff",muted:"#9fd3dc",gold:"#3ef0d8",gold2:"#22b8e0",fire:"#ffb547",hi:"#0d5b6b",deep:"#05232b",dim:"#0a3540",dimtxt:"#3f8b99",ring:"#14505e",stat:"rgba(0,20,26,.45)",foot:"#4f97a5",on:"#032a30"}},
@@ -448,7 +494,7 @@ const THEMES={
  sky:{n:"Небо",kn:"Аспан",e:"☁️",dark:0,v:{night:"#eef7ff",night2:"#dceeff",panel:"#ffffff",line:"#b9d9f5",text:"#0f2a44",muted:"#56789a",gold:"#2f8cff",gold2:"#00b7d6",fire:"#ff8a1f",hi:"#cfe7ff",deep:"#f4faff",dim:"#e3f1ff",dimtxt:"#8fb2d3",ring:"#d3e6f8",stat:"rgba(47,140,255,.07)",foot:"#7d9bb8",on:"#ffffff"}},
  snow:{n:"Снежный",kn:"Қарлы",e:"❄️",dark:0,v:{night:"#f5f7fb",night2:"#e9eef6",panel:"#ffffff",line:"#cfd9e8",text:"#18233a",muted:"#62708a",gold:"#f07f1a",gold2:"#2a9d8f",fire:"#e76f51",hi:"#dde6f3",deep:"#f8fafc",dim:"#edf1f7",dimtxt:"#9aa7bc",ring:"#dfe6f0",stat:"rgba(24,35,58,.05)",foot:"#8a96ab",on:"#ffffff"}}
 };
-function applyTheme(id){const th=THEMES[id]||THEMES.night, r=document.documentElement.style;
+function applyTheme(id){const th=THEMES[id]||THEMES.joy, r=document.documentElement.style;document.documentElement.classList.toggle("joy",!THEMES[id]||id==="joy");
   Object.entries(th.v).forEach(([k,v])=>r.setProperty("--"+k,v)); r.setProperty("color-scheme",th.dark?"dark":"light");
   let m=document.querySelector('meta[name=theme-color]'); if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)} m.content=th.v.night;}
 /* язык: ru / kk — выбор хранится в телефоне (skills-lang), ?lang=kk открывает сразу на казахском; игры читают тот же ключ */
@@ -461,6 +507,7 @@ function applyStatic(){
   document.querySelectorAll("[data-kk-alt]").forEach(el=>{if(el.dataset.ruAlt==null)el.dataset.ruAlt=el.alt;el.alt=LANG==="kk"?el.dataset.kkAlt:el.dataset.ruAlt});
   document.querySelectorAll(".lang button").forEach(b=>{const on=b.dataset.lang===LANG;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
 }
+const GIMG=id=>"img/g-"+id+".webp";
 const skName=sk=>L(sk.name,sk.kk||sk.name), skSub=sk=>L(sk.sub,sk.ksub||sk.sub);
 const WA_NUM="77773666265";
 const LK="skills-log", PK="skills-profile";
@@ -469,7 +516,7 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");retur
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 let log=load(LK,{});
 const DEF_MOTTO_RU="Нашли причину → устранили → двигаемся дальше!", DEF_MOTTO_KK="Себебін таптық → түзеттік → алға жүреміз!";
-let prof=Object.assign({name:"",cls:"",motto:"",theme:"night",skills:SKILLS.map(s=>s.id),fame:null},load(PK,{}));
+let prof=Object.assign({name:"",cls:"",motto:"",theme:"joy",skills:SKILLS.map(s=>s.id),fame:null},load(PK,{}));
 
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
@@ -477,6 +524,7 @@ const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const todayKey=()=>key(new Date());
 const shift=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const active=k=>log[k]&&SKILLS.some(s=>log[k][s.id]);
+try{if(!localStorage.getItem("skills-joy")){localStorage.setItem("skills-joy","1");if(prof.theme==="night"){prof.theme="joy";store(PK,prof)}}}catch(e){}
 const shown=()=>SKILLS.filter(s=>prof.skills.includes(s.id));
 
 function stats(){
@@ -535,7 +583,7 @@ function render(){
     const c=document.createElement("article");
     c.className="tile"+(done?" done":""); c.style.setProperty("--c",sk.c);
     c.innerHTML=`<a class="tgo" href="${sk.url}" aria-label="${L("Играть","Ойнау")}: ${skName(sk)}">
-        <span class="tic" style="color:${sk.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${sk.icon}</svg></span>
+        <img class="timg" src="${GIMG(sk.id)}" width="240" height="240" alt="" loading="lazy">
         <b>${skName(sk)}</b><span class="tsub">${skSub(sk)}</span>
         <span class="tlv">${L("ур. "+slvl,slvl+"-деңг.")}</span>
         <span class="tbar"><i style="width:${pct}%"></i></span></a>
@@ -577,7 +625,7 @@ function renderToday(s){
   const why=pk.why==="weak"?L("💡 Тут были ошибки — повторим: ","💡 Мұнда қателер болды — қайталайық: ")+esc(pk.tp):pk.why==="cont"?L("💡 Начали сегодня — доиграем 5 минут","💡 Бүгін бастадық — 5 минутқа дейін ойнайық"):L("💡 Игра дня","💡 Күннің ойыны");
   box.className="tcard";box.style.setProperty("--c",sk.c);
   box.innerHTML=`<small>${L("СЕГОДНЯ","БҮГІН")}</small>
-    <div class="trow"><span class="tic big"><svg viewBox="0 0 24 24" aria-hidden="true">${sk.icon}</svg></span><div><h2>${skName(sk)}</h2><p>${skSub(sk)} · ${L("5 минут","5 минут")}</p></div></div>
+    <div class="trow"><img class="timg big" src="${GIMG(sk.id)}" width="240" height="240" alt=""><div><h2>${skName(sk)}</h2><p>${skSub(sk)} · ${L("5 минут","5 минут")}</p></div></div>
     <a class="tplay" href="${sk.url}">${st?L("Продолжить ▶","Жалғастыру ▶"):L("Играть ▶","Ойнау ▶")}</a>
     <div class="twhy">${why}</div>`;
   box.querySelector(".tplay").addEventListener("click",()=>{startTimer(sk);hit("today-"+sk.id)});
