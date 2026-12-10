@@ -253,7 +253,7 @@ html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc 
 html.joy .ihero .jh1{color:#1d2a6b!important}html.joy .ihero .jh1 span{color:#ff7a1a!important}.jh1{margin:18px 0 6px;font-size:clamp(32px,9.5vw,44px)!important;line-height:1.02;font-weight:900}.jh1 span{color:var(--fire)}
 .jsub{font-size:16px;font-weight:700;margin:0 0 12px;color:var(--muted)}
 .jchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.jchips b{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:800}
-.jcol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 2px 0}
+.jcol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 2px 18px}
 .jcol figure{margin:0;position:relative;border-radius:22px;overflow:hidden;border:4px solid #fff;background:#fff;box-shadow:0 6px 0 rgba(29,42,107,.12),0 10px 24px rgba(29,42,107,.12)}
 .jcol img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .jcol figcaption{position:absolute;left:6px;bottom:6px;font-weight:900;font-size:12px;background:#fff;color:#1d2a6b;border-radius:999px;padding:3px 8px}
@@ -284,6 +284,14 @@ html.joy .fire2{background:#fff;border-color:#ffc9b3}
 html.joy .par{background:rgba(255,255,255,.7);border-color:#cfe6f7}
 html.joy .logo{background:#fff;border-radius:999px;padding:7px 12px;box-shadow:0 3px 0 #9fd6f2}
 html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color:#1d2a6b}html.joy .stat .lbl{color:#5a6aa0!important}html.joy .stat .num{color:#1d2a6b}html.joy .stat.fire .num{color:#ff6b35}
+
+.jhero{margin:14px 0 0;border-radius:26px;overflow:hidden;border:4px solid #fff;box-shadow:0 6px 0 rgba(29,42,107,.12),0 12px 28px rgba(29,42,107,.14)}
+.jhero img{display:block;width:100%;height:auto}
+.tday .hib{position:relative;display:block;border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:0 6px 0 rgba(29,42,107,.12),0 10px 24px rgba(29,42,107,.12);margin:6px 0 14px}
+.tday .hib .hibg{display:block;width:100%;height:auto}
+.tday .hib .hit{position:absolute;left:10px;top:10px;max-width:52%;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.tday .hib .hit b{background:rgba(255,255,255,.88);color:#1d2a6b!important;border-radius:16px;padding:6px 10px;font-size:19px!important}
+.tday .hib .fire2{background:#fff}
 </style>
 <script>/* статистика Umami: без cookies и личных данных; ?me — не считать мои визиты */try{if(/[?&]me\b/.test(location.search))localStorage.setItem("umami.disabled","1")}catch(e){}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6d2b6a17-7912-4605-9b28-60060411b79f" data-domains="dflowkz.com"></script>
@@ -292,16 +300,17 @@ html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color
 <div class="wrap intro" id="intro" hidden>
   <div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-lang="kk">Қазақша</button><button type="button" data-lang="ru">Русский</button></div>
   <section class="ihero">
+    <div class="jhero"><img src="img/hero-b1.webp" width="800" height="450" alt=""></div>
     <h1 class="jh1" data-kk="Оқу —<br><span>ойын сияқты!</span> 🎮">Учёба —<br><span>как игра!</span> 🎮</h1>
     <p class="jsub" data-kk="Қазақ тілі мен математика — күніне 5 минут">Казахский и математика — по 5 минут в день</p>
     <div class="jchips"><b data-kk="🎁 9 ойын тегін">🎁 9 игр бесплатно</b><b data-kk="📱 телефоннан">📱 с телефона</b><b data-kk="🔓 тіркелусіз">🔓 без регистрации</b></div>
+    <button class="jcta" type="button" data-open data-kk="Тегін бастау ▶">Начать бесплатно ▶</button>
     <div class="jcol">
       <figure class="r1"><img src="img/g-tilashar.webp" width="240" height="240" alt="Тілашар"><figcaption>Тілашар</figcaption></figure>
       <figure class="r2"><img src="img/g-gorod.webp" width="240" height="240" alt="Город мастеров" data-kk-alt="Шеберлер қаласы"><figcaption data-kk="Шеберлер қаласы">Город мастеров</figcaption></figure>
       <figure class="r3"><img src="img/g-drobi.webp" width="240" height="240" alt="Дроби" data-kk-alt="Бөлшектер"><figcaption data-kk="Бөлшектер">Дроби</figcaption></figure>
       <figure class="r4"><img src="img/g-soroban.webp" width="240" height="240" alt="Соробан"><figcaption>Соробан</figcaption></figure>
     </div>
-    <button class="jcta" type="button" data-open data-kk="Тегін бастау ▶">Начать бесплатно ▶</button>
     <p class="hello"><span data-kk="Сәлеметсіз бе! Менің атым — Ерлан. Бұл ойындарды ұлыма арнап жасадым, енді сіздермен бөлісемін.">Здравствуйте! Меня зовут Ерлан. Я создал эти игры для своего сына, а теперь делюсь ими с вами.</span></p>
     <p class="bugnote" data-kk="Қате байқадыңыз ба? Ойынның оң жақ жоғарғы бұрышындағы 🐞 батырмасын басыңыз — түзетемін. Өте риза боламын, ойындарды бірге жақсартайық 🙏">Заметили ошибку? Нажмите 🐞 в правом верхнем углу игры — я исправлю. Буду очень благодарен, сделаем игры лучше вместе 🙏</p>
   </section>
@@ -382,7 +391,7 @@ html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color
 
 
   <section class="tday" id="tday">
-    <div class="hi"><b id="hiName">Привет! 👋</b><span class="fire2" id="hiFire" hidden></span></div>
+    <div class="hi hib"><img class="hibg" src="img/hero-a1.webp" width="800" height="364" alt=""><div class="hit"><b id="hiName">Привет! 👋</b><span class="fire2" id="hiFire" hidden></span></div></div>
     <div class="tcard" id="tcard"></div>
     <a class="other" href="#games" data-kk="немесе басқа ойын таңда ↓">или выбери другую игру ↓</a>
   </section>
