@@ -248,8 +248,8 @@ html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc 
 .par .cta{margin-top:10px}.par .dfd-btn{margin-top:4px}
 
 /* ---- «Солнечный» дружелюбный стиль (по эскизу 10.12) ---- */
-.timg{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#fff}
-.timg.big{width:92px;height:92px!important;flex:none;border-radius:18px;border:3px solid rgba(255,255,255,.7)}
+.timg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#fff}
+.timg.big{width:92px;height:92px!important;aspect-ratio:1;flex:none;border-radius:18px;border:3px solid rgba(255,255,255,.7)}
 html.joy .ihero .jh1{color:#1d2a6b!important}html.joy .ihero .jh1 span{color:#ff7a1a!important}.jh1{margin:18px 0 6px;font-size:clamp(32px,9.5vw,44px)!important;line-height:1.02;font-weight:900}.jh1 span{color:var(--fire)}
 .jsub{font-size:16px;font-weight:700;margin:0 0 12px;color:var(--muted)}
 .jchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.jchips b{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:800}
@@ -516,7 +516,7 @@ function applyStatic(){
   document.querySelectorAll("[data-kk-alt]").forEach(el=>{if(el.dataset.ruAlt==null)el.dataset.ruAlt=el.alt;el.alt=LANG==="kk"?el.dataset.kkAlt:el.dataset.ruAlt});
   document.querySelectorAll(".lang button").forEach(b=>{const on=b.dataset.lang===LANG;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
 }
-const GIMG=id=>"img/g-"+id+".webp";
+const GIMG=id=>"img/c-"+id+".webp";
 const skName=sk=>L(sk.name,sk.kk||sk.name), skSub=sk=>L(sk.sub,sk.ksub||sk.sub);
 const WA_NUM="77773666265";
 const LK="skills-log", PK="skills-profile";
@@ -592,7 +592,7 @@ function render(){
     const c=document.createElement("article");
     c.className="tile"+(done?" done":""); c.style.setProperty("--c",sk.c);
     c.innerHTML=`<a class="tgo" href="${sk.url}" aria-label="${L("Играть","Ойнау")}: ${skName(sk)}">
-        <img class="timg" src="${GIMG(sk.id)}" width="240" height="240" alt="" loading="lazy">
+        <img class="timg" src="${GIMG(sk.id)}" width="480" height="270" alt="" loading="lazy">
         <b>${skName(sk)}</b><span class="tsub">${skSub(sk)}</span>
         <span class="tlv">${L("ур. "+slvl,slvl+"-деңг.")}</span>
         <span class="tbar"><i style="width:${pct}%"></i></span></a>
@@ -634,7 +634,7 @@ function renderToday(s){
   const why=pk.why==="weak"?L("💡 Тут были ошибки — повторим: ","💡 Мұнда қателер болды — қайталайық: ")+esc(pk.tp):pk.why==="cont"?L("💡 Начали сегодня — доиграем 5 минут","💡 Бүгін бастадық — 5 минутқа дейін ойнайық"):L("💡 Игра дня","💡 Күннің ойыны");
   box.className="tcard";box.style.setProperty("--c",sk.c);
   box.innerHTML=`<small>${L("СЕГОДНЯ","БҮГІН")}</small>
-    <div class="trow"><img class="timg big" src="${GIMG(sk.id)}" width="240" height="240" alt=""><div><h2>${skName(sk)}</h2><p>${skSub(sk)} · ${L("5 минут","5 минут")}</p></div></div>
+    <div class="trow"><img class="timg big" src="${GIMG(sk.id)}" width="480" height="270" alt=""><div><h2>${skName(sk)}</h2><p>${skSub(sk)} · ${L("5 минут","5 минут")}</p></div></div>
     <a class="tplay" href="${sk.url}">${st?L("Продолжить ▶","Жалғастыру ▶"):L("Играть ▶","Ойнау ▶")}</a>
     <div class="twhy">${why}</div>`;
   box.querySelector(".tplay").addEventListener("click",()=>{startTimer(sk);hit("today-"+sk.id)});
