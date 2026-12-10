@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ALSAT GROUP — складские стеллажи в 3D · Алматы</title>
+<meta name="description" content="Соберите стеллаж под свой размер, покрутите его в 3D и отправьте заказ в WhatsApp.">
+<meta property="og:title" content="ALSAT GROUP — стеллажи в 3D">
+<meta property="og:description" content="Выберите высоту, ширину, глубину и число полок — стеллаж сразу перестроится. Заказ в WhatsApp в одну кнопку.">
+<meta name="theme-color" content="#1d2733">
+<style>
+:root{--ink:#17202a;--mute:#66727f;--line:#e2e6ea;--bg:#f3f5f7;--card:#fff;--acc:#f28c18;--acc2:#d97300;--wa:#25b264;--dark:#1d2733}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{background:var(--dark);color:#fff;padding:12px 16px}
+.top{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.04em}
+.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;color:#aeb8c3;text-transform:uppercase;margin-top:2px}
+.logo b{color:var(--acc)}
+.wa{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--wa)}
+.wa svg{width:22px;height:22px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.wrap>*{min-width:0}
+html,body{overflow-x:hidden}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:20px 16px}.stage{border-radius:18px}.panel{border-radius:18px}}
+.stage{position:relative;height:56vh;min-height:330px;background:linear-gradient(180deg,#e9edf1 0%,#f7f8fa 100%);overflow:hidden;touch-action:none}
+@media(min-width:900px){.stage{height:640px}}
+#cv{width:100%;height:100%;display:block}
+.dims{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.dims small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12.5px;color:var(--mute);pointer-events:none}
+.views{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.views button{background:rgba(255,255,255,.94);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.views button.on{background:var(--dark);color:#fff}
+.panel{background:var(--card);padding:16px 16px 110px}
+h2{font-size:17px;margin:4px 0 10px}
+.presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:none}
+.presets button{flex:0 0 auto;border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;text-align:left;font-size:13px;font-weight:700;background:#fff}
+.presets button small{display:block;font-weight:600;color:var(--mute);font-size:11.5px}
+.presets button.on{border-color:var(--acc);background:#fff6ec}
+.row{margin-top:14px}
+.lbl{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute);font-weight:600;margin-bottom:7px}
+.lbl b{color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{min-width:58px;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
+.opts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.sw{display:flex;align-items:center;gap:8px}
+.sw i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.qty{display:flex;align-items:center;gap:10px;margin-top:16px}
+.qty button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);font-size:20px;font-weight:700}
+.qty span{min-width:30px;text-align:center;font-weight:800;font-size:17px}
+.add{flex:1;height:46px;border-radius:12px;background:var(--dark);color:#fff;font-weight:800;font-size:15px}
+.note{font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:12px}
+.cart{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.item div{flex:1}
+.item small{display:block;color:var(--mute);font-size:12.5px}
+.item button{color:#c0392b;font-weight:700;font-size:13px}
+.empty{color:var(--mute);font-size:13.5px}
+.send{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.send a{display:flex;align-items:center;justify-content:center;gap:8px;max-width:640px;margin:0 auto;height:52px;border-radius:14px;background:var(--wa);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.send a.off{background:#b9c2ca}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120px}
+</style>
+</head>
+<body>
+<div id="demoBar" style="background:#0f151c;color:#fff;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:8px max(5vw,16px)">Демо-версия от DIGITAL FLOW · работает до 17.12</div>
+<div id="demoEnd" hidden style="position:fixed;inset:0;z-index:999;background:#fff;color:#101418;align-items:center;justify-content:center;padding:24px;text-align:center;font:17px/1.5 system-ui,sans-serif"><div><b style="font-size:24px">Демо-период закончился</b><br><br>Чтобы подключить каталог, напишите Ерлану в WhatsApp:<br><a href="https://wa.me/77773666265" style="color:#1fa855;font-weight:700">+7 777 366 62 65</a></div></div>
+<script>{const DEMO_UNTIL="2026-12-17T23:59:59+05:00";if(Date.now()>Date.parse(DEMO_UNTIL)){const e=document.getElementById("demoEnd");e.hidden=false;e.style.display="flex";document.body.style.overflow="hidden"}}</script>
+
+<header><div class="top">
+  <div class="logo">ALSAT <b>GROUP</b><small>Складские стеллажи · Алматы</small></div>
+  <a class="wa" id="waTop" href="https://wa.me/77773666265" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.7c1.56.67 2.17.73 2.95.62a2.5 2.5 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.1-.23-.16-.48-.28z"/></svg></a>
+</div></header>
+
+<div class="wrap">
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="dims" id="dims"></div>
+    <div class="views"><button data-v="iso" class="on">3D</button><button data-v="front">Спереди</button><button data-v="side">Сбоку</button><button data-v="top">Сверху</button></div>
+    <div class="hint" id="hint">Крутите пальцем · сведите пальцы, чтобы приблизить</div>
+  </div>
+
+  <div class="panel">
+    <h2>Соберите стеллаж под свой размер</h2>
+    <div class="presets" id="presets"></div>
+    <div class="row"><div class="lbl">Высота <b id="vH"></b></div><div class="opts" id="oH"></div></div>
+    <div class="row"><div class="lbl">Ширина <b id="vW"></b></div><div class="opts" id="oW"></div></div>
+    <div class="row"><div class="lbl">Глубина <b id="vD"></b></div><div class="opts" id="oD"></div></div>
+    <div class="row"><div class="lbl">Полок <b id="vN"></b></div><div class="opts" id="oN"></div></div>
+    <div class="row"><div class="lbl">Цвет <b id="vC"></b></div><div class="opts" id="oC"></div></div>
+    <div class="qty"><button id="minus" aria-label="Меньше">−</button><span id="q">1</span><button id="plus" aria-label="Больше">+</button><button class="add" id="add">Добавить в заказ</button></div>
+    <p class="note">Это пример: размеры и вид — для показа. В рабочей версии будут точные модели, нагрузка на полку и цены ALSAT GROUP.</p>
+    <div class="cart"><h2>Ваш заказ</h2><div id="list"><p class="empty">Пока пусто — соберите стеллаж и нажмите «Добавить в заказ».</p></div></div>
+  </div>
+</div>
+<footer>Каталог сделан DIGITAL FLOW · пример для ALSAT GROUP</footer>
+<div class="send"><a id="send" class="off" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const PHONE="77773666265"; // пока номер Ерлана — заменить на номер ALSAT GROUP
+const $=id=>document.getElementById(id);
+const H=[1500,1800,2000,2200,2500], W=[700,1000,1200,1500], D=[300,400,500,600], N=[3,4,5,6,7];
+const COLORS=[
+ {k:"grey",name:"Серый",post:0x9aa1a8,shelf:0xc3c8cd,metal:.55,rough:.45},
+ {k:"zinc",name:"Оцинковка",post:0xb7bec5,shelf:0xd0d5da,metal:.85,rough:.28},
+ {k:"blue",name:"Синий + оцинковка",post:0x1f5fa8,shelf:0xd0d5da,metal:.5,rough:.4}
+];
+const PRESETS=[
+ {t:"Архив",s:"2000×1000×400, 5 полок",h:2000,w:1000,d:400,n:5,c:"grey"},
+ {t:"Склад",s:"2200×1200×600, 5 полок",h:2200,w:1200,d:600,n:5,c:"zinc"},
+ {t:"Гараж",s:"1800×1000×500, 4 полки",h:1800,w:1000,d:500,n:4,c:"blue"},
+ {t:"Кладовая",s:"1500×700×300, 4 полки",h:1500,w:700,d:300,n:4,c:"grey"}
+];
+const st={h:2000,w:1000,d:400,n:5,c:"grey",q:1};
+const cart=[];
+
+/* ---------- сцена ---------- */
+const cv=$("cv"), stage=$("stage");
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setClearColor(0x000000,0);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();
+scene.background=null;
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(35,1,.05,50);
+const ctr=new OrbitControls(cam,cv);
+ctr.enableDamping=true; ctr.dampingFactor=.08; ctr.minDistance=1; ctr.maxDistance=9; ctr.maxPolarAngle=Math.PI*.495;
+ctr.autoRotate=true; ctr.autoRotateSpeed=.8;
+let touched=false;
+ctr.addEventListener("start",()=>{if(!touched){touched=true;ctr.autoRotate=false;$("hint").style.opacity=0}});
+
+scene.add(new THREE.HemisphereLight(0xffffff,0xb9c2cc,.6));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);
+sun.position.set(2.5,4.5,3); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.5,far:12});
+sun.shadow.bias=-.0004; scene.add(sun);
+
+const floor=new THREE.Mesh(new THREE.CircleGeometry(6,64),new THREE.MeshStandardMaterial({color:0xe7ebef,roughness:.95}));
+floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+const grid=new THREE.GridHelper(8,16,0xc9d0d7,0xd8dde2); grid.position.y=.001; scene.add(grid);
+
+let rack=new THREE.Group(); scene.add(rack);
+
+function dispose(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map)o.material.map.dispose()})}
+function label(t){const c=document.createElement("canvas");c.width=256;c.height=80;const x=c.getContext("2d");
+  x.fillStyle="rgba(255,255,255,.95)";x.beginPath();x.roundRect(6,10,244,60,30);x.fill();x.strokeStyle="#f28c18";x.lineWidth=4;x.stroke();
+  x.fillStyle="#17202a";x.font="800 34px -apple-system,Segoe UI,Roboto,Arial";x.textAlign="center";x.textBaseline="middle";x.fillText(t,128,41);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));s.scale.set(.46,.144,1);s.renderOrder=10;return s}
+
+function build(){
+  scene.remove(rack); dispose(rack); rack=new THREE.Group();
+  const col=COLORS.find(c=>c.k===st.c);
+  const mPost=new THREE.MeshStandardMaterial({color:col.post,metalness:col.metal,roughness:col.rough});
+  const mShelf=new THREE.MeshStandardMaterial({color:col.shelf,metalness:col.metal,roughness:col.rough+.05});
+  const mDark=new THREE.MeshStandardMaterial({color:0x2a3138,roughness:.8});
+  const mFoot=new THREE.MeshStandardMaterial({color:0x222222,roughness:.7});
+  const h=st.h/1000,w=st.w/1000,d=st.d/1000;
+  const A=.04,T=.002; // уголок 40×40, 2 мм
+  const add=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;rack.add(m);return m};
+  // стойки-уголки
+  const corners=[[-1,-1],[1,-1],[-1,1],[1,1]];
+  const holes=new THREE.InstancedMesh(new THREE.BoxGeometry(.008,.02,.003),mDark,corners.length*2*Math.floor((h-.06)/.05));
+  let hi=0; const M=new THREE.Matrix4();
+  for(const [sx,sz] of corners){
+    const x=sx*(w/2-A/2), z=sz*(d/2-A/2);
+    // полка уголка вдоль X (лицевая/задняя грань) и вдоль Z (боковая грань)
+    add(new THREE.BoxGeometry(A,h,T),mPost,x,h/2+.012,sz*(d/2-T/2));
+    add(new THREE.BoxGeometry(T,h,A),mPost,sx*(w/2-T/2),h/2+.012,z);
+    for(let y=.06;y<h-.02;y+=.05){
+      M.makeTranslation(x+sx*.006,y+.012,sz*(d/2+.0002)); holes.setMatrixAt(hi++,M);
+      M.makeRotationY(Math.PI/2).setPosition(sx*(w/2+.0002),y+.012,z+sz*.006); holes.setMatrixAt(hi++,M);
+    }
+    add(new THREE.CylinderGeometry(.024,.026,.012,16),mFoot,sx*(w/2-A/2),.006,sz*(d/2-A/2));
+  }
+  holes.count=hi; rack.add(holes);
+  // полки с загибом
+  const lip=.03;
+  for(let i=0;i<st.n;i++){
+    const y=.012+ (i===0?.12:.12+i*(h-.17)/(st.n-1));
+    const g=new THREE.Group();
+    const top=new THREE.Mesh(new THREE.BoxGeometry(w-.004,.0012,d-.004),mShelf);
+    const f=new THREE.Mesh(new THREE.BoxGeometry(w-.004,lip,T),mShelf); f.position.set(0,-lip/2,d/2-.003);
+    const b=f.clone(); b.position.z=-(d/2-.003);
+    const l=new THREE.Mesh(new THREE.BoxGeometry(T,lip,d-.004),mShelf); l.position.set(-(w/2-.003),-lip/2,0);
+    const r=l.clone(); r.position.x=w/2-.003;
+    // ребро жёсткости под широкой полкой
+    if(w>=1){const rib=new THREE.Mesh(new THREE.BoxGeometry(.03,.02,d-.01),mShelf);rib.position.y=-.011;g.add(rib)}
+    for(const m of [top,f,b,l,r]){m.castShadow=true;m.receiveShadow=true;g.add(m)}
+    g.position.y=y; rack.add(g);
+  }
+  // крестовые связи сзади и по бокам
+  const brace=(len,ang,x,y,z,ry)=>{const m=add(new THREE.BoxGeometry(.018,len,.0015),mPost,x,y,z);m.rotation.set(0,ry,ang)};
+  const bh=Math.min(h-.2,1.2), by=.12+bh/2+.012;
+  const lb=Math.hypot(w-.06,bh), ab=Math.atan2(w-.06,bh);
+  brace(lb,ab,0,by,-(d/2+.002),0); brace(lb,-ab,0,by,-(d/2+.004),0);
+  const ls=Math.hypot(d-.06,bh), as=Math.atan2(d-.06,bh);
+  for(const sx of [-1,1]){brace(ls,as,sx*(w/2+.002),by,0,Math.PI/2);brace(ls,-as,sx*(w/2+.004),by,0,Math.PI/2)}
+  scene.add(rack);
+  // размерные линии
+  const mLine=new THREE.LineBasicMaterial({color:0xf28c18});
+  const seg=(a,b)=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]);rack.add(new THREE.Line(g,mLine))};
+  const ox=-(w/2+.09), fz=d/2;
+  seg([ox,0,fz],[ox,h+.012,fz]); seg([ox-.03,0,fz],[ox+.03,0,fz]); seg([ox-.03,h+.012,fz],[ox+.03,h+.012,fz]);
+  const lh=label(st.h+" мм"); lh.position.set(ox-.02,h/2,fz); rack.add(lh);
+  const oy=-.0;const wz=d/2+.12;
+  seg([-w/2,.002,wz],[w/2,.002,wz]); seg([-w/2,.002,wz-.03],[-w/2,.002,wz+.03]); seg([w/2,.002,wz-.03],[w/2,.002,wz+.03]);
+  const lw=label(st.w+" мм"); lw.position.set(0,.07,wz); rack.add(lw);
+  ui();
+}
+
+/* камера */
+function fit(view){
+  const h=st.h/1000,w=st.w/1000,d=st.d/1000;
+  const r=.5*Math.hypot(h,w+.4,d+.25);
+  const t=new THREE.Vector3(-.05,h*.5,0);
+  const fv=cam.fov*Math.PI/180, fh=2*Math.atan(Math.tan(fv/2)*cam.aspect);
+  const dist=r/Math.sin(Math.min(fv,fh)/2)*1.02;
+  const dirs={iso:[.75,.35,1],front:[0,.12,1],side:[1,.12,0],top:[0,1,.0001]};
+  const v=new THREE.Vector3(...dirs[view]).normalize().multiplyScalar(dist);
+  cam.position.copy(t).add(v); ctr.target.copy(t); ctr.update();
+}
+let curView="iso";
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x===b));
+  curView=b.dataset.v; touched=true; ctr.autoRotate=false; fit(curView);
+});
+function resize(){const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
+new ResizeObserver(()=>{resize();fit(curView)}).observe(stage);
+renderer.setAnimationLoop(()=>{ctr.update();renderer.render(scene,cam)});
+
+/* ---------- интерфейс ---------- */
+const mm=v=>v.toLocaleString("ru-RU")+" мм";
+function opts(el,arr,key,fmt){
+  $(el).innerHTML=""; for(const v of arr){const b=document.createElement("button");b.textContent=fmt?fmt(v):v;b.className=st[key]===v?"on":"";b.onclick=()=>{st[key]=v;build();fit(curView)};$(el).appendChild(b)}
+}
+function ui(){
+  opts("oH",H,"h"); opts("oW",W,"w"); opts("oD",D,"d"); opts("oN",N,"n");
+  $("oC").innerHTML=""; for(const c of COLORS){const b=document.createElement("button");b.className=st.c===c.k?"on":"";b.innerHTML=`<span class="sw"><i style="background:#${c.post.toString(16).padStart(6,"0")}"></i>${c.name}</span>`;b.onclick=()=>{st.c=c.k;build()};$("oC").appendChild(b)}
+  $("vH").textContent=mm(st.h); $("vW").textContent=mm(st.w); $("vD").textContent=mm(st.d); $("vN").textContent=st.n;
+  $("vC").textContent=COLORS.find(c=>c.k===st.c).name;
+  $("dims").innerHTML=`${st.h} × ${st.w} × ${st.d} мм<small>${st.n} ${st.n<5?"полки":"полок"} · ${COLORS.find(c=>c.k===st.c).name.toLowerCase()}</small>`;
+  const p=$("presets"); p.innerHTML="";
+  for(const r of PRESETS){const b=document.createElement("button");b.innerHTML=`${r.t}<small>${r.s}</small>`;b.className=(r.h===st.h&&r.w===st.w&&r.d===st.d&&r.n===st.n)?"on":"";b.onclick=()=>{Object.assign(st,{h:r.h,w:r.w,d:r.d,n:r.n,c:r.c});build();fit(curView)};p.appendChild(b)}
+}
+$("minus").onclick=()=>{st.q=Math.max(1,st.q-1);$("q").textContent=st.q};
+$("plus").onclick=()=>{st.q=Math.min(99,st.q+1);$("q").textContent=st.q};
+$("add").onclick=()=>{
+  const key=[st.h,st.w,st.d,st.n,st.c].join("|"); const ex=cart.find(i=>i.key===key);
+  if(ex)ex.q+=st.q; else cart.push({key,h:st.h,w:st.w,d:st.d,n:st.n,c:st.c,q:st.q});
+  st.q=1;$("q").textContent=1; renderCart();
+  $("add").textContent="Добавлено ✓"; setTimeout(()=>$("add").textContent="Добавить в заказ",1200);
+};
+function line(i){return `${i.h}×${i.w}×${i.d} мм, ${i.n} ${i.n<5?"полки":"полок"}, ${COLORS.find(c=>c.k===i.c).name.toLowerCase()} — ${i.q} шт.`}
+function renderCart(){
+  const L=$("list");
+  if(!cart.length){L.innerHTML='<p class="empty">Пока пусто — соберите стеллаж и нажмите «Добавить в заказ».</p>'}
+  else{L.innerHTML="";cart.forEach((i,k)=>{const d=document.createElement("div");d.className="item";d.innerHTML=`<div>Стеллаж ${i.h}×${i.w}×${i.d}<small>${i.n} ${i.n<5?"полки":"полок"} · ${COLORS.find(c=>c.k===i.c).name} · ${i.q} шт.</small></div><button>Убрать</button>`;d.querySelector("button").onclick=()=>{cart.splice(k,1);renderCart()};L.appendChild(d)})}
+  const s=$("send");
+  if(cart.length){s.classList.remove("off");s.textContent=`Отправить заказ в WhatsApp (${cart.reduce((a,i)=>a+i.q,0)} шт.)`;
+    const msg="Здравствуйте! Хочу заказать стеллажи:\n"+cart.map((i,k)=>`${k+1}) ${line(i)}`).join("\n")+"\nПодскажите цену и доставку, пожалуйста.";
+    s.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);}
+  else{s.classList.add("off");s.textContent="Отправить заказ в WhatsApp";s.href="#"}
+}
+$("send").addEventListener("click",e=>{if(!cart.length)e.preventDefault()});
+build(); resize(); fit(curView);
+window.__ready=true;
+</script>
+<script>{/* счётчик DIGITAL FLOW: открытия и нажатия «Отправить заказ» (без личных данных) */
+const NS="dflow-kz",SL="alsat",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+const hit=k=>{if(me)return;try{fetch("https://api.counterapi.dev/v1/"+NS+"/"+SL+"-"+k+"/up",{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(e){}};
+hit("open");hit("open-"+D);
+const s=document.getElementById("send");if(s)s.addEventListener("click",e=>{if(!s.classList.contains("off")){hit("order");hit("order-"+D)}});
+}</script>
+</body>
+</html>
