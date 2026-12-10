@@ -78,7 +78,7 @@
     try{window.umami&&umami.track("diary-open")}catch(e){}
   }
   function mount(){
-    var trail=document.getElementById("trail");if(!trail||document.querySelector(".dfd-btn"))return;
+    var host=document.getElementById("parDiary"),trail=document.getElementById("trail");if((!host&&!trail)||document.querySelector(".dfd-btn"))return;
     var b=document.createElement("button");b.type="button";b.className="dfd-btn";
     label(b);
     var tm=null,t0=0,raf=0;
@@ -94,7 +94,7 @@
       clearTimeout(b._n);b._n=setTimeout(function(){label(b)},2600)}
     b.addEventListener("contextmenu",function(e){e.preventDefault()});
     b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
-    trail.insertAdjacentElement("afterend",b);
+    if(host)host.appendChild(b);else trail.insertAdjacentElement("afterend",b);
   }
   function label(b){upd();b.innerHTML='<i></i>📒 '+T("Дневник для родителей","Ата-аналарға арналған күнделік")+'<small>'+T("Где ошибается, сколько занимался · нажмите и подержите","Қай жерде қателеседі, қанша жаттықты · басып ұстап тұрыңыз")+'</small>'}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();

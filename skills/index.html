@@ -213,6 +213,37 @@ html[lang=kk]{--display:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
 html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc b,.who h2,.big){font-weight:900;letter-spacing:0}
 .bugnote{margin:10px 0 0 34px;font-size:15px;line-height:1.45;color:var(--muted);background:rgba(240,127,26,.08);border-left:3px solid #f07f1a;border-radius:0 10px 10px 0;padding:8px 12px}
 .rv{margin:10px 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border-left:3px solid var(--gold);font-size:15px;line-height:1.45}.rv cite{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--muted)}
+
+/* ---- новый кабинет: «Сегодня», плитки игр, зона родителей ---- */
+.tday{margin-top:4px}.tday .hi{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 2px 12px}
+.tday .hi b{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15}
+.fire2{flex:none;background:color-mix(in srgb,var(--fire) 16%,transparent);border:2px solid color-mix(in srgb,var(--fire) 55%,transparent);color:var(--fire);border-radius:999px;padding:6px 12px;font-weight:900;font-size:15px;white-space:nowrap}
+.tcard{--c:var(--gold);border-radius:24px;padding:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 92%,#fff),color-mix(in srgb,var(--c) 70%,#000));color:#15112e;box-shadow:0 10px 30px color-mix(in srgb,var(--c) 35%,transparent)}
+.tcard small{font-weight:900;letter-spacing:.12em;font-size:12px;opacity:.75}
+.tcard h2{margin:0;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.05}
+.tcard p{margin:4px 0 0;font-weight:700;font-size:15px;opacity:.85}
+.trow{display:flex;align-items:center;gap:14px;margin-top:8px}
+.tic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,currentColor 18%,transparent);flex:none}.tic svg{width:30px;height:30px}
+.tic.big{width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,.35);color:#15112e}.tic.big svg{width:44px;height:44px}
+.tplay{display:block;margin-top:14px;text-align:center;background:#1b1240;color:#fff;font-weight:900;font-size:22px;border-radius:18px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.25);text-decoration:none}
+.tplay:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.twhy{margin-top:10px;font-size:13px;font-weight:700;opacity:.85}
+.tcard.alldone{background:linear-gradient(135deg,#7be0a4,#3fae6e)}
+.other{display:block;text-align:center;margin:12px 0 2px;color:var(--muted);font-weight:700;font-size:14px;text-decoration:none}
+#games .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+.tile.done{border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.tgo{display:flex;flex-direction:column;gap:2px;padding:12px 12px 8px;color:inherit;text-decoration:none;flex:1}
+.tgo b{margin-top:8px;font-size:15px;line-height:1.15}.tsub{font-size:12px;color:var(--muted)}
+.tlv{position:absolute;top:10px;right:10px;font-size:11px;font-weight:900;color:#15112e;background:var(--c);border-radius:999px;padding:3px 7px}
+.tbar{display:block;height:6px;border-radius:9px;background:color-mix(in srgb,var(--text) 12%,transparent);margin-top:8px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--c)}
+.tchk{margin:0 10px 10px;border:0;border-radius:12px;padding:8px;font-weight:800;font-size:13px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--text);cursor:pointer}
+.tchk:disabled{opacity:.75;cursor:default}.tile.done .tchk{background:var(--c);color:#15112e}
+.par{margin-top:26px;border-radius:22px;border:2px dashed var(--line);padding:14px}
+.par h3{font-family:var(--display);font-weight:400;font-size:17px;margin:0 0 6px;color:var(--muted)}
+.par .pl{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--text);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.par .pl b{font-weight:800;font-size:15px}.par .pl em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+.par .cta{margin-top:10px}.par .dfd-btn{margin-top:4px}
 </style>
 <script>/* статистика Umami: без cookies и личных данных; ?me — не считать мои визиты */try{if(/[?&]me\b/.test(location.search))localStorage.setItem("umami.disabled","1")}catch(e){}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6d2b6a17-7912-4605-9b28-60060411b79f" data-domains="dflowkz.com"></script>
@@ -298,8 +329,29 @@ html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc 
     </div>
   </section>
 
-  <div class="motto"><small data-kk="Біздің ұран">Наш девиз</small><b id="motto"></b></div>
 
+
+
+
+
+
+
+  <section class="tday" id="tday">
+    <div class="hi"><b id="hiName">Привет! 👋</b><span class="fire2" id="hiFire" hidden></span></div>
+    <div class="tcard" id="tcard"></div>
+    <a class="other" href="#games" data-kk="немесе басқа ойын таңда ↓">или выбери другую игру ↓</a>
+  </section>
+  <section class="sec">
+    <h3 data-kk="Соңғы 14 күн">Последние 14 дней</h3>
+    <div class="trail" id="trail"></div>
+  </section>
+  <section class="sec" id="games">
+    <h3 data-kk="Барлық ойындар">Все игры</h3>
+    <div class="skills" id="skills"></div>
+  </section>
+  <section class="sec">
+    <h3 data-kk="Менің атағым">Моё звание</h3>
+  <div class="motto"><small data-kk="Біздің ұран">Наш девиз</small><b id="motto"></b></div>
   <section class="hero">
     <div class="badge" id="badge"><b id="lvl">1</b><small data-kk="деңгей">уровень</small></div>
     <div class="who">
@@ -315,33 +367,27 @@ html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc 
       <div class="stat"><div class="num" id="best">0</div><div class="lbl" data-kk="серия рекорды">рекорд серии</div></div>
     </div>
   </section>
-
+  </section>
   <section class="sec fame" aria-label="Зал славы">
     <h3 data-kk="Даңқ залы">Зал славы</h3>
     <div class="slides" id="slides"></div>
     <div class="sdots" id="sdots"></div>
   </section>
-
-  <section class="sec">
-    <h3 data-kk="Соңғы 14 күн">Последние 14 дней</h3>
-    <div class="trail" id="trail"></div>
-  </section>
-
-  <section class="sec">
-    <h3 data-kk="Дағдылар">Навыки</h3>
-    <div class="skills" id="skills"></div>
-  </section>
-
   <section class="sec">
     <h3 data-kk="Атақтар">Звания</h3>
     <div class="ranks" id="ranks"></div>
   </section>
-
   <p class="note" data-kk="«Ойнау» батырмасын басып, жаттық. Уақыт тек ойнап жатқанда ғана жүреді. 5 минут ойнағаннан кейін «Жаттықтым» батырмасы ашылады — +20 XP аласың. Ұзағырақ жаттығуға да болады.<br>Кемінде бір дағды белгіленсе, күн серияға есептеледі.">Нажми «Играть» и занимайся. Время идёт, только пока играешь. Через 5 минут игры откроется кнопка «Позанимался» — получишь +20 XP. Заниматься дольше можно.<br>Если хотя бы один навык отмечен, день засчитан в серию.</p>
-
-  <section class="cta">
+  <section class="par" id="parents">
+    <h3 data-kk="👨‍👩‍👦 Ата-аналарға">👨‍👩‍👦 Для родителей</h3>
+    <div id="parDiary"></div>
+    <button class="pl" type="button" id="parSet"><span>⚙️</span><b data-kk="Баптаулар: аты, сыныбы, көрінісі">Настройки: имя, класс, тема</b></button>
+    <a class="pl" href="zakaz/" id="parZakaz"><span>🎯</span><b data-kk="Тақырыпқа арнап ойын тапсырыс беру">Игра на заказ под тему</b><em data-kk="5 000 ₸-ден">от 5 000 ₸</em></a>
+    <a class="pl" id="parRev" target="_blank" rel="noopener"><span>✍️</span><b data-kk="Пікір қалдыру">Оставить отзыв</b></a>
+  <div class="cta">
     <p data-kk="<b>Сыныбыңыздың тақырыбы бойынша ойын керек пе?</b><br>Сыныпты, пәнді және тақырыпты жазыңыз — соған арнап білім беретін ойын жасаймын."><b>Нужна игра под тему вашего класса?</b><br>Напишите класс, предмет и тему — сделаю обучающую игру под неё.</p>
     <a class="btn wa" id="wa" target="_blank" rel="noopener" data-kk="WhatsApp-та тақырып ұсыну">Предложить тему в WhatsApp</a>
+  </div>
   </section>
   <div class="foot"><a class="about" id="revAll" target="_blank" rel="noopener" data-kk="Кабинет туралы пікір қалдыру">Оставить отзыв о кабинете</a><br><button class="about" type="button" id="aboutBtn" data-kk="Бұл қандай кабинет? — ата-аналарға">Что это за кабинет? — для родителей</button><br>© 2026 Ерлан Нугметов · dflowkz.com</div>
 </div>
@@ -487,19 +533,19 @@ function render(){
     const done=!!(log[t]&&log[t][sk.id]), cnt=s.per[sk.id];
     const slvl=Math.floor(cnt/5)+1, pct=Math.min(100,(cnt%5)/5*100);
     const c=document.createElement("article");
-    c.className="card"+(done?" done":""); c.style.setProperty("--c",sk.c);
-    c.innerHTML=`<div class="head"><div class="ico" style="color:${sk.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${sk.icon}</svg></div>
-      <div class="name"><b>${skName(sk)}</b><span>${skSub(sk)}</span></div></div>
-      <div class="power"><div class="row"><span>${L("Сила","Күші")}: <em>${L("ур. "+slvl,slvl+"-деңгей")}</em></span><span>${cnt} ${plural(cnt)}</span></div>
-      <div class="pbar"><i style="width:${pct}%"></i></div></div>
-      <div class="acts"><a class="btn go" href="${sk.url}">${L("Играть ▶","Ойнау ▶")}</a>
-      <button class="btn chk" type="button" id="chk-${sk.id}"></button></div>
-      <a class="rev" href="${revUrl(sk.name,"card")}" target="_blank" rel="noopener">${L("Оставить отзыв","Пікір қалдыру")}</a>`;
-    c.querySelector(".chk").addEventListener("click",()=>toggle(sk));
-    c.querySelector(".go").addEventListener("click",()=>startTimer(sk));
+    c.className="tile"+(done?" done":""); c.style.setProperty("--c",sk.c);
+    c.innerHTML=`<a class="tgo" href="${sk.url}" aria-label="${L("Играть","Ойнау")}: ${skName(sk)}">
+        <span class="tic" style="color:${sk.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${sk.icon}</svg></span>
+        <b>${skName(sk)}</b><span class="tsub">${skSub(sk)}</span>
+        <span class="tlv">${L("ур. "+slvl,slvl+"-деңг.")}</span>
+        <span class="tbar"><i style="width:${pct}%"></i></span></a>
+      <button class="tchk" type="button" id="chk-${sk.id}"></button>`;
+    c.querySelector(".tchk").addEventListener("click",()=>toggle(sk));
+    c.querySelector(".tgo").addEventListener("click",()=>startTimer(sk));
     box.appendChild(c);
   });
   tick();
+  renderToday(s);
 
   const rb=document.getElementById("ranks"); rb.innerHTML="";
   RANKS.forEach((r,i)=>{const el=document.createElement("div");
@@ -508,6 +554,35 @@ function render(){
   renderFame();
 }
 
+
+/* ---- «Сегодня»: одна игра дня. Слабая тема из дневника → иначе по очереди ---- */
+function pickToday(){
+  const t=todayKey(), d=log[t]||{}, list=shown().filter(x=>!d[x.id]);
+  if(!list.length) return null;
+  let D={};try{D=JSON.parse(localStorage.getItem("skills-diary")||"{}")||{}}catch(e){}
+  let best=null;
+  list.forEach(sk=>{const g=D[sk.id];if(!g||!g.t)return;Object.keys(g.t).forEach(tp=>{const r=g.t[tp].r||"";if(r.length<3)return;
+    const p=Math.round(r.split("").filter(c=>c==="1").length/r.length*100);if(p<65&&(!best||p<best.p))best={sk,tp,p}})});
+  if(best) return {sk:best.sk,why:"weak",tp:best.tp};
+  const started=list.find(x=>d["start_"+x.id]);if(started) return {sk:started,why:"cont"};
+  const n=Math.floor(Date.now()/864e5);return {sk:list[n%list.length],why:"day"};
+}
+function renderToday(s){
+  const nm=prof.name.trim();
+  document.getElementById("hiName").textContent=L("Привет","Сәлем")+(nm?", "+nm:"")+"! 👋";
+  const f=document.getElementById("hiFire");f.hidden=!s.streak;f.textContent="🔥 "+s.streak+" "+plural(s.streak);
+  const box=document.getElementById("tcard"),pk=pickToday();
+  if(!pk){box.className="tcard alldone";box.innerHTML=`<small>${L("СЕГОДНЯ","БҮГІН")}</small><h2>${L("Всё на сегодня сделано! 🎉","Бүгінгі жоспар орындалды! 🎉")}</h2><p>${L("Можно поиграть ещё — выбери любую игру ниже.","Тағы ойнауға болады — төменнен кез келген ойынды таңда.")}</p>`;return}
+  const sk=pk.sk,st=!!(log[todayKey()]||{})["start_"+sk.id];
+  const why=pk.why==="weak"?L("💡 Тут были ошибки — повторим: ","💡 Мұнда қателер болды — қайталайық: ")+esc(pk.tp):pk.why==="cont"?L("💡 Начали сегодня — доиграем 5 минут","💡 Бүгін бастадық — 5 минутқа дейін ойнайық"):L("💡 Игра дня","💡 Күннің ойыны");
+  box.className="tcard";box.style.setProperty("--c",sk.c);
+  box.innerHTML=`<small>${L("СЕГОДНЯ","БҮГІН")}</small>
+    <div class="trow"><span class="tic big"><svg viewBox="0 0 24 24" aria-hidden="true">${sk.icon}</svg></span><div><h2>${skName(sk)}</h2><p>${skSub(sk)} · ${L("5 минут","5 минут")}</p></div></div>
+    <a class="tplay" href="${sk.url}">${st?L("Продолжить ▶","Жалғастыру ▶"):L("Играть ▶","Ойнау ▶")}</a>
+    <div class="twhy">${why}</div>`;
+  box.querySelector(".tplay").addEventListener("click",()=>{startTimer(sk);hit("today-"+sk.id)});
+}
+document.getElementById("parSet").onclick=()=>openSet();
 let toastT;
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2200)}
 
@@ -519,7 +594,7 @@ function tick(){
     const b=document.getElementById("chk-"+sk.id); if(!b) return;
     if(d[sk.id]){b.disabled=false;b.textContent=L("✓ Готово","✓ Дайын");return}
     const l=leftMs(sk);
-    if(l===null){b.disabled=true;b.textContent=L("Сначала ▶","Алдымен ▶");}
+    if(l===null){b.disabled=true;b.textContent=L("5 мин ▶","5 мин ▶");}
     else if(l>0){b.disabled=true;const s=actSec(sk.id);b.textContent=`⏳ ${Math.floor(s/60)}:${pad(s%60)} ${L("из","/")} 5:00`}
     else{b.disabled=false;b.textContent=L("Позанимался","Жаттықтым")}
   });
@@ -643,6 +718,7 @@ document.getElementById("wa").addEventListener("click",()=>hit("wa"));
 /* отзывы: форма Tally, игра подставляется сама */
 function revUrl(game,src){return "https://tally.so/r/LDbvd2?game="+encodeURIComponent(game)+"&src="+encodeURIComponent(src)}
 document.getElementById("revAll").href=revUrl("Весь кабинет","footer");
+document.getElementById("parRev").href=revUrl("Весь кабинет","parents");
 document.addEventListener("click",e=>{const r=e.target.closest('a[href*="tally.so"]');if(r)hit("review")});
 /* карточка «оставьте отзыв» после 5-го и 20-го дня занятий; «Позже» — на 3 дня */
 const RK="skills-review";
