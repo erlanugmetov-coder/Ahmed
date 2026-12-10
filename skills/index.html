@@ -619,8 +619,8 @@ function pickToday(){
   let D={};try{D=JSON.parse(localStorage.getItem("skills-diary")||"{}")||{}}catch(e){}
   let best=null;
   list.forEach(sk=>{const g=D[sk.id];if(!g||!g.t)return;Object.keys(g.t).forEach(tp=>{const r=g.t[tp].r||"";if(r.length<3)return;
-    const p=Math.round(r.split("").filter(c=>c==="1").length/r.length*100);if(p<65&&(!best||p<best.p))best={sk,tp,p}})});
-  if(best) return {sk:best.sk,why:"weak",tp:best.tp};
+    const p=Math.round(r.split("").filter(c=>c==="1").length/r.length*100);if(p<65&&(!best||p<best.p))best={sk,tp,tk:g.t[tp].k,p}})});
+  if(best) return {sk:best.sk,why:"weak",tp:best.tp,tk:best.tk};
   const started=list.find(x=>d["start_"+x.id]);if(started) return {sk:started,why:"cont"};
   const n=Math.floor(Date.now()/864e5);return {sk:list[n%list.length],why:"day"};
 }
@@ -631,7 +631,7 @@ function renderToday(s){
   const box=document.getElementById("tcard"),pk=pickToday();
   if(!pk){box.className="tcard alldone";box.innerHTML=`<small>${L("СЕГОДНЯ","БҮГІН")}</small><h2>${L("Всё на сегодня сделано! 🎉","Бүгінгі жоспар орындалды! 🎉")}</h2><p>${L("Можно поиграть ещё — выбери любую игру ниже.","Тағы ойнауға болады — төменнен кез келген ойынды таңда.")}</p>`;return}
   const sk=pk.sk,st=!!(log[todayKey()]||{})["start_"+sk.id];
-  const why=pk.why==="weak"?L("💡 Тут были ошибки — повторим: ","💡 Мұнда қателер болды — қайталайық: ")+esc(pk.tp):pk.why==="cont"?L("💡 Начали сегодня — доиграем 5 минут","💡 Бүгін бастадық — 5 минутқа дейін ойнайық"):L("💡 Игра дня","💡 Күннің ойыны");
+  const why=pk.why==="weak"?L("💡 Тут были ошибки — повторим: ","💡 Мұнда қателер болды — қайталайық: ")+esc(LANG==="kk"&&pk.tk?pk.tk:pk.tp):pk.why==="cont"?L("💡 Начали сегодня — доиграем 5 минут","💡 Бүгін бастадық — 5 минутқа дейін ойнайық"):L("💡 Игра дня","💡 Күннің ойыны");
   box.className="tcard";box.style.setProperty("--c",sk.c);
   box.innerHTML=`<small>${L("СЕГОДНЯ","БҮГІН")}</small>
     <div class="trow"><img class="timg big" src="${GIMG(sk.id)}" width="480" height="270" alt=""><div><h2>${skName(sk)}</h2><p>${skSub(sk)} · ${L("5 минут","5 минут")}</p></div></div>

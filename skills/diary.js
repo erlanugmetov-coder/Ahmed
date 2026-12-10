@@ -45,7 +45,7 @@
     h+='<div class="dfd-c"><h3>⏱ '+T("Время за 7 дней","7 күнгі уақыт")+'</h3><div class="dfd-h">'+T("Сегодня","Бүгін")+': <b>'+M.days[6].m+' '+T("мин","мин")+'</b> · '+T("за неделю","аптада")+': <b>'+tot+' '+T("мин","мин")+'</b></div>';
     h+='<div class="dfd-wk">'+M.days.map(function(x){return '<div><em>'+(x.m||"")+'</em><b style="height:'+Math.round(x.m/mx*80)+'px;opacity:'+(x.m?1:.25)+'"></b>'+DAYS()[x.d.getDay()]+'</div>'}).join("")+'</div></div>';
     /* темы */
-    var all=[];LIST.forEach(function(s){var g=D[s.id];if(!g||!g.t)return;Object.keys(g.t).forEach(function(tp){var r=g.t[tp].r||"";all.push({s:s,tp:tp,r:r,p:pct(r),h:g.t[tp].h})})});
+    var all=[];LIST.forEach(function(s){var g=D[s.id];if(!g||!g.t)return;Object.keys(g.t).forEach(function(tp){var r=g.t[tp].r||"";all.push({s:s,tp:KK&&g.t[tp].k||tp,r:r,p:pct(r),h:KK&&g.t[tp].hk||g.t[tp].h})})});
     var weak=all.filter(function(x){return x.r.length>=3&&x.p<65}).sort(function(a,b){return a.p-b.p}).slice(0,4);
     h+='<div class="dfd-c"><h3>🆘 '+T("Где помочь","Қай жерде көмектесу керек")+'</h3>';
     if(!all.length)h+='<div class="dfd-h">'+T("Появится после первых занятий: нужно 3+ ответа по теме.","Алғашқы сабақтардан кейін пайда болады: тақырып бойынша 3+ жауап керек.")+'</div>';
@@ -56,7 +56,7 @@
     var games=LIST.filter(function(s){return (D[s.id]&&D[s.id].t&&Object.keys(D[s.id].t).length)||(M.per[s.id]>=30)});
     h+='<div class="dfd-c"><h3>🎮 '+T("По играм","Ойындар бойынша")+'</h3>';
     if(!games.length)h+='<div class="dfd-h">'+T("Пока пусто — откройте любую игру.","Әзірге бос — кез келген ойынды ашыңыз.")+'</div>';
-    h+=games.map(function(s){var g=D[s.id]||{t:{}},tps=Object.keys(g.t||{}).map(function(tp){return {tp:tp,r:g.t[tp].r||"",p:pct(g.t[tp].r)}}).filter(function(x){return x.r.length});
+    h+=games.map(function(s){var g=D[s.id]||{t:{}},tps=Object.keys(g.t||{}).map(function(tp){return {tp:KK&&g.t[tp].k||tp,r:g.t[tp].r||"",p:pct(g.t[tp].r)}}).filter(function(x){return x.r.length});
       var R=tps.map(function(x){return x.r}).join(""),P=pct(R),m=Math.round((M.per[s.id]||0)/60);
       tps.sort(function(a,b){return a.p-b.p});
       var x='<div class="dfd-g"><div class="dfd-gh"><i style="background:'+s.c+'"></i><span>'+esc(gname(s))+'</span><small>'+m+' '+T("мин","мин")+'</small>'+(P!=null?'<b style="color:'+col(P)+'">'+P+'%</b>':'')+'</div>';
@@ -68,7 +68,7 @@
     var E=[];LIST.forEach(function(s){((D[s.id]||{}).e||[]).forEach(function(e){E.push({s:s,e:e})})});
     E.sort(function(a,b){return b.e.d-a.e.d});E=E.slice(0,8);
     if(E.length){h+='<div class="dfd-c"><h3>✏️ '+T("Последние ошибки","Соңғы қателер")+'</h3>'+E.map(function(x){var d=new Date(x.e.d);
-      return '<div class="dfd-err"><small>'+d.toLocaleDateString(KK?"kk-KZ":"ru-RU",{day:"numeric",month:"short"})+' · '+esc(gname(x.s))+' · '+esc(x.e.tp)+'</small><br>'+esc(x.e.x)+'</div>'}).join("")+'</div>'}
+      return '<div class="dfd-err"><small>'+(KK?d.getDate()+" "+["қаң.","ақп.","нау.","сәу.","мам.","мау.","шіл.","там.","қыр.","қаз.","қар.","жел."][d.getMonth()]:d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"}))+' · '+esc(gname(x.s))+' · '+esc(KK&&x.e.tk||x.e.tp)+'</small><br>'+esc(KK&&x.e.xk||x.e.x)+'</div>'}).join("")+'</div>'}
     h+='<div class="dfd-h" style="text-align:center">'+T("Дневник хранится только в этом телефоне.","Күнделік тек осы телефонда сақталады.")+'</div></div>';
     return h;
   }

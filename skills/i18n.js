@@ -36,8 +36,6 @@
   function trySwitch(n){if(!addSwitch()&&n>0)setTimeout(function(){trySwitch(n-1)},300)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){trySwitch(20)});else trySwitch(20);
 
-  if(LANG!=="kk")return;
-  document.documentElement.lang="kk";
 
   var K=window.DF_KK||{}, PH={}, EX=K.exact||{}, HM=K.html||{}, HRX=K.htmlrx||[], HAS_H=HRX.length||Object.keys(HM).length;
   /* даты вида «9 дек.» — месяц по-казахски */
@@ -72,6 +70,8 @@
     return out;
   }
   window.DF_TR=tr;
+  if(LANG!=="kk")return;
+  document.documentElement.lang="kk";
   /* целые предложения с выделенными словами: ключ — текст элемента, значение — готовый HTML на казахском */
   var BLOCK="div,p,section,ul,ol,li,button,input,select,textarea,svg,table,h1,h2,h3,header,main,article";
   function elem(n){
