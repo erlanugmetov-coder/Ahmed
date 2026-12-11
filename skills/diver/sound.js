@@ -4,7 +4,7 @@
 (function () {
   var KEY = 'diver_sound', on = true;
   try { on = localStorage.getItem(KEY) !== '0'; } catch (e) {}
-  var ctx = null, master, bed, bedF, bedG, rum, rumG, rumL, nb = null;
+  var dng, dngG, ctx = null, master, bed, bedF, bedG, rum, rumG, rumL, nb = null;
   var nextBreath = 0, nextCreak = 0, nextWhale = 0, nextBub = 0, wasUnder = false, wasLive = false;
 
   function st() { try { return window.DF_DIVER ? window.DF_DIVER() : null; } catch (e) { return null; } }
@@ -35,6 +35,11 @@
     var lg = ctx.createGain(); lg.gain.value = 6; rumL.connect(lg); lg.connect(rum.frequency);
     rumG = ctx.createGain(); rumG.gain.value = 0;
     rum.connect(rumG); rumG.connect(master); rum.start(); rumL.start();
+    // тревожный гул, когда хищник гонится
+    dng = ctx.createOscillator(); dng.type = 'triangle'; dng.frequency.value = 55;
+    var dl = ctx.createOscillator(); dl.frequency.value = 2.2; var dlg = ctx.createGain(); dlg.gain.value = 0.5;
+    dngG = ctx.createGain(); dngG.gain.value = 0; var dngA = ctx.createGain(); dngA.gain.value = 0.5;
+    dl.connect(dlg); dlg.connect(dngA.gain); dng.connect(dngA); dngA.connect(dngG); dngG.connect(master); dng.start(); dl.start();
     window.__dfSnd = { ctx: ctx, master: master };
   }
 
@@ -83,7 +88,8 @@
     if (!wasUnder && under && wasLive && !boss) splash(t);            // нырнул
     wasUnder = under; wasLive = live;
     master.gain.setTargetAtTime(under ? 0.5 : 0, t, 0.25);
-    if (!under) { rumG.gain.setTargetAtTime(0, t, 0.3); return; }
+    if (!under) { rumG.gain.setTargetAtTime(0, t, 0.3); dngG.gain.setTargetAtTime(0, t, 0.2); return; }
+    dngG.gain.setTargetAtTime(S.danger ? 0.22 : 0, t, S.danger ? 0.3 : 0.8);
 
     var depthM = boss ? 60 : d.y / PX, k = Math.min(1, depthM / 200);
     bedF.frequency.setTargetAtTime(420 - 300 * k, t, 0.5);           // глубже — глуше

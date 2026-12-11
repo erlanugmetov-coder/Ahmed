@@ -179,7 +179,8 @@ const MISSIONS = {
     deepRef: 130, corals: true, kelp: false, gaps: null, cold: false, jellies: true, hardcore: false, respawn: [30, 50],
     fishCols: [['#ffd23f', '#ff8c42'], ['#3ec6ff', '#0077b6'], ['#ff6f91', '#c9184a'], ['#9bf6ff', '#38b6ff'], ['#caffbf', '#2a9d8f']], glowFrom: 6600,
     place: [['shell',30,120,1700],['clam',12,120,1700],['coin',6,120,1700],['star',14,2300,4100],['rcoral',8,2300,4100],['chest',5,4700,6300],['gold',4,4700,6300],['crystal',6,6900,8300],['statue',2,6900,8300],['crystal',6,8900,9900],['statue',3,8900,9900]],
-    sharks: [],
+    sharks: [[6900,8300,110,'angler',10],[7300,8300,128,'angler',10],[8900,9900,132,'angler',10],[8800,9900,118,'shark',15]],
+    eels: [[4700,6300,4],[6900,8300,4]], eelDmg: 10, spooky: true,
     gear: [
       { k: 'fins',   name: 'Ласты',  icon: '🏊', lv: [{ p: 30, t: 'скорость +10%' }, { p: 80, t: 'скорость +20%' }, { p: 200, t: 'скорость +35%' }] },
       { k: 'tank',   name: 'Баллон', icon: '🫧', lv: [{ p: 50, t: 'воздух 50 секунд' }, { p: 150, t: 'воздух 90 секунд' }, { p: 400, t: 'воздух 150 секунд' }] },
@@ -355,7 +356,7 @@ function buildWorld(){
   if (M.geysers) for (const [a, b, n] of M.geysers) for (let i = 0; i < n; i++) { const x = rnd(a, b); geysers.push({ x, y: floorY(x), per: rnd(240, 420), ph: rnd(0, 400), h: rnd(180, 300) }); }
   if (M.eels) for (const [a, b, n] of M.eels) for (let i = 0; i < n; i++) { const x = rnd(a, b); eels.push({ x, y: floorY(x) - 6, out: 0, cd: 0, dir: Math.random() < .5 ? -1 : 1 }); }
   if (M.shards) { const got = extra.shards || []; M.shards.forEach(([x, m], i) => { if (!got.includes(i)) items.push({ type: 'shard', idx: i, x, y: floorY(x) - 12, taken: false, timer: 0, ph: 0, once: true }); }); }
-  for (const [x0, x1, ym] of M.sharks) sharks.push({ x: rnd(x0, x1), y: ym * PX, by: ym * PX, x0, x1, dir: 1, ph: rnd(0, 6) });
+  for (const [x0, x1, ym, ty, dm] of M.sharks) { const type = ty || M.predator || 'shark'; sharks.push({ x: rnd(x0, x1), y: ym * PX, by: ym * PX, x0, x1, dir: 1, ph: rnd(0, 6), type, dmg: dm || 35, sp: type === 'angler' && ty ? 1.8 : 2.7 }); }
   setFish(S.fish); setJellies(S.jelly);
 }
 
@@ -505,14 +506,14 @@ function update(dt){
     const dx = diver.x - s.x, dy = diver.y - s.y, d = Math.hypot(dx, dy);
     s.ph += 0.05 * dt;
     if (d < 240 && diver.y > 120 && diver.hurt <= 0) {
-      s.x += dx / d * 2.7 * dt; s.y += dy / d * 2.7 * dt; s.dir = dx > 0 ? 1 : -1; s.chase = true;
+      s.x += dx / d * s.sp * dt; s.y += dy / d * s.sp * dt; s.dir = dx > 0 ? 1 : -1; s.chase = true;
     } else {
       s.chase = false;
       s.x += s.dir * 1.2 * dt; s.y += (s.by - s.y) * 0.02 * dt;
       if (s.x > s.x1) s.dir = -1; if (s.x < s.x0) s.dir = 1;
     }
     s.y = clamp(s.y, 120, floorY(s.x) - 50);
-    if (d < 48 && !G.sub) { hurt(35, (M.predator === 'angler' ? 'Удильщик' : 'Акула') + '! −35 сек'); diver.vx += (dx > 0 ? 1 : -1) * 9; diver.vy += 3; s.dir = -s.dir; s.x -= (dx > 0 ? 1 : -1) * 60; }
+    if (d < 48 && !G.sub) { hurt(s.dmg, (s.type === 'angler' ? 'Удильщик' : 'Акула') + '! −' + s.dmg + ' сек'); diver.vx += (dx > 0 ? 1 : -1) * 9; diver.vy += 3; s.dir = -s.dir; s.x -= (dx > 0 ? 1 : -1) * 60; }
   }
 
   // гейзеры и мурены
@@ -530,7 +531,7 @@ function update(dt){
       if (e.t > 60) { e.t = undefined; e.out = 0; e.cd = 150; }
     }
     const hx = e.x + e.dir * e.out * 95, hy = e.y - 12 - e.out * 10;
-    if (e.out > 0.5 && Math.hypot(diver.x - hx, diver.y - hy) < 38) hurt(20, 'Мурена! −20 сек');
+    if (e.out > 0.5 && Math.hypot(diver.x - hx, diver.y - hy) < 38) hurt(M.eelDmg || 20, 'Мурена! −' + (M.eelDmg || 20) + ' сек');
   }
   if (!over) { missionTime += dt / 60; timeSave += dt; if (timeSave > 300) { timeSave = 0; store.set(M.keys.extra + '_t', missionTime); } }
 
@@ -850,6 +851,46 @@ function drawEel(e, t){
   } else { ctx.fillStyle = '#ffeb3b'; ctx.beginPath(); ctx.arc(e.dir * 6, -8, 2, 0, 7); ctx.fill(); }
   ctx.restore();
 }
+// ===== жуть в глубине (Лагуна): глаза в темноте, тень кальмара, огоньки удильщиков =====
+const spook = { eyes: [], squid: null, nextSquid: 600 };
+function spookyDraw(t, sx, sy, dark){
+  const depthM = diver.y / PX, r = M.light(G);
+  // огоньки удильщиков видны сквозь темноту
+  for (const s of sharks) if (s.type === 'angler') {
+    const lx = s.x - cam.x + s.dir * 60, ly = s.y - cam.y - 28;
+    if (lx < -40 || lx > W + 40 || ly < -40 || ly > H + 40) continue;
+    const a = 0.55 + Math.sin(t * 4 + s.ph) * 0.25, gr = ctx.createRadialGradient(lx, ly, 0, lx, ly, 18);
+    gr.addColorStop(0, 'rgba(190,255,240,' + a + ')'); gr.addColorStop(1, 'rgba(190,255,240,0)');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(lx, ly, 18, 0, 7); ctx.fill();
+  }
+  if (depthM < 55 || dark < 0.4) return;
+  // глаза: вспыхивают за кругом света и гаснут
+  if (!paused && spook.eyes.length < 3 && Math.random() < 0.012) {
+    const a = Math.random() * 7, dd = r * 1.25 + 40 + Math.random() * 120;
+    spook.eyes.push({ x: diver.x + Math.cos(a) * dd, y: diver.y + Math.sin(a) * dd * 0.7, l: 0, max: 150 + Math.random() * 120, s: 0.8 + Math.random() * 0.6, c: Math.random() < 0.5 ? '255,200,80' : '120,255,200' });
+  }
+  for (let i = spook.eyes.length - 1; i >= 0; i--) {
+    const e = spook.eyes[i]; if (!paused) e.l++;
+    const k = Math.min(1, e.l / 20, (e.max - e.l) / 20), bl = (e.l % 90) > 84 ? 0.1 : 1;
+    if (e.l > e.max) { spook.eyes.splice(i, 1); continue; }
+    const ex = e.x - cam.x, ey = e.y - cam.y;
+    ctx.fillStyle = 'rgba(' + e.c + ',' + (0.85 * k * bl) + ')';
+    for (const o of [-7, 7]) { ctx.beginPath(); ctx.ellipse(ex + o * e.s, ey, 3.2 * e.s, 2 * e.s * bl, 0, 0, 7); ctx.fill(); }
+  }
+  // тень огромного кальмара на заднем плане — не трогает
+  if (depthM > 90) {
+    if (!spook.squid && !paused && --spook.nextSquid <= 0) spook.squid = { x: W + 260, y: H * (0.3 + Math.random() * 0.4), v: 0.9 + Math.random() * 0.5 };
+    const q = spook.squid;
+    if (q) {
+      if (!paused) q.x -= q.v;
+      ctx.save(); ctx.translate(q.x, q.y); ctx.fillStyle = 'rgba(0,0,0,' + (0.45 * dark) + ')';
+      ctx.beginPath(); ctx.ellipse(0, 0, 150, 46, 0, 0, 7); ctx.fill();
+      for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(120, -20 + i * 8); ctx.quadraticCurveTo(220, -30 + i * 12 + Math.sin(t * 2 + i) * 14, 330, -10 + i * 6 + Math.sin(t * 2.4 + i) * 20); ctx.lineWidth = 9 - i; ctx.strokeStyle = ctx.fillStyle; ctx.stroke(); }
+      ctx.restore();
+      if (q.x < -420) { spook.squid = null; spook.nextSquid = 1800 + Math.random() * 1800; }
+    }
+  }
+}
 function drawWreck(){
   const x0 = 5000, x1 = 6300, y = floorY(5650);
   if (cam.x + W < x0 - 100 || cam.x > x1 + 100) return;
@@ -927,7 +968,7 @@ function draw(time){
   for (const it of items) { if (it.x < L || it.x > Rr || it.y < T || it.y > B) continue; drawItem(it, t); }
   for (const j of jellies) if (j.x > L - 40 && j.x < Rr + 40 && j.y > T - 40 && j.y < B + 40) drawJelly(j, t);
   for (const f of fish) if (f.x > L - 40 && f.x < Rr + 40 && f.y > T - 40 && f.y < B + 40) drawFish(f, t);
-  for (const s of sharks) if (s.x > L - 90 && s.x < Rr + 90 && s.y > T - 60 && s.y < B + 60) (M.predator === 'angler' ? drawAngler : drawShark)(s, t);
+  for (const s of sharks) if (s.x > L - 90 && s.x < Rr + 90 && s.y > T - 60 && s.y < B + 60) (s.type === 'angler' ? drawAngler : drawShark)(s, t);
   drawDiver(t);
   ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5;
   for (const b of bubbles) { if (b.y < T || b.y > B) continue; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.stroke(); }
@@ -987,6 +1028,7 @@ function draw(time){
     const dg = ctx.createRadialGradient(sx, sy, r * 0.35, sx, sy, r * 1.3);
     dg.addColorStop(0, 'rgba(0,4,12,0)'); dg.addColorStop(1, 'rgba(0,4,12,' + dark + ')');
     ctx.fillStyle = dg; ctx.fillRect(0, 0, W, H);
+    if (M.spooky) spookyDraw(t, sx, sy, dark);
   }
   const wallY = M.depth(G) * PX;
   const near = clamp((diver.y - (wallY - PX)) / PX, 0, 1);
@@ -1314,7 +1356,7 @@ else if (done.includes('m1')) {
   openMap();
 } else loadMission('m1');
 requestAnimationFrame(loop);
-window.DF_DIVER = () => ({ M, diver, PX, paused, over, boss });  /* для звуков океана (sound.js) */
+window.DF_DIVER = () => ({ M, diver, PX, paused, over, boss, danger: sharks.some(s => s.chase) });  /* для звуков океана (sound.js) */
 }
 </script>
 <script>/* единая кнопка «← В начало» — слева в верхней панели Diver */
