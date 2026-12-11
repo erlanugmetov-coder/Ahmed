@@ -190,7 +190,7 @@ let hits=0,hurtBy='';
 function hurt(){
   if(P.inv>0)return;hits++;
   let loss=.04; /* удар — доля шкалы главы */
-  if(stage===2){if(sub>=1)loss*=.75;if(sub>=5)loss*=.8;if(perk==='armor')loss*=.6}
+  if(stage===2){loss=.03;if(sub>=1)loss*=.75;if(sub>=5)loss*=.8;if(perk==='armor')loss*=.6}
   if(stage===3&&sub>=7)loss*=.8;
   const g=goal();P.r=Math.max(g.r0,P.r-(g.r1-g.r0)*loss);P.inv=70;
   sfx('hurt');
@@ -205,7 +205,7 @@ function eat(o,gain){
   P.r=Math.sqrt(P.r*P.r+rr*rr*gain*P.r/goal().r0);sfx('eat');
   for(let i=0;i<5;i++)fx.push({x:o.x,y:o.y,vx:R(-1.5,1.5),vy:R(-1.5,1.5),l:20,c:'#d8ff8a'});
 }
-const FOOD1=.08, MOB1=.045, FOOD2=.018, MOB2=.011, FOOD3=.045, MOB3=.025; /* баланс главы 1: ≈1,5–2 мин на ступень у ребёнка */
+const FOOD1=.08, MOB1=.045, FOOD2=.032, MOB2=.03, FOOD3=.045, MOB3=.025; /* баланс главы 1: ≈1,5–2 мин на ступень у ребёнка */
 function inLight(sx,y){const f=y/H;for(let i=0;i<5;i++){const x=((i*330-cam*.3)%(W+400)+W+400)%(W+400)-200;if(sx>x+120*f&&sx<x+70+150*f)return true}return false}
 /* автопилот — только для проверок (window.__zhAuto) */
 function autoDir(){let ax=0,ay=0;for(const m of mobs)if(m.pred){const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy);if(d<m.r+P.r+90){ax+=dx/d*3;ay+=dy/d*3}}
