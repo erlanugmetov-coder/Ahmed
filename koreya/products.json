@@ -88,11 +88,27 @@
 "price": null
 },
 {
+"id": 1,
+"cat": "Сыворотки и ампулы",
+"name": "Holika Holika 8 Multi Collagen NAD+ Serum",
+"sub": "Сыворотка · 30 мл",
+"img": "img/p1.jpg",
+"price": null
+},
+{
 "id": 11,
 "cat": "Маски",
 "name": "VT PDRN Daily Mask",
 "sub": "Маски · 30 шт",
 "img": "img/k11.jpg",
+"price": null
+},
+{
+"id": 19,
+"cat": "Маски",
+"name": "Leaders Collagen Peptide Firming Mask",
+"sub": "Тканевые маски · 14 шт",
+"img": "img/p19.jpg",
 "price": null
 },
 {
