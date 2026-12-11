@@ -64,16 +64,25 @@ h2{font-size:17px;margin:4px 0 10px}
 footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120px}
 </style>
 <style>
-#dfGate{position:fixed;inset:0;z-index:99;background:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:17px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#101418}
-#dfGate b{font-size:23px}#dfGate a{color:#1fa855;font-weight:700}
+#dfGate{position:fixed;inset:0;z-index:99;background:#f3f5f7;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:20px 16px;font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#17202a}
+#dfGate .dfBox{max-width:440px;width:100%;background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 6px 30px rgba(0,0,0,.08);text-align:left}
+#dfGate .dfTag{display:inline-block;background:#1d2733;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;margin-bottom:12px}
+#dfGate h1{font-size:23px;line-height:1.25;margin:0 0 8px}
+#dfGate .dfSub{color:#66727f;margin:0 0 16px}
+#dfGate .dfPrice{background:#fff4e6;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+#dfGate .dfPrice span{font-size:26px;font-weight:800;color:#d97300}
+#dfGate .dfPrice small{color:#66727f;font-weight:500}
+#dfGate ul{margin:0 0 18px;padding-left:20px}#dfGate li{margin:4px 0}
+#dfGate .dfBtn{display:block;text-align:center;background:#25b264;color:#fff;font-weight:800;font-size:17px;padding:15px;border-radius:14px;text-decoration:none}
+#dfGate .dfFoot{text-align:center;color:#66727f;font-size:13px;margin:12px 0 0}
 #dfLeft{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:50;background:rgba(29,39,51,.88);color:#fff;font:600 12.5px/1 -apple-system,Roboto,Arial,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none}
 body.dfLock{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 <script>
-/* Демо-просмотр: 10 минут с первого открытия на этом устройстве, потом заставка.
+/* Демо-просмотр: 5 минут с первого открытия на этом устройстве, потом заставка.
    Телефон Ерлана (df-me = 1, ставится на странице статистики) — без ограничения. */
 (function(){
-  var MIN=10,KEY="df-st-first",me=false,first=0,now=Date.now();
+  var MIN=5,KEY="df-st-first",me=false,first=0,now=Date.now();
   try{me=localStorage.getItem("df-me")==="1"}catch(e){}
   if(me)return;
   try{first=+localStorage.getItem(KEY)||0;if(!first){first=now;localStorage.setItem(KEY,String(now))}}catch(e){first=now}
@@ -81,7 +90,16 @@ body.dfLock{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
   function close(){
     window.DF_CLOSED=true;
     var g=document.getElementById("dfGate");if(g)return;
-    document.body.innerHTML='<div id="dfGate"><div><b>Демо-просмотр закончился</b><br><br>Хотите такой 3D-конструктор для своих товаров?<br>Напишите Ерлану в WhatsApp:<br><a href="https://wa.me/77773666265">+7 777 366 62 65</a></div></div>';
+    var wa="https://wa.me/77773666265?text="+encodeURIComponent("Здравствуйте, Ерлан! Посмотрел 3D-стеллажи. Хочу такой каталог для своих товаров.");
+    document.body.innerHTML='<div id="dfGate"><div class="dfBox">'+
+      '<div class="dfTag">Демо-просмотр закончился</div>'+
+      '<h1>3D-конструктор для ваших товаров</h1>'+
+      '<p class="dfSub">Покупатель сам выбирает размеры, полки и цвет, крутит модель в телефоне и одной кнопкой отправляет заказ с размерами вам в WhatsApp.</p>'+
+      '<div class="dfPrice"><span>от 60 000 ₸</span> разово<br><small>обновления — 5 000 ₸ в месяц</small></div>'+
+      '<ul><li>Ваши модели, размеры, цвета и цены</li><li>Заказ приходит на ваш WhatsApp</li><li>Ссылка для Instagram, 2ГИС и рассылки</li><li>Пример на 1–2 ваших моделях — бесплатно</li></ul>'+
+      '<a class="dfBtn" href="'+wa+'">Написать в WhatsApp</a>'+
+      '<p class="dfFoot">Ерлан · DIGITAL FLOW · +7 777 366 62 65</p>'+
+      '</div></div>';
   }
   if(now>=end){window.DF_CLOSED=true;document.addEventListener("DOMContentLoaded",close);return}
   document.addEventListener("DOMContentLoaded",function(){
