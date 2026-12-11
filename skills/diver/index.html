@@ -1314,6 +1314,7 @@ else if (done.includes('m1')) {
   openMap();
 } else loadMission('m1');
 requestAnimationFrame(loop);
+window.DF_DIVER = () => ({ M, diver, PX, paused, over, boss });  /* для звуков океана (sound.js) */
 }
 </script>
 <script>/* единая кнопка «← В начало» — слева в верхней панели Diver */
@@ -1336,6 +1337,6 @@ function tick(){var a=document.querySelector('.df-home');if(!a)return;if(SHORT||
   var idle=Date.now()-(window.__dfLastAct||0)>=60000,t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
   a.textContent=((SHORT||window.DF_SHORT)?'← ':'← В начало · ')+(idle?'⏸ пауза':'⏳ '+t);paint(a,'#fff','#1f2937','rgba(0,0,0,.14)')}
 tick();setInterval(tick,1000)})();</script>
-<script src="kk.js"></script><script src="../i18n.js"></script><script src="../bug.js"></script>
+<script src="kk.js"></script><script src="../i18n.js"></script><script src="../bug.js"></script><script src="sound.js"></script>
 </body>
 </html>
