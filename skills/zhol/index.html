@@ -149,8 +149,8 @@ function spawnFood(x){
 }
 function spawnMob(x){
   if(stage===3){x=x??R(0,WORLD);const sy=shoreY(x);
-    if(sub>=8&&Math.random()<.08)return {x,y:R(130,sy-40),r:P.r*R(1.1,1.4)+4,vx:R(-1,1),vy:R(-.4,.4),ph:R(0,6),pred:true,k:'drag',env:'l'};
-    const land=Math.random()<(sub>=3?.6:.35),big=Math.random()<.2,r=big?P.r*R(1.3,1.6)+4:P.r*R(.45,.8);
+    if(sub>=8&&Math.random()<.06)return {x,y:R(130,sy-40),r:P.r*R(1.1,1.4)+4,vx:R(-1,1),vy:R(-.4,.4),ph:R(0,6),pred:true,k:'drag',env:'l'};
+    const land=Math.random()<(sub>=3?.6:.35),big=Math.random()<(sub<2?.08:.18),r=big?P.r*R(1.3,1.6)+4:P.r*R(.45,.8);
     if(land)return {x,y:R(130,sy-r),r,vx:R(-.5,.5),vy:R(-.3,.3),ph:R(0,6),pred:big,k:big?'amph':'newt',env:'l'};
     return {x,y:R(sy+r*.6+6,H-r*.6-8),r,vx:R(-.6,.6),vy:R(-.2,.2),ph:R(0,6),pred:big,k:big?'pred':'small',env:'w'}}
   if(stage===1&&sub>=5&&Math.random()<.13)return {x:x??R(0,WORLD),y:R(110,H-50),r:P.r*R(.5,.85)+3,vx:R(-.5,.5),vy:R(-.3,.3),ph:R(0,6),pred:true,k:'spiky',stun:0};
@@ -191,7 +191,7 @@ function hurt(){
   if(P.inv>0)return;hits++;
   let loss=.04; /* удар — доля шкалы главы */
   if(stage===2){loss=.03;if(sub>=1)loss*=.75;if(sub>=5)loss*=.8;if(perk==='armor')loss*=.6}
-  if(stage===3&&sub>=7)loss*=.8;
+  if(stage===3){loss=.03;if(sub>=7)loss*=.8}
   const g=goal();P.r=Math.max(g.r0,P.r-(g.r1-g.r0)*loss);P.inv=70;
   sfx('hurt');
   if(stage===3)say(hurtBy==='drag'?'Ой! Стрекоза!':hurtBy==='amph'?'Ой! Большое земноводное!':'Ой! Хищная рыба!');
@@ -205,7 +205,7 @@ function eat(o,gain){
   P.r=Math.sqrt(P.r*P.r+rr*rr*gain*P.r/goal().r0);sfx('eat');
   for(let i=0;i<5;i++)fx.push({x:o.x,y:o.y,vx:R(-1.5,1.5),vy:R(-1.5,1.5),l:20,c:'#d8ff8a'});
 }
-const FOOD1=.08, MOB1=.045, FOOD2=.06, MOB2=.055, FOOD3=.045, MOB3=.025; /* баланс главы 1: ≈1,5–2 мин на ступень у ребёнка */
+const FOOD1=.08, MOB1=.045, FOOD2=.06, MOB2=.055, FOOD3=.06, MOB3=.045; /* баланс главы 1: ≈1,5–2 мин на ступень у ребёнка */
 function inLight(sx,y){const f=y/H;for(let i=0;i<5;i++){const x=((i*330-cam*.3)%(W+400)+W+400)%(W+400)-200;if(sx>x+120*f&&sx<x+70+150*f)return true}return false}
 /* автопилот — только для проверок (window.__zhAuto) */
 function autoDir(){let ax=0,ay=0;for(const m of mobs)if(m.pred){const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy);if(d<m.r+P.r+90){ax+=dx/d*3;ay+=dy/d*3}}
@@ -266,7 +266,7 @@ function step(){
     else m.pred=m.r>P.r*(stage===2&&sub>=2?1.2:1.08);
     const hide=stage===2&&sub>=8&&P.y>H-P.r-50||stage===3&&m.env&&(m.env==='w')!==wet(P.x,P.y);
     if(m.stun>0){m.vx*=.9;m.vy*=.9}
-    else if(m.pred&&!hide&&!(m.cool>0)&&d<(m.k==='shark'?230:210)&&P.inv===0){const v=m.k==='spiky'?.8:m.k==='shark'?1.9:m.k==='drag'?2.1:m.k==='amph'?1.5:(stage===1?1.4:1.9);m.vx+=(dx/d*v-m.vx)*.05;m.vy+=(dy/d*v-m.vy)*.05}
+    else if(m.pred&&!hide&&!(m.cool>0)&&d<(m.k==='shark'?230:210)&&P.inv===0){const v=m.k==='spiky'?.8:m.k==='shark'?1.9:m.k==='drag'?1.6:m.k==='amph'?1.5:(stage===1?1.4:1.9);m.vx+=(dx/d*v-m.vx)*.05;m.vy+=(dy/d*v-m.vy)*.05}
     else if(!m.pred&&d<200){const v=1.2;m.vx+=(-dx/d*v-m.vx)*.04;m.vy+=(-dy/d*v-m.vy)*.04}
     else{m.vx*=.99;m.vy=m.vy*.99+Math.sin(m.ph)*.02}
     m.x+=m.vx;m.y+=m.vy;m.y=Math.max(100+m.r*.5,Math.min(H-m.r*.6-6,m.y));
