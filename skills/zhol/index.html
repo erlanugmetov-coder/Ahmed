@@ -89,10 +89,18 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100d
   <button class="pbtn gold" id="bLand">Вперёд!</button>
 </div></div>
 
+<div class="modal" id="mDino"><div class="card">
+  <div class="big">🦖</div>
+  <h2>Прошли миллионы лет… Наступило время динозавров!</h2>
+  <p>Глава 4: Время динозавров</p>
+  <p class="note">Ешь растения и мелких ящерок. Берегись больших хищных динозавров!</p>
+  <button class="pbtn gold" id="bDino">Вперёд!</button>
+</div></div>
+
 <div class="modal" id="mEnd"><div class="card">
-  <div class="big">🦠➜🐟➜🦎</div>
-  <h2>Ты прошёл путь от клетки до ящерицы!</h2>
-  <p>Скоро: время динозавров 🦕</p>
+  <div class="big">🦠➜🐟➜🦎➜🦖➜🐭</div>
+  <h2>Ты прошёл путь от клетки до пушистого зверька!</h2>
+  <p>Скоро: люди каменного века 🔥</p>
   <button class="pbtn gold" id="bAgain">Играть снова</button>
   <div class="copy">© 2026 Ерлан Нугметов · dflowkz.com</div>
 </div></div>
@@ -115,7 +123,7 @@ let food=[],mobs=[],bubbles=[],fx=[];
 let bub=null,bubN=0,bubWait=0,bubSeen=false; /* «пузырь знаний»: по одному на каждой ступени */
 function bubSteps(){return STEPS}
 const ptr={on:false,sx:0,sy:0}; const keys={};
-const S1={r0:12,r1:34}, S2={r0:16,r1:34}, S3={r0:16,r1:34};
+const S1={r0:12,r1:34}, S2={r0:16,r1:34}, S3={r0:16,r1:34}, S4={r0:16,r1:34};
 const STEPS=[0,.1,.2,.3,.4,.5,.6,.7,.8,.9]; let sub=0;
 /* ступени главы 1: клетка → жгутик → глазок → зелёная (свет) → колония → большая колония (колючие враги) → многоклеточный (рывок) → губка (притягивает крошки) → медуза (жалит колючих) → червячок с головой */
 const STEP_MSG=['','Ступень 2: у тебя вырос жгутик — плывёшь быстрее!','Ступень 3: появился глазок — крошки видно издалека!','Ступень 4: ты зелёный! В лучах света растёшь сам ☀️','Ступень 5: клетки держатся вместе — это колония!','Ступень 6: колония растёт! Осторожно: колючие клетки','Ступень 7: ты многоклеточный! Коснись экрана — рывок!','Ступень 8: ты губка — крошки сами плывут к тебе!','Ступень 9: ты медуза — жаль колючих щупальцами!','Ступень 10: ты червячок — у тебя есть голова!'];
@@ -124,16 +132,21 @@ const STEP_MSG3=['','Ступень 2: у тебя лапы с пальцами 
 /* «кто дальше»: кем станешь на следующей ступени (последний пункт — следующая глава) */
 const NEXT=[[],['〰️ жгутик','👁️ глазок','🌿 зелёная клетка','🦠 колония','🦠 большая колония','🧩 многоклеточный','🧽 губка','🪼 медуза','🐛 червячок','🐟 рыба'],
  ['🛡️ панцирь','🦷 челюсти','🐠 парные плавники','🦈 акулы','✨ чешуя','🫁 лёгкие','🐟 век рыб','🦴 плавники с косточками','🐊 шея','🦎 на сушу'],
- ['🖐️ лапы с пальцами','👣 шаги по суше','🐛 насекомые','🐸 лягушка','🥚 головастики','🌳 лес','🦎 ящерица','🪰 стрекозы','🪺 гнёзда','🦕 динозавры']];
+ ['🖐️ лапы с пальцами','👣 шаги по суше','🐛 насекомые','🐸 лягушка','🥚 головастики','🌳 лес','🦎 ящерица','🪰 стрекозы','🪺 гнёзда','🦕 динозавры'],
+ ['🦕 длинная шея','🛡️ шипы на хвосте','🪶 перья','🦅 крылья','🐦 птицы','🇰🇿 аралозавр','🔱 рога','☄️ астероид','🐭 зверёк','🔥 каменный век']];
 let nextT=0;
 function sayNext(delay){clearTimeout(nextT);nextT=setTimeout(()=>{if(running)say('Дальше: '+NEXT[stage][sub],2200)},delay)}
-function msgs(){return [STEP_MSG,STEP_MSG2,STEP_MSG3][stage-1]||STEP_MSG}
+const STEP_MSG4=['','Ступень 2: длинная шея — достаёшь еду издалека!','Ступень 3: пластины и шипы — хищник отлетает!','Ступень 4: перья — холод не страшен! 🪶','Ступень 5: крылья — коснись экрана: прыжок-полёт!','Ступень 6: птицы — живые динозавры! 🐦','Ступень 7: ты аралозавр — динозавр из Казахстана! 🇰🇿','Ступень 8: рога и воротник — коснись экрана: таран!','Ступень 9: падают метеориты! Прячься в норах ☄️','Ступень 10: ты маленький пушистый зверёк — выживи!'];
+function msgs(){return [STEP_MSG,STEP_MSG2,STEP_MSG3,STEP_MSG4][stage-1]||STEP_MSG}
+/* глава 4: холодные места, норы, метеориты */
+let colds=[],holes=[],mets=[],coldSeen=0,ramSeen=false,holeSeen=false;
+function inHole(){for(const h of holes)if(Math.hypot(h.x-P.x,h.y-P.y)<18+P.r*.4)return true;return false}
 /* глава 3: берег. Ниже линии берега — вода, выше — суша */
 function shoreY(wx){const k=Math.PI*2/2100;return H-210+Math.sin(wx*k*2)*28+Math.sin(wx*k*6)*10} /* период 2100 = половина мира, чтобы берег не «прыгал» при переносе */
 function wet(x,y){return y>shoreY(x)}
 let moist=1,dryT=0,trees=[],nests=[],snap=null;
 const trail=[]; /* следы героя — для тела червячка */
-function goal(){return stage===1?S1:stage===2?S2:S3}
+function goal(){return [S1,S1,S2,S3,S4][stage]||S1}
 /* сохранение: глава, ступень, выбор — можно выйти и продолжить */
 function saveGame(){try{localStorage.setItem('zhol-save',JSON.stringify({st:stage,sub,perk}))}catch(e){}}
 function loadSave(){try{const v=JSON.parse(localStorage.getItem('zhol-save')||'null');return v&&v.st?v:null}catch(e){return null}}
@@ -146,6 +159,7 @@ function say(s,ms){const m=$('msg');m.textContent=s;m.classList.add('on');clearT
 
 /* ---------- мир ---------- */
 function spawnFood(x){
+  if(stage===4){x=x??R(0,WORLD);const pl=Math.random()<.65;return {x,y:R(120,H-30),r:pl?R(5,7):R(4,5),k:pl?'fern':'bug',ph:R(0,6)}}
   if(stage===3){x=x??R(0,WORLD);const land=Math.random()<(sub>=3?.7:.3),sy=shoreY(x);
     if(land)return {x,y:R(120,sy-18),r:R(4,6),k:'bug',ph:R(0,6),land:1};
     const sh=Math.random()<.6;return {x,y:R(sy+18,H-30),r:sh?R(5,7):R(6,8),k:sh?'shrimp':'fry',ph:R(0,6),vx:R(-.4,.4)}}
@@ -154,6 +168,8 @@ function spawnFood(x){
   return {x:x??R(0,WORLD),y:R(90,H-40),r:shrimp?R(5,7):R(6,9),k:shrimp?'shrimp':'fry',ph:R(0,6),vx:R(-.4,.4)};
 }
 function spawnMob(x){
+  if(stage===4){x=x??R(0,WORLD);const big=sub<9&&Math.random()<.12,r=big?P.r*R(1.3,1.6)+4:P.r*R(.45,.8);
+    return {x,y:R(130,H-r*.6-10),r,vx:R(-.5,.5),vy:R(-.3,.3),ph:R(0,6),pred:big,k:big?'rex':'liz'}}
   if(stage===3){x=x??R(0,WORLD);const sy=shoreY(x);
     if(sub>=8&&Math.random()<.06)return {x,y:R(130,sy-40),r:P.r*R(1.1,1.4)+4,vx:R(-1,1),vy:R(-.4,.4),ph:R(0,6),pred:true,k:'drag',env:'l'};
     const land=Math.random()<(sub>=3?.6:.35),big=Math.random()<(sub<2?.08:.18),r=big?P.r*R(1.3,1.6)+4:P.r*R(.45,.8);
@@ -169,6 +185,7 @@ function spawnMob(x){
 }
 function fill(){
   food=[];mobs=[];trees=[];nests=[];
+  if(stage===4){colds=[];holes=[];mets=[];for(let i=0;i<10;i++)colds.push({x:i*420+260,y:R(170,H-110),r:R(60,80)});for(let i=0;i<16;i++){const x=i*265+150;trees.push({x,y:R(150,H-80),r:R(30,40)})}for(let i=0;i<16;i++)holes.push({x:i*260+80,y:R(160,H-60)})}
   if(stage===3){for(let i=0;i<16;i++){const x=i*270+120;trees.push({x,y:R(150,shoreY(x)-70),r:R(34,46)})}
     for(let i=0;i<9;i++){const x=i*470+380;nests.push({x,y:R(160,shoreY(x)-50),egg:0})}}
   for(let i=0;i<(stage===1?90:60);i++)food.push(spawnFood());
@@ -177,22 +194,23 @@ function fill(){
 }
 function startStage(n){
   stage=n;cam=0;P.x=200;P.y=H/2;P.vx=P.vy=0;P.r=goal().r0;P.inv=60;P.dash=0;P.dcd=0;sub=0;bub=null;bubN=0;bubWait=180;trail.length=0;lastLab='';
-  $('chap').textContent=['','Глава 1: Клетка','Глава 2: Рыба','Глава 3: Суша'][n];moist=1;dryT=0;
+  $('chap').textContent=['','Глава 1: Клетка','Глава 2: Рыба','Глава 3: Суша','Глава 4: Динозавры'][n];moist=1;dryT=0;
   fill();running=true;saveGame();
-  say(['','Ешь крошки — расти!','Ешь рачков и мальков!','Ешь мальков на мелководье — берег рядом!'][n],1800);
+  say(['','Ешь крошки — расти!','Ешь рачков и мальков!','Ешь мальков на мелководье — берег рядом!','Ешь растения и мелких ящерок — расти!'][n],1800);
   if(n===3)P.y=shoreY(P.x)+60;
   sayNext(2200);
 }
 
 /* ---------- управление ---------- */
 cv.addEventListener('pointerdown',e=>{ptr.on=true;ptr.sx=e.clientX;ptr.sy=e.clientY;tryDash()});
-function tryDash(){if(running&&stage===1&&sub>=6&&P.dcd<=0){P.dash=22;P.dcd=150;sfx('dash');for(let k=0;k<12;k++)fx.push({x:P.x,y:P.y,vx:-P.dir*R(1,4),vy:R(-1.5,1.5),l:24,c:'#bff7ff'})}}
+function tryDash(){if(running&&(stage===1&&sub>=6||stage===4&&sub>=4&&sub<9)&&P.dcd<=0){P.dash=22;P.dcd=150;if(stage===4)P.inv=Math.max(P.inv,26);sfx('dash');for(let k=0;k<12;k++)fx.push({x:P.x,y:P.y,vx:-P.dir*R(1,4),vy:R(-1.5,1.5),l:24,c:'#bff7ff'})}}
 addEventListener('pointermove',e=>{if(ptr.on){ptr.sx=e.clientX;ptr.sy=e.clientY}});
 addEventListener('pointerup',()=>ptr.on=false);addEventListener('pointercancel',()=>ptr.on=false);
 addEventListener('keydown',e=>{keys[e.key]=true});addEventListener('keyup',e=>{keys[e.key]=false});
 
 /* ---------- шаг игры ---------- */
 function speed(){let s=stage===1?2.6:3.0;if(perk==='fins')s*=1.25;if(stage===1&&sub>=1)s*=1.08;if(stage===1&&sub>=9)s*=1.1;if(stage===2&&sub>=3)s*=1.06;
+  if(stage===4)s*=sub===0?1.1:sub===9?1.15:1;
   if(stage===3){const w=wet(P.x,P.y);if(w)s*=sub>=7?.8:1;else s*=[.35,.6,.9,.9,.9,.9,.9,1.1,1.1,1.1][sub]}if(P.dash>0)s*=2.2;return s*(1-Math.min(.3,(P.r-goal().r0)*.006))}
 let hits=0,hurtBy='',jawSeen=false,hideSeen=false,shadeSeen=false;
 function hurt(){
@@ -200,10 +218,12 @@ function hurt(){
   let loss=.04; /* удар — доля шкалы главы */
   if(stage===2){loss=.03;if(sub>=1)loss*=.75;if(sub>=5)loss*=.8;if(perk==='armor')loss*=.6}
   if(stage===3){loss=.03;if(sub>=7)loss*=.8}
+  if(stage===4){loss=.03;if(sub>=2&&hurtBy==='rex')loss*=.5}
   const g=goal();P.r=Math.max(g.r0,P.r-(g.r1-g.r0)*loss);P.inv=70;
-  const shell=stage===2&&(sub>=1||perk==='armor');
+  const shell=stage===2&&(sub>=1||perk==='armor')||stage===4&&sub>=2&&hurtBy==='rex';
   if(shell){P.shield=24;sfx('clank');for(let i=0;i<10;i++)fx.push({x:P.x+R(-P.r,P.r),y:P.y+R(-P.r,P.r),vx:R(-3,3),vy:R(-3,3),l:22,c:'#e9edf2'})}else sfx('hurt');
-  if(stage===3)say(hurtBy==='drag'?'Ой! Стрекоза!':hurtBy==='amph'?'Ой! Большое земноводное!':'Ой! Хищная рыба!');
+  if(stage===4)say(hurtBy==='met'?'Ой! Метеорит! Прячься в нору ☄️':sub>=2?'Шипы! Хищник отлетел 🛡️':'Ой! Хищный динозавр!');
+  else if(stage===3)say(hurtBy==='drag'?'Ой! Стрекоза!':hurtBy==='amph'?'Ой! Большое земноводное!':'Ой! Хищная рыба!');
   else say(stage===1?(hurtBy==='spiky'?'Ой! Колючая клетка!':'Ой! Эта клетка больше тебя'):(hurtBy==='shark'?'Ой! Акула!':(sub>=5?'Звяк! Чешуя и панцирь спасли 🛡️':perk==='armor'||sub>=1?'Звяк! Панцирь спас 🛡️':'Ой! Хищник!')));
   for(let i=0;i<10;i++)fx.push({x:P.x,y:P.y,vx:R(-3,3),vy:R(-3,3),l:30,c:'#ff8a8a'});
 }
@@ -214,7 +234,7 @@ function eat(o,gain){
   P.r=Math.sqrt(P.r*P.r+rr*rr*gain*P.r/goal().r0);sfx('eat');
   for(let i=0;i<5;i++)fx.push({x:o.x,y:o.y,vx:R(-1.5,1.5),vy:R(-1.5,1.5),l:20,c:'#d8ff8a'});
 }
-const FOOD1=.08, MOB1=.045, FOOD2=.06, MOB2=.055, FOOD3=.06, MOB3=.045; /* баланс главы 1: ≈1,5–2 мин на ступень у ребёнка */
+const FOOD1=.08, MOB1=.045, FOOD2=.06, MOB2=.055, FOOD3=.06, MOB3=.045, FOOD4=.045, MOB4=.035; /* баланс главы 1: ≈1,5–2 мин на ступень у ребёнка */
 function inLight(sx,y){const f=y/H;for(let i=0;i<5;i++){const x=((i*330-cam*.3)%(W+400)+W+400)%(W+400)-200;if(sx>x+120*f&&sx<x+70+150*f)return true}return false}
 /* автопилот — только для проверок (window.__zhAuto) */
 function autoDir(){let ax=0,ay=0;for(const m of mobs)if(m.pred){const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy);if(d<m.r+P.r+90){ax+=dx/d*3;ay+=dy/d*3}}
@@ -222,6 +242,7 @@ function autoDir(){let ax=0,ay=0;for(const m of mobs)if(m.pred){const dx=P.x-m.x
   for(const f of c){if(f.x<P.x-60)continue;const d=Math.hypot(f.x-P.x,f.y-P.y);if(d<bd){bd=d;best=f}}
   if(best){ax+=(best.x-P.x)/bd;ay+=(best.y-P.y)/bd}else ax+=1;
   if(stage===3&&sub>=2&&sub<=6&&moist<.35&&!wet(P.x,P.y)){ax=.3;ay=3}
+  if(stage===4)for(const m of mets){const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy)||1;if(d<90){ax+=dx/d*4;ay+=dy/d*4}}
   const n=Math.hypot(ax,ay)||1;return [ax/n,ay/n]}
 function step(){
   t++;
@@ -229,7 +250,7 @@ function step(){
   /* куда плыть */
   let ax=0,ay=0;
   if(ptr.on){const tx=ptr.sx+cam,ty=ptr.sy,dx=tx-P.x,dy=ty-P.y,d=Math.hypot(dx,dy);if(d>6){ax=dx/d;ay=dy/d;const k=Math.min(1,d/60);ax*=k;ay*=k}}
-  if(window.__zhAuto){const a=autoDir();ax=a[0];ay=a[1];if(sub>=6&&Math.random()<.02)tryDash()}
+  if(window.__zhAuto){const a=autoDir();ax=a[0];ay=a[1];if((stage===1&&sub>=6||stage===4&&sub>=4)&&Math.random()<.02)tryDash()}
   if(keys.ArrowLeft||keys.a)ax-=1;if(keys.ArrowRight||keys.d)ax+=1;if(keys.ArrowUp||keys.w)ay-=1;if(keys.ArrowDown||keys.s)ay+=1;
   const sp=speed();
   const acc=stage===2&&sub>=3?.2:.12;P.vx+=(ax*sp-P.vx)*acc;P.vy+=(ay*sp-P.vy)*acc;
@@ -254,6 +275,16 @@ function step(){
     }else moist=1;
     if(sub>=9&&!w)for(const n of nests)if(!n.egg&&Math.hypot(n.x-P.x,n.y-P.y)<P.r+22){n.egg=1;const g=goal();P.r=Math.min(g.r1,P.r+(g.r1-g.r0)*.02);sfx('ok');say('Яйцо в гнезде! 🥚 +2%',1600);for(let k=0;k<16;k++)fx.push({x:n.x,y:n.y,vx:R(-3,3),vy:R(-3,3),l:28,c:'#fff3c4'})}
   }
+  /* глава 4: холод (до перьев отнимает силы), метеориты с 9-й ступени */
+  if(stage===4){
+    let cold=false;for(const c of colds)if(Math.hypot(c.x-P.x,c.y-P.y)<c.r){cold=true;break}
+    if(cold){if(sub<3){const g=goal();P.r=Math.max(g.r0,P.r-(g.r1-g.r0)*.0001);if(t%8===0)fx.push({x:P.x+R(-P.r,P.r),y:P.y-P.r,vx:0,vy:-.5,l:20,c:'#cfe9ff'});if(coldSeen<1){coldSeen=1;say('Брр! Холодно — здесь ты теряешь силы 🥶',2200)}}
+      else if(coldSeen<2){coldSeen=2;say('Перья греют — холод не страшен! 🪶',2200)}}
+    if(sub>=8){if(t%(sub===9?110:75)===0)mets.push({x:P.x+R(-60,W*.6),y:R(140,H-50),t:80});
+      const safe=inHole();if(safe&&!holeSeen){holeSeen=true;say('Ты в норе — метеорит не достанет!',2000)}
+      for(let i=mets.length-1;i>=0;i--){const m=mets[i];if(--m.t<=0){sfx('hurt');for(let k=0;k<18;k++)fx.push({x:m.x,y:m.y,vx:R(-4,4),vy:R(-4,4),l:26,c:k%2?'#ff9a3c':'#ffd27a'});
+        if(!safe&&Math.hypot(m.x-P.x,m.y-P.y)<46+P.r*.5){hurtBy='met';hurt()}mets.splice(i,1)}}}
+  }
   /* еда */
   const mag=stage===1&&sub>=7;
   for(const f of food){
@@ -261,7 +292,7 @@ function step(){
     if(stage===3&&f.k!=='bug')f.y=Math.max(f.y,shoreY(f.x)+12);
     if(mag){const dx=P.x-f.x,dy=P.y-f.y,d=Math.hypot(dx,dy);if(d<P.r+80&&d>1){f.x+=dx/d*1.1;f.y+=dy/d*1.1}}
     const fd=Math.hypot(f.x-P.x,f.y-P.y);
-    if(fd<P.r*(stage===2&&sub>=9?1.25:1)+f.r){if(fd>P.r+f.r)snap={x:f.x,y:f.y,l:10};eat(f,stage===1?FOOD1:stage===2?FOOD2:FOOD3);Object.assign(f,spawnFood(cam+W+R(40,400)))}
+    if(fd<P.r*(stage===2&&sub>=9||stage===4&&sub>=1&&sub<9?1.3:1)+f.r){if(fd>P.r+f.r)snap={x:f.x,y:f.y,l:10};eat(f,stage===1?FOOD1:stage===2?FOOD2:stage===3?FOOD3:FOOD4*(f.k==='fern'&&sub>=6&&sub<8?1.5:sub>=8?.6:1));Object.assign(f,spawnFood(cam+W+R(40,400)))}
     if(f.x<cam-200)Object.assign(f,spawnFood(cam+W+R(40,600)));
   }
   /* соседи */
@@ -274,7 +305,7 @@ function step(){
       m.pred=!m.stun;
     }else if(m.k==='shark')m.pred=true;
     else m.pred=m.r>P.r*(stage===2?(sub>=2?1.2:.98):1.08); /* глава 2: до челюстей рыбы твоего размера опасны, с челюстями — еда */
-    const hide=stage===2&&sub>=8&&P.y>H-P.r-50||stage===3&&m.env&&(m.env==='w')!==wet(P.x,P.y);
+    const hide=stage===4&&sub>=8&&inHole()||stage===2&&sub>=8&&P.y>H-P.r-50||stage===3&&m.env&&(m.env==='w')!==wet(P.x,P.y);
     if(hide&&stage===2&&m.pred&&d<220){m.vx+=(-dx/d*1.6-m.vx)*.08;m.vy+=(-dy/d*1.2-m.vy)*.08;m.lost=30;if(!hideSeen){hideSeen=true;say('Ты спрятался у дна — хищник тебя потерял!',2200)}}
     if(m.lost>0)m.lost--;
     if(m.stun>0){m.vx*=.9;m.vy*=.9}
@@ -283,9 +314,10 @@ function step(){
     else{m.vx*=.99;m.vy=m.vy*.99+Math.sin(m.ph)*.02}
     m.x+=m.vx;m.y+=m.vy;m.y=Math.max(100+m.r*.5,Math.min(H-m.r*.6-6,m.y));
     if(m.env==='l')m.y=Math.min(m.y,shoreY(m.x)-m.r*.6);else if(m.env==='w')m.y=Math.max(m.y,shoreY(m.x)+m.r*.6);
+    if(stage===4&&sub>=7&&P.dash>0&&m.pred&&d<P.r+m.r+10){m.vx=-dx/d*8;m.vy=-dy/d*8;m.cool=300;sfx('clank');for(let k=0;k<10;k++)fx.push({x:m.x,y:m.y,vx:R(-3,3),vy:R(-3,3),l:24,c:'#ffd27a'});if(!ramSeen){ramSeen=true;say('Таран! Хищник убежал 🔱',2000)}}
     if(d<P.r+m.r*.8){
-      if(!m.pred){const jaw=stage===2&&sub>=2;eat(m,stage===1?MOB1:stage===2?MOB2*(jaw?1.4:1):MOB3);if(jaw){sfx('bite');if(m.k==='mid'&&!jawSeen){jawSeen=true;say('Ням! Челюсти — теперь рыбы твоего размера тоже еда 🦷',2200)}}Object.assign(m,spawnMob(cam+W+R(80,500)))}
-      else{hurtBy=m.k;hurt();m.vx=-dx/d*3;m.vy=-dy/d*3;m.cool=200}
+      if(!m.pred){const jaw=stage===2&&sub>=2;eat(m,stage===1?MOB1:stage===2?MOB2*(jaw?1.4:1):stage===3?MOB3:MOB4);if(jaw){sfx('bite');if(m.k==='mid'&&!jawSeen){jawSeen=true;say('Ням! Челюсти — теперь рыбы твоего размера тоже еда 🦷',2200)}}Object.assign(m,spawnMob(cam+W+R(80,500)))}
+      else{hurtBy=m.k;hurt();const kb=stage===4&&sub>=2?7:3;m.vx=-dx/d*kb;m.vy=-dy/d*kb;m.cool=200}
     }
     if(m.x<cam-300||m.x>cam+W+900)Object.assign(m,spawnMob(cam+W+R(80,700)));
   }
@@ -303,11 +335,13 @@ function step(){
   for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.x+=f.vx;f.y+=f.vy;if(--f.l<=0)fx.splice(i,1)}
   /* в конце мира — бесконечно: переносим всех назад, если уплыли далеко */
   if(P.x>WORLD-W){const sh=WORLD/2;P.x-=sh;cam-=sh;food.forEach(o=>o.x-=sh);mobs.forEach(o=>o.x-=sh);for(let i=0;i<trail.length;i+=2)trail[i]-=sh;bubbles.forEach(o=>o.x-=sh);
-    for(const a of [trees,nests])for(const o of a){o.x-=sh;if(o.x<0){o.x+=WORLD;o.y=Math.min(o.y,shoreY(o.x)-50);o.egg=0}}}
+    for(const m of mets)m.x-=sh;
+    for(const a of [trees,nests,colds,holes])for(const o of a){o.x-=sh;if(o.x<0){o.x+=WORLD;if(stage===3)o.y=Math.min(o.y,shoreY(o.x)-50);o.egg=0}}}
 
   const p=progress();
   if(sub<STEPS.length-1&&p>=STEPS[sub+1]){sub++;P.inv=50;sfx('step');saveGame();
     say(msgs()[sub],2600);sayNext(2800);
+    if(stage===4&&sub===9)for(const m of mobs)if(m.k==='rex'){for(let k=0;k<8;k++)fx.push({x:m.x,y:m.y,vx:R(-2,2),vy:R(-2,2),l:24,c:'#ffb36b'});Object.assign(m,spawnMob(m.x))} /* после астероида больших динозавров нет */
     for(let k=0;k<24;k++)fx.push({x:P.x,y:P.y,vx:R(-4,4),vy:R(-4,4),l:30,c:'#fff3a0'})}
   /* пузырь знаний: появляется впереди, светится; подплыл — пауза и один вопрос */
   const th=bubSteps();
@@ -337,8 +371,18 @@ function bg3(){
   for(let i=0;i<26;i++){const wx=i*163+60,x=((wx-cam)%WORLD+WORLD)%WORLD;if(x>W+30)continue;const y=shoreY(x+cam)-14-((i*53)%90);
     ctx.strokeStyle=i%2?'#4f8f34':'#3d7a2a';ctx.lineWidth=3;ctx.lineCap='round';for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+k*6,y-10,x+k*9,y-18-Math.abs(k)*-2);ctx.stroke()}}
 }
+function bg4(){
+  const g=ctx.createLinearGradient(0,100,0,H);g.addColorStop(0,sub>=8?'#a08a5a':'#8fb25a');g.addColorStop(1,sub>=8?'#6f5a3a':'#6a8f40');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<40;i++){const wx=i*131,x=((wx-cam)%WORLD+WORLD)%WORLD;if(x>W+20)continue;const y=120+((i*89)%(H-140));
+    ctx.fillStyle=i%3?'rgba(60,100,30,.3)':'rgba(110,90,60,.3)';ctx.beginPath();ctx.ellipse(x,y,12+(i%4)*4,6+(i%3)*2,0,0,7);ctx.fill()}
+  for(let i=0;i<26;i++){const wx=i*167+40,x=((wx-cam)%WORLD+WORLD)%WORLD;if(x>W+30)continue;const y=140+((i*61)%(H-170)); /* папоротники */
+    ctx.strokeStyle=i%2?'#3f7f2a':'#4f9a35';ctx.lineWidth=3;ctx.lineCap='round';for(let k=0;k<5;k++){const a=-Math.PI/2+(k-2)*.5;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+Math.cos(a)*10,y+Math.sin(a)*10,x+Math.cos(a)*18,y+Math.sin(a)*18);ctx.stroke()}}
+  if(sub>=8){ctx.fillStyle='rgba(255,120,40,'+(.08+Math.sin(t*.05)*.04)+')';ctx.fillRect(0,0,W,H)}
+}
 function bg(){
   if(stage===3){bg3();return}
+  if(stage===4){bg4();return}
   const g=ctx.createLinearGradient(0,0,0,H);
   if(stage<=1){g.addColorStop(0,'#1d8a7a');g.addColorStop(.5,'#0c5a5e');g.addColorStop(1,'#06303f')}
   else{g.addColorStop(0,'#2aa6c9');g.addColorStop(.55,'#0d6a8f');g.addColorStop(1,'#073b55')}
@@ -420,6 +464,78 @@ function bug(x,y,r,ph){
   ctx.fillStyle=Math.floor(x)%2?'#c0392b':'#8e44ad';ctx.beginPath();ctx.ellipse(x,y,r*.75,r*.55,0,0,7);ctx.fill();
   ctx.fillStyle='#2b2b2b';ctx.beginPath();ctx.arc(x+r*.7,y,r*.3,0,7);ctx.fill();
   ctx.strokeStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.moveTo(x-r*.7,y);ctx.lineTo(x+r*.5,y);ctx.stroke();
+}
+function lizard(x,y,r,d,body,dark){
+  ctx.strokeStyle=dark;ctx.lineWidth=Math.max(2,r*.25);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-d*r*.6,y);ctx.quadraticCurveTo(x-d*r*1.3,y+Math.sin(t*.2+x)*r*.3,x-d*r*1.9,y);ctx.stroke();
+  ctx.lineWidth=Math.max(1.5,r*.14);for(const k of [-.35,.35])for(const sd of [-1,1]){ctx.beginPath();ctx.moveTo(x+d*r*k,y);ctx.lineTo(x+d*r*(k+.15),y+sd*r*.55);ctx.stroke()}
+  ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(x,y,r*.85,r*.42,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(x+d*r*.95,y,r*.38,r*.28,0,0,7);ctx.fill();
+  eyes(x+d*r*.85,y,r*.55,d,false);
+}
+function rex(x,y,r,d,fleeing){ /* большой хищный динозавр — мультяшный */
+  ctx.save();ctx.translate(x,y);ctx.scale(d,1);const st=Math.sin(t*.25)*r*.12;
+  ctx.fillStyle='#7d6a3a';ctx.beginPath();ctx.moveTo(-r*.6,-r*.1);ctx.quadraticCurveTo(-r*1.4,-r*.2,-r*2,-r*.05);ctx.quadraticCurveTo(-r*1.4,r*.2,-r*.6,r*.3);ctx.fill();
+  ctx.strokeStyle='#5e4f2a';ctx.lineWidth=r*.22;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-r*.2,r*.35);ctx.lineTo(-r*.25+st,r*.95);ctx.stroke();ctx.beginPath();ctx.moveTo(r*.15,r*.35);ctx.lineTo(r*.2-st,r*.95);ctx.stroke();
+  ctx.fillStyle='#8f7a44';ctx.beginPath();ctx.ellipse(0,0,r*.85,r*.55,-.15,0,7);ctx.fill();
+  ctx.beginPath();ctx.ellipse(r*.95,-r*.45,r*.55,r*.32,-.1,0,7);ctx.fill();
+  ctx.fillStyle='#fff';for(let k=0;k<5;k++){ctx.beginPath();ctx.moveTo(r*.65+k*r*.13,-r*.25);ctx.lineTo(r*.7+k*r*.13,-r*.12);ctx.lineTo(r*.75+k*r*.13,-r*.25);ctx.fill()}
+  ctx.strokeStyle='#5e4f2a';ctx.lineWidth=r*.08;ctx.beginPath();ctx.moveTo(r*.55,r*.05);ctx.lineTo(r*.75,r*.25);ctx.stroke();
+  ctx.restore();eyes(x+d*r*.9,y-r*.55,r*.55,d,!fleeing);
+}
+/* герой главы 4: динозавры → птица → аралозавр → трицератопс → пушистый зверёк */
+function drawHero4(){
+  const r=P.r,x=P.x,y=P.y,d=P.dir,mv=Math.min(1,Math.hypot(P.vx,P.vy)/2),st=Math.sin(t*.3)*r*.15*mv;
+  if(P.dash>0){ctx.fillStyle='rgba(255,240,200,.35)';ctx.beginPath();ctx.ellipse(x-d*r*.8,y,r*1.5,r*.8,0,0,7);ctx.fill()}
+  const legs2=(col)=>{ctx.strokeStyle=col;ctx.lineWidth=Math.max(2,r*.18);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-r*.1,y+r*.3);ctx.lineTo(x-r*.15+st,y+r*.85);ctx.stroke();ctx.beginPath();ctx.moveTo(x+r*.15,y+r*.3);ctx.lineTo(x+r*.2-st,y+r*.85);ctx.stroke()};
+  const legs4=(col)=>{ctx.strokeStyle=col;ctx.lineWidth=Math.max(3,r*.24);ctx.lineCap='round';for(const k of [-.5,-.2,.25,.55]){ctx.beginPath();ctx.moveTo(x+d*r*k,y+r*.3);ctx.lineTo(x+d*r*k+(k>0?st:-st),y+r*.85);ctx.stroke()}};
+  const tail=(col,len)=>{ctx.strokeStyle=col;ctx.lineWidth=Math.max(3,r*.28);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-d*r*.6,y);ctx.quadraticCurveTo(x-d*r*1.3,y-r*.1+Math.sin(t*.15)*r*.15,x-d*r*len,y+r*.1);ctx.stroke()};
+  if(sub===0||sub===3){ /* маленький двуногий; на 4-й ступени — с перьями */
+    const body=sub===3?'#f2a541':'#7fc35a',dark=sub===3?'#c4751a':'#4f8f35';
+    tail(dark,1.7);legs2(dark);
+    ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(x,y,r*.7,r*.45,-.2*d,0,7);ctx.fill();
+    ctx.beginPath();ctx.ellipse(x+d*r*.7,y-r*.45,r*.38,r*.28,0,0,7);ctx.fill();
+    if(sub===3){ctx.fillStyle='#e07a2a';for(let k=0;k<6;k++){ctx.beginPath();ctx.ellipse(x-d*r*(.4-k*.15),y-r*.42,r*.08,r*.22,d*-.6,0,7);ctx.fill()}}
+    eyes(x+d*r*.7,y-r*.5,r*.6,d,false);return}
+  if(sub===1){ /* длинная шея */
+    tail('#6e9a8a',1.8);legs4('#5e8a7a');
+    ctx.fillStyle='#86b4a2';ctx.beginPath();ctx.ellipse(x,y,r*.95,r*.55,0,0,7);ctx.fill();
+    ctx.strokeStyle='#86b4a2';ctx.lineWidth=r*.3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+d*r*.6,y-r*.2);ctx.quadraticCurveTo(x+d*r*1.1,y-r*.9,x+d*r*1.3,y-r*1.3);ctx.stroke();
+    ctx.fillStyle='#86b4a2';ctx.beginPath();ctx.ellipse(x+d*r*1.42,y-r*1.38,r*.26,r*.18,0,0,7);ctx.fill();eyes(x+d*r*1.4,y-r*1.42,r*.4,d,false);return}
+  if(sub===2){ /* пластины и шипы */
+    ctx.fillStyle='#d9733a';for(let k=0;k<5;k++){const px=x-d*r*(.6-k*.3);ctx.beginPath();ctx.moveTo(px-r*.13,y-r*.35);ctx.lineTo(px,y-r*.9+Math.abs(k-2)*r*.12);ctx.lineTo(px+r*.13,y-r*.35);ctx.fill()}
+    tail('#7a8a4a',1.6);ctx.fillStyle='#e8d8b0';for(const k of [1.45,1.6])for(const sd of [-1,1]){ctx.beginPath();ctx.moveTo(x-d*r*k,y+r*.08);ctx.lineTo(x-d*r*(k+.05),y+r*.08+sd*r*.4);ctx.lineTo(x-d*r*(k-.07),y+r*.08);ctx.fill()}
+    legs4('#6e7e40');ctx.fillStyle='#9aab5a';ctx.beginPath();ctx.ellipse(x,y,r*.9,r*.5,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.ellipse(x+d*r*.95,y+r*.15,r*.28,r*.2,0,0,7);ctx.fill();eyes(x+d*r*.95,y+r*.1,r*.4,d,false);return}
+  if(sub===4||sub===5){ /* крылья с когтями (как у археоптерикса) */
+    const fl=P.dash>0?Math.sin(t*.9)*.6:Math.sin(t*.12)*.2;
+    ctx.strokeStyle='#6a4a8a';ctx.lineWidth=Math.max(2,r*.12);ctx.beginPath();ctx.moveTo(x-d*r*.5,y);ctx.lineTo(x-d*r*1.6,y+r*.15);ctx.stroke();
+    ctx.fillStyle='#8a5ab0';for(let k=0;k<5;k++){ctx.beginPath();ctx.ellipse(x-d*r*(.7+k*.2),y+r*.15,r*.18,r*.08,0,0,7);ctx.fill()}
+    legs2('#5a3a7a');
+    ctx.fillStyle='#a77bd0';for(const sd of [-1,1]){ctx.save();ctx.translate(x,y-r*.1);ctx.rotate(sd*(.4+fl));ctx.beginPath();ctx.ellipse(-d*r*.1,sd*r*.55,r*.85,r*.3,0,0,7);ctx.fill();ctx.restore()}
+    ctx.fillStyle='#b98ee0';ctx.beginPath();ctx.ellipse(x,y,r*.6,r*.42,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(x+d*r*.6,y-r*.35,r*.3,0,7);ctx.fill();
+    ctx.fillStyle='#fff';for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(x+d*r*(.78+k*.07),y-r*.25);ctx.lineTo(x+d*r*(.8+k*.07),y-r*.17);ctx.lineTo(x+d*r*(.83+k*.07),y-r*.25);ctx.fill()}
+    eyes(x+d*r*.6,y-r*.4,r*.5,d,false);return}
+  if(sub===6){ /* аралозавр: утконосый растительноядный с бугром на морде */
+    tail('#6a8fb0',1.7);legs4('#4f7090');
+    ctx.fillStyle='#7fa6c9';ctx.beginPath();ctx.ellipse(x,y,r,r*.55,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.ellipse(x+d*r*1.05,y-r*.45,r*.42,r*.28,0,0,7);ctx.fill();
+    ctx.fillStyle='#5f86a9';ctx.beginPath();ctx.ellipse(x+d*r*1.05,y-r*.72,r*.2,r*.12,0,0,7);ctx.fill();
+    ctx.fillStyle='#e8c98a';ctx.beginPath();ctx.ellipse(x+d*r*1.42,y-r*.38,r*.17,r*.1,0,0,7);ctx.fill();
+    eyes(x+d*r*1.0,y-r*.5,r*.5,d,false);return}
+  if(sub===7||sub===8){ /* рога и воротник */
+    legs4('#8a5a3a');tail('#9a6a4a',1.4);
+    ctx.fillStyle='#b5805a';ctx.beginPath();ctx.ellipse(x,y,r*.95,r*.55,0,0,7);ctx.fill();
+    ctx.fillStyle='#d99a6a';ctx.beginPath();ctx.ellipse(x+d*r*.75,y-r*.35,r*.25,r*.62,d*.3,0,7);ctx.fill();
+    ctx.fillStyle='#c48a5e';ctx.beginPath();ctx.ellipse(x+d*r*1.05,y-r*.1,r*.4,r*.3,0,0,7);ctx.fill();
+    ctx.fillStyle='#fff3d8';for(const [hx,hy,hl] of [[1.05,-.32,.35],[1.2,-.32,.35],[1.38,-.05,.18]]){ctx.beginPath();ctx.moveTo(x+d*r*(hx-.05),y+r*hy);ctx.lineTo(x+d*r*(hx+.22),y+r*(hy-hl));ctx.lineTo(x+d*r*(hx+.07),y+r*hy);ctx.fill()}
+    eyes(x+d*r*1.0,y-r*.15,r*.45,d,false);return}
+  /* пушистый зверёк */
+  const rr=r*.7;ctx.strokeStyle='#8a6a4a';ctx.lineWidth=Math.max(2,rr*.15);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-d*rr*.8,y+rr*.2);ctx.quadraticCurveTo(x-d*rr*1.4,y-rr*.2,x-d*rr*1.6,y+rr*.1);ctx.stroke();
+  ctx.fillStyle='#a07a55';ctx.beginPath();ctx.ellipse(x,y,rr,rr*.75,0,0,7);ctx.fill();
+  for(const k of [.35,.7]){ctx.beginPath();ctx.arc(x+d*rr*k,y-rr*.7,rr*.22,0,7);ctx.fill();ctx.fillStyle='#e0a8a0';ctx.beginPath();ctx.arc(x+d*rr*k,y-rr*.7,rr*.11,0,7);ctx.fill();ctx.fillStyle='#a07a55'}
+  ctx.fillStyle='#c8a07a';ctx.beginPath();ctx.ellipse(x+d*rr*.2,y+rr*.2,rr*.5,rr*.35,0,0,7);ctx.fill();
+  ctx.fillStyle='#3a2a1a';ctx.beginPath();ctx.arc(x+d*rr*.95,y-rr*.05,rr*.1,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(60,40,20,.6)';ctx.lineWidth=1;for(const sy of [-1,1]){ctx.beginPath();ctx.moveTo(x+d*rr*.85,y);ctx.lineTo(x+d*rr*1.3,y+sy*rr*.15);ctx.stroke()}
+  eyes(x+d*rr*.45,y-rr*.15,rr*.7,d,false);
 }
 /* герой главы 3 — рыба с шеей → четвероногое → земноводное → ящерица */
 function drawHero3(){
@@ -512,7 +628,18 @@ function draw(){
   bg();
   ctx.save();ctx.translate(-cam,0);
   ctx.fillStyle='rgba(255,255,255,.35)';
-  if(stage!==3)for(const b of bubbles){ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill()}
+  if(stage<3)for(const b of bubbles){ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill()}
+  if(stage===4){
+    for(const c of colds){if(c.x<cam-100||c.x>cam+W+100)continue;const gr=ctx.createRadialGradient(c.x,c.y,c.r*.2,c.x,c.y,c.r);gr.addColorStop(0,'rgba(220,240,255,.55)');gr.addColorStop(1,'rgba(220,240,255,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,7);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='14px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('❄',c.x,c.y)}
+    if(sub>=8)for(const h of holes){if(h.x<cam-40||h.x>cam+W+40)continue;ctx.fillStyle='#7a5a32';ctx.beginPath();ctx.ellipse(h.x,h.y,24,15,0,0,7);ctx.fill();ctx.fillStyle='#2a1a0a';ctx.beginPath();ctx.ellipse(h.x,h.y+2,17,10,0,0,7);ctx.fill()}
+    for(const tr of trees){if(tr.x<cam-80||tr.x>cam+W+80)continue;ctx.fillStyle='rgba(20,40,10,.25)';ctx.beginPath();ctx.ellipse(tr.x+8,tr.y+10,tr.r+6,tr.r*.75,0,0,7);ctx.fill();
+      ctx.fillStyle='#2e6b2e';ctx.beginPath();for(let k=0;k<16;k++){const a=k/16*Math.PI*2,rr=k%2?tr.r*.7:tr.r;ctx.lineTo(tr.x+Math.cos(a)*rr,tr.y+Math.sin(a)*rr)}ctx.closePath();ctx.fill();
+      ctx.fillStyle='#3d8a3a';ctx.beginPath();ctx.arc(tr.x,tr.y,tr.r*.45,0,7);ctx.fill()}
+    for(const m of mets){const k=1-m.t/80;ctx.strokeStyle='rgba(255,60,30,'+(.4+k*.5)+')';ctx.lineWidth=3;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(m.x,m.y,46,0,7);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='rgba(255,80,30,'+(k*.25)+')';ctx.beginPath();ctx.arc(m.x,m.y,46,0,7);ctx.fill();
+      const fy=m.y-(1-k)*260,fx2=m.x+(1-k)*120;ctx.fillStyle='#ffb347';ctx.beginPath();ctx.arc(fx2,fy,9,0,7);ctx.fill();ctx.strokeStyle='rgba(255,180,70,.6)';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(fx2,fy);ctx.lineTo(fx2+30,fy-60);ctx.stroke()}
+  }
   if(stage===3){
     if(sub>=9)for(const n of nests){if(n.x<cam-40||n.x>cam+W+40)continue;ctx.fillStyle='#d9b878';ctx.strokeStyle='#8a6a3a';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(n.x,n.y,20,13,0,0,7);ctx.fill();ctx.stroke();
       if(n.egg){ctx.fillStyle='#fff8e6';for(const k of [-6,6]){ctx.beginPath();ctx.ellipse(n.x+k,n.y-2,5,7,0,0,7);ctx.fill()}}else{ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='700 14px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🥚?',n.x,n.y-22)}}
@@ -524,6 +651,7 @@ function draw(){
       if(f.x<cam-20||f.x>cam+W+20)continue;
       if(f.k==='crumb'){if(stage===1&&sub>=2){ctx.fillStyle='rgba(255,250,170,.22)';ctx.beginPath();ctx.arc(f.x,f.y,f.r*2.8,0,7);ctx.fill()}ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}
       else if(f.k==='bug')bug(f.x,f.y,f.r,f.ph);
+      else if(f.k==='fern'){ctx.fillStyle='#5fbf4a';for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(f.x+(k-1)*f.r*.6,f.y,f.r*.45,f.r*.9,(k-1)*.5,0,7);ctx.fill()}ctx.fillStyle='#2f7a2a';ctx.fillRect(f.x-1,f.y,2,f.r)}
       else if(f.k==='shrimp')shrimp(f.x,f.y,f.r,f.ph);
       else fish(f.x,f.y,f.r,f.vx>=0?1:-1,'#ffd166','#f4a259');
     }
@@ -542,6 +670,8 @@ function draw(){
         eyes(m.x,m.y,m.r,dir,m.pred);
       }else if(m.k==='shark')shark(m.x,m.y,m.r,dir);
       else if(m.k==='drag')dragon(m.x,m.y,m.r,dir);
+      else if(m.k==='rex')rex(m.x,m.y,m.r,dir,m.cool>0);
+      else if(m.k==='liz')lizard(m.x,m.y,m.r,dir,'#c9d36a','#8a9a3a');
       else if(m.k==='amph')frog(m.x,m.y,m.r,dir,'#6b7a3a','#c9c79a',true);
       else if(m.k==='newt')frog(m.x,m.y,m.r,dir,'#9be37a','#f0ffd0',false);
       else if(m.pred)fish(m.x,m.y,m.r,dir,'#8e5a9b','#5e3a6b',{teeth:true});
@@ -551,7 +681,8 @@ function draw(){
     if(!(P.inv>0&&Math.floor(P.inv/5)%2)){
       if(stage===1)drawHero1();
       else if(stage===2)drawHero2();
-      else drawHero3();
+      else if(stage===3)drawHero3();
+      else drawHero4();
     }
     if(bub){const pr=1+Math.sin(t*.12)*.08,br=18*pr;
       const gl=ctx.createRadialGradient(bub.x,bub.y,br*.3,bub.x,bub.y,br*2.4);gl.addColorStop(0,'rgba(255,220,80,.55)');gl.addColorStop(1,'rgba(255,220,80,0)');
@@ -609,6 +740,7 @@ function schedule(){
   while(SND.next<ac.currentTime+1){
     const at=SND.next,ch=(stage>=2?CH2:CH1)[SND.chord%4];SND.chord++;
     ch.forEach((n,i)=>tone(n-12,at+i*.05,7.5,.035,'triangle',SND.amb));
+    if(stage===4){for(let k=0;k<3;k++)if(Math.random()<.6){const b=at+R(0,5.5);tone(70,b,.35,.05,'sine',SND.amb,45);tone(70,b+.5,.35,.04,'sine',SND.amb,45)}}
     if(stage===3){for(let k=0;k<4;k++){const b=at+R(0,6);for(let j=0;j<3;j++)tone(R(3800,4300),b+j*.08,.05,.006,'sine')}
       for(let k=0;k<2;k++)if(Math.random()<.6){const b=at+R(0,5.5);tone(130,b,.16,.03,'square',SND.amb,95);tone(125,b+.22,.16,.03,'square',SND.amb,90)}}
     if(stage>=2){for(let k=0;k<4;k++)if(Math.random()<.55)tone(MEL[(SND.chord*3+k)%MEL.length],at+1+k*1.4,1.6,.02,'sine',SND.amb)}
@@ -708,6 +840,29 @@ const B3=[
  {em:'🥚',fact:'Яйцо рептилии покрыто скорлупой. Она пропускает воздух, но не даёт яйцу высохнуть. Поэтому рептилии откладывают яйца на суше.',
   q:'Почему яйцу ящерицы не нужна вода?',opts:['Его защищает скорлупа','Оно из камня','Оно умеет плавать'],ok:0,topic:'Яйцо в скорлупе',hint:'Подсказка: перечитай факт выше.'}
 ];
+const B4=[
+ {em:'🦖',fact:'Самые древние динозавры найдены в Аргентине и Бразилии — им около 230 миллионов лет. Эораптор был длиной всего около метра.',
+  q:'Сколько лет самым древним динозаврам?',opts:['Около 230 миллионов','Около 1000','Около 100'],ok:0,topic:'Первые динозавры',hint:'Подсказка: перечитай факт выше.'},
+ {em:'🦕',fact:'Длинношеие динозавры — завроподы — ели растения. Это одни из самых больших животных, которые когда-либо ходили по Земле.',
+  q:'Что ели длинношеие динозавры?',opts:['Растения','Камни','Рыбу'],ok:0,topic:'Завроподы ели растения',hint:'Подсказка: что ты сейчас ешь?'},
+ {em:'🛡️',fact:'Стегозавр жил около 150 миллионов лет назад. На спине у него были большие пластины, а на хвосте — шипы. Зачем были пластины, учёные спорят до сих пор.',
+  q:'Что было на хвосте у стегозавра?',opts:['Шипы','Перья','Крылья'],ok:0,topic:'Стегозавр',hint:'Подсказка: посмотри на хвост своего героя.'},
+ {em:'🪶',fact:'У многих динозавров были перья! Такие окаменелости учёные находят с 1990-х годов, особенно в Китае.',
+  q:'Что было у многих динозавров?',opts:['Перья','Колёса','Листья'],ok:0,topic:'Динозавры с перьями',hint:'Подсказка: перечитай факт выше.'},
+ {em:'🦅',fact:'Археоптерикс жил около 150 миллионов лет назад. У него были перья и крылья, но ещё зубы, длинный хвост с костями и когти на крыльях.',
+  q:'Что было на крыльях у археоптерикса?',opts:['Когти','Ракушки','Колёса'],ok:0,topic:'Археоптерикс',hint:'Подсказка: перечитай факт выше.'},
+ {em:'🔢',title:'Задача',fact:'Учёные считают птиц живыми динозаврами: птицы произошли от маленьких хищных динозавров.',
+  q:'На дереве 9 птиц. Прилетели ещё 6. Сколько стало?',opts:['15','14','3'],ok:0,topic:'Сложение: птицы',hint:'Подсказка: 9 + 1 = 10, и ещё 5.'},
+ {em:'🇰🇿',fact:'Аралозавр — динозавр, найденный в Казахстане, в Кызылординской области, в 1957 году. Его назвали в честь Аральского моря. Он был длиной около 8 метров и ел растения.',
+  q:'В честь чего назвали аралозавра?',opts:['Аральского моря','Озера Балхаш','Горы Хан-Тенгри'],ok:0,topic:'Аралозавр — динозавр Казахстана',hint:'Подсказка: послушай само название — арал…'},
+ {em:'🔢',title:'Задача',fact:'Голова трицератопса была огромной — около 2,4 метра, почти треть всего тела!',
+  q:'Голова — 2 метра. Всё тело в 3 раза длиннее. Сколько метров тело?',opts:['6','5','9'],ok:0,topic:'Умножение: трицератопс',hint:'Подсказка: 2 × 3.'},
+ {em:'☄️',fact:'66 миллионов лет назад в Землю врезался огромный астероид — размером с гору. Эпоха динозавров закончилась — из динозавров выжили только птицы.',
+  q:'Что случилось 66 миллионов лет назад?',opts:['Упал астероид','Появились люди','Вырос первый лес'],ok:0,topic:'Астероид и конец динозавров',hint:'Подсказка: что сейчас падает с неба?'},
+ {em:'🐭',fact:'После астероида выжили маленькие животные. Многие маленькие млекопитающие жили в норах и могли есть почти всё.',
+  q:'Где прятались маленькие зверьки?',opts:['В норах','На облаках','В вулкане'],ok:0,topic:'Выжили маленькие зверьки',hint:'Подсказка: где ты прячешься от метеоритов?'}
+];
+const F4={em:'🐾',fact:'Потомки маленьких зверьков, переживших астероид, дали начало тысячам видов млекопитающих. Мы, люди, тоже млекопитающие! Скоро — люди каменного века.'};
 const F3={em:'🦕',fact:'Потомки древних рептилий — динозавры! Скоро — время динозавров.'};
 const F1={em:'🧬',fact:'Все живые существа состоят из клеток. В твоём теле их десятки триллионов!'};
 const F2={em:'🦎',fact:'Родственники тиктаалика выбрались из воды на сушу. Так появились первые четвероногие животные!'};
@@ -733,7 +888,7 @@ function nextQ(){
 $('qNext').onclick=nextQ;
 function bonus(){const g=goal();P.r=Math.min(g.r1,P.r+(g.r1-g.r0)*.03);for(let k=0;k<20;k++)fx.push({x:P.x,y:P.y,vx:R(-4,4),vy:R(-4,4),l:30,c:'#ffe066'})}
 function openBubble(){
-  const q=[B1,B2,B3][stage-1][bubN];bubN++;bub=null;bubWait=240;
+  const q=[B1,B2,B3,B4][stage-1][bubN];bubN++;bub=null;bubWait=240;
   running=false;ptr.on=false;sfx('open');
   ask([q],()=>{running=true;P.inv=40},true);
 }
@@ -741,16 +896,19 @@ function openBubble(){
 /* ---------- переходы ---------- */
 function finishStage(){
   running=false;ptr.on=false;sfx('win');
-  if(stage<3)try{localStorage.setItem('zhol-save',JSON.stringify({st:stage+1,sub:0,perk}))}catch(e){} /* закрыли между главами — «Продолжить» откроет следующую */
+  if(stage<4)try{localStorage.setItem('zhol-save',JSON.stringify({st:stage+1,sub:0,perk}))}catch(e){} /* закрыли между главами — «Продолжить» откроет следующую */
   if(stage===1){
     say('Глава 1 пройдена! Ты прошёл путь от клетки до червячка!',2600);
     setTimeout(()=>ask([F1],()=>$('mFish').classList.add('on')),1600);
   }else if(stage===2){
     say('Глава 2 пройдена! Дальше — на сушу!',2400);
     setTimeout(()=>ask([F2],()=>{try{localStorage.setItem('zhol-best','2')}catch(e){}$('mLand').classList.add('on')}),1500);
+  }else if(stage===3){
+    say('Глава 3 пройдена! Дальше — динозавры!',2400);
+    setTimeout(()=>ask([F3],()=>{try{localStorage.setItem('zhol-best','3')}catch(e){}$('mDino').classList.add('on')}),1500);
   }else{
-    say('Глава 3 пройдена! Скоро — динозавры!',2400);
-    setTimeout(()=>ask([F3],()=>{try{localStorage.setItem('zhol-best','3')}catch(e){}clearSave();$('mEnd').classList.add('on')}),1500);
+    say('Глава 4 пройдена! Ты пережил динозавров!',2400);
+    setTimeout(()=>ask([F4],()=>{try{localStorage.setItem('zhol-best','4')}catch(e){}clearSave();$('mEnd').classList.add('on')}),1500);
   }
 }
 $('bStart').onclick=()=>{audioInit();$('mStart').classList.remove('on');perk='';startStage(1)};
@@ -763,6 +921,7 @@ $('bCont').onclick=()=>{audioInit();$('mStart').classList.remove('on');perk=SAVE
   if(SAVE.sub>0){sub=Math.min(SAVE.sub,STEPS.length-1);const g=goal();P.r=g.r0+(g.r1-g.r0)*STEPS[sub]+.05;bubN=sub;bubSeen=true;fill();if(stage===3)P.y=shoreY(P.x)+60;say(msgs()[sub],2400)}};
 function pick(p){perk=p;$('mFish').classList.remove('on');startStage(2)}
 $('bLand').onclick=()=>{$('mLand').classList.remove('on');startStage(3)};
+$('bDino').onclick=()=>{$('mDino').classList.remove('on');startStage(4)};
 $('cFins').onclick=()=>pick('fins');$('cArmor').onclick=()=>pick('armor');
 $('bAgain').onclick=()=>{clearSave();audioInit();$('mEnd').classList.remove('on');perk='';startStage(1)};
 /* для проверок */
