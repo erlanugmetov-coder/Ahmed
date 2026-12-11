@@ -152,12 +152,13 @@ function hurt(){
   if(P.inv>0)return;
   const loss=perk==='armor'?.07:.15;
   P.r=Math.max(goal().r0,P.r*(1-loss));P.inv=70;
+  sfx('hurt');
   say(stage===1?'Ой! Эта клетка больше тебя':(perk==='armor'?'Панцирь спас!':'Ой! Хищник!'));
   for(let i=0;i<10;i++)fx.push({x:P.x,y:P.y,vx:R(-3,3),vy:R(-3,3),l:30,c:'#ff8a8a'});
 }
 function eat(o,gain){
   /* растём по площади: чем больше съели, тем крупнее */
-  P.r=Math.sqrt(P.r*P.r+o.r*o.r*gain);
+  P.r=Math.sqrt(P.r*P.r+o.r*o.r*gain);sfx('eat');
   for(let i=0;i<5;i++)fx.push({x:o.x,y:o.y,vx:R(-1.5,1.5),vy:R(-1.5,1.5),l:20,c:'#d8ff8a'});
 }
 function step(){
@@ -211,14 +212,14 @@ function step(){
   if(P.x>WORLD-W){const sh=WORLD/2;P.x-=sh;cam-=sh;food.forEach(o=>o.x-=sh);mobs.forEach(o=>o.x-=sh);bubbles.forEach(o=>o.x-=sh)}
 
   const p=progress();
-  if(stage===1&&sub<2&&p>=STEPS[sub+1]){sub++;P.inv=50;
+  if(stage===1&&sub<2&&p>=STEPS[sub+1]){sub++;P.inv=50;sfx('step');
     say(sub===1?'Ступень 2: клетки держатся вместе — это колония!':'Ступень 3: клетки работают вместе — почти многоклеточный!',2200);
     for(let k=0;k<24;k++)fx.push({x:P.x,y:P.y,vx:R(-4,4),vy:R(-4,4),l:30,c:'#fff3a0'})}
   /* пузырь знаний: появляется впереди, светится; подплыл — пауза и один вопрос */
   const th=bubSteps();
-  if(!bub&&bubN<th.length&&p>=th[bubN]){if(bubWait>0)bubWait--;else{bub={x:cam+W*.85,y:R(160,H-80),ph:0};if(!bubSeen){bubSeen=true;say('Золотой пузырь знаний! Подплыви к нему ✨',2400)}}}
+  if(!bub&&bubN<th.length&&p>=th[bubN]){if(bubWait>0)bubWait--;else{bub={x:cam+W*.85,y:R(160,H-80),ph:0};sfx('appear');if(!bubSeen){bubSeen=true;say('Золотой пузырь знаний! Подплыви к нему ✨',2400)}}}
   if(bub){bub.ph+=.05;bub.y=Math.max(150,Math.min(H-60,bub.y+Math.sin(bub.ph)*.5));bub.x-=.2;if(bub.x<cam-40)bub.x=cam+W*.85;
-    if(Math.hypot(bub.x-P.x,bub.y-P.y)<P.r+20)openBubble()}
+    if(Math.hypot(bub.x-P.x,bub.y-P.y)<P.r+20){openBubble();return}}
   const lab=stage===1?'Рост · '+(sub+1)+'/3':'Рост';if(lab!==lastLab){lastLab=lab;$('grow').lastElementChild.textContent=lab}
   $('grow').firstElementChild.style.width=(p*100).toFixed(1)+'%';
   if(p>=1)finishStage();
@@ -322,6 +323,66 @@ function draw(){
 function loop(){step();draw();requestAnimationFrame(loop)}
 loop();
 
+/* ---------- звук: всё синтезируется кодом (WebAudio), без файлов ----------
+   фон главы 1 — тёмный подводный гул и медленные аккорды; глава 2 — светлее, с простой мелодией; пузырьки */
+const SND={ac:null,master:null,amb:null,on:true,timer:0,next:0,chord:0,lastPop:0};
+try{SND.on=localStorage.getItem('zhol-sound')!=='0'}catch(e){}
+const NOTE=n=>440*Math.pow(2,(n-69)/12);
+function audioInit(){
+  if(SND.ac){if(SND.ac.state==='suspended')SND.ac.resume();return}
+  try{SND.ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  const ac=SND.ac;SND.master=ac.createGain();SND.master.gain.value=SND.on?1:0;SND.master.connect(ac.destination);
+  /* общий «подводный» фильтр для фона */
+  SND.amb=ac.createGain();SND.amb.gain.value=.0;
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.7;
+  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.07;lg.gain.value=350;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+  SND.amb.connect(lp);lp.connect(SND.master);
+  /* гул: два низких тона, чуть расстроенных */
+  [[45,0],[45.07,0],[52,0]].forEach(([n],i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=NOTE(n);g.gain.value=i===2?.05:.09;o.connect(g);g.connect(SND.amb);o.start()});
+  SND.amb.gain.setTargetAtTime(.9,ac.currentTime,2);
+  SND.next=ac.currentTime+.5;SND.timer=setInterval(schedule,250);
+}
+function tone(n,at,dur,vol,type,dest,glide){
+  const ac=SND.ac,o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';
+  o.frequency.setValueAtTime(typeof n==='number'&&n<200?NOTE(n):n,at);
+  if(glide)o.frequency.exponentialRampToValueAtTime(glide,at+dur);
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+Math.min(.6,dur*.3));g.gain.exponentialRampToValueAtTime(.0001,at+dur);
+  o.connect(g);g.connect(dest||SND.master);o.start(at);o.stop(at+dur+.05);
+}
+/* аккорды: глава 1 — минорные, глава 2 — мажорные */
+const CH1=[[57,60,64],[53,57,60],[55,59,62],[52,55,59]], CH2=[[60,64,67],[65,69,72],[57,60,64],[67,71,74]];
+const MEL=[72,74,76,79,81,79,76,74];
+function schedule(){
+  const ac=SND.ac;if(!ac||!running&&stage===0)return;
+  while(SND.next<ac.currentTime+1){
+    const at=SND.next,ch=(stage===2?CH2:CH1)[SND.chord%4];SND.chord++;
+    ch.forEach((n,i)=>tone(n-12,at+i*.05,7.5,.035,'triangle',SND.amb));
+    if(stage===2){for(let k=0;k<4;k++)if(Math.random()<.55)tone(MEL[(SND.chord*3+k)%MEL.length],at+1+k*1.4,1.6,.02,'sine',SND.amb)}
+    /* пузырьки */
+    for(let k=0;k<3;k++)if(Math.random()<.7){const b=at+R(0,6);tone(R(500,900),b,.12,.02,'sine',SND.amb,R(1100,1700))}
+    SND.next+=6;
+  }
+}
+function sfx(k){
+  if(!SND.ac||!SND.on)return;const ac=SND.ac,t0=ac.currentTime+.01;
+  if(k==='eat'){if(t0-SND.lastPop<.08)return;SND.lastPop=t0;tone(R(520,680),t0,.09,.05,'sine',0,R(900,1100))}
+  else if(k==='hurt'){tone(150,t0,.35,.18,'sine',0,55);tone(90,t0,.3,.08,'square',0,50)}
+  else if(k==='appear'){[76,83].forEach((n,i)=>tone(n,t0+i*.12,.6,.05,'sine'))}
+  else if(k==='open'){[72,76,79,84].forEach((n,i)=>tone(n,t0+i*.07,.5,.06,'triangle'))}
+  else if(k==='ok'){[72,76,79,84,88].forEach((n,i)=>tone(n,t0+i*.08,.6,.07,'sine'))}
+  else if(k==='no'){tone(62,t0,.25,.06,'triangle');tone(58,t0+.18,.35,.06,'triangle')}
+  else if(k==='step'){[67,72,76].forEach((n,i)=>tone(n,t0+i*.1,.7,.06,'triangle'))}
+  else if(k==='win'){[60,64,67,72,67,72,76].forEach((n,i)=>tone(n,t0+i*.13,i===6?1.4:.5,.08,'triangle'))}
+}
+function setSound(on){SND.on=on;try{localStorage.setItem('zhol-sound',on?'1':'0')}catch(e){}
+  if(SND.master)SND.master.gain.setTargetAtTime(on?1:0,SND.ac.currentTime,.1);
+  sbtn.textContent=on?'🔊':'🔇';sbtn.setAttribute('aria-label',on?'Звук: вкл':'Звук: выкл')}
+const sbtn=document.createElement('button');sbtn.type='button';sbtn.setAttribute('data-df-skip','1');
+sbtn.style.cssText='pointer-events:auto;flex:none;border:2px solid rgba(0,0,0,.14);background:#fff;border-radius:999px;width:38px;height:34px;padding:0;margin-left:6px;font-size:17px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent';
+sbtn.onclick=e=>{e.stopPropagation();audioInit();setSound(!SND.on)};
+document.querySelector('.hud2').appendChild(sbtn);setSound(SND.on);
+document.addEventListener('visibilitychange',()=>{if(!SND.ac)return;document.hidden?SND.ac.suspend():SND.ac.resume()});
+
 /* ---------- вопросы (факты проверены — см. документ «ПУТЬ ЖИЗНИ — что зародилось…») ---------- */
 /* пузыри знаний: глава 1 — по одному на ступень (3), глава 2 — два */
 const B1=[
@@ -354,8 +415,8 @@ function nextQ(){
   q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
     b.onclick=()=>{
       if($('qNext').style.display!=='none')return;
-      if(i===q.ok){b.classList.add('ok');if(first)window.DF_LOG&&DF_LOG(q.topic,true);$('qHint').textContent='';$('qNext').style.display='block';$('qNext').textContent=qBonus?'Верно! +10% роста':'Верно! Дальше';if(qBonus)bonus()}
-      else{b.classList.add('no');if(first){window.DF_LOG&&DF_LOG(q.topic,false,q.hint);window.DF_ERR&&DF_ERR(q.topic,q.q+' — ответ: '+o)}$('qHint').textContent=q.hint}
+      if(i===q.ok){b.classList.add('ok');if(first)window.DF_LOG&&DF_LOG(q.topic,true);$('qHint').textContent='';$('qNext').style.display='block';$('qNext').textContent=qBonus?'Верно! +10% роста':'Верно! Дальше';if(qBonus)bonus();sfx('ok')}
+      else{b.classList.add('no');sfx('no');if(first){window.DF_LOG&&DF_LOG(q.topic,false,q.hint);window.DF_ERR&&DF_ERR(q.topic,q.q+' — ответ: '+o)}$('qHint').textContent=q.hint}
       first=false};
     box.appendChild(b)});
   m.classList.add('on');
@@ -364,13 +425,13 @@ $('qNext').onclick=nextQ;
 function bonus(){const g=goal();P.r=Math.min(g.r1,P.r+(g.r1-g.r0)*.1);for(let k=0;k<20;k++)fx.push({x:P.x,y:P.y,vx:R(-4,4),vy:R(-4,4),l:30,c:'#ffe066'})}
 function openBubble(){
   const q=(stage===1?B1:B2)[bubN];bubN++;bub=null;bubWait=240;
-  running=false;ptr.on=false;
+  running=false;ptr.on=false;sfx('open');
   ask([q],()=>{running=true;P.inv=40},true);
 }
 
 /* ---------- переходы ---------- */
 function finishStage(){
-  running=false;ptr.on=false;
+  running=false;ptr.on=false;sfx('win');
   if(stage===1){
     say('Клетки объединились — ты стал многоклеточным!',2200);
     setTimeout(()=>ask([F1],()=>$('mFish').classList.add('on')),1600);
@@ -379,13 +440,13 @@ function finishStage(){
     setTimeout(()=>ask([F2],()=>{try{localStorage.setItem('zhol-best','2')}catch(e){}$('mEnd').classList.add('on')}),1500);
   }
 }
-$('bStart').onclick=()=>{$('mStart').classList.remove('on');perk='';startStage(1)};
+$('bStart').onclick=()=>{audioInit();$('mStart').classList.remove('on');perk='';startStage(1)};
 function pick(p){perk=p;$('mFish').classList.remove('on');startStage(2)}
 $('cFins').onclick=()=>pick('fins');$('cArmor').onclick=()=>pick('armor');
-$('bAgain').onclick=()=>{$('mEnd').classList.remove('on');perk='';startStage(1)};
+$('bAgain').onclick=()=>{audioInit();$('mEnd').classList.remove('on');perk='';startStage(1)};
 /* для проверок */
 window.DF_ZHOL=()=>({stage,P,running,perk,cam,progress:progress()});window.DF_ZHOL_W=()=>({food:food.map(o=>[o.x,o.y,o.r]),mobs:mobs.map(o=>[o.x,o.y,o.r,o.pred?1:0])});
-window.DF_ZHOL_B=()=>bub;window.DF_ZHOL_GROW=v=>{P.r=goal().r0+(goal().r1-goal().r0)*v};
+window.DF_ZHOL_B=()=>bub;window.DF_ZHOL_SND=()=>SND;window.DF_ZHOL_GROW=v=>{P.r=goal().r0+(goal().r1-goal().r0)*v};
 }
 </script>
 <script>/* единая кнопка «← В начало» — слева в верхней панели */
