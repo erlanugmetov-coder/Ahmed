@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Путь жизни</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* ПУТЬ ЖИЗНИ / ТІРШІЛІК ЖОЛЫ — приключение от клетки до рыбы (дальше: суша, динозавры, каменный век, кочевники)
+   Управление как в Diver: держи палец — герой плывёт к нему. Всё нарисовано кодом. */
+html,body{margin:0;height:100%;overflow:hidden;background:#06303f;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;touch-action:none}
+.hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;font-family:'Baloo 2',system-ui,sans-serif}
+.hud2{top:calc(max(12px,env(safe-area-inset-top)) + 44px)}
+.pill{background:rgba(3,30,45,.62);color:#fff;border-radius:999px;padding:6px 14px;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow{flex:1;min-width:90px;max-width:260px;height:20px;background:rgba(3,30,45,.62);border-radius:999px;padding:3px;position:relative}
+.grow i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#b8f36b,#38d39f);transition:width .2s}
+.grow span{position:absolute;inset:0;text-align:center;font-size:12px;line-height:20px;color:#fff;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#msg{position:fixed;left:50%;top:28%;transform:translateX(-50%);pointer-events:none;font:800 24px/1.2 'Baloo 2',system-ui,sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.55);text-align:center;width:90vw;opacity:0;transition:opacity .35s}
+#msg.on{opacity:1}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,22,32,.66);padding:16px;font-family:'Baloo 2',system-ui,sans-serif;z-index:5}
+.modal.on{display:flex}
+.card{background:#fffaf0;color:#073b4c;border-radius:24px;padding:20px 18px 16px;width:min(100%,440px);max-height:88vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center}
+.card .big{font-size:56px;line-height:1.1}
+.card h2{margin:4px 0 6px;font-size:26px;line-height:1.15}
+.card p{margin:4px 0 12px;font-size:17px;line-height:1.35}
+.card .note{font-size:14px;opacity:.7}
+.fact{background:#e6f6ff;border-radius:16px;padding:10px 12px;margin:0 0 12px;font-size:16px;line-height:1.35;text-align:left}
+.opts{display:grid;gap:10px;margin:8px 0}
+.opt,.pbtn{min-height:50px;border:0;border-radius:16px;font:800 19px 'Baloo 2',system-ui,sans-serif;cursor:pointer;background:#fff;color:#073b4c;box-shadow:0 3px 0 #e2d8c2;padding:6px 12px}
+.opt.ok{background:#c9f2d3;box-shadow:0 3px 0 #7bc98e}
+.opt.no{background:#ffd9d2;box-shadow:0 3px 0 #e79a8c}
+.pbtn{width:100%;background:#0a9396;color:#fff;box-shadow:0 4px 0 #066a6c;margin-top:6px}
+.pbtn.gold{background:#ffd23f;color:#073b4c;box-shadow:0 4px 0 #c99a00}
+.hintx{min-height:22px;font-size:15px;color:#c0392b;font-weight:600}
+.choose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0}
+.choose button{border:0;border-radius:18px;background:#fff;box-shadow:0 3px 0 #e2d8c2;padding:12px 8px;cursor:pointer;font-family:'Baloo 2',system-ui,sans-serif;color:#073b4c}
+.choose button b{display:block;font-size:19px;overflow-wrap:anywhere;line-height:1.15}
+.choose button span{display:block;font-size:14px;opacity:.75;line-height:1.25}
+.choose button .e{font-size:40px;line-height:1.2}
+.copy{font:600 12px/1.4 system-ui,sans-serif;color:rgba(7,59,76,.55);margin-top:10px}
+@media (max-width:420px){.hud .pill{font-size:14px;padding:6px 10px}.grow{min-width:70px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><div class="pill" id="chap">Глава 1: Клетка</div></div>
+<div class="hud hud2"><div class="grow" id="grow"><i></i><span>Рост</span></div></div>
+<div id="msg"></div>
+
+<div class="modal on" id="mStart"><div class="card">
+  <div class="big">🦠🌊</div>
+  <h2>Путь жизни</h2>
+  <p>Ты — крошечная клетка в древнем океане. Ешь крошки и тех, кто меньше тебя. Уплывай от больших!</p>
+  <p class="note">Как играть: держи палец на экране — клетка плывёт к нему.</p>
+  <button class="pbtn gold" id="bStart">Начать</button>
+  <div class="copy">© 2026 Ерлан Нугметов · dflowkz.com</div>
+</div></div>
+
+<div class="modal" id="mQ"><div class="card">
+  <div class="big" id="qEm">💡</div>
+  <h2 id="qTitle">Знаешь ли ты?</h2>
+  <div class="fact" id="qFact"></div>
+  <p id="qText"></p>
+  <div class="opts" id="qOpts"></div>
+  <div class="hintx" id="qHint"></div>
+  <button class="pbtn" id="qNext" style="display:none">Дальше</button>
+</div></div>
+
+<div class="modal" id="mFish"><div class="card">
+  <div class="big">🐟</div>
+  <h2>Прошли миллионы лет… Появились первые рыбы!</h2>
+  <p>Что отрастить?</p>
+  <div class="choose">
+    <button id="cFins"><div class="e">💨</div><b>Плавники</b><span>Быстрее уплываешь от хищников</span></button>
+    <button id="cArmor"><div class="e">🛡️</div><b>Панцирь</b><span>Хищник отнимает меньше</span></button>
+  </div>
+  <p class="note">Ешь рачков и мальков. Берегись больших хищных рыб!</p>
+</div></div>
+
+<div class="modal" id="mEnd"><div class="card">
+  <div class="big">🦠➜🐟</div>
+  <h2>Ты прошёл путь от клетки до рыбы!</h2>
+  <p>Скоро: выход на сушу 🦎</p>
+  <button class="pbtn gold" id="bAgain">Играть снова</button>
+  <div class="copy">© 2026 Ерлан Нугметов · dflowkz.com</div>
+</div></div>
+
+<script>
+{
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function size(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+size();addEventListener('resize',size);
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- состояние ---------- */
+const WORLD=4200;
+let stage=0;          /* 0 — заставка, 1 — клетка, 2 — рыба */
+let running=false, perk='', cam=0, t=0;
+const P={x:200,y:0,vx:0,vy:0,r:12,inv:0,dir:1};
+let food=[],mobs=[],bubbles=[],fx=[];
+const ptr={on:false,sx:0,sy:0}; const keys={};
+const S1={r0:12,r1:34}, S2={r0:16,r1:40};
+function goal(){return stage===1?S1:S2}
+function progress(){const g=goal();return Math.max(0,Math.min(1,(P.r-g.r0)/(g.r1-g.r0)))}
+
+/* ---------- сообщения ---------- */
+let msgT=0;
+function say(s,ms){const m=$('msg');m.textContent=s;m.classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>m.classList.remove('on'),ms||1400)}
+
+/* ---------- мир ---------- */
+function spawnFood(x){
+  if(stage===1)return {x:x??R(0,WORLD),y:R(70,H-30),r:R(2.5,5),k:'crumb',ph:R(0,6),c:Math.random()<.5?'#d8ff8a':'#ffe58a'};
+  const shrimp=Math.random()<.6;
+  return {x:x??R(0,WORLD),y:R(90,H-40),r:shrimp?R(5,7):R(6,9),k:shrimp?'shrimp':'fry',ph:R(0,6),vx:R(-.4,.4)};
+}
+function spawnMob(x){
+  /* меньше и больше героя — примерно поровну, чтобы было кого есть и от кого убегать */
+  const big=Math.random()<(stage===1?.22:.2);
+  const r=big?P.r*R(1.35,2.1)+6:P.r*R(.45,.8);
+  return {x:x??R(0,WORLD),y:R(90,H-50),r,vx:R(-.6,.6),vy:R(-.3,.3),ph:R(0,6),pred:big,k:stage===1?'cell':(big?'pred':'small'),hue:R(0,360)};
+}
+function fill(){
+  food=[];mobs=[];
+  for(let i=0;i<(stage===1?90:60);i++)food.push(spawnFood());
+  for(let i=0;i<(stage===1?24:20);i++){const m=spawnMob();if(m.x-P.x<450&&m.x-P.x>-200)m.x+=600;mobs.push(m)}
+  bubbles=[];for(let i=0;i<40;i++)bubbles.push({x:R(0,WORLD),y:R(0,H),r:R(1,3.5),v:R(.2,.7)});
+}
+function startStage(n){
+  stage=n;cam=0;P.x=200;P.y=H/2;P.vx=P.vy=0;P.r=goal().r0;P.inv=60;
+  $('chap').textContent=n===1?'Глава 1: Клетка':'Глава 2: Рыба';
+  fill();running=true;
+  say(n===1?'Ешь крошки — расти!':'Ешь рачков и мальков!',1800);
+}
+
+/* ---------- управление ---------- */
+cv.addEventListener('pointerdown',e=>{ptr.on=true;ptr.sx=e.clientX;ptr.sy=e.clientY});
+addEventListener('pointermove',e=>{if(ptr.on){ptr.sx=e.clientX;ptr.sy=e.clientY}});
+addEventListener('pointerup',()=>ptr.on=false);addEventListener('pointercancel',()=>ptr.on=false);
+addEventListener('keydown',e=>{keys[e.key]=true});addEventListener('keyup',e=>{keys[e.key]=false});
+
+/* ---------- шаг игры ---------- */
+function speed(){let s=stage===1?2.6:3.0;if(perk==='fins')s*=1.25;return s*(1-Math.min(.3,(P.r-goal().r0)*.006))}
+function hurt(){
+  if(P.inv>0)return;
+  const loss=perk==='armor'?.07:.15;
+  P.r=Math.max(goal().r0,P.r*(1-loss));P.inv=70;
+  say(stage===1?'Ой! Эта клетка больше тебя':(perk==='armor'?'Панцирь спас!':'Ой! Хищник!'));
+  for(let i=0;i<10;i++)fx.push({x:P.x,y:P.y,vx:R(-3,3),vy:R(-3,3),l:30,c:'#ff8a8a'});
+}
+function eat(o,gain){
+  /* растём по площади: чем больше съели, тем крупнее */
+  P.r=Math.sqrt(P.r*P.r+o.r*o.r*gain);
+  for(let i=0;i<5;i++)fx.push({x:o.x,y:o.y,vx:R(-1.5,1.5),vy:R(-1.5,1.5),l:20,c:'#d8ff8a'});
+}
+function step(){
+  t++;
+  if(!running)return;
+  /* куда плыть */
+  let ax=0,ay=0;
+  if(ptr.on){const tx=ptr.sx+cam,ty=ptr.sy,dx=tx-P.x,dy=ty-P.y,d=Math.hypot(dx,dy);if(d>6){ax=dx/d;ay=dy/d;const k=Math.min(1,d/60);ax*=k;ay*=k}}
+  if(keys.ArrowLeft||keys.a)ax-=1;if(keys.ArrowRight||keys.d)ax+=1;if(keys.ArrowUp||keys.w)ay-=1;if(keys.ArrowDown||keys.s)ay+=1;
+  const sp=speed();
+  P.vx+=(ax*sp-P.vx)*.12;P.vy+=(ay*sp-P.vy)*.12;
+  P.x=Math.max(P.r,Math.min(WORLD-P.r,P.x+P.vx));P.y=Math.max(60+P.r,Math.min(H-P.r-8,P.y+P.vy));
+  if(Math.abs(P.vx)>.3)P.dir=P.vx>0?1:-1;
+  if(P.inv>0)P.inv--;
+  cam+=((P.x-W*.4)-cam)*.08;cam=Math.max(0,Math.min(WORLD-W,cam));
+
+  /* еда */
+  for(const f of food){
+    f.ph+=.05;f.y+=Math.sin(f.ph)*.25;if(f.vx)f.x+=f.vx;
+    if(Math.hypot(f.x-P.x,f.y-P.y)<P.r+f.r){eat(f,stage===1?1.6:1.4);Object.assign(f,spawnFood(cam+W+R(40,400)))}
+    if(f.x<cam-200)Object.assign(f,spawnFood(cam+W+R(40,600)));
+  }
+  /* соседи */
+  for(const m of mobs){
+    m.ph+=.04;
+    const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy);
+    m.pred=m.r>P.r*1.08;
+    if(m.pred&&d<210&&P.inv===0){const v=stage===1?1.4:2.0;m.vx+=(dx/d*v-m.vx)*.05;m.vy+=(dy/d*v-m.vy)*.05}
+    else if(!m.pred&&d<200){const v=1.2;m.vx+=(-dx/d*v-m.vx)*.04;m.vy+=(-dy/d*v-m.vy)*.04}
+    else{m.vx*=.99;m.vy=m.vy*.99+Math.sin(m.ph)*.02}
+    m.x+=m.vx;m.y+=m.vy;m.y=Math.max(70+m.r*.5,Math.min(H-m.r*.6-6,m.y));
+    if(d<P.r+m.r*.8){
+      if(!m.pred){eat(m,1.1);Object.assign(m,spawnMob(cam+W+R(80,500)))}
+      else{hurt();m.vx=-dx/d*3;m.vy=-dy/d*3}
+    }
+    if(m.x<cam-300||m.x>cam+W+900)Object.assign(m,spawnMob(cam+W+R(80,700)));
+  }
+  for(const b of bubbles){b.y-=b.v;if(b.y<0){b.y=H;b.x=cam+R(0,W*1.2)}}
+  for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.x+=f.vx;f.y+=f.vy;if(--f.l<=0)fx.splice(i,1)}
+  /* в конце мира — бесконечно: переносим всех назад, если уплыли далеко */
+  if(P.x>WORLD-W){const sh=WORLD/2;P.x-=sh;cam-=sh;food.forEach(o=>o.x-=sh);mobs.forEach(o=>o.x-=sh);bubbles.forEach(o=>o.x-=sh)}
+
+  const p=progress();
+  $('grow').firstElementChild.style.width=(p*100).toFixed(1)+'%';
+  if(p>=1)finishStage();
+}
+
+/* ---------- рисование ---------- */
+function bg(){
+  const g=ctx.createLinearGradient(0,0,0,H);
+  if(stage<=1){g.addColorStop(0,'#1d8a7a');g.addColorStop(.5,'#0c5a5e');g.addColorStop(1,'#06303f')}
+  else{g.addColorStop(0,'#2aa6c9');g.addColorStop(.55,'#0d6a8f');g.addColorStop(1,'#073b55')}
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  /* лучи света */
+  ctx.save();ctx.globalAlpha=.07;ctx.fillStyle='#fff';
+  for(let i=0;i<5;i++){const x=((i*330-cam*.3)%(W+400)+W+400)%(W+400)-200;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+70,0);ctx.lineTo(x+220,H);ctx.lineTo(x+120,H);ctx.fill()}
+  ctx.restore();
+  /* дно */
+  ctx.fillStyle=stage<=1?'#0a3d3a':'#0b4a52';
+  ctx.beginPath();ctx.moveTo(0,H);
+  for(let x=0;x<=W+20;x+=20){const wx=x+cam*.6;ctx.lineTo(x,H-14-Math.sin(wx*.01)*8-Math.sin(wx*.033)*4)}
+  ctx.lineTo(W,H);ctx.fill();
+  if(stage===2){ /* водоросли */
+    for(let i=0;i<14;i++){const wx=i*320+40,x=((wx-cam*.8)%(W+320)+W+320)%(W+320)-160,h=60+((i*37)%50);
+      ctx.strokeStyle=i%2?'#2f9e6a':'#3fbf7f';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,H-12);
+      for(let k=1;k<=6;k++)ctx.lineTo(x+Math.sin(t*.03+k+i)*6,H-12-h*k/6);ctx.stroke()}
+  }
+}
+function eyes(x,y,r,dir,angry){
+  const ex=x+dir*r*.32,ey=y-r*.18,er=Math.max(2,r*.2);
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,ey,er,0,7);ctx.fill();
+  ctx.fillStyle='#132';ctx.beginPath();ctx.arc(ex+dir*er*.35,ey+er*.1,er*.55,0,7);ctx.fill();
+  if(angry){ctx.strokeStyle='#300';ctx.lineWidth=Math.max(1.5,r*.07);ctx.beginPath();ctx.moveTo(ex-er*1.1,ey-er*1.3+(dir>0?0:er*.5));ctx.lineTo(ex+er*1.1,ey-er*1.3+(dir>0?er*.5:0));ctx.stroke()}
+}
+function blob(x,y,r,fill,edge,ph){
+  ctx.beginPath();
+  for(let i=0;i<=24;i++){const a=i/24*Math.PI*2,w=r*(1+Math.sin(a*3+ph)*.06+Math.sin(a*5-ph*1.3)*.04);i?ctx.lineTo(x+Math.cos(a)*w,y+Math.sin(a)*w):ctx.moveTo(x+Math.cos(a)*w,y+Math.sin(a)*w)}
+  ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=Math.max(1.5,r*.09);ctx.strokeStyle=edge;ctx.stroke();
+}
+function fish(x,y,r,dir,body,fin,opt){
+  ctx.save();ctx.translate(x,y);ctx.scale(dir,1);
+  const wag=Math.sin(t*.25)*r*.18;
+  ctx.fillStyle=fin;ctx.beginPath();ctx.moveTo(-r*.8,0);ctx.lineTo(-r*1.6,-r*.6+wag);ctx.lineTo(-r*1.6,r*.6+wag);ctx.closePath();ctx.fill();
+  if(opt&&opt.fins){ctx.beginPath();ctx.moveTo(-r*.1,-r*.5);ctx.quadraticCurveTo(-r*.5,-r*1.25,-r*.7,-r*.45);ctx.fill();ctx.beginPath();ctx.moveTo(0,r*.4);ctx.quadraticCurveTo(-r*.3,r*1.05+wag*.5,-r*.6,r*.4);ctx.fill()}
+  ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(0,0,r*1.05,r*.68,0,0,7);ctx.fill();
+  if(opt&&opt.armor){ctx.fillStyle='rgba(120,90,60,.85)';ctx.beginPath();ctx.ellipse(r*.35,-r*.05,r*.62,r*.6,0,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(60,40,20,.6)';ctx.lineWidth=Math.max(1.2,r*.06);for(let k=-1;k<=1;k++){ctx.beginPath();ctx.arc(r*.35,-r*.05,r*.3+k*r*.15,-1.2,1.2);ctx.stroke()}}
+  if(opt&&opt.teeth){ctx.fillStyle='#fff';for(let k=0;k<4;k++){ctx.beginPath();ctx.moveTo(r*.55+k*r*.1,r*.2);ctx.lineTo(r*.6+k*r*.1,r*.36);ctx.lineTo(r*.65+k*r*.1,r*.2);ctx.fill()}}
+  ctx.restore();
+  eyes(x+dir*r*.25,y,r,dir,opt&&opt.teeth);
+}
+function shrimp(x,y,r,ph){
+  ctx.strokeStyle='#ff9d7a';ctx.lineWidth=r*.55;ctx.lineCap='round';ctx.beginPath();ctx.arc(x,y,r,Math.PI*.15+Math.sin(ph)*.1,Math.PI*1.05);ctx.stroke();
+  ctx.strokeStyle='#ffcbb5';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+r*.9,y+r*.2);ctx.lineTo(x+r*1.9,y-r*.6);ctx.stroke();
+}
+function draw(){
+  bg();
+  ctx.save();ctx.translate(-cam,0);
+  ctx.fillStyle='rgba(255,255,255,.35)';
+  for(const b of bubbles){ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill()}
+  if(stage>0){
+    for(const f of food){
+      if(f.x<cam-20||f.x>cam+W+20)continue;
+      if(f.k==='crumb'){ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}
+      else if(f.k==='shrimp')shrimp(f.x,f.y,f.r,f.ph);
+      else fish(f.x,f.y,f.r,f.vx>=0?1:-1,'#ffd166','#f4a259');
+    }
+    for(const m of mobs){
+      if(m.x<cam-m.r*2||m.x>cam+W+m.r*2)continue;
+      const dir=m.vx>=0?1:-1;
+      if(m.k==='cell'){
+        blob(m.x,m.y,m.r,m.pred?'rgba(255,120,120,.75)':'rgba(170,255,190,.75)',m.pred?'#c0392b':'#2f9e6a',m.ph);
+        ctx.fillStyle=m.pred?'rgba(120,20,20,.35)':'rgba(30,110,60,.35)';ctx.beginPath();ctx.arc(m.x-m.r*.2,m.y+m.r*.15,m.r*.3,0,7);ctx.fill();
+        eyes(m.x,m.y,m.r,dir,m.pred);
+      }else if(m.pred)fish(m.x,m.y,m.r,dir,'#8e5a9b','#5e3a6b',{teeth:true});
+      else fish(m.x,m.y,m.r,dir,'#9ee6ff','#58b8e0');
+    }
+    /* герой */
+    if(!(P.inv>0&&Math.floor(P.inv/5)%2)){
+      if(stage===1){
+        blob(P.x,P.y,P.r,'rgba(255,236,120,.92)','#e0a500',t*.06);
+        ctx.fillStyle='rgba(200,120,0,.35)';ctx.beginPath();ctx.arc(P.x-P.dir*P.r*.25,P.y+P.r*.2,P.r*.32,0,7);ctx.fill();
+        eyes(P.x,P.y,P.r,P.dir,false);
+        ctx.strokeStyle='#7a4a00';ctx.lineWidth=Math.max(1.5,P.r*.07);ctx.beginPath();ctx.arc(P.x+P.dir*P.r*.3,P.y+P.r*.22,P.r*.18,.2,2.9);ctx.stroke();
+      }else fish(P.x,P.y,P.r,P.dir,'#ffd23f','#ff9f1c',{fins:perk==='fins',armor:perk==='armor'});
+    }
+    for(const f of fx){ctx.globalAlpha=f.l/30;ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,2.5,0,7);ctx.fill()}
+    ctx.globalAlpha=1;
+  }
+  ctx.restore();
+}
+function loop(){step();draw();requestAnimationFrame(loop)}
+loop();
+
+/* ---------- вопросы (факты проверены — см. документ «ПУТЬ ЖИЗНИ — что зародилось…») ---------- */
+const Q1=[
+ {em:'🌊',fact:'Жизнь на Земле началась в океане. Самым древним следам жизни — около 3,5 миллиарда лет.',
+  q:'Где началась жизнь на Земле?',opts:['В океане','В пустыне','На горе'],ok:0,topic:'Где началась жизнь',hint:'Подсказка: вспомни, где ты сейчас плаваешь.'},
+ {em:'🔢',title:'Задача',fact:'Все живые существа состоят из клеток. В твоём теле их десятки триллионов!',
+  q:'Клетка делится пополам каждый час: из 1 получается 2. Сколько клеток будет через 3 часа?',opts:['6','8','3'],ok:1,topic:'Удвоение: деление клеток',hint:'Подсказка: 1 → 2 → 4 → … удваивай 3 раза.'}
+];
+const Q2=[
+ {em:'🐟',fact:'Первые рыбы появились около 500 миллионов лет назад. У самых первых рыб не было челюстей.',
+  q:'Чего не было у самых первых рыб?',opts:['Челюстей','Хвоста','Глаз'],ok:0,topic:'Первые рыбы',hint:'Подсказка: перечитай факт выше.'},
+ {em:'🔢',title:'Задача',fact:'У некоторых древних рыб был костяной панцирь — как доспехи у воина.',
+  q:'Рыбки плывут 4 рядами, в каждом ряду по 6. Сколько всего рыбок?',opts:['10','24','20'],ok:1,topic:'Умножение: ряды рыб',hint:'Подсказка: 4 × 6.'}
+];
+let queue=[],qDone=null;
+function ask(list,done){queue=list.slice();qDone=done;nextQ()}
+function nextQ(){
+  const m=$('mQ');
+  if(!queue.length){m.classList.remove('on');qDone&&qDone();return}
+  const q=queue.shift();let first=true;
+  $('qEm').textContent=q.em;$('qTitle').textContent=q.title||'Знаешь ли ты?';$('qFact').textContent=q.fact;$('qText').textContent=q.q;
+  $('qHint').textContent='';$('qNext').style.display='none';
+  const box=$('qOpts');box.innerHTML='';
+  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+    b.onclick=()=>{
+      if($('qNext').style.display!=='none')return;
+      if(i===q.ok){b.classList.add('ok');if(first)window.DF_LOG&&DF_LOG(q.topic,true);$('qHint').textContent='';$('qNext').style.display='block';$('qNext').textContent='Верно! Дальше'}
+      else{b.classList.add('no');if(first){window.DF_LOG&&DF_LOG(q.topic,false,q.hint);window.DF_ERR&&DF_ERR(q.topic,q.q+' — ответ: '+o)}$('qHint').textContent=q.hint}
+      first=false};
+    box.appendChild(b)});
+  m.classList.add('on');
+}
+$('qNext').onclick=nextQ;
+
+/* ---------- переходы ---------- */
+function finishStage(){
+  running=false;ptr.on=false;
+  if(stage===1){
+    say('Клетки объединились — ты стал многоклеточным!',2200);
+    setTimeout(()=>ask(Q1,()=>$('mFish').classList.add('on')),1600);
+  }else{
+    say('Ты вырос в большую рыбу!',2000);
+    setTimeout(()=>ask(Q2,()=>{try{localStorage.setItem('zhol-best','2')}catch(e){}$('mEnd').classList.add('on')}),1500);
+  }
+}
+$('bStart').onclick=()=>{$('mStart').classList.remove('on');perk='';startStage(1)};
+function pick(p){perk=p;$('mFish').classList.remove('on');startStage(2)}
+$('cFins').onclick=()=>pick('fins');$('cArmor').onclick=()=>pick('armor');
+$('bAgain').onclick=()=>{$('mEnd').classList.remove('on');perk='';startStage(1)};
+/* для проверок */
+window.DF_ZHOL=()=>({stage,P,running,perk,cam,progress:progress()});window.DF_ZHOL_W=()=>({food:food.map(o=>[o.x,o.y,o.r]),mobs:mobs.map(o=>[o.x,o.y,o.r,o.pred?1:0])});
+window.DF_ZHOL_GROW=v=>{P.r=goal().r0+(goal().r1-goal().r0)*v};
+}
+</script>
+<script>/* единая кнопка «← В начало» — слева в верхней панели */
+(function(){var h=document.querySelector(".hud");if(!h||document.querySelector(".df-home"))return;var a=document.createElement("a");a.className="df-home";a.href="../";a.textContent="← В начало";a.setAttribute("aria-label","В начало — все игры");a.style.cssText="display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;background:#fff;color:#1f2937;border:2px solid rgba(0,0,0,.14);border-radius:999px;padding:7px 14px;font:800 14px/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent;pointer-events:auto;flex:none";h.insertBefore(a,h.firstChild)})();</script>
+<script>/* df-active: честное время — секунды идут, только когда игра на экране и ребёнок что-то нажимал за последнюю минуту */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');window.__dfLastAct=Date.now();
+function bump(){window.__dfLastAct=Date.now()}['pointerdown','keydown','touchstart','wheel'].forEach(function(e){document.addEventListener(e,bump,{capture:true,passive:true})});
+function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+setInterval(function(){if(document.hidden||Date.now()-window.__dfLastAct>=60000)return;try{var a=JSON.parse(localStorage.getItem('skills-active')||'{}')||{},k=key(new Date());a[k]=a[k]||{};a[k][id]=(a[k][id]||0)+1;
+  for(var x in a){if(x<key(new Date(Date.now()-30*864e5)))delete a[x]}localStorage.setItem('skills-active',JSON.stringify(a))}catch(e){}},1000)})();</script>
+<script src="kk.js"></script><script src="../i18n.js"></script><script src="../bug.js"></script>
+</body>
+</html>
