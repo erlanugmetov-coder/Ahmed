@@ -63,6 +63,38 @@ h2{font-size:17px;margin:4px 0 10px}
 .send a.off{background:#b9c2ca}
 footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120px}
 </style>
+<style>
+#dfGate{position:fixed;inset:0;z-index:99;background:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:17px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#101418}
+#dfGate b{font-size:23px}#dfGate a{color:#1fa855;font-weight:700}
+#dfLeft{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:50;background:rgba(29,39,51,.88);color:#fff;font:600 12.5px/1 -apple-system,Roboto,Arial,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none}
+body.dfLock{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style>
+<script>
+/* Демо-просмотр: 10 минут с первого открытия на этом устройстве, потом заставка.
+   Телефон Ерлана (df-me = 1, ставится на странице статистики) — без ограничения. */
+(function(){
+  var MIN=10,KEY="df-st-first",me=false,first=0,now=Date.now();
+  try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+  if(me)return;
+  try{first=+localStorage.getItem(KEY)||0;if(!first){first=now;localStorage.setItem(KEY,String(now))}}catch(e){first=now}
+  var end=first+MIN*60000;
+  function close(){
+    window.DF_CLOSED=true;
+    var g=document.getElementById("dfGate");if(g)return;
+    document.body.innerHTML='<div id="dfGate"><div><b>Демо-просмотр закончился</b><br><br>Хотите такой 3D-конструктор для своих товаров?<br>Напишите Ерлану в WhatsApp:<br><a href="https://wa.me/77773666265">+7 777 366 62 65</a></div></div>';
+  }
+  if(now>=end){window.DF_CLOSED=true;document.addEventListener("DOMContentLoaded",close);return}
+  document.addEventListener("DOMContentLoaded",function(){
+    document.body.classList.add("dfLock");
+    document.addEventListener("contextmenu",function(e){e.preventDefault()});
+    var t=document.createElement("div");t.id="dfLeft";document.body.appendChild(t);
+    (function tick(){var s=Math.max(0,Math.round((end-Date.now())/1000));
+      if(s<=0){close();return}
+      t.textContent="Демо-просмотр: осталось "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+      setTimeout(tick,1000)})();
+  });
+})();
+</script>
 </head>
 <body>
 <div style="background:#0f151c;color:#fff;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:8px max(5vw,16px)">Пример каталога от DIGITAL FLOW · так может выглядеть ваш сайт</div>
@@ -98,6 +130,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120p
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
+if(window.DF_CLOSED)throw new Error("demo closed");
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
