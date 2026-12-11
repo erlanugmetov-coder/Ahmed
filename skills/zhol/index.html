@@ -103,17 +103,18 @@ let running=false, perk='', cam=0, t=0;
 const P={x:200,y:0,vx:0,vy:0,r:12,inv:0,dir:1};
 let food=[],mobs=[],bubbles=[],fx=[];
 const ptr={on:false,sx:0,sy:0}; const keys={};
-const S1={r0:12,r1:34}, S2={r0:16,r1:40};
+const S1={r0:12,r1:46}, S2={r0:16,r1:40};
+const STEPS=[0,.33,.66]; let sub=0; /* ступени главы 1: одна клетка → колония → многоклеточный */
 function goal(){return stage===1?S1:S2}
 function progress(){const g=goal();return Math.max(0,Math.min(1,(P.r-g.r0)/(g.r1-g.r0)))}
 
 /* ---------- сообщения ---------- */
-let msgT=0;
+let msgT=0,lastLab='';
 function say(s,ms){const m=$('msg');m.textContent=s;m.classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>m.classList.remove('on'),ms||1400)}
 
 /* ---------- мир ---------- */
 function spawnFood(x){
-  if(stage===1)return {x:x??R(0,WORLD),y:R(70,H-30),r:R(2.5,5),k:'crumb',ph:R(0,6),c:Math.random()<.5?'#d8ff8a':'#ffe58a'};
+  if(stage===1)return {x:x??R(0,WORLD),y:R(105,H-30),r:R(2.5,5),k:'crumb',ph:R(0,6),c:Math.random()<.5?'#d8ff8a':'#ffe58a'};
   const shrimp=Math.random()<.6;
   return {x:x??R(0,WORLD),y:R(90,H-40),r:shrimp?R(5,7):R(6,9),k:shrimp?'shrimp':'fry',ph:R(0,6),vx:R(-.4,.4)};
 }
@@ -130,7 +131,7 @@ function fill(){
   bubbles=[];for(let i=0;i<40;i++)bubbles.push({x:R(0,WORLD),y:R(0,H),r:R(1,3.5),v:R(.2,.7)});
 }
 function startStage(n){
-  stage=n;cam=0;P.x=200;P.y=H/2;P.vx=P.vy=0;P.r=goal().r0;P.inv=60;
+  stage=n;cam=0;P.x=200;P.y=H/2;P.vx=P.vy=0;P.r=goal().r0;P.inv=60;sub=0;
   $('chap').textContent=n===1?'Глава 1: Клетка':'Глава 2: Рыба';
   fill();running=true;
   say(n===1?'Ешь крошки — расти!':'Ешь рачков и мальков!',1800);
@@ -165,7 +166,7 @@ function step(){
   if(keys.ArrowLeft||keys.a)ax-=1;if(keys.ArrowRight||keys.d)ax+=1;if(keys.ArrowUp||keys.w)ay-=1;if(keys.ArrowDown||keys.s)ay+=1;
   const sp=speed();
   P.vx+=(ax*sp-P.vx)*.12;P.vy+=(ay*sp-P.vy)*.12;
-  P.x=Math.max(P.r,Math.min(WORLD-P.r,P.x+P.vx));P.y=Math.max(60+P.r,Math.min(H-P.r-8,P.y+P.vy));
+  P.x=Math.max(P.r,Math.min(WORLD-P.r,P.x+P.vx));P.y=Math.max(104+P.r*.6,Math.min(H-P.r-8,P.y+P.vy));
   if(Math.abs(P.vx)>.3)P.dir=P.vx>0?1:-1;
   if(P.inv>0)P.inv--;
   cam+=((P.x-W*.4)-cam)*.08;cam=Math.max(0,Math.min(WORLD-W,cam));
@@ -173,7 +174,7 @@ function step(){
   /* еда */
   for(const f of food){
     f.ph+=.05;f.y+=Math.sin(f.ph)*.25;if(f.vx)f.x+=f.vx;
-    if(Math.hypot(f.x-P.x,f.y-P.y)<P.r+f.r){eat(f,stage===1?1.6:1.4);Object.assign(f,spawnFood(cam+W+R(40,400)))}
+    if(Math.hypot(f.x-P.x,f.y-P.y)<P.r+f.r){eat(f,stage===1?1.1:1.4);Object.assign(f,spawnFood(cam+W+R(40,400)))}
     if(f.x<cam-200)Object.assign(f,spawnFood(cam+W+R(40,600)));
   }
   /* соседи */
@@ -184,12 +185,22 @@ function step(){
     if(m.pred&&d<210&&P.inv===0){const v=stage===1?1.4:2.0;m.vx+=(dx/d*v-m.vx)*.05;m.vy+=(dy/d*v-m.vy)*.05}
     else if(!m.pred&&d<200){const v=1.2;m.vx+=(-dx/d*v-m.vx)*.04;m.vy+=(-dy/d*v-m.vy)*.04}
     else{m.vx*=.99;m.vy=m.vy*.99+Math.sin(m.ph)*.02}
-    m.x+=m.vx;m.y+=m.vy;m.y=Math.max(70+m.r*.5,Math.min(H-m.r*.6-6,m.y));
+    m.x+=m.vx;m.y+=m.vy;m.y=Math.max(100+m.r*.5,Math.min(H-m.r*.6-6,m.y));
     if(d<P.r+m.r*.8){
-      if(!m.pred){eat(m,1.1);Object.assign(m,spawnMob(cam+W+R(80,500)))}
+      if(!m.pred){eat(m,stage===1?.55:1.1);Object.assign(m,spawnMob(cam+W+R(80,500)))}
       else{hurt();m.vx=-dx/d*3;m.vy=-dy/d*3}
     }
     if(m.x<cam-300||m.x>cam+W+900)Object.assign(m,spawnMob(cam+W+R(80,700)));
+  }
+  /* клетки, которые столкнулись, сливаются в одну — большая становится ещё больше */
+  if(stage===1&&t%3===0)for(let i=0;i<mobs.length;i++)for(let j=i+1;j<mobs.length;j++){
+    const a=mobs[i],c=mobs[j];if(a.x<cam-100||a.x>cam+W+100||c.x<cam-100||c.x>cam+W+100)continue;
+    if(Math.hypot(a.x-c.x,a.y-c.y)<(a.r+c.r)*.7){
+      const big=a.r>=c.r?a:c,sm=big===a?c:a,cap=P.r*2.3+10;
+      big.r=Math.min(cap,Math.sqrt(big.r*big.r+sm.r*sm.r));big.merge=30;
+      for(let k=0;k<8;k++)fx.push({x:sm.x,y:sm.y,vx:R(-2,2),vy:R(-2,2),l:24,c:'#ffb3b3'});
+      Object.assign(sm,spawnMob(cam+W+R(150,700)));
+    }
   }
   for(const b of bubbles){b.y-=b.v;if(b.y<0){b.y=H;b.x=cam+R(0,W*1.2)}}
   for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.x+=f.vx;f.y+=f.vy;if(--f.l<=0)fx.splice(i,1)}
@@ -197,6 +208,10 @@ function step(){
   if(P.x>WORLD-W){const sh=WORLD/2;P.x-=sh;cam-=sh;food.forEach(o=>o.x-=sh);mobs.forEach(o=>o.x-=sh);bubbles.forEach(o=>o.x-=sh)}
 
   const p=progress();
+  if(stage===1&&sub<2&&p>=STEPS[sub+1]){sub++;P.inv=50;
+    say(sub===1?'Ступень 2: клетки держатся вместе — это колония!':'Ступень 3: клетки работают вместе — почти многоклеточный!',2200);
+    for(let k=0;k<24;k++)fx.push({x:P.x,y:P.y,vx:R(-4,4),vy:R(-4,4),l:30,c:'#fff3a0'})}
+  const lab=stage===1?'Рост · '+(sub+1)+'/3':'Рост';if(lab!==lastLab){lastLab=lab;$('grow').lastElementChild.textContent=lab}
   $('grow').firstElementChild.style.width=(p*100).toFixed(1)+'%';
   if(p>=1)finishStage();
 }
@@ -274,8 +289,13 @@ function draw(){
     /* герой */
     if(!(P.inv>0&&Math.floor(P.inv/5)%2)){
       if(stage===1){
-        blob(P.x,P.y,P.r,'rgba(255,236,120,.92)','#e0a500',t*.06);
-        ctx.fillStyle='rgba(200,120,0,.35)';ctx.beginPath();ctx.arc(P.x-P.dir*P.r*.25,P.y+P.r*.2,P.r*.32,0,7);ctx.fill();
+        if(sub>=1){ /* колония: вокруг — клетки-друзья */
+          const n=sub===1?4:7;
+          for(let k=0;k<n;k++){const a=k/n*Math.PI*2+t*.01,d=P.r*.85;blob(P.x+Math.cos(a)*d,P.y+Math.sin(a)*d,P.r*.42,'rgba(255,224,110,.9)','#e0a500',t*.05+k)}
+        }
+        blob(P.x,P.y,P.r*(sub>=1?.82:1),'rgba(255,236,120,.95)','#e0a500',t*.06);
+        if(sub===2){ctx.fillStyle='rgba(220,150,0,.28)';for(let k=0;k<5;k++){const a=k*1.3+.4;ctx.beginPath();ctx.arc(P.x+Math.cos(a)*P.r*.45,P.y+Math.sin(a)*P.r*.45,P.r*.16,0,7);ctx.fill()}}
+        else{ctx.fillStyle='rgba(200,120,0,.35)';ctx.beginPath();ctx.arc(P.x-P.dir*P.r*.25,P.y+P.r*.2,P.r*.32,0,7);ctx.fill()}
         eyes(P.x,P.y,P.r,P.dir,false);
         ctx.strokeStyle='#7a4a00';ctx.lineWidth=Math.max(1.5,P.r*.07);ctx.beginPath();ctx.arc(P.x+P.dir*P.r*.3,P.y+P.r*.22,P.r*.18,.2,2.9);ctx.stroke();
       }else fish(P.x,P.y,P.r,P.dir,'#ffd23f','#ff9f1c',{fins:perk==='fins',armor:perk==='armor'});
