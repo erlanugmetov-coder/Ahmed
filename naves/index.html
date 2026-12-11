@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Навес под ваш размер — пример DIGITAL FLOW</title>
+<meta name="description" content="Задайте размер навеса, форму крыши и покрытие — посмотрите в 3D, встанет ли машина. Заказ в WhatsApp в одну кнопку.">
+<meta property="og:title" content="Навес под ваш размер — пример">
+<meta property="og:description" content="Задайте ширину и длину — навес встанет во дворе в 3D, и сразу видно, поместится ли машина. Заказ с размерами в WhatsApp.">
+<meta name="theme-color" content="#1d2733">
+<style>
+:root{--ink:#17202a;--mute:#66727f;--line:#e2e6ea;--bg:#f3f5f7;--card:#fff;--acc:#f28c18;--acc2:#d97300;--wa:#25b264;--dark:#1d2733}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{background:var(--dark);color:#fff;padding:12px 16px}
+.top{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.04em}
+.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;color:#aeb8c3;text-transform:uppercase;margin-top:2px}
+.logo b{color:var(--acc)}
+.wa{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--wa)}
+.wa svg{width:22px;height:22px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.wrap>*{min-width:0}
+html,body{overflow-x:hidden}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:20px 16px}.stage{border-radius:18px}.panel{border-radius:18px}}
+.stage{position:relative;height:56vh;min-height:330px;background:linear-gradient(180deg,#dfe9f2 0%,#f4f6f8 100%);overflow:hidden;touch-action:none}
+@media(min-width:900px){.stage{height:640px}}
+#cv{width:100%;height:100%;display:block}
+.dims{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.dims small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12.5px;color:var(--mute);pointer-events:none;transition:opacity .4s}
+.views{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.views button{background:rgba(255,255,255,.94);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.views button.on{background:var(--dark);color:#fff}
+.panel{background:var(--card);padding:16px 16px 110px}
+h2{font-size:17px;margin:4px 0 10px}
+.presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:none}
+.presets button{flex:0 0 auto;border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;text-align:left;font-size:13px;font-weight:700;background:#fff}
+.presets button small{display:block;font-weight:600;color:var(--mute);font-size:11.5px}
+.presets button.on{border-color:var(--acc);background:#fff6ec}
+.row{margin-top:14px}
+.lbl{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--mute);font-weight:600;margin-bottom:7px}
+.lbl b{color:var(--ink);text-align:right}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{min-width:58px;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
+.opts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.sw{display:flex;align-items:center;gap:8px}
+.sw i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.note{font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:12px}
+.send{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.send a{display:flex;align-items:center;justify-content:center;gap:8px;max-width:640px;margin:0 auto;height:52px;border-radius:14px;background:var(--wa);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.fit{position:absolute;left:12px;right:12px;bottom:34px;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13.5px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.fit.ok{background:rgba(232,248,238,.96);color:#137a3f}
+.fit.bad{background:rgba(253,236,234,.97);color:#b3261e}
+.fit.info{background:rgba(255,255,255,.94);color:var(--ink)}
+.num{display:flex;align-items:center;gap:8px}
+.num button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);font-size:20px;font-weight:700;background:#fff}
+.num input{width:96px;height:40px;border-radius:10px;border:1.5px solid var(--line);text-align:center;font:800 16px -apple-system,Roboto,Arial,sans-serif;color:var(--ink)}
+.num span{color:var(--mute);font-weight:600;font-size:13px}
+.sec{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);margin:18px 0 2px}
+.posts{margin-top:14px;display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.posts b{font-size:20px;color:var(--ink);min-width:24px;text-align:center}
+.price{margin-top:16px;background:#fff6ec;border-radius:14px;padding:12px 14px;font-weight:700}
+.price b{font-size:22px;color:var(--acc2)}.price small{display:block;color:var(--mute);font-weight:500;font-size:12.5px;margin-top:2px}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120px}
+</style>
+<style>
+#dfGate{position:fixed;inset:0;z-index:99;background:#f3f5f7;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:20px 16px;font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#17202a}
+#dfGate .dfBox{max-width:440px;width:100%;background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 6px 30px rgba(0,0,0,.08);text-align:left}
+#dfGate .dfTag{display:inline-block;background:#1d2733;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;margin-bottom:12px}
+#dfGate h1{font-size:23px;line-height:1.25;margin:0 0 8px}
+#dfGate .dfSub{color:#66727f;margin:0 0 16px}
+#dfGate .dfPrice{background:#fff4e6;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+#dfGate .dfPrice span{font-size:26px;font-weight:800;color:#d97300}
+#dfGate .dfPrice small{color:#66727f;font-weight:500}
+#dfGate ul{margin:0 0 18px;padding-left:20px}#dfGate li{margin:4px 0}
+#dfGate .dfBtn{display:block;text-align:center;background:#25b264;color:#fff;font-weight:800;font-size:17px;padding:15px;border-radius:14px;text-decoration:none}
+#dfGate .dfFoot{text-align:center;color:#66727f;font-size:13px;margin:12px 0 0}
+#dfLeft{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:50;background:rgba(29,39,51,.88);color:#fff;font:600 12.5px/1 -apple-system,Roboto,Arial,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none}
+body.dfLock{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style>
+<script>
+/* Демо-просмотр: 5 минут с первого открытия на этом устройстве, потом заставка.
+   Телефон Ерлана (df-me = 1, ставится на странице статистики) — без ограничения. */
+(function(){
+  var MIN=5,KEY="df-naves-first",me=false,first=0,now=Date.now();
+  try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+  if(me)return;
+  try{first=+localStorage.getItem(KEY)||0;if(!first){first=now;localStorage.setItem(KEY,String(now))}}catch(e){first=now}
+  var end=first+MIN*60000;
+  function close(){
+    window.DF_CLOSED=true;
+    var g=document.getElementById("dfGate");if(g)return;
+    var wa="https://wa.me/77773666265?text="+encodeURIComponent("Здравствуйте, Ерлан! Посмотрел 3D-навес под размер. Хочу такой каталог для своих товаров.");
+    document.body.innerHTML='<div id="dfGate"><div class="dfBox">'+
+      '<div class="dfTag">Демо-просмотр закончился</div>'+
+      '<h1>3D-калькулятор навесов и заборов для вас</h1>'+
+      '<p class="dfSub">Покупатель задаёт размер, форму крыши и покрытие, видит в 3D, встанет ли машина, сразу видит примерную цену и одной кнопкой отправляет заказ с размерами вам в WhatsApp.</p>'+
+      '<div class="dfPrice"><span>от 30 000 ₸</span> разово<br><small>стартовая цена для первых клиентов · обновления — 5 000 ₸ в месяц · можно частями: 15 000 ₸ сейчас, остальное после запуска</small></div>'+
+      '<ul><li>Ваши формы, покрытия, цвета и цены за м²</li><li>Заказ приходит на ваш WhatsApp</li><li>Ссылка для Instagram, 2ГИС и рассылки</li><li>Пример на 1–2 ваших изделиях — бесплатно</li></ul>'+
+      '<a class="dfBtn" href="'+wa+'">Написать в WhatsApp</a>'+
+      '<p class="dfFoot">Ерлан · DIGITAL FLOW · +7 777 366 62 65</p>'+
+      '</div></div>';
+  }
+  if(now>=end){window.DF_CLOSED=true;document.addEventListener("DOMContentLoaded",close);return}
+  document.addEventListener("DOMContentLoaded",function(){
+    document.body.classList.add("dfLock");
+    document.addEventListener("contextmenu",function(e){e.preventDefault()});
+    var t=document.createElement("div");t.id="dfLeft";document.body.appendChild(t);
+    (function tick(){var s=Math.max(0,Math.round((end-Date.now())/1000));
+      if(s<=0){close();return}
+      t.textContent="Демо-просмотр: осталось "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+      setTimeout(tick,1000)})();
+  });
+})();
+</script>
+</head>
+<body>
+<div style="background:#0f151c;color:#fff;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:8px max(5vw,16px)">Пример каталога от DIGITAL FLOW · так может выглядеть ваш сайт</div>
+
+<header><div class="top">
+  <div class="logo">ВАШИ <b>НАВЕСЫ</b><small>Навесы и заборы · пример каталога</small></div>
+  <a class="wa" href="https://wa.me/77773666265" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+</div></header>
+
+<div class="wrap">
+  <div><div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="dims" id="dims"></div>
+    <div class="views"><button data-v="iso" class="on">3D</button><button data-v="front">Спереди</button><button data-v="side">Сбоку</button><button data-v="top">Сверху</button></div>
+    <div class="fit" id="fit"></div>
+    <div class="hint" id="hint">Крутите пальцем · сведите пальцы, чтобы приблизить</div>
+  </div></div>
+
+  <div class="panel">
+    <h2>Навес под ваш размер: встанет ли машина?</h2>
+    <div class="presets" id="presets" style="margin-top:8px"></div>
+    <div class="sec">Размер навеса</div>
+    <div class="row"><div class="lbl">Ширина <span>от 3 до 8 м</span></div><div class="num"><button data-n="W" data-s="-0.5" aria-label="Уже">−</button><input id="iW" inputmode="decimal" value="6"><button data-n="W" data-s="0.5" aria-label="Шире">+</button><span>м</span></div></div>
+    <div class="row"><div class="lbl">Длина <span>от 4 до 10 м</span></div><div class="num"><button data-n="L" data-s="-0.5" aria-label="Короче">−</button><input id="iL" inputmode="decimal" value="6"><button data-n="L" data-s="0.5" aria-label="Длиннее">+</button><span>м</span></div></div>
+    <div class="row"><div class="lbl">Высота <b id="vH"></b></div><div class="opts" id="oH"></div></div>
+    <div class="sec">Крыша и каркас</div>
+    <div class="row"><div class="lbl">Форма крыши <b id="vR"></b></div><div class="opts" id="oR"></div></div>
+    <div class="row"><div class="lbl">Покрытие <b id="vK"></b></div><div class="opts" id="oK"></div></div>
+    <div class="row"><div class="lbl">Цвет каркаса <b id="vC"></b></div><div class="opts" id="oC"></div></div>
+    <div class="posts"><b id="vP"></b><span id="vPt"></span></div>
+    <div class="sec">Под навесом</div>
+    <div class="row"><div class="lbl">Машина под навесом <b id="vM"></b></div><div class="opts" id="oM"></div></div>
+    <div class="price" id="price"></div>
+    <p class="note">Это пример: формы, покрытия, цвета и цены — для показа. В вашей версии будут ваши изделия и ваш расчёт цены. Точная цена — после замера.</p>
+  </div>
+</div>
+<footer>Пример сделан DIGITAL FLOW · Ерлан, +7 777 366 62 65</footer>
+<div class="send"><a id="send" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+if(window.DF_CLOSED)throw new Error("demo closed");
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const PHONE="77773666265"; // пример: заказы приходят Ерлану
+const $=id=>document.getElementById(id);
+const HOPT=[2.5,3,3.5];
+const ROOF=[{k:"mono",name:"Односкатная"},{k:"gable",name:"Двускатная"},{k:"arch",name:"Арочная"}];
+const COV=[{k:"prof",name:"Профнастил",rate:18000,c:0x56687a},{k:"poly",name:"Поликарбонат",rate:15000,c:0x8fc3de},{k:"tile",name:"Металлочерепица",rate:22000,c:0x7e2a22}];
+const COL=[{k:"graphite",name:"Графит",c:0x3a3f46},{k:"white",name:"Белый",c:0xeeeeea},{k:"brown",name:"Шоколад",c:0x5b3a2a},{k:"green",name:"Зелёный",c:0x2f5c3c}];
+const CARS=[1,2,0];
+const PRESETS=[
+ {t:"На 1 машину",s:"3,5 × 6 м · односкатный",W:3.5,L:6,H:2.5,r:"mono",k:"prof",m:1},
+ {t:"На 2 машины",s:"6 × 6 м · двускатный",W:6,L:6,H:3,r:"gable",k:"tile",m:2},
+ {t:"Арка во двор",s:"4 × 7 м · поликарбонат",W:4,L:7,H:3,r:"arch",k:"poly",m:1}
+];
+const st={W:6,L:6,H:3,r:"gable",k:"prof",c:"graphite",m:2};
+const CAR={l:4.6,w:1.8,h:1.5}, GAP=.5; // машина и минимальный проход по бокам (для дверей)
+const fm=v=>(Math.round(v*100)/100).toLocaleString("ru-RU",{maximumFractionDigits:2});
+const fmt=v=>v.toLocaleString("ru-RU");
+const ceil5=v=>Math.ceil(v*2-1e-9)/2;
+const postsPerSide=()=>Math.ceil(st.L/3-1e-9)+1;
+const posts=()=>postsPerSide()*2;
+const area=()=>st.W*st.L;
+const rise=()=>st.r==="mono"?Math.max(.3,st.W*.08):st.W*.18;
+/* высота крыши над точкой x (по ширине) */
+function roofY(x){const W=st.W,H=st.H,s=rise();
+  if(st.r==="mono")return H+s*(x+W/2)/W;
+  if(st.r==="gable")return H+s*(1-Math.abs(x)/(W/2));
+  const R=(W*W/4+s*s)/(2*s), cy=H+s-R; return cy+Math.sqrt(Math.max(0,R*R-x*x));}
+function price(){const c=COV.find(x=>x.k===st.k);return Math.round(area()*c.rate*(st.r==="arch"?1.1:1)/1000)*1000}
+function carCheck(){const n=st.m;if(!n)return null;
+  const g=Math.floor((st.W-n*CAR.w)/(n+1)*20+1e-9)/20, needW=ceil5(n*CAR.w+(n+1)*GAP), needL=ceil5(CAR.l+.4), gl=Math.floor((st.L-CAR.l)/2*20+1e-9)/20;
+  return {n,g,gl,needW,needL,okW:g>=GAP-1e-9,okL:st.L>=needL}}
+
+/* ---------- сцена ---------- */
+const cv=$("cv"), stage=$("stage");
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setClearColor(0,0); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xeef2f5,26,60);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(38,1,.1,150);
+const ctr=new OrbitControls(cam,cv);
+ctr.enableDamping=true; ctr.dampingFactor=.08; ctr.minDistance=2; ctr.maxDistance=40; ctr.maxPolarAngle=Math.PI*.49;
+let touched=false;
+ctr.addEventListener("start",()=>{if(!touched){touched=true;$("hint").style.opacity=0}});
+scene.add(new THREE.HemisphereLight(0xffffff,0xbfb6a8,.75));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);
+sun.position.set(7,12,9); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:40}); sun.shadow.bias=-.0005; scene.add(sun);
+
+/* текстуры: плитка двора и рёбра покрытий (1 текстура = 1 м) */
+function canvasTex(draw,size=256){const c=document.createElement("canvas");c.width=c.height=size;draw(c.getContext("2d"),size);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const texPave=canvasTex((x,S)=>{x.fillStyle="#bdb4a6";x.fillRect(0,0,S,S);
+  const rows=5,cols=2.5,h=S/rows,w=S/cols;
+  for(let r=0;r<rows;r++){const off=r%2?w/2:0;for(let c=-1;c<=cols;c++){const v=200+((r*7+c*13)%5)*6;x.fillStyle=`rgb(${v},${v-8},${v-20})`;x.fillRect(c*w+off+2,r*h+2,w-4,h-4)}}},256);
+const texProf=canvasTex((x,S)=>{const n=5,p=S/n;for(let i=0;i<n;i++){const g=x.createLinearGradient(0,i*p,0,(i+1)*p);
+  g.addColorStop(0,"#d8d8d8");g.addColorStop(.25,"#ffffff");g.addColorStop(.5,"#bdbdbd");g.addColorStop(.75,"#ffffff");g.addColorStop(1,"#d8d8d8");x.fillStyle=g;x.fillRect(0,i*p,S,p)}});
+const texTile=canvasTex((x,S)=>{x.fillStyle="#fff";x.fillRect(0,0,S,S);const n=5,m=3,p=S/n,q=S/m;
+  for(let i=0;i<n;i++){const g=x.createLinearGradient(0,i*p,0,(i+1)*p);g.addColorStop(0,"#9a9a9a");g.addColorStop(.5,"#ffffff");g.addColorStop(1,"#9a9a9a");x.fillStyle=g;x.fillRect(0,i*p,S,p)}
+  x.fillStyle="rgba(0,0,0,.35)";for(let j=0;j<m;j++)x.fillRect(j*q,0,5,S)});
+const texPoly=canvasTex((x,S)=>{x.fillStyle="#fff";x.fillRect(0,0,S,S);x.fillStyle="rgba(0,0,0,.12)";for(let i=0;i<20;i++)x.fillRect(0,i*S/20,S,1.5)});
+
+let yard=new THREE.Group(), naves=new THREE.Group(), dims3=new THREE.Group(); scene.add(yard,naves,dims3);
+function dispose(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map&&o.material.map.isCanvasTexture&&o.material.map.userData.tmp)o.material.map.dispose()})}
+let LS=1; // масштаб подписей под размер сцены
+function label(t,col="#f28c18"){const c=document.createElement("canvas");c.width=320;c.height=80;const x=c.getContext("2d");
+  x.font="800 34px -apple-system,Segoe UI,Roboto,Arial";const tw=Math.min(300,x.measureText(t).width+44);
+  x.fillStyle="rgba(255,255,255,.96)";x.beginPath();x.roundRect(160-tw/2,10,tw,60,30);x.fill();x.strokeStyle=col;x.lineWidth=4;x.stroke();
+  x.fillStyle="#17202a";x.textAlign="center";x.textBaseline="middle";x.fillText(t,160,41);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;tx.userData.tmp=true;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,sizeAttenuation:false}));s.scale.set(.2,.05,1); /* постоянный размер на экране */s.renderOrder=10;return s}
+const hex=c=>"#"+c.toString(16).padStart(6,"0");
+function seg(g,a,b,col){const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]);const l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:col,depthTest:false}));l.renderOrder=9;g.add(l)}
+function dimH(g,x0,x1,y,z,txt,col){const t=.06*LS;seg(g,[x0,y,z],[x1,y,z],col);seg(g,[x0,y-t,z],[x0,y+t,z],col);seg(g,[x1,y-t,z],[x1,y+t,z],col);const l=label(txt,hex(col));l.position.set((x0+x1)/2,y,z);g.add(l)}
+function dimZ(g,x,z0,z1,y,txt,col){const t=.08*LS;seg(g,[x,y,z0],[x,y,z1],col);seg(g,[x-t,y,z0],[x+t,y,z0],col);seg(g,[x-t,y,z1],[x+t,y,z1],col);const l=label(txt,hex(col));l.position.set(x,y,(z0+z1)/2);g.add(l)}
+function dimV(g,x,y0,y1,z,txt,col){const t=.06*LS;seg(g,[x,y0,z],[x,y1,z],col);seg(g,[x-t,y0,z],[x+t,y0,z],col);seg(g,[x-t,y1,z],[x+t,y1,z],col);const l=label(txt,hex(col));l.position.set(x,(y0+y1)/2,z);g.add(l)}
+/* брус между двумя точками */
+const UP=new THREE.Vector3(0,1,0);
+function beam(g,a,b,t,m,shadow=true){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),len=d.length();
+  const o=new THREE.Mesh(new THREE.BoxGeometry(t,len,t),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(UP,d.normalize());o.castShadow=shadow;o.receiveShadow=true;g.add(o);return o}
+/* лист кровли: профиль по ширине, вытянутый по длине; uv в метрах */
+function roofSheet(pts,z0,z1,mat){const pos=[],uv=[],idx=[];let u=0;
+  pts.forEach((p,i)=>{if(i)u+=Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]);pos.push(p[0],p[1],z0,p[0],p[1],z1);uv.push(u,z0,u,z1);
+    if(i){const a=(i-1)*2;idx.push(a,a+2,a+1,a+1,a+2,a+3)}});
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+  return new THREE.Mesh(g,mat)}
+function profile(x0,x1,dy,n){const pts=[];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;pts.push([x,roofY(x)+dy])}return pts}
+
+/* двор и дом сзади (для масштаба) */
+function buildYard(){
+  scene.remove(yard); dispose(yard); yard=new THREE.Group();
+  const gr=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0xffffff,map:texPave,roughness:.95}));
+  texPave.repeat.set(60,60); gr.rotation.x=-Math.PI/2; gr.receiveShadow=true; yard.add(gr);
+  // бордюр вокруг площадки под навесом
+  const mCurb=new THREE.MeshStandardMaterial({color:0x9a958c,roughness:.9});
+  const zb=-st.L/2-1.2; // стена дома
+  const hw=st.W/2+3.5, hd=12, hh=3.3;
+  const mWall=new THREE.MeshStandardMaterial({color:0xe9dfcc,roughness:.95});
+  const house=new THREE.Mesh(new THREE.BoxGeometry(hw*2,hh,hd),mWall); house.position.set(0,hh/2,zb-hd/2); house.castShadow=house.receiveShadow=true; yard.add(house);
+  const cap=new THREE.Mesh(new THREE.BoxGeometry(hw*2+.5,.25,hd+.5),new THREE.MeshStandardMaterial({color:0x6d5b4b,roughness:.8})); cap.position.set(0,hh+.12,zb-hd/2); cap.castShadow=true; yard.add(cap);
+  const base=new THREE.Mesh(new THREE.BoxGeometry(hw*2+.04,.45,hd+.04),new THREE.MeshStandardMaterial({color:0x8d8579,roughness:.9})); base.position.set(0,.225,zb-hd/2); yard.add(base);
+  const mGlass=new THREE.MeshStandardMaterial({color:0x2d4656,metalness:.4,roughness:.15});
+  const mFrame=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5});
+  const mDoor=new THREE.MeshStandardMaterial({color:0x6b4a33,roughness:.6});
+  for(const x of [-st.W/2-1.6,st.W/2+1.6]){const f=new THREE.Mesh(new THREE.BoxGeometry(1.3,1.5,.06),mFrame);f.position.set(x,1.75,zb+.02);yard.add(f);
+    const w=new THREE.Mesh(new THREE.BoxGeometry(1.14,1.34,.08),mGlass);w.position.set(x,1.75,zb+.02);yard.add(w)}
+  const d=new THREE.Mesh(new THREE.BoxGeometry(1,2.15,.08),mDoor); d.position.set(Math.min(st.W/2-.9,1.6),1.07,zb+.03); yard.add(d);
+  // ступенька у двери
+  const sp=new THREE.Mesh(new THREE.BoxGeometry(1.5,.15,.5),mCurb); sp.position.set(d.position.x,.075,zb+.25); sp.receiveShadow=true; sp.castShadow=true; yard.add(sp);
+  scene.add(yard);
+}
+
+function buildCar(color){
+  const g=new THREE.Group();
+  const mBody=new THREE.MeshStandardMaterial({color,metalness:.5,roughness:.35});
+  const mGlass=new THREE.MeshStandardMaterial({color:0x3a5266,metalness:.7,roughness:.12});
+  const mTyre=new THREE.MeshStandardMaterial({color:0x1b1b1b,roughness:.9});
+  const mRim=new THREE.MeshStandardMaterial({color:0xb8bdc2,metalness:.9,roughness:.3});
+  const add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
+  add(new THREE.BoxGeometry(CAR.w,.62,CAR.l),mBody,0,.58,0);
+  add(new THREE.BoxGeometry(CAR.w-.24,.52,2.2),mBody,0,1.15,-.25);
+  add(new THREE.BoxGeometry(CAR.w-.2,.32,2.26),mGlass,0,1.1,-.25);
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+    const t=add(new THREE.CylinderGeometry(.33,.33,.24,22),mTyre,sx*(CAR.w/2-.12),.33,sz*1.45);t.rotation.z=Math.PI/2;
+    const r=add(new THREE.CylinderGeometry(.19,.19,.26,16),mRim,sx*(CAR.w/2-.12),.33,sz*1.45);r.rotation.z=Math.PI/2}
+  const mL=new THREE.MeshStandardMaterial({color:0xfff6d8,emissive:0xfff0c0,emissiveIntensity:.6});
+  const mR=new THREE.MeshStandardMaterial({color:0xc0392b,emissive:0x801c12,emissiveIntensity:.5});
+  for(const sx of [-1,1]){add(new THREE.BoxGeometry(.36,.12,.04),mL,sx*.6,.72,CAR.l/2);add(new THREE.BoxGeometry(.36,.12,.04),mR,sx*.6,.72,-CAR.l/2)}
+  return g}
+
+function buildNaves(){
+  scene.remove(naves,dims3); dispose(naves); dispose(dims3); naves=new THREE.Group(); dims3=new THREE.Group();
+  const W=st.W,L=st.L,H=st.H,s=rise();
+  LS=Math.max(2.3,Math.max(W,L)*.42);
+  const col=COL.find(c=>c.k===st.c), cov=COV.find(c=>c.k===st.k);
+  const mF=new THREE.MeshStandardMaterial({color:col.c,metalness:.45,roughness:.45});
+  const pt=.1, px=W/2-pt/2, ns=postsPerSide(), pz0=-L/2+.25, pz1=L/2-.25;
+  const zs=[];for(let i=0;i<ns;i++)zs.push(pz0+(pz1-pz0)*i/(ns-1));
+  // стойки + пятки
+  const mBase=new THREE.MeshStandardMaterial({color:0xa9a49b,roughness:.9});
+  for(const sx of [-1,1])for(const z of zs){const top=roofY(sx*px)-.08;
+    beam(naves,[sx*px,0,z],[sx*px,top,z],pt,mF);
+    const b=new THREE.Mesh(new THREE.BoxGeometry(.3,.04,.3),mBase);b.position.set(sx*px,.02,z);b.receiveShadow=true;naves.add(b)}
+  // продольные балки по стойкам
+  for(const sx of [-1,1]){const y=roofY(sx*px)-.08;beam(naves,[sx*px,y,-L/2+.05],[sx*px,y,L/2-.05],.12,mF)}
+  // фермы поперёк над каждой парой стоек, по форме крыши
+  const fp=profile(-px,px,-.06,st.r==="arch"?16:(st.r==="gable"?2:1));
+  for(const z of zs){for(let i=1;i<fp.length;i++)beam(naves,[fp[i-1][0],fp[i-1][1],z],[fp[i][0],fp[i][1],z],.07,mF);
+    if(st.r!=="mono"){beam(naves,[-px,H-.08,z],[px,H-.08,z],.05,mF)}
+    else beam(naves,[-px,H-.08,z],[px,H+s*(px+W/2)/W-.3,z],.05,mF)}
+  // прогоны вдоль по крыше
+  const nP=Math.max(3,Math.round(W/1.2));
+  for(let i=1;i<nP;i++){const x=-px+2*px*i/nP,y=roofY(x)-.04;beam(naves,[x,y,-L/2+.05],[x,y,L/2-.05],.05,mF)}
+  // кровля
+  const tex=(st.k==="prof"?texProf:st.k==="tile"?texTile:texPoly);
+  const mR=st.k==="poly"
+    ? new THREE.MeshStandardMaterial({color:cov.c,map:tex,transparent:true,opacity:.42,roughness:.2,metalness:0,side:THREE.DoubleSide,depthWrite:false})
+    : new THREE.MeshStandardMaterial({color:cov.c,map:tex,roughness:.45,metalness:.35,side:THREE.DoubleSide});
+  const o=.18, rp=profile(-W/2-o,W/2+o,0,st.r==="arch"?32:(st.r==="gable"?2:1));
+  if(st.r==="arch"){rp[0][1]=roofY(-W/2-o);rp[rp.length-1][1]=roofY(W/2+o)}
+  const sheet=roofSheet(rp,-L/2-.2,L/2+.2,mR); sheet.castShadow=st.k!=="poly"; sheet.receiveShadow=st.k!=="poly"; sheet.renderOrder=st.k==="poly"?5:0; naves.add(sheet);
+  // кромка листа (торцы видны в профиль)
+  const mEdge=new THREE.LineBasicMaterial({color:st.k==="poly"?0x5b8aa6:0x2a3138});
+  for(const z of [-L/2-.2,L/2+.2]){const g=new THREE.BufferGeometry().setFromPoints(rp.map(p=>new THREE.Vector3(p[0],p[1]+.005,z)));naves.add(new THREE.Line(g,mEdge))}
+  // машины
+  const cc=carCheck(), CC=[0xdfe3e6,0x2c4a6e];
+  if(cc){const g=(W-cc.n*CAR.w)/(cc.n+1);cc.gx=g;
+    for(let i=0;i<cc.n;i++){const car=buildCar(CC[i]);car.position.x=-W/2+g*(i+1)+CAR.w*(i+.5);naves.add(car)}}
+  scene.add(naves);
+  // размеры
+  const orange=0xf28c18, green=0x1f9d55, red=0xd93025, blue=0x2a6fb0;
+  const gW=new THREE.Group(),gL=new THREE.Group(),gH=new THREE.Group(),gG=new THREE.Group();gW.name="w";gL.name="l";gH.name="h";gG.name="g";dims3.add(gW,gL,gH,gG);
+  dimH(gW,-W/2,W/2,.03,L/2+.45,fm(W)+" м",cc&&!cc.okW?red:orange);
+  dimZ(gL,W/2+.5,-L/2,L/2,.03,fm(L)+" м",cc&&!cc.okL?red:orange);
+  dimV(gH,-W/2-.35,0,H,-L/2+.25,fm(H)+" м",blue); /* высота — у задней стойки, чтобы не спорить с подписями зазоров */
+  if(cc&&cc.gx>.15){const g=cc.gx;for(let i=0;i<=cc.n;i++){const x0=-W/2+i*(g+CAR.w);dimH(gG,x0,x0+g,1.0,CAR.l/2+.05,fm(cc.g)+" м",cc.okW?green:red)}}
+  scene.add(dims3); dimVis();
+  // плашка
+  const f=$("fit");
+  if(!cc){f.className="fit info";f.textContent=`Навес ${fm(W)} × ${fm(L)} м · ${fm(area())} м² · стоек: ${posts()}`}
+  else if(cc.okW&&cc.okL){f.className="fit ok";f.textContent=(cc.n===1?"✓ Машина помещается: по бокам ":"✓ Две машины помещаются: по бокам и между ними ")+fm(cc.g)+" м, спереди и сзади "+fm(cc.gl)+" м"}
+  else{f.className="fit bad";const a=[];
+    if(!cc.okW)a.push("нужна ширина от "+fm(cc.needW)+" м");
+    if(!cc.okL)a.push((cc.okW?"нужна ":"и ")+"длина от "+fm(cc.needL)+" м");
+    f.textContent="✕ "+(cc.n===1?"Машина не помещается":"Две машины не помещаются")+" — "+a.join(" ")}
+  ui();
+}
+function build(){buildYard();buildNaves()}
+
+function fit(view){
+  const W=st.W,L=st.L,H=st.H+rise();
+  const t=new THREE.Vector3(0,H*.42,view==="top"?0:.3);
+  const rs={iso:.5*Math.hypot(Math.max(W,L)+1.6,H+1,Math.min(W,L)*.6),front:.5*Math.hypot(W+2,H+1),side:.5*Math.hypot(L+2,H+1),top:.5*Math.hypot(W+2,L+2)};
+  const fv=cam.fov*Math.PI/180, fh=2*Math.atan(Math.tan(fv/2)*cam.aspect);
+  const dist=rs[view]/Math.sin(Math.min(fv,fh)/2)*1.0;
+  const dirs={iso:[.85,.55,1],front:[0,.1,1],side:[1,.1,0],top:[0,1,.12]};
+  cam.position.copy(t).add(new THREE.Vector3(...dirs[view]).normalize().multiplyScalar(dist)); ctr.target.copy(t); ctr.update();
+}
+let curView="iso";
+/* в плоских видах прячем подписи, которые там сливаются */
+function dimVis(){const hide={iso:[],front:["l"],side:["w","g"],top:["h"]}[curView];dims3.children.forEach(g=>g.visible=!hide.includes(g.name))}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x===b));curView=b.dataset.v;dimVis();fit(curView)});
+function resize(){const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;
+  cam.setViewOffset(r.width,r.height,0,r.height*.08,r.width,r.height); /* модель чуть выше — плашка снизу её не закрывает */
+  cam.updateProjectionMatrix()}
+new ResizeObserver(()=>{resize();fit(curView)}).observe(stage);
+renderer.setAnimationLoop(()=>{ctr.update();renderer.render(scene,cam)});
+
+/* ---------- интерфейс ---------- */
+const LIM={W:[3,8],L:[4,10]};
+function setNum(k,v){v=parseFloat(String(v).replace(",","."));if(!isFinite(v))v=st[k];v=Math.round(v*2)/2;v=Math.max(LIM[k][0],Math.min(LIM[k][1],v));st[k]=v;$("i"+k).value=fm(v);build();fit(curView)}
+document.querySelectorAll(".num button").forEach(b=>b.onclick=()=>setNum(b.dataset.n,st[b.dataset.n]+(+b.dataset.s)));
+["W","L"].forEach(k=>$("i"+k).addEventListener("change",e=>setNum(k,e.target.value)));
+/* кнопки создаются один раз, дальше только подсвечиваются — иначе нажатие может «потеряться» при перерисовке */
+function opts(el,arr,key,lab,after){const E=$(el);if(!E.children.length){for(const v of arr){const b=document.createElement("button");b.innerHTML=lab(v);b.onclick=()=>{st[key]=v;buildNaves();if(after)after()};E.appendChild(b)}}
+  [...E.children].forEach((b,i)=>b.className=st[key]===arr[i]?"on":"")}
+const nm=(A,k)=>A.find(x=>x.k===k).name;
+function ui(){
+  opts("oH",HOPT,"H",v=>fm(v)+" м",()=>fit(curView));
+  opts("oR",ROOF.map(r=>r.k),"r",k=>nm(ROOF,k),()=>fit(curView));
+  opts("oK",COV.map(c=>c.k),"k",k=>nm(COV,k));
+  opts("oC",COL.map(c=>c.k),"c",k=>`<span class="sw"><i style="background:${hex(COL.find(c=>c.k===k).c)}"></i>${nm(COL,k)}</span>`);
+  opts("oM",CARS,"m",v=>v===0?"Нет":v===1?"1 машина":"2 машины");
+  $("vH").textContent=fm(st.H)+" м"; $("vR").textContent=nm(ROOF,st.r); $("vK").textContent=nm(COV,st.k)+(st.k==="poly"?" — полупрозрачный":"");
+  $("vC").textContent=nm(COL,st.c); $("vM").textContent=st.m?(st.m===1?"1 машина":"2 машины"):"нет";
+  $("vP").textContent=posts(); $("vPt").textContent=`стоек — считается само по длине: по ${postsPerSide()} с каждой стороны, шаг ~${fm(Math.round((st.L-.5)/(postsPerSide()-1)*10)/10)} м`;
+  $("dims").innerHTML=`Навес ${fm(st.W)} × ${fm(st.L)} м<small>${fm(area())} м² · высота ${fm(st.H)} м · стоек: ${posts()}</small>`;
+  const c=COV.find(x=>x.k===st.k);
+  $("price").innerHTML=`Примерно <b>${fmt(price())} ₸</b><small>пример расчёта: ${fm(area())} м² × ${fmt(c.rate)} ₸/м² (${c.name.toLowerCase()})${st.r==="arch"?" + 10% за арку":""}. В вашей версии — ваши цены.</small>`;
+  const p=$("presets");
+  if(!p.children.length)for(const r of PRESETS){const b=document.createElement("button");b.innerHTML=`${r.t}<small>${r.s}</small>`;b.onclick=()=>{Object.assign(st,{W:r.W,L:r.L,H:r.H,r:r.r,k:r.k,m:r.m});$("iW").value=fm(st.W);$("iL").value=fm(st.L);build();fit(curView)};p.appendChild(b)}
+  [...p.children].forEach((b,i)=>{const r=PRESETS[i];b.className=(r.W===st.W&&r.L===st.L&&r.H===st.H&&r.r===st.r&&r.k===st.k&&r.m===st.m)?"on":""});
+  const cc=carCheck();
+  const carTxt=!cc?"не нужно":`${cc.n===1?"1 машина":"2 машины"} (на сайте: ${cc.okW&&cc.okL?"помещается, по бокам "+fm(cc.g)+" м":"не помещается — подскажите вариант"})`;
+  const msg=`Здравствуйте! Хочу навес:\n— размер: ${fm(st.W)} × ${fm(st.L)} м (${fm(area())} м²), высота ${fm(st.H)} м\n— крыша: ${nm(ROOF,st.r).toLowerCase()}, покрытие: ${nm(COV,st.k).toLowerCase()}\n— цвет каркаса: ${nm(COL,st.c).toLowerCase()}\n— стоек: ${posts()}\n— под машины: ${carTxt}\n— на сайте примерно ${fmt(price())} ₸\nКогда можно приехать на замер?`;
+  $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+}
+$("iW").value=fm(st.W); $("iL").value=fm(st.L);
+build(); resize(); fit(curView);
+window.__ready=true;
+</script>
+<script>{/* счётчик DIGITAL FLOW: открытия и нажатия «Отправить заказ» (без личных данных) */
+const NS="dflow-kz",SL="naves",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+const hit=k=>{if(me)return;try{fetch("https://api.counterapi.dev/v1/"+NS+"/"+SL+"-"+k+"/up",{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(e){}};
+hit("open");hit("open-"+D);
+const s=document.getElementById("send");if(s)s.addEventListener("click",()=>{hit("order");hit("order-"+D)});
+}</script>
+</body>
+</html>

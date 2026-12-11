@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Брусчатка для вашего двора — пример DIGITAL FLOW</title>
+<meta name="description" content="Введите размер двора, выберите плитку, цвет и раскладку — посмотрите в 3D и сразу узнайте м², поддоны и примерную цену. Заказ в WhatsApp в одну кнопку.">
+<meta property="og:title" content="Брусчатка для вашего двора — пример">
+<meta property="og:description" content="Размер двора, плитка, цвет и раскладка — в 3D. Сразу видно, сколько м² и поддонов нужно. Заказ в WhatsApp.">
+<meta name="theme-color" content="#1d2733">
+<style>
+:root{--ink:#17202a;--mute:#66727f;--line:#e2e6ea;--bg:#f3f5f7;--card:#fff;--acc:#f28c18;--acc2:#d97300;--wa:#25b264;--dark:#1d2733}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{background:var(--dark);color:#fff;padding:12px 16px}
+.top{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.04em}
+.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;color:#aeb8c3;text-transform:uppercase;margin-top:2px}
+.logo b{color:var(--acc)}
+.wa{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--wa)}
+.wa svg{width:22px;height:22px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.wrap>*{min-width:0}
+html,body{overflow-x:hidden}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:20px 16px}.stage{border-radius:18px}.panel{border-radius:18px}}
+.stage{position:relative;height:56vh;min-height:330px;background:linear-gradient(180deg,#cfe3f2 0%,#eef4f8 60%,#e6efe2 100%);overflow:hidden;touch-action:none}
+@media(min-width:900px){.stage{height:640px}}
+#cv{width:100%;height:100%;display:block}
+.dims{position:absolute;left:12px;top:12px;max-width:calc(100% - 120px);background:rgba(255,255,255,.92);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.dims small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12.5px;color:var(--mute);pointer-events:none;transition:opacity .4s}
+.views{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.views button{background:rgba(255,255,255,.94);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.views button.on{background:var(--dark);color:#fff}
+.panel{background:var(--card);padding:16px 16px 110px}
+h2{font-size:17px;margin:4px 0 10px}
+.row{margin-top:14px}
+.lbl{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--mute);font-weight:600;margin-bottom:7px}
+.lbl b{color:var(--ink);text-align:right}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{min-width:58px;min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
+.opts button small{display:block;font-weight:600;font-size:11px;color:var(--mute);margin-top:-1px}
+.opts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.opts button.on small{color:#fff3e3}
+.opts.tiles button{padding:6px 12px;text-align:left}
+.sw{display:flex;align-items:center;gap:8px}
+.sw i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.note{font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:12px}
+.send{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.send a{display:flex;align-items:center;justify-content:center;gap:8px;max-width:640px;margin:0 auto;height:52px;border-radius:14px;background:var(--wa);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.fit{position:absolute;left:12px;right:12px;bottom:34px;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13.5px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.fit.ok{background:rgba(232,248,238,.96);color:#137a3f}
+.fit.bad{background:rgba(253,236,234,.97);color:#b3261e}
+.num{display:flex;align-items:center;gap:8px}
+.num button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);font-size:20px;font-weight:700;background:#fff}
+.num input{width:96px;height:40px;border-radius:10px;border:1.5px solid var(--line);text-align:center;font:800 16px -apple-system,Roboto,Arial,sans-serif;color:var(--ink)}
+.num span{color:var(--mute);font-weight:600;font-size:13px}
+.sec{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);margin:18px 0 2px}
+.calc{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+.calc div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.calc div:last-child{border-bottom:0}
+.calc span{color:var(--mute);font-weight:600}
+.calc b{text-align:right}
+.price{margin-top:12px;background:#fff6ec;border-radius:14px;padding:12px 14px;font-weight:700}
+.price b{font-size:22px;color:var(--acc2)}.price small{display:block;color:var(--mute);font-weight:500;font-size:12.5px;margin-top:2px}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120px}
+</style>
+<style>
+#dfGate{position:fixed;inset:0;z-index:99;background:#f3f5f7;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:20px 16px;font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#17202a}
+#dfGate .dfBox{max-width:440px;width:100%;background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 6px 30px rgba(0,0,0,.08);text-align:left}
+#dfGate .dfTag{display:inline-block;background:#1d2733;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;margin-bottom:12px}
+#dfGate h1{font-size:23px;line-height:1.25;margin:0 0 8px}
+#dfGate .dfSub{color:#66727f;margin:0 0 16px}
+#dfGate .dfPrice{background:#fff4e6;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+#dfGate .dfPrice span{font-size:26px;font-weight:800;color:#d97300}
+#dfGate .dfPrice small{color:#66727f;font-weight:500}
+#dfGate ul{margin:0 0 18px;padding-left:20px}#dfGate li{margin:4px 0}
+#dfGate .dfBtn{display:block;text-align:center;background:#25b264;color:#fff;font-weight:800;font-size:17px;padding:15px;border-radius:14px;text-decoration:none}
+#dfGate .dfFoot{text-align:center;color:#66727f;font-size:13px;margin:12px 0 0}
+#dfLeft{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:50;background:rgba(29,39,51,.88);color:#fff;font:600 12.5px/1 -apple-system,Roboto,Arial,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none}
+body.dfLock{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style>
+<script>
+/* Демо-просмотр: 5 минут с первого открытия на этом устройстве, потом заставка.
+   Телефон Ерлана (df-me = 1, ставится на странице статистики) — без ограничения. */
+(function(){
+  var MIN=5,KEY="df-bruschatka-first",me=false,first=0,now=Date.now();
+  try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+  if(me)return;
+  try{first=+localStorage.getItem(KEY)||0;if(!first){first=now;localStorage.setItem(KEY,String(now))}}catch(e){first=now}
+  var end=first+MIN*60000;
+  function close(){
+    window.DF_CLOSED=true;
+    var g=document.getElementById("dfGate");if(g)return;
+    var wa="https://wa.me/77773666265?text="+encodeURIComponent("Здравствуйте, Ерлан! Посмотрел 3D-калькулятор брусчатки. Хочу такой каталог для своих товаров.");
+    document.body.innerHTML='<div id="dfGate"><div class="dfBox">'+
+      '<div class="dfTag">Демо-просмотр закончился</div>'+
+      '<h1>3D-калькулятор плитки для вашего двора</h1>'+
+      '<p class="dfSub">Покупатель вводит размер своего двора, выбирает плитку, цвет и раскладку, видит всё в 3D, сразу получает м², поддоны и примерную цену — и одной кнопкой отправляет заказ вам в WhatsApp.</p>'+
+      '<div class="dfPrice"><span>от 30 000 ₸</span> разово<br><small>стартовая цена для первых клиентов · обновления — 5 000 ₸ в месяц · можно частями: 15 000 ₸ сейчас, остальное после запуска</small></div>'+
+      '<ul><li>Ваша плитка, цвета, раскладки и цены</li><li>Заказ с расчётом приходит на ваш WhatsApp</li><li>Ссылка для Instagram, 2ГИС и рассылки</li><li>Пример на 1–2 ваших видах плитки — бесплатно</li></ul>'+
+      '<a class="dfBtn" href="'+wa+'">Написать в WhatsApp</a>'+
+      '<p class="dfFoot">Ерлан · DIGITAL FLOW · +7 777 366 62 65</p>'+
+      '</div></div>';
+  }
+  if(now>=end){window.DF_CLOSED=true;document.addEventListener("DOMContentLoaded",close);return}
+  document.addEventListener("DOMContentLoaded",function(){
+    document.body.classList.add("dfLock");
+    document.addEventListener("contextmenu",function(e){e.preventDefault()});
+    var t=document.createElement("div");t.id="dfLeft";document.body.appendChild(t);
+    (function tick(){var s=Math.max(0,Math.round((end-Date.now())/1000));
+      if(s<=0){close();return}
+      t.textContent="Демо-просмотр: осталось "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+      setTimeout(tick,1000)})();
+  });
+})();
+</script>
+</head>
+<body>
+<div style="background:#0f151c;color:#fff;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:8px max(5vw,16px)">Пример каталога от DIGITAL FLOW · так может выглядеть ваш сайт</div>
+
+<header><div class="top">
+  <div class="logo">ВАША <b>БРУСЧАТКА</b><small>Тротуарная плитка · пример каталога</small></div>
+  <a class="wa" href="https://wa.me/77773666265" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+</div></header>
+
+<div class="wrap">
+  <div><div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="dims" id="dims"></div>
+    <div class="views"><button data-v="iso" class="on">3D</button><button data-v="front">Спереди</button><button data-v="top">Сверху</button><button data-v="close">Вблизи</button></div>
+    <div class="fit" id="fit"></div>
+    <div class="hint" id="hint">Крутите пальцем · сведите пальцы, чтобы приблизить</div>
+  </div></div>
+
+  <div class="panel">
+    <h2>Брусчатка для вашего двора: сколько нужно и как будет выглядеть</h2>
+    <div class="sec">Ваша площадка</div>
+    <div class="row"><div class="lbl">Что мостим <b id="vS"></b></div><div class="opts" id="oS"></div></div>
+    <div class="row"><div class="lbl" id="lW">Ширина</div><div class="num"><button data-n="W" data-s="-0.5">−</button><input id="iW" inputmode="decimal" value="8"><button data-n="W" data-s="0.5">+</button><span>м</span></div></div>
+    <div class="row"><div class="lbl">Длина</div><div class="num"><button data-n="L" data-s="-0.5">−</button><input id="iL" inputmode="decimal" value="12"><button data-n="L" data-s="0.5">+</button><span>м</span></div></div>
+    <div class="sec">Плитка</div>
+    <div class="row"><div class="lbl">Вид <b id="vT"></b></div><div class="opts tiles" id="oT"></div></div>
+    <div class="row"><div class="lbl">Цвет <b id="vC"></b></div><div class="opts" id="oC"></div></div>
+    <div class="row" id="rowP"><div class="lbl">Раскладка <b id="vP"></b></div><div class="opts" id="oP"></div></div>
+    <div class="row"><div class="lbl">Бордюр по периметру <b id="vB"></b></div><div class="opts" id="oB"></div></div>
+    <div class="sec">Расчёт</div>
+    <div class="calc" id="calc"></div>
+    <div class="price" id="price"></div>
+    <p class="note">Это пример: виды плитки, цвета, расход и цены — для показа. В вашей версии будут ваша плитка, ваши поддоны и ваш расчёт цены. Точное количество — после замера.</p>
+  </div>
+</div>
+<footer>Пример сделан DIGITAL FLOW · Ерлан, +7 777 366 62 65</footer>
+<div class="send"><a id="send" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+if(window.DF_CLOSED)throw new Error("demo closed");
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const PHONE="77773666265"; // пример: заказы приходят Ерлану
+const $=id=>document.getElementById(id);
+const SHAPES=[
+ {k:"yard",name:"Двор",word:"двор",W:8,L:12,lim:[1,30]},
+ {k:"path",name:"Дорожка",word:"дорожка",W:1.5,L:10,lim:[1,2]},
+ {k:"drive",name:"Въезд для машины",word:"въезд для машины",W:3.5,L:7,lim:[2,10]}
+];
+/* виды плитки: per — штук на м² (пример), pal — м² в поддоне (пример), rate — ₸/м² для серого (пример) */
+const TILES=[
+ {k:"brick",name:"Кирпичик",size:"200×100×60",per:50,pal:10,rate:4500},
+ {k:"wave",name:"Волна",size:"240×120×60",per:40,pal:10,rate:4800},
+ {k:"square",name:"Квадрат",size:"300×300×60",per:11.1,pal:11,rate:5200},
+ {k:"old",name:"Старый город",size:"микс 3 размеров",per:69,pal:10,rate:5800}
+];
+const COLS=[
+ {k:"grey",name:"Серый",sw:"#9b9a96",add:0,pal:["#9b9a96"]},
+ {k:"red",name:"Красный",sw:"#a5473a",add:500,pal:["#a5473a"]},
+ {k:"brown",name:"Коричневый",sw:"#6f4a36",add:500,pal:["#6f4a36"]},
+ {k:"yellow",name:"Жёлтый",sw:"#cda54c",add:500,pal:["#cda54c"]},
+ {k:"mix",name:"Микс",sw:"linear-gradient(135deg,#a5473a,#cda54c 50%,#6f4a36)",add:700,pal:["#7a4e36","#9c5a3c","#c09050","#5e4132","#a87652","#b0473a"]}
+];
+const LAYS=[{k:"straight",name:"Прямая"},{k:"stagger",name:"Вразбежку"},{k:"herring",name:"Ёлочка"}];
+const BORD=[{k:true,name:"Да"},{k:false,name:"Нет"}];
+const CURB=1800; // ₸ за бордюр 1 м (пример)
+const st={s:"yard",W:8,L:12,t:"brick",c:"grey",p:"stagger",b:true};
+const fmt=v=>v.toLocaleString("ru-RU");
+const fm=v=>(Math.round(v*10)/10).toLocaleString("ru-RU");
+const SH=()=>SHAPES.find(x=>x.k===st.s), TL=()=>TILES.find(x=>x.k===st.t), CL=()=>COLS.find(x=>x.k===st.c);
+const layName=()=>st.t==="brick"?LAYS.find(x=>x.k===st.p).name:(st.t==="wave"?"Вразбежку":(st.t==="square"?"Прямая":"Свободная"));
+
+/* ---------- расчёт ---------- */
+function calc(){
+  const T=TL(), area=st.W*st.L, need=Math.ceil(Math.round(area*105)/10)/10;
+  const pcs=Math.ceil(need*T.per), pal=Math.ceil(need/T.pal);
+  const per=st.b?2*(st.W+st.L):0, curbs=Math.ceil(per);
+  const rate=T.rate+CL().add;
+  const sum=Math.round((need*rate+curbs*CURB)/1000)*1000;
+  return {area,need,pcs,pal,per,curbs,rate,sum};
+}
+
+/* ---------- текстура плитки: рисуем камни со швами на canvas, потом повторяем ---------- */
+const MOD=1.2, PX=2048, K=PX/MOD/1000; // модуль 1,2 м; K — пикселей на мм
+function rnd(a,b,c){let h=(a*374761393+b*668265263+c*2147483647)|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);const r=Math.min(255,((n>>16)&255)*f),g=Math.min(255,((n>>8)&255)*f),b=Math.min(255,(n&255)*f);return `rgb(${r|0},${g|0},${b|0})`}
+function makeTex(){
+  const c=document.createElement("canvas");c.width=c.height=PX;const x=c.getContext("2d");
+  const bc=document.createElement("canvas");bc.width=bc.height=PX;const bx=bc.getContext("2d");
+  x.fillStyle="#8d8579";x.fillRect(0,0,PX,PX); // шов (песок)
+  bx.fillStyle="#000";bx.fillRect(0,0,PX,PX);
+  const pal=CL().pal, G=3.5; // полшва, мм
+  const M=MOD*1000;
+  const col=(i,j,o)=>{const r1=rnd(((i%M)+M)%M|0,((j%M)+M)%M|0,o),r2=rnd(((j%M)+M)%M|0,((i%M)+M)%M|0,o+7);return shade(pal[Math.floor(r1*pal.length)],.86+r2*.24)};
+  const stone=(path,key)=>{ // path(ctx) рисует контур в пикселях
+    x.beginPath();path(x);x.fillStyle=col(...key);x.fill();
+    x.lineWidth=5;x.strokeStyle="rgba(0,0,0,.16)";x.stroke();
+    bx.beginPath();path(bx);bx.fillStyle="#d8d8d8";bx.fill();bx.lineWidth=9;bx.strokeStyle="#7a7a7a";bx.stroke();
+  };
+  const rect=(x0,y0,w,h,o=0)=>{ // мм, с выступом в соседний модуль — рисуем копии
+    for(const dx of [-M,0,M])for(const dy of [-M,0,M]){const X=x0+dx,Y=y0+dy;
+      if(X>M||Y>M||X+w<0||Y+h<0)continue;
+      stone(ctx=>ctx.roundRect((X+G)*K,(Y+G)*K,(w-2*G)*K,(h-2*G)*K,5*K),[x0,y0,o])}
+  };
+  const T=st.t;
+  if(T==="brick"&&st.p==="herring"){
+    const u=100;
+    for(let k=-8;k<=8;k++)for(let n=-14;n<=26;n++){
+      const X=(n+2*k)*u, Y=(n-2*k)*u;
+      if(X>M+2*u||Y>M+2*u||X<-3*u||Y<-3*u)continue;
+      rect(X,Y,2*u,u,1); rect(X,Y+u,u,2*u,2);
+    }
+  }else if(T==="brick"){
+    for(let r=0;r<M/100;r++){const off=st.p==="stagger"&&r%2?100:0;for(let i=-1;i<M/200+1;i++)rect(i*200+off,r*100,200,100)}
+  }else if(T==="square"){
+    for(let r=0;r<M/300;r++)for(let i=0;i<M/300;i++)rect(i*300,r*300,300,300);
+  }else if(T==="old"){
+    for(let r=0;r<M/120;r++){let acc=Math.floor(rnd(r,3,9)*20)*60,rem=M,q=0;
+      while(rem>0){const opt=[60,120,180].filter(v=>v<=rem);let s=opt[Math.floor(rnd(r,q,5)*opt.length)];if(rem-s>0&&rem-s<60)s=rem;rect(acc%M,r*120,s,120);acc+=s;rem-=s;q++}}
+  }else{ // волна: длинные стороны — синус по общей координате, поэтому ряды сцепляются
+    const A=11, wy=(X,Y)=>Y+A*Math.sin(2*Math.PI*X/120);
+    for(let r=0;r<M/120;r++){const off=r%2?120:0;
+      for(let i=-1;i<M/240+1;i++){const x0=i*240+off,y0=r*120;
+        for(const dx of [-M,0,M]){const X0=x0+dx;if(X0>M||X0+240<0)continue;
+          stone(ctx=>{const a=X0+G,b=X0+240-G;ctx.moveTo(a*K,(wy(a,y0)+G)*K);for(let t=a;t<=b;t+=6)ctx.lineTo(t*K,(wy(t,y0)+G)*K);ctx.lineTo(b*K,(wy(b,y0)+G)*K);
+            ctx.lineTo(b*K,(wy(b,y0+120)-G)*K);for(let t=b;t>=a;t-=6)ctx.lineTo(t*K,(wy(t,y0+120)-G)*K);ctx.lineTo(a*K,(wy(a,y0+120)-G)*K);ctx.closePath()},[x0,y0,3])}}}
+  }
+  // мелкая зернистость бетона
+  const img=x.getImageData(0,0,PX,PX),d=img.data;
+  for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*14;d[i]+=n;d[i+1]+=n;d[i+2]+=n}
+  x.putImageData(img,0,0);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
+  const bt=new THREE.CanvasTexture(bc);
+  for(const t of [tx,bt]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.repeat.set(st.W/MOD,st.L/MOD)}
+  return [tx,bt];
+}
+
+/* ---------- сцена ---------- */
+const cv=$("cv"), stage=$("stage");
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setClearColor(0,0); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xe6efe2,45,110);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(38,1,.05,200);
+const ctr=new OrbitControls(cam,cv);
+ctr.enableDamping=true; ctr.dampingFactor=.08; ctr.minDistance=.6; ctr.maxDistance=70; ctr.maxPolarAngle=Math.PI*.47;
+let touched=false;
+ctr.addEventListener("start",()=>{if(!touched){touched=true;$("hint").style.opacity=0}});
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a9a78,.75));
+const sun=new THREE.DirectionalLight(0xfff6e8,1.5);
+sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0005; scene.add(sun,sun.target);
+
+// газон
+{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.fillStyle="#6f9a4a";x.fillRect(0,0,256,256);
+ for(let i=0;i<5000;i++){x.fillStyle=`hsl(${85+Math.random()*25},${35+Math.random()*25}%,${28+Math.random()*20}%)`;x.fillRect(Math.random()*256,Math.random()*256,2,3)}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(60,60);
+ const g=new THREE.Mesh(new THREE.CircleGeometry(110,48),new THREE.MeshStandardMaterial({map:t,roughness:1}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;scene.add(g)}
+
+let yard=new THREE.Group(), marks=new THREE.Group(); scene.add(yard,marks);
+let tex=null;
+function dispose(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map&&o.material.map!==tex?.[0])o.material.map.dispose()})}
+function label(t,col="#f28c18",sc=1){const c=document.createElement("canvas");c.width=320;c.height=80;const x=c.getContext("2d");
+  x.font="800 32px -apple-system,Segoe UI,Roboto,Arial";const tw=Math.min(300,x.measureText(t).width+44);
+  x.fillStyle="rgba(255,255,255,.96)";x.beginPath();x.roundRect(160-tw/2,10,tw,60,30);x.fill();x.strokeStyle=col;x.lineWidth=4;x.stroke();
+  x.fillStyle="#17202a";x.textAlign="center";x.textBaseline="middle";x.fillText(t,160,41);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,sizeAttenuation:false}));s.scale.set(.2,.05,1);s.renderOrder=10;return s}
+function seg(g,a,b,col){const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]);const l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:col,depthTest:false}));l.renderOrder=9;g.add(l)}
+// размер вдоль X (по ширине) и вдоль Z (по длине) — на земле
+function dimH(g,x0,x1,y,z,txt,col,sc){const t=.08*sc;seg(g,[x0,y,z],[x1,y,z],col);seg(g,[x0,y,z-t],[x0,y,z+t],col);seg(g,[x1,y,z-t],[x1,y,z+t],col);const l=label(txt,"#"+col.toString(16).padStart(6,"0"),sc);l.position.set((x0+x1)/2,y+.05,z);g.add(l)}
+function dimZ(g,x,z0,z1,y,txt,col,sc){const t=.08*sc;seg(g,[x,y,z0],[x,y,z1],col);seg(g,[x-t,y,z0],[x+t,y,z0],col);seg(g,[x-t,y,z1],[x+t,y,z1],col);const l=label(txt,"#"+col.toString(16).padStart(6,"0"),sc);l.position.set(x,y+.05,(z0+z1)/2);g.add(l)}
+
+function buildTex(){if(tex){tex[0].dispose();tex[1].dispose()}tex=makeTex()}
+function build(){
+  scene.remove(yard,marks); dispose(yard); dispose(marks); yard=new THREE.Group(); marks=new THREE.Group();
+  const W=st.W, L=st.L, cb=st.b?.08:0;
+  const add=(geo,m,x,y,z,g=yard)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
+  // площадка: плитка + основание
+  tex[0].repeat.set(W/MOD,L/MOD); tex[1].repeat.set(W/MOD,L/MOD);
+  const mTile=new THREE.MeshStandardMaterial({map:tex[0],bumpMap:tex[1],bumpScale:1.6,roughness:.88});
+  const pv=new THREE.Mesh(new THREE.PlaneGeometry(W,L),mTile); pv.rotation.x=-Math.PI/2; pv.position.y=.04; pv.receiveShadow=true; yard.add(pv);
+  {const b=add(new THREE.BoxGeometry(W,.04,L),new THREE.MeshStandardMaterial({color:0x8a8478,roughness:1}),0,.019,0);b.castShadow=false}
+  // бордюр: камни по 1 м, со швами
+  if(st.b){
+    const mC=new THREE.MeshStandardMaterial({color:0xb9b6ae,roughness:.85});
+    const pieces=[];
+    const side=(len,fn)=>{const n=Math.ceil(len-1e-6);for(let i=0;i<n;i++){const l=Math.min(1,len-i);pieces.push(fn(i+l/2-len/2,l))}};
+    side(W+2*cb,(p,l)=>[p,-L/2-cb/2,l,0]); side(W+2*cb,(p,l)=>[p,L/2+cb/2,l,0]);
+    side(L,(p,l)=>[-W/2-cb/2,p,l,1]); side(L,(p,l)=>[W/2+cb/2,p,l,1]);
+    const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.13,cb),mC,pieces.length);
+    const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),ax=new THREE.Vector3(0,1,0);
+    pieces.forEach(([px,pz,l,rot],i)=>{q.setFromAxisAngle(ax,rot?Math.PI/2:0);m4.compose(new THREE.Vector3(px,.065,pz),q,new THREE.Vector3(l-.006,1,1));im.setMatrixAt(i,m4)});
+    im.castShadow=true;im.receiveShadow=true;yard.add(im);
+  }
+  // дом: простая стена с окнами и дверью / воротами гаража
+  const HW=Math.max(10,W+8), HD=6, HZ=-L/2-cb-.35-HD/2;
+  const mWall=new THREE.MeshStandardMaterial({color:0xe9dfcd,roughness:.95});
+  add(new THREE.BoxGeometry(HW,3.2,HD),mWall,0,1.6,HZ);
+  add(new THREE.BoxGeometry(HW+.05,.45,HD+.05),new THREE.MeshStandardMaterial({color:0x9b8f7e,roughness:.9}),0,.225,HZ);
+  add(new THREE.BoxGeometry(HW+.8,.22,HD+.8),new THREE.MeshStandardMaterial({color:0x5b4a42,roughness:.8}),0,3.3,HZ);
+  // отмостка вдоль дома
+  add(new THREE.BoxGeometry(HW,.03,.35),new THREE.MeshStandardMaterial({color:0xa9a49a,roughness:.95}),0,.015,-L/2-cb-.175).castShadow=false;
+  const fz=HZ+HD/2+.02;
+  const mGlass=new THREE.MeshStandardMaterial({color:0x3d5566,metalness:.4,roughness:.15});
+  const mFrame=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5});
+  const win=(x)=>{add(new THREE.BoxGeometry(1.35,1.45,.06),mFrame,x,1.75,fz);add(new THREE.BoxGeometry(1.2,1.3,.08),mGlass,x,1.75,fz+.005)};
+  let busy=[];
+  if(st.s==="drive"){
+    const gw=Math.min(3,W-.3);
+    add(new THREE.BoxGeometry(gw+.2,2.35,.06),mFrame,0,1.175,fz);
+    const gate=add(new THREE.BoxGeometry(gw,2.25,.08),new THREE.MeshStandardMaterial({color:0x8d949b,metalness:.3,roughness:.5}),0,1.125,fz+.01);
+    for(let y=.25;y<2.2;y+=.25)seg(yard,[-gw/2,y,fz+.06],[gw/2,y,fz+.06],0x6d747b);
+    busy.push([-gw/2-.6,gw/2+.6]);
+  }else{
+    add(new THREE.BoxGeometry(1.2,2.25,.06),mFrame,0,1.125,fz);
+    add(new THREE.BoxGeometry(1,2.15,.08),new THREE.MeshStandardMaterial({color:0x6b4a33,roughness:.6}),0,1.075,fz+.01);
+    busy.push([-1.1,1.1]);
+  }
+  for(let x=-HW/2+1.4;x<HW/2-1;x+=2.6){if(!busy.some(([a,b])=>x+.8>a&&x-.8<b))win(x)}
+  // машина для масштаба (двор и въезд)
+  if(st.s!=="path"&&W>=2.2&&L>=4.8){
+    const car=new THREE.Group(), mBody=new THREE.MeshStandardMaterial({color:0x2f5d8a,metalness:.5,roughness:.35});
+    const mBlack=new THREE.MeshStandardMaterial({color:0x1b1f23,roughness:.6});
+    const cadd=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;car.add(o);return o};
+    cadd(new THREE.BoxGeometry(1.78,.62,4.45),mBody,0,.62,0);
+    cadd(new THREE.BoxGeometry(1.6,.5,2.3),mGlass,0,1.17,-.2);
+    cadd(new THREE.BoxGeometry(1.5,.06,2.1),mBody,0,1.44,-.2);
+    for(const sx of [-1,1])for(const sz of [-1,1]){const w=cadd(new THREE.CylinderGeometry(.33,.33,.24,20),mBlack,sx*.8,.33,sz*1.4);w.rotation.z=Math.PI/2}
+    const cx=st.s==="drive"?0:Math.min(W/2-1.4,Math.max(0,W/2-1.6));
+    car.position.set(cx,.04,-L/2+Math.min(L/2,3.2)); if(st.s==="yard"&&W>=6)car.position.x=W/2-1.6;
+    car.rotation.y=Math.PI; yard.add(car);
+  }
+  // деревья на газоне
+  const mTr=new THREE.MeshStandardMaterial({color:0x6b4f36,roughness:1}), mLf=new THREE.MeshStandardMaterial({color:0x4f7d36,roughness:.9});
+  for(const [x,z,s] of [[-W/2-2.8,-L/2+1.6,1],[W/2+3,-L/2+2,1.2]]){
+    add(new THREE.CylinderGeometry(.09*s,.12*s,1.4*s,8),mTr,x,.7*s,z);
+    add(new THREE.SphereGeometry(.9*s,14,10),mLf,x,1.8*s,z);
+  }
+  scene.add(yard);
+  // размеры
+  const sc=Math.max(1,Math.min(4.2,Math.max(W,L)/4.5)), orange=0xf28c18;
+  dimH(marks,-W/2,W/2,.06,L/2+cb+.35*sc,fm(W)+" м",orange,sc);
+  dimZ(marks,W/2+cb+.35*sc,-L/2,L/2,.06,fm(L)+" м",orange,sc);
+  scene.add(marks);
+  // солнце и тени под размер
+  const R=Math.max(W,L)/2+8;
+  sun.position.set(R*.55,R*1.3,R*.9); sun.target.position.set(0,0,-1);
+  Object.assign(sun.shadow.camera,{left:-R,right:R,top:R,bottom:-R,near:.5,far:R*4}); sun.shadow.camera.updateProjectionMatrix();
+  // проверка
+  const f=$("fit"), C=calc();
+  if(st.s==="drive"&&(W<2.8||L<5)){f.className="fit bad";const a=[];if(W<2.8)a.push(`узковато для машины — нужно от 2,8 м`);if(L<5)a.push(`короче машины — нужно от 5 м`);f.textContent="✕ "+a.join(", ")}
+  else{f.className="fit ok";f.textContent=`✓ ${fm(C.area)} м² · с подрезкой ${fm(C.need)} м² · ${C.pal} ${plural(C.pal,"поддон","поддона","поддонов")}`+(st.b?` · бордюр ${fm(C.per)} м`:"")}
+  ui();
+}
+function plural(n,a,b,c){const m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<12||h>14)?b:c)}
+
+function fit(view){
+  const W=st.W, L=st.L, cb=st.b?.08:0;
+  if(view==="close"){ // камни крупно — у переднего края
+    const t=new THREE.Vector3(Math.max(0,W/2-.9),.04,L/2-Math.min(.9,L/3));
+    cam.position.copy(t).add(new THREE.Vector3(.7,1.1,1).normalize().multiplyScalar(2)); ctr.target.copy(t); ctr.update(); return}
+  const t=new THREE.Vector3(0,.3,view==="top"?-1:L*.06);
+  const r=.5*Math.hypot(Math.max(W+3,7),L+6,3.2);
+  const fv=cam.fov*Math.PI/180, fh=2*Math.atan(Math.tan(fv/2)*cam.aspect);
+  const dist=r/Math.sin(Math.min(fv,fh)/2)*(view==="top"?.8:.82);
+  const dirs={iso:[.75,.85,1],front:[0,.5,1],top:[0,1,.02]};
+  cam.position.copy(t).add(new THREE.Vector3(...dirs[view]).normalize().multiplyScalar(dist)); ctr.target.copy(t); ctr.update();
+}
+let curView="iso";
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x===b));curView=b.dataset.v;fit(curView)});
+function resize(){const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
+new ResizeObserver(()=>{resize();fit(curView)}).observe(stage);
+renderer.setAnimationLoop(()=>{ctr.update();renderer.render(scene,cam)});
+
+/* ---------- интерфейс ---------- */
+const lim=k=>k==="W"?SH().lim:[1,50];
+function setNum(k,v){v=parseFloat(String(v).replace(",","."));if(!isFinite(v))v=st[k];v=Math.round(v*2)/2;const [a,b]=lim(k);v=Math.max(a,Math.min(b,v));st[k]=v;build();fit(curView)}
+document.querySelectorAll(".num button").forEach(b=>b.onclick=()=>setNum(b.dataset.n,st[b.dataset.n]+(+b.dataset.s)));
+["W","L"].forEach(k=>$("i"+k).addEventListener("change",e=>setNum(k,e.target.value)));
+/* кнопки создаются один раз, дальше только подсвечиваются — иначе нажатие может «потеряться» при перерисовке */
+function opts(el,arr,key,lab,on){const E=$(el);if(!E.children.length){for(const v of arr){const b=document.createElement("button");b.innerHTML=lab(v);b.onclick=()=>{st[key]=v;(on||build)()};E.appendChild(b)}}
+  [...E.children].forEach((b,i)=>b.className=st[key]===arr[i]?"on":"")}
+const retex=()=>{buildTex();build()};
+const reshape=()=>{const s=SH();st.W=s.W;st.L=s.L;build();fit(curView)};
+function ui(){
+  const S=SH(),T=TL(),Cc=CL(),C=calc();
+  opts("oS",SHAPES.map(x=>x.k),"s",k=>SHAPES.find(x=>x.k===k).name,reshape);
+  opts("oT",TILES.map(x=>x.k),"t",k=>{const t=TILES.find(x=>x.k===k);return `${t.name}<small>${t.size}</small>`},retex);
+  opts("oC",COLS.map(x=>x.k),"c",k=>{const c=COLS.find(x=>x.k===k);return `<span class="sw"><i style="background:${c.sw}"></i>${c.name}</span>`},retex);
+  opts("oP",LAYS.map(x=>x.k),"p",k=>LAYS.find(x=>x.k===k).name,retex);
+  opts("oB",BORD.map(x=>x.k),"b",k=>BORD.find(x=>x.k===k).name);
+  $("rowP").style.display=st.t==="brick"?"":"none";
+  $("iW").value=fm(st.W); $("iL").value=fm(st.L);
+  $("lW").textContent=st.s==="path"?"Ширина (1–2 м)":"Ширина";
+  $("vS").textContent=S.name; $("vT").textContent=T.name+" "+T.size; $("vC").textContent=Cc.name; $("vP").textContent=layName(); $("vB").textContent=st.b?"Да":"Нет";
+  $("dims").innerHTML=`${S.name} ${fm(st.W)} × ${fm(st.L)} м<small>${T.name} · ${Cc.name.toLowerCase()}${st.t==="brick"?" · "+layName().toLowerCase():""}</small>`;
+  $("calc").innerHTML=
+    `<div><span>Площадь</span><b>${fm(C.area)} м²</b></div>`+
+    `<div><span>С подрезкой +5%</span><b>${fm(C.need)} м²</b></div>`+
+    `<div><span>Плитки, штук</span><b>≈ ${fmt(C.pcs)} шт</b></div>`+
+    `<div><span>Поддонов (≈${T.pal} м² в поддоне)</span><b>${C.pal} шт</b></div>`+
+    `<div><span>Бордюр</span><b>${st.b?`${fm(C.per)} п. м · ${C.curbs} шт по 1 м`:"не нужен"}</b></div>`;
+  $("price").innerHTML=`Примерно <b>${fmt(C.sum)} ₸</b><small>пример расчёта: плитка ${fmt(C.rate)} ₸/м² × ${fm(C.need)} м²${st.b?` + бордюр ${fmt(CURB)} ₸ × ${C.curbs} шт`:""}. Без доставки и укладки. В вашей версии — ваши цены.</small>`;
+  const bad=st.s==="drive"&&(st.W<2.8||st.L<5);
+  const msg=`Здравствуйте! Хочу брусчатку:\n— площадка: ${S.word}, ${fm(st.W)} × ${fm(st.L)} м\n— плитка: ${T.name} ${T.size}, цвет ${Cc.name.toLowerCase()}`+(st.t==="brick"?`, раскладка ${layName().toLowerCase()}`:"")+
+    `\n— площадь ${fm(C.area)} м², с подрезкой +5% — ${fm(C.need)} м² (≈ ${fmt(C.pcs)} шт, ${C.pal} ${plural(C.pal,"поддон","поддона","поддонов")})`+
+    `\n— бордюр: ${st.b?`${fm(C.per)} п. м (${C.curbs} шт по 1 м)`:"не нужен"}`+
+    `\n— на сайте примерно ${fmt(C.sum)} ₸`+(bad?"\n(на сайте показало, что въезд маловат для машины — подскажите)":"")+`\nПодскажите стоимость с доставкой/укладкой?`;
+  $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+}
+buildTex(); build(); resize(); fit(curView);
+window.__ready=true;
+</script>
+<script>{/* счётчик DIGITAL FLOW: открытия и нажатия «Отправить заказ» (без личных данных) */
+const NS="dflow-kz",SL="bruschatka",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+const hit=k=>{if(me)return;try{fetch("https://api.counterapi.dev/v1/"+NS+"/"+SL+"-"+k+"/up",{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(e){}};
+hit("open");hit("open-"+D);
+const s=document.getElementById("send");if(s)s.addEventListener("click",()=>{hit("order");hit("order-"+D)});
+}</script>
+</body>
+</html>

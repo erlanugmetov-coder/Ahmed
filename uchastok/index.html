@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Баня на ваш участок — пример DIGITAL FLOW</title>
+<meta name="description" content="Введите размер участка, поставьте баню, беседку или бытовку и посмотрите в 3D, как они встанут. Отступы до забора видно сразу. Заказ в WhatsApp в одну кнопку.">
+<meta property="og:title" content="Поставьте баню на свой участок — пример">
+<meta property="og:description" content="Размер участка → баня, беседка, бытовка в 3D, отступы до забора и вид сверху как план. Заказ с размерами в WhatsApp.">
+<meta name="theme-color" content="#1d2733">
+<style>
+:root{--ink:#17202a;--mute:#66727f;--line:#e2e6ea;--bg:#f3f5f7;--card:#fff;--acc:#f28c18;--acc2:#d97300;--wa:#25b264;--dark:#1d2733}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{background:var(--dark);color:#fff;padding:12px 16px}
+.top{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.04em}
+.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;color:#aeb8c3;text-transform:uppercase;margin-top:2px}
+.logo b{color:var(--acc)}
+.wa{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--wa);flex:0 0 auto}
+.wa svg{width:22px;height:22px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.wrap>*{min-width:0}
+html,body{overflow-x:hidden}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:20px 16px}.stage{border-radius:18px 18px 0 0}.panel{border-radius:18px}}
+.stage{position:relative;height:58vh;min-height:340px;background:linear-gradient(180deg,#dfe9f1 0%,#f4f6f2 100%);overflow:hidden;touch-action:none}
+@media(min-width:900px){.stage{height:600px}}
+#cv{width:100%;height:100%;display:block}
+.dims{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.dims small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12.5px;color:var(--mute);pointer-events:none;transition:opacity .4s;padding:0 12px}
+.hint span{background:rgba(255,255,255,.85);border-radius:10px;padding:4px 9px}
+.views{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.views button{background:rgba(255,255,255,.94);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.views button.on{background:var(--dark);color:#fff}
+.fit{padding:9px 14px;font-weight:700;font-size:13.5px;text-align:center;line-height:1.35}
+.fit.ok{background:#e8f8ee;color:#137a3f}
+.fit.bad{background:#fdecea;color:#b3261e}
+.fit.warn{background:#fff3df;color:#9a5300}
+.fit.none{background:#eef1f4;color:var(--mute)}
+.mover{display:flex;align-items:center;gap:12px;background:#fff;padding:10px 16px;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.mover{border-radius:0 0 14px 14px;border:1px solid var(--line);border-top:0}}
+.pad{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:42px 42px;gap:6px}
+.pad button{border-radius:11px;background:var(--dark);color:#fff;font-size:19px;font-weight:800;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pad button:active{background:var(--acc)}
+.pad button:disabled,.mAct button:disabled{opacity:.35}
+#mU{grid-column:2;grid-row:1}#mL{grid-column:1;grid-row:2}#mD{grid-column:2;grid-row:2}#mR{grid-column:3;grid-row:2}
+.mInfo{flex:1;min-width:0}
+#mTxt{font-size:13.5px;font-weight:800;line-height:1.3}
+#mTxt small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.mAct{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.mAct button{height:36px;padding:0 9px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:12.5px;background:#fff}
+.mAct button.del{color:#c0392b}
+.panel{background:var(--card);padding:16px 16px 110px}
+h2{font-size:17px;margin:4px 0 6px}
+.lead{font-size:13.5px;color:var(--mute);line-height:1.45}
+.presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-top:10px;scrollbar-width:none}
+.presets button{flex:0 0 auto;border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;text-align:left;font-size:13px;font-weight:700;background:#fff}
+.presets button small{display:block;font-weight:600;color:var(--mute);font-size:11.5px}
+.presets button.on{border-color:var(--acc);background:#fff6ec}
+.row{margin-top:12px}
+.lbl{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute);font-weight:600;margin-bottom:7px}
+.lbl b{color:var(--ink)}
+.num{display:flex;align-items:center;gap:8px}
+.num button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);font-size:20px;font-weight:700;background:#fff}
+.num input{width:96px;height:40px;border-radius:10px;border:1.5px solid var(--line);text-align:center;font:800 16px -apple-system,Roboto,Arial,sans-serif;color:var(--ink)}
+.num span{color:var(--mute);font-weight:600;font-size:13px}
+.sec{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);margin:20px 0 2px}
+.cat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cat button{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;text-align:left;font-size:13.5px;font-weight:800;background:#fff;line-height:1.25}
+.cat button small{display:block;font-weight:600;color:var(--mute);font-size:12px;margin-top:2px}
+.cat button i{position:absolute;right:8px;top:8px;font-style:normal;font-size:11px;font-weight:800;background:var(--acc);color:#fff;border-radius:9px;padding:1px 6px;display:none}
+.cat button.has i{display:block}
+.cat button.on{border-color:var(--acc);background:#fff6ec}
+.cat button.ex{background:#f1f3f5;color:#5d6873}
+.cat button.ex.on{border-color:#8a949e;background:#e6e9ec}
+.cat button.ex i{background:#8a949e}
+.list{margin-top:8px}
+.item{display:flex;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px dashed var(--line);font-size:14px;border-radius:10px;cursor:pointer}
+.item.on{background:#fff6ec}
+.item div{flex:1;min-width:0;font-weight:700}
+.item small{display:block;color:var(--mute);font-size:12px;font-weight:600}
+.item button{color:#c0392b;font-weight:700;font-size:13px;padding:6px 4px}
+.item.ex div{color:#5d6873}
+.empty{color:var(--mute);font-size:13.5px;padding:6px 0}
+.price{margin-top:16px;background:#fff6ec;border-radius:14px;padding:12px 14px;font-weight:700}
+.price b{font-size:22px;color:var(--acc2)}.price small{display:block;color:var(--mute);font-weight:500;font-size:12.5px;margin-top:2px;line-height:1.45}
+.note{font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:12px}
+.send{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.send a{display:flex;align-items:center;justify-content:center;gap:8px;max-width:640px;margin:0 auto;height:52px;border-radius:14px;background:var(--wa);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.send a.off{background:#b9c2ca}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120px}
+</style>
+<style>
+#dfGate{position:fixed;inset:0;z-index:99;background:#f3f5f7;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:20px 16px;font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#17202a}
+#dfGate .dfBox{max-width:440px;width:100%;background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 6px 30px rgba(0,0,0,.08);text-align:left}
+#dfGate .dfTag{display:inline-block;background:#1d2733;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;margin-bottom:12px}
+#dfGate h1{font-size:23px;line-height:1.25;margin:0 0 8px}
+#dfGate .dfSub{color:#66727f;margin:0 0 16px}
+#dfGate .dfPrice{background:#fff4e6;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+#dfGate .dfPrice span{font-size:26px;font-weight:800;color:#d97300}
+#dfGate .dfPrice small{color:#66727f;font-weight:500}
+#dfGate ul{margin:0 0 18px;padding-left:20px}#dfGate li{margin:4px 0}
+#dfGate .dfBtn{display:block;text-align:center;background:#25b264;color:#fff;font-weight:800;font-size:17px;padding:15px;border-radius:14px;text-decoration:none}
+#dfGate .dfFoot{text-align:center;color:#66727f;font-size:13px;margin:12px 0 0}
+#dfLeft{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:50;background:rgba(29,39,51,.88);color:#fff;font:600 12.5px/1 -apple-system,Roboto,Arial,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none}
+body.dfLock{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style>
+<script>
+/* Демо-просмотр: 5 минут с первого открытия на этом устройстве, потом заставка.
+   Телефон Ерлана (df-me = 1, ставится на странице статистики) — без ограничения. */
+(function(){
+  var MIN=5,KEY="df-uch-first",me=false,first=0,now=Date.now();
+  try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+  if(me)return;
+  try{first=+localStorage.getItem(KEY)||0;if(!first){first=now;localStorage.setItem(KEY,String(now))}}catch(e){first=now}
+  var end=first+MIN*60000;
+  function close(){
+    window.DF_CLOSED=true;
+    var g=document.getElementById("dfGate");if(g)return;
+    var wa="https://wa.me/77773666265?text="+encodeURIComponent("Здравствуйте, Ерлан! Посмотрел 3D-план участка с банями. Хочу такой каталог для своих товаров.");
+    document.body.innerHTML='<div id="dfGate"><div class="dfBox">'+
+      '<div class="dfTag">Демо-просмотр закончился</div>'+
+      '<h1>3D-план участка для ваших бань и беседок</h1>'+
+      '<p class="dfSub">Покупатель вводит размер своего участка, ставит баню, беседку или бытовку, видит отступы до забора и одной кнопкой отправляет заказ с размерами вам в WhatsApp.</p>'+
+      '<div class="dfPrice"><span>от 30 000 ₸</span> разово<br><small>стартовая цена для первых клиентов · обновления — 5 000 ₸ в месяц · можно частями: 15 000 ₸ сейчас, остальное после запуска</small></div>'+
+      '<ul><li>Ваши проекты, размеры и цены</li><li>Заказ приходит на ваш WhatsApp</li><li>Ссылка для Instagram, 2ГИС и рассылки</li><li>Пример на 1–2 ваших моделях — бесплатно</li></ul>'+
+      '<a class="dfBtn" href="'+wa+'">Написать в WhatsApp</a>'+
+      '<p class="dfFoot">Ерлан · DIGITAL FLOW · +7 777 366 62 65</p>'+
+      '</div></div>';
+  }
+  if(now>=end){window.DF_CLOSED=true;document.addEventListener("DOMContentLoaded",close);return}
+  document.addEventListener("DOMContentLoaded",function(){
+    document.body.classList.add("dfLock");
+    document.addEventListener("contextmenu",function(e){e.preventDefault()});
+    var t=document.createElement("div");t.id="dfLeft";document.body.appendChild(t);
+    (function tick(){var s=Math.max(0,Math.round((end-Date.now())/1000));
+      if(s<=0){close();return}
+      t.textContent="Демо-просмотр: осталось "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+      setTimeout(tick,1000)})();
+  });
+})();
+</script>
+</head>
+<body>
+<div style="background:#0f151c;color:#fff;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:8px max(5vw,16px)">Пример каталога от DIGITAL FLOW · так может выглядеть ваш сайт</div>
+
+<header><div class="top">
+  <div class="logo">ВАШИ <b>БАНИ</b><small>Бани, беседки, бытовки · пример каталога</small></div>
+  <a class="wa" href="https://wa.me/77773666265" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+</div></header>
+
+<div class="wrap">
+  <div><div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="dims" id="dims"></div>
+    <div class="views"><button data-v="iso" class="on">3D</button><button data-v="front">Спереди</button><button data-v="top">Сверху</button></div>
+    <div class="hint" id="hint"><span>Нажмите на объект, чтобы выбрать · крутите пальцем</span></div>
+  </div>
+  <div class="fit" id="fit"></div>
+  <div class="mover">
+    <div class="pad"><button id="mU" aria-label="Дальше от улицы">▲</button><button id="mL" aria-label="Влево">◀</button><button id="mD" aria-label="Ближе к улице">▼</button><button id="mR" aria-label="Вправо">▶</button></div>
+    <div class="mInfo"><div id="mTxt"></div><div class="mAct"><button id="rot">Повернуть 90°</button><button id="del" class="del">Удалить</button></div></div>
+  </div></div>
+
+  <div class="panel">
+    <h2>Поставьте баню на свой участок</h2>
+    <p class="lead">Введите размер участка, добавьте баню, беседку или бытовку и двигайте стрелками. Отступы до забора видно сразу — сверху как на плане.</p>
+    <div class="sec">Ваш участок</div>
+    <div class="presets" id="presets"></div>
+    <div class="row"><div class="lbl">Ширина (вдоль улицы) <b id="vW"></b></div><div class="num"><button data-n="W" data-s="-0.5">−</button><input id="iW" inputmode="decimal" value="20"><button data-n="W" data-s="0.5">+</button><span>м</span></div></div>
+    <div class="row"><div class="lbl">Длина (вглубь) <b id="vL"></b></div><div class="num"><button data-n="L" data-s="-0.5">−</button><input id="iL" inputmode="decimal" value="30"><button data-n="L" data-s="0.5">+</button><span>м</span></div></div>
+    <div class="sec">Что поставить</div>
+    <div class="cat" id="cat"></div>
+    <div class="sec">На участке</div>
+    <div class="list" id="list"></div>
+    <div class="price" id="price"></div>
+    <p class="note">Это пример: модели и цены — для показа. В вашей версии будут ваши проекты, размеры и ваши цены. Нормы отступов от забора и между постройками уточняйте у продавца; точное место — после замера участка.</p>
+  </div>
+</div>
+<footer>Пример сделан DIGITAL FLOW · Ерлан, +7 777 366 62 65</footer>
+<div class="send"><a id="send" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+if(window.DF_CLOSED)throw new Error("demo closed");
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const PHONE="77773666265"; // пример: заказы приходят Ерлану
+const $=id=>document.getElementById(id);
+/* каталог продавца (цены — пример) */
+const CAT=[
+ {k:"b34",type:"Баня",name:"Баня 3×4",w:3,d:4,price:1500000,kind:"bath"},
+ {k:"b46",type:"Баня",name:"Баня 4×6",w:4,d:6,price:2600000,kind:"bath"},
+ {k:"b66",type:"Баня",name:"Баня с террасой 6×6",w:6,d:6,price:3400000,kind:"bathT"},
+ {k:"g33",type:"Беседка",name:"Беседка 3×3",w:3,d:3,price:450000,kind:"gaz"},
+ {k:"g44",type:"Беседка",name:"Беседка 4×4",w:4,d:4,price:700000,kind:"gaz"},
+ {k:"bt",type:"Бытовка",name:"Бытовка 2,4×6",w:2.4,d:6,price:900000,kind:"cab"},
+ {k:"house",type:"Дом",name:"Дом 8×10",w:8,d:10,price:0,kind:"house",exist:true}
+];
+const CK=k=>CAT.find(c=>c.k===k);
+const PRESETS=[{t:"4 сотки",W:20,L:20},{t:"6 соток",W:20,L:30},{t:"8 соток",W:20,L:40},{t:"10 соток",W:25,L:40},{t:"15 соток",W:30,L:50}];
+const LIM={W:[6,100],L:[6,150]};
+let uid=1;
+const st={W:20,L:30,objs:[],sel:null};
+const fmt=v=>v.toLocaleString("ru-RU");
+const r2=v=>Math.round(v*100)/100;
+const fm=v=>{v=Math.round(v*10)/10;return (Math.abs(v)<.05?0:v).toLocaleString("ru-RU",{maximumFractionDigits:1})};
+const fmM=v=>fm(v)+" м";
+const mln=p=>p>=1e6?(p/1e6).toLocaleString("ru-RU",{maximumFractionDigits:1})+" млн ₸":fmt(Math.round(p/1000))+" тыс. ₸";
+function sotki(W,L){const s=Math.round(W*L)/100, t=fm(s);if(Math.abs(s-Math.round(s))>.001)return t+" сотки";const n=Math.round(s),a=n%10,b=n%100;
+  return t+(a===1&&b!==11?" сотка":a>=2&&a<=4&&(b<12||b>14)?" сотки":" соток")}
+const fw=o=>o.rot?CK(o.k).d:CK(o.k).w, fd=o=>o.rot?CK(o.k).w:CK(o.k).d;
+const rect=o=>({x0:o.ex,x1:o.ex+fw(o),z0:o.ez,z1:o.ez+fd(o)});
+const gaps=o=>({l:o.ex,r:st.W-o.ex-fw(o),b:o.ez,f:st.L-o.ez-fd(o)});
+function clampO(o){const mx=st.W-fw(o), mz=st.L-fd(o);o.ex=r2(mx<0?0:Math.max(0,Math.min(mx,o.ex)));o.ez=r2(mz<0?0:Math.max(0,Math.min(mz,o.ez)))}
+function overlap(a,b){const A=rect(a),B=rect(b),e=.001;return A.x1>B.x0+e&&B.x1>A.x0+e&&A.z1>B.z0+e&&B.z1>A.z0+e}
+function rdist(a,b){const A=rect(a),B=rect(b);const dx=Math.max(0,B.x0-A.x1,A.x0-B.x1),dz=Math.max(0,B.z0-A.z1,A.z0-B.z1);return {dx,dz,d:Math.hypot(dx,dz),A,B}}
+
+/* ---------- сцена ---------- */
+const cv=$("cv"), stage=$("stage");
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setClearColor(0,0); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+const camP=new THREE.PerspectiveCamera(38,1,.3,900);
+const camO=new THREE.OrthographicCamera(-10,10,10,-10,.1,900);
+let cam=camP;
+const ctr=new OrbitControls(camP,cv);
+ctr.enableDamping=true; ctr.dampingFactor=.08; ctr.minDistance=3; ctr.maxDistance=400; ctr.maxPolarAngle=Math.PI*.47;
+ctr.minZoom=.6; ctr.maxZoom=8;
+let touched=false;
+ctr.addEventListener("start",()=>{if(!touched){touched=true;$("hint").style.opacity=0}});
+scene.add(new THREE.HemisphereLight(0xeef6ff,0x8d9a72,.85));
+const sun=new THREE.DirectionalLight(0xfff6e8,1.45);
+sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0005; scene.add(sun,sun.target);
+
+let plot=new THREE.Group(), over=new THREE.Group(); const objRoot=new THREE.Group(); scene.add(plot,objRoot,over);
+const meshes=new Map(); // id -> group
+function dispose(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map)o.material.map.dispose()})}
+/* подпись: постоянный размер на экране (px), не зависит от масштаба участка */
+function label(t,{bd="#f28c18",bg="rgba(255,255,255,.96)",fg="#17202a",px=25}={}){
+  const c=document.createElement("canvas"),x=c.getContext("2d");const F="800 34px -apple-system,Segoe UI,Roboto,Arial";
+  x.font=F;const tw=Math.ceil(x.measureText(t).width)+40;c.width=tw+8;c.height=64;
+  x.font=F;x.fillStyle=bg;x.beginPath();x.roundRect(4,5,tw,54,27);x.fill();if(bd){x.strokeStyle=bd;x.lineWidth=4;x.stroke()}
+  x.fillStyle=fg;x.textAlign="center";x.textBaseline="middle";x.fillText(t,c.width/2,33);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,sizeAttenuation:false}));s.renderOrder=20;s.userData.ar=c.width/c.height;s.userData.px=px;return s}
+function seg(g,a,b,col,w=1){const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]);const l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:col,depthTest:false,transparent:true}));l.renderOrder=15;g.add(l)}
+const hex=c=>"#"+c.toString(16).padStart(6,"0");
+/* размерная линия по земле: от (x0,z0) до (x1,z1) */
+function dimG(g,x0,z0,x1,z1,txt,col,y=.12,pr=3){seg(g,[x0,y,z0],[x1,y,z1],col);
+  const dx=x1-x0,dz=z1-z0,L=Math.hypot(dx,dz)||1,nx=-dz/L*.35,nz=dx/L*.35;
+  seg(g,[x0-nx,y,z0-nz],[x0+nx,y,z0+nz],col);seg(g,[x1-nx,y,z1-nz],[x1+nx,y,z1+nz],col);
+  const l=label(txt,{bd:hex(col)});l.position.set((x0+x1)/2,y+.3,(z0+z1)/2);l.userData.pr=pr;g.add(l)}
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:o.r??.85,metalness:o.m??0,flatShading:!!o.f,...(o.e?{emissive:o.e,emissiveIntensity:.25}:{})});
+const MAT={
+  grass:M(0x7fae55,{r:1}),ground:M(0xd9d2bf,{r:1}),road:M(0x9aa0a4,{r:1}),
+  picket:M(0xa47648),post:M(0x6e4a2c),gate:M(0x3f4852,{r:.5,m:.4}),
+  logA:M(0xc58d55,{r:.8}),logB:M(0xb57d48,{r:.8}),gable:M(0xd7a86e),found:M(0x9c9a94,{r:.95}),
+  roofB:M(0x8f3b2b,{r:.55,f:true}),door:M(0x5e3b1f),glass:M(0x8fbcd4,{r:.15,m:.3,e:0x1d3a4a}),frame:M(0xf2efe8),
+  metal:M(0x50565d,{r:.4,m:.6}),deck:M(0xbb8d5c),post2:M(0x8a5a33),roofG:M(0x3e6b4f,{r:.6,f:true}),
+  cabW:M(0xe2e8ec,{r:.6}),cabRib:M(0xc3ccd3,{r:.6}),cabRoof:M(0x4a545e,{r:.5}),
+  hWall:M(0xcfcbc4,{r:.9}),hRoof:M(0x7f858c,{r:.7,f:true}),hWin:M(0x5a6570,{r:.3}),
+  sel:new THREE.MeshBasicMaterial({color:0xf28c18}),
+};
+
+function box(g,w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
+function gableRoof(g,w,d,Hw,rise,ov,mat,gmat,gables){
+  const half=w/2+ov, yb=Hw-rise*ov/half, ang=Math.atan2(rise,half), len=Math.hypot(half,rise)+.04;
+  for(const s of [-1,1]){const p=box(g,len,.08,d+2*ov,mat,s*half/2,yb+rise/2+.04,0);p.rotation.z=-s*ang}
+  const sh=new THREE.Shape();sh.moveTo(-w/2,Hw);sh.lineTo(w/2,Hw);sh.lineTo(0,yb+rise);sh.lineTo(-w/2,Hw);
+  for(const z of gables){const ge=new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:false});const m=new THREE.Mesh(ge,gmat);m.position.z=z-.03;m.castShadow=true;g.add(m)}
+  return {yb,half,rise};
+}
+/* баня-сруб: брёвна, двускатная крыша, дверь, окно, труба; terrace — открытая терраса 2 м спереди */
+function mkBath(w,d,terrace){
+  const g=new THREE.Group(), r=.11, step=.2, rows=11, F=.3, bd=terrace?d-2:d, z0=-d/2, z1=z0+bd;
+  box(g,w,F,bd,MAT.found,0,F/2,z0+bd/2);
+  const gx=new THREE.CylinderGeometry(r,r,w+.26,10), gz=new THREE.CylinderGeometry(r,r,bd+.26,10);
+  for(let i=0;i<rows;i++){const y=F+r+i*step, m=i%2?MAT.logA:MAT.logB;
+    for(const z of [z0+r,z1-r]){const o=new THREE.Mesh(gx,m);o.rotation.z=Math.PI/2;o.position.set(0,y,z);o.castShadow=o.receiveShadow=true;g.add(o)}
+    for(const x of [-w/2+r,w/2-r]){const o=new THREE.Mesh(gz,i%2?MAT.logB:MAT.logA);o.rotation.x=Math.PI/2;o.position.set(x,y+step/2,z0+bd/2);o.castShadow=o.receiveShadow=true;g.add(o)}}
+  const Hw=F+rows*step+.08;
+  // дверь и окна
+  const dx=terrace?0:-w*.18;
+  box(g,.8,1.85,.06,MAT.door,dx,F+.95,z1+.01);box(g,.05,.05,.08,MAT.metal,dx+.28,F+.95,z1+.05);
+  box(g,.08,.62,.82,MAT.frame,w/2+.01,1.55,z0+bd*.5);box(g,.1,.5,.7,MAT.glass,w/2+.02,1.55,z0+bd*.5);
+  if(w>=4){box(g,.72,.56,.08,MAT.frame,w*.26,1.55,z1+.01);box(g,.6,.44,.1,MAT.glass,w*.26,1.55,z1+.02)}
+  const R=gableRoof(g,w,d,Hw,w*.34,.3,MAT.roofB,MAT.gable,terrace?[z0,z1,d/2]:[z0,z1]);
+  // труба
+  const cx=w*.2, cyRoof=R.yb+R.rise*(1-cx/R.half);
+  const ch=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,1.4,14),MAT.metal);ch.position.set(cx,cyRoof+.45,z0+bd*.3);ch.castShadow=true;g.add(ch);
+  const cap=new THREE.Mesh(new THREE.ConeGeometry(.24,.2,14),MAT.metal);cap.position.set(cx,cyRoof+1.25,z0+bd*.3);g.add(cap);
+  if(terrace){ // настил, столбы, перила, ступени
+    box(g,w,.12,2,MAT.deck,0,F-.06+.06,z1+1);
+    const ph=Hw-F, xs=[-w/2+.1,-w/6,w/6,w/2-.1];
+    for(const x of xs)box(g,.14,ph,.14,MAT.post2,x,F+ph/2,d/2-.1);
+    for(const x of [-w/2+.1,w/2-.1])box(g,.14,ph,.14,MAT.post2,x,F+ph/2,z1+.1);
+    const rails=[[-w/2+.1,-w/6,d/2-.1,"x"],[w/6,w/2-.1,d/2-.1,"x"],[z1+.1,d/2-.1,-w/2+.1,"z"],[z1+.1,d/2-.1,w/2-.1,"z"]];
+    for(const [a,b,c,ax] of rails){const L=b-a,m=(a+b)/2;
+      if(ax==="x"){box(g,L,.07,.09,MAT.post2,m,F+.95,c);for(let t=a+.22;t<b-.1;t+=.22)box(g,.04,.8,.04,MAT.post2,t,F+.5,c)}
+      else{box(g,.09,.07,L,MAT.post2,c,F+.95,m);for(let t=a+.22;t<b-.1;t+=.22)box(g,.04,.8,.04,MAT.post2,c,F+.5,t)}}
+    box(g,w/3-.2,.15,.45,MAT.deck,0,.08,d/2+.18);
+  }
+  return g;
+}
+/* шатровая крыша: конус с 4 гранями; поворот внутри, растяжение снаружи — иначе крыша получается косой */
+function hipRoof(g,R,rh,sz,y,mat){const o=new THREE.Group(),m=new THREE.Mesh(new THREE.ConeGeometry(R,rh,4,1),mat);m.rotation.y=Math.PI/4;m.castShadow=true;o.add(m);o.scale.z=sz;o.position.y=y;g.add(o)}
+function mkGazebo(w,d){
+  const g=new THREE.Group(), F=.2, H=2.35;
+  box(g,w,F,d,MAT.deck,0,F/2,0);
+  for(let x=-w/2+.15;x<w/2;x+=.3)box(g,.02,.005,d-.02,MAT.post2,x,F+.003,0);
+  const px=w>=4?[-w/2+.08,0,w/2-.08]:[-w/2+.08,w/2-.08], pz=d>=4?[-d/2+.08,0,d/2-.08]:[-d/2+.08,d/2-.08];
+  for(const x of px)for(const z of pz){if(Math.abs(x)>w/2-.2||Math.abs(z)>d/2-.2)box(g,.13,H,.13,MAT.post2,x,F+H/2,z)}
+  // перила с трёх сторон + спереди с проходом
+  const yR=F+.9, gap=.55;
+  const railX=(a,b,z)=>{box(g,b-a,.07,.08,MAT.post2,(a+b)/2,yR,z);for(let t=a+.18;t<b-.08;t+=.18)box(g,.035,.78,.035,MAT.post2,t,F+.42,z)};
+  const railZ=(a,b,x)=>{box(g,.08,.07,b-a,MAT.post2,x,yR,(a+b)/2);for(let t=a+.18;t<b-.08;t+=.18)box(g,.035,.78,.035,MAT.post2,x,F+.42,t)};
+  railX(-w/2+.08,w/2-.08,-d/2+.08);railZ(-d/2+.08,d/2-.08,-w/2+.08);railZ(-d/2+.08,d/2-.08,w/2-.08);
+  railX(-w/2+.08,-gap,d/2-.08);railX(gap,w/2-.08,d/2-.08);
+  // обвязка и крыша-шатёр
+  for(const s of [-1,1]){box(g,w,.12,.12,MAT.post2,0,F+H,s*(d/2-.08));box(g,.12,.12,d,MAT.post2,s*(w/2-.08),F+H,0)}
+  const ov=.35, R=(w+2*ov)/Math.SQRT2, rh=w*.38;
+  hipRoof(g,R,rh,(d+2*ov)/(w+2*ov),F+H+.06+rh/2,MAT.roofG);
+  // стол и скамьи
+  const tb=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.05,20),MAT.deck);tb.position.set(0,F+.75,-.1);tb.castShadow=true;g.add(tb);
+  box(g,.1,.72,.1,MAT.post2,0,F+.37,-.1);
+  box(g,w-.6,.05,.35,MAT.deck,0,F+.45,-d/2+.45);
+  return g;
+}
+function mkCabin(w,d){
+  const g=new THREE.Group(), F=.3, H=2.4;
+  for(const x of [-w/2+.25,w/2-.25])for(const z of [-d/2+.3,0,d/2-.3])box(g,.35,F,.35,MAT.found,x,F/2,z);
+  box(g,w,H,d,MAT.cabW,0,F+H/2,0);
+  for(let z=-d/2+.25;z<d/2-.1;z+=.3)for(const s of [-1,1])box(g,.03,H-.05,.05,MAT.cabRib,s*(w/2+.012),F+H/2,z);
+  box(g,w+.2,.1,d+.2,MAT.cabRoof,0,F+H+.05,0);
+  box(g,.06,1.95,.86,MAT.cabRoof,w/2+.04,F+1.0,d/2-1.1);
+  box(g,.06,.9,1.1,MAT.frame,w/2+.04,F+1.5,-.6);box(g,.08,.76,.96,MAT.glass,w/2+.05,F+1.5,-.6);
+  box(g,.9,.7,.06,MAT.frame,0,F+1.55,d/2+.03);box(g,.76,.56,.08,MAT.glass,0,F+1.55,d/2+.04);
+  return g;
+}
+function mkHouse(w,d){
+  const g=new THREE.Group(), F=.4, H=3.1;
+  box(g,w+.1,F,d+.1,MAT.found,0,F/2,0);box(g,w,H,d,MAT.hWall,0,F+H/2,0);
+  for(const x of [-w*.3,w*.3])box(g,1.3,1.4,.08,MAT.hWin,x,F+1.7,d/2+.01);
+  box(g,1,2.1,.08,MAT.door,0,F+1.05,d/2+.01);box(g,2.4,.2,1.4,MAT.found,0,.1,d/2+.7);
+  for(const s of [-1,1])for(const z of [-d*.28,d*.18])box(g,.08,1.4,1.3,MAT.hWin,s*(w/2+.01),F+1.7,z);
+  const ov=.5, R=(w+2*ov)/Math.SQRT2, rh=2.4;
+  hipRoof(g,R,rh,(d+2*ov)/(w+2*ov),F+H+rh/2,MAT.hRoof);
+  return g;
+}
+function mkModel(c){return c.kind==="bath"?mkBath(c.w,c.d,false):c.kind==="bathT"?mkBath(c.w,c.d,true):c.kind==="gaz"?mkGazebo(c.w,c.d):c.kind==="cab"?mkCabin(c.w,c.d):mkHouse(c.w,c.d)}
+const HT={bath:4.1,bathT:4.6,gaz:4.1,cab:3.3,house:6.4};
+
+/* ---------- участок: газон, забор, ворота, улица ---------- */
+function buildPlot(){
+  scene.remove(plot);dispose(plot);plot=new THREE.Group();
+  const W=st.W,L=st.L,S=Math.max(W,L);
+  const gr=new THREE.Mesh(new THREE.PlaneGeometry(S*8+60,S*8+60),MAT.ground);gr.rotation.x=-Math.PI/2;gr.position.y=-.03;gr.receiveShadow=true;plot.add(gr);
+  const rd=new THREE.Mesh(new THREE.PlaneGeometry(S*8+60,6),MAT.road);rd.rotation.x=-Math.PI/2;rd.position.set(0,-.02,L/2+5);rd.receiveShadow=true;plot.add(rd);
+  const gs=new THREE.Mesh(new THREE.PlaneGeometry(W,L),MAT.grass);gs.rotation.x=-Math.PI/2;gs.position.y=0;gs.receiveShadow=true;plot.add(gs);
+  // сетка 1 м (каждые 5 м ярче) — чтобы сверху читалось как план
+  const p1=[],p5=[];
+  for(let x=1;x<W;x++){(x%5?p1:p5).push(-W/2+x,.01,-L/2,-W/2+x,.01,L/2)}
+  for(let z=1;z<L;z++){(z%5?p1:p5).push(-W/2,.01,-L/2+z,W/2,.01,-L/2+z)}
+  for(const [arr,op] of [[p1,.10],[p5,.26]]){const ge=new THREE.BufferGeometry();ge.setAttribute("position",new THREE.Float32BufferAttribute(arr,3));plot.add(new THREE.LineSegments(ge,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:op})))}
+  // забор: штакетник по периметру, ворота со стороны улицы
+  const FH=1.6, gw=Math.min(4,W*.35);
+  const pk=[],ps=[];
+  const side=(ax,a,b,c,skip)=>{for(let t=a+.12;t<b;t+=.24){if(skip&&Math.abs(t)<gw/2)continue;pk.push(ax==="x"?[t,c,0]:[c,t,Math.PI/2])}
+    for(let t=a;t<=b+.01;t+=Math.max(2,(b-a)/Math.ceil((b-a)/2.5))){if(skip&&Math.abs(t)<gw/2)continue;ps.push(ax==="x"?[t,c]:[c,t])}};
+  side("x",-W/2,W/2,-L/2);side("x",-W/2,W/2,L/2,true);side("z",-L/2,L/2,-W/2);side("z",-L/2,L/2,W/2);
+  const pg=new THREE.BoxGeometry(.1,FH,.025), im=new THREE.InstancedMesh(pg,MAT.picket,pk.length), m4=new THREE.Matrix4(), q=new THREE.Quaternion(), one=new THREE.Vector3(1,1,1);
+  pk.forEach(([x,z,r],i)=>{q.setFromAxisAngle(new THREE.Vector3(0,1,0),r);m4.compose(new THREE.Vector3(x,FH/2,z),q,one);im.setMatrixAt(i,m4)});
+  im.castShadow=true;im.receiveShadow=true;plot.add(im);
+  const pg2=new THREE.BoxGeometry(.12,FH+.15,.12), im2=new THREE.InstancedMesh(pg2,MAT.post,ps.length);
+  ps.forEach(([x,z],i)=>{m4.makeTranslation(x,(FH+.15)/2,z);im2.setMatrixAt(i,m4)});im2.castShadow=true;plot.add(im2);
+  // прожилины + верхняя планка (сверху видна как линия забора)
+  for(const y of [.35,1.25])for(const z of [-L/2,L/2]){if(z>0){box(plot,W/2-gw/2,.07,.05,MAT.post,-(W/2+gw/2)/2,y,z-.04);box(plot,W/2-gw/2,.07,.05,MAT.post,(W/2+gw/2)/2,y,z-.04)}else box(plot,W,.07,.05,MAT.post,0,y,z+.04)}
+  for(const y of [.35,1.25])for(const x of [-W/2,W/2])box(plot,.05,.07,L,MAT.post,x+(x<0?.04:-.04),y,0);
+  for(const z of [-L/2,L/2]){if(z>0){box(plot,W/2-gw/2,.05,.2,MAT.post,-(W/2+gw/2)/2,FH+.02,z);box(plot,W/2-gw/2,.05,.2,MAT.post,(W/2+gw/2)/2,FH+.02,z)}else box(plot,W,.05,.2,MAT.post,0,FH+.02,z)}
+  for(const x of [-W/2,W/2])box(plot,.2,.05,L,MAT.post,x,FH+.02,0);
+  // ворота
+  box(plot,gw/2-.06,FH,.05,MAT.gate,-gw/4,FH/2+.05,L/2);box(plot,gw/2-.06,FH,.05,MAT.gate,gw/4,FH/2+.05,L/2);
+  for(const s of [-1,1])box(plot,.14,FH+.3,.14,MAT.gate,s*gw/2,(FH+.3)/2,L/2);
+  box(plot,gw,.12,.2,MAT.gate,0,FH+.12,L/2);
+  // размеры участка и подпись улицы
+  const O=0xf28c18;
+  dimG(plot,-W/2,L/2+1.4,W/2,L/2+1.4,fmM(W),O,.05,1);
+  dimG(plot,-W/2-1.4,-L/2,-W/2-1.4,L/2,fmM(L),O,.05,1);
+  const st1=label("Улица · ворота",{bd:null,bg:"rgba(29,39,51,.85)",fg:"#fff",px:23});st1.position.set(0,.4,L/2+4.6);plot.add(st1);
+  scene.add(plot);
+  const k=S*.75+8;Object.assign(sun.shadow.camera,{left:-k,right:k,top:k,bottom:-k,near:1,far:S*5+60});sun.shadow.camera.updateProjectionMatrix();
+  sun.position.set(S*.45,S*1.1+10,S*.6);sun.target.position.set(0,0,0);
+}
+
+/* ---------- объекты ---------- */
+function syncMeshes(){
+  for(const [id,g] of meshes){if(!st.objs.find(o=>o.id===id)){objRoot.remove(g);dispose(g);meshes.delete(id)}}
+  for(const o of st.objs){let g=meshes.get(o.id);if(!g){g=new THREE.Group();g.add(mkModel(CK(o.k)));g.userData.oid=o.id;g.traverse(m=>m.userData.oid=o.id);meshes.set(o.id,g);objRoot.add(g)}
+    g.rotation.y=o.rot?Math.PI/2:0;g.position.set(-st.W/2+o.ex+fw(o)/2,0,-st.L/2+o.ez+fd(o)/2)}
+}
+function buildOver(){
+  scene.remove(over);dispose(over);over=new THREE.Group();
+  const W=st.W,L=st.L, X=v=>-W/2+v, Z=v=>-L/2+v;
+  const green=0x1f9d55, orange=0xe07b00, red=0xd93025, blue=0x2f6fd6;
+  for(const o of st.objs){const c=CK(o.k), sel=o.id===st.sel;
+    const lb=label(c.exist?"Дом (уже есть)":c.name,sel?{bd:null,bg:"rgba(242,140,24,.97)",fg:"#fff",px:25}:{bd:null,bg:c.exist?"rgba(120,130,140,.88)":"rgba(29,39,51,.86)",fg:"#fff",px:22});
+    lb.position.set(X(o.ex+fw(o)/2),HT[c.kind]+(sel?1.6:.6),Z(o.ez+fd(o)/2));lb.userData.hideTop=sel;lb.userData.pr=sel?4:0;over.add(lb)}
+  const o=st.objs.find(v=>v.id===st.sel);
+  if(o){const w=fw(o),d=fd(o),R=rect(o),G=gaps(o),cx=X(o.ex+w/2),cz=Z(o.ez+d/2),pad=.45,t=.16;
+    // рамка выбранного
+    for(const s of [-1,1]){box(over,w+2*pad+t,.04,t,MAT.sel,cx,.03,cz+s*(d/2+pad));box(over,t,.04,d+2*pad+t,MAT.sel,cx+s*(w/2+pad),.03,cz)}
+    over.children.forEach(m=>m.castShadow=false);
+    const cl=v=>v<0?red:v<1?orange:green;
+    if(G.l>.05)dimG(over,X(0),cz,X(R.x0),cz,fmM(G.l),cl(G.l));
+    if(G.r>.05)dimG(over,X(R.x1),cz,X(W),cz,fmM(G.r),cl(G.r));
+    if(G.b>.05)dimG(over,cx,Z(0),cx,Z(R.z0),fmM(G.b),cl(G.b));
+    if(G.f>.05)dimG(over,cx,Z(R.z1),cx,Z(L),fmM(G.f),cl(G.f));
+    // до ближайших построек (не больше двух)
+    const near=st.objs.filter(v=>v!==o).map(v=>({v,...rdist(o,v)})).filter(e=>e.d>.05&&e.d<15).sort((a,b)=>a.d-b.d).slice(0,2);
+    for(const e of near){const A=e.A,B=e.B;let p,q;
+      if(e.dz===0){const zm=(Math.max(A.z0,B.z0)+Math.min(A.z1,B.z1))/2;p=[A.x1<=B.x0?A.x1:A.x0,zm];q=[A.x1<=B.x0?B.x0:B.x1,zm]}
+      else if(e.dx===0){const xm=(Math.max(A.x0,B.x0)+Math.min(A.x1,B.x1))/2;p=[xm,A.z1<=B.z0?A.z1:A.z0];q=[xm,A.z1<=B.z0?B.z0:B.z1]}
+      else{p=[A.x1<=B.x0?A.x1:A.x0,A.z1<=B.z0?A.z1:A.z0];q=[A.x1<=B.x0?B.x0:B.x1,A.z1<=B.z0?B.z0:B.z1]}
+      dimG(over,X(p[0]),Z(p[1]),X(q[0]),Z(q[1]),fmM(e.d),blue,.2,2)}
+  }
+  scene.add(over);
+}
+function check(){
+  const os=st.objs;
+  for(const o of os){const c=CK(o.k);const ox=Math.max(0,fw(o)-st.W),oz=Math.max(0,fd(o)-st.L);
+    if(ox>0||oz>0)return{c:"bad",t:`✕ ${c.type} выходит за участок на ${fmM(Math.max(ox,oz))}`,o}}
+  for(let i=0;i<os.length;i++)for(let j=i+1;j<os.length;j++)if(overlap(os[i],os[j])){const a=CK(os[i].k),b=CK(os[j].k);
+    return{c:"warn",t:`⚠ Объекты пересекаются: ${a.name.toLowerCase()} и ${b.name.toLowerCase()}`}}
+  for(const o of os){const c=CK(o.k);if(c.exist)continue;const G=gaps(o),m=Math.min(G.l,G.r,G.b,G.f);
+    if(m<1-1e-6)return{c:"warn",t:`⚠ ${c.type} ближе 1 м к забору — уточните нормы у продавца`}}
+  if(!os.some(o=>!CK(o.k).exist))return{c:"none",t:"Добавьте баню, беседку или бытовку из каталога ниже"};
+  const used=os.reduce((s,o)=>s+fw(o)*fd(o),0);
+  return{c:"ok",t:`✓ Всё помещается · занято ${fm(used)} м² из ${fm(st.W*st.L)} м²`};
+}
+function update(){syncMeshes();buildOver();const r=check();const f=$("fit");f.className="fit "+r.c;f.textContent=r.t;ui(r)}
+
+/* свободное место для нового объекта: 1 м от забора и 1,5 м от построек */
+function place(o){
+  const w=fw(o),d=fd(o);
+  for(const [fg,og] of [[1,1.5],[1,.5],[0,0]]){
+    for(let ez=fg;ez<=st.L-d-fg+1e-6;ez+=.5)for(let ex=fg;ex<=st.W-w-fg+1e-6;ex+=.5){o.ex=ex;o.ez=ez;
+      if(st.objs.every(v=>v===o||rdist(o,v).d>=og&&!overlap(o,v)))return}}
+  o.ex=0;o.ez=0;clampO(o);
+}
+function addObj(k){
+  const c=CK(k);
+  if(c.exist){const h=st.objs.find(o=>o.k===k);if(h){st.sel=h.id;update();return}}
+  const o={id:uid++,k,ex:0,ez:0,rot:false};st.objs.push(o);place(o);st.sel=o.id;update();
+}
+
+/* ---------- камеры и виды ---------- */
+let curView="iso";
+function fit(view){
+  const W=st.W,L=st.L, r=stage.getBoundingClientRect(), asp=r.width/Math.max(1,r.height);
+  if(view==="top"){
+    cam=camO;ctr.object=camO;ctr.enableRotate=false;ctr.touches.ONE=THREE.TOUCH.PAN;ctr.mouseButtons.LEFT=THREE.MOUSE.PAN;
+    const Hp=Math.max(1,r.height), Wp=Math.max(1,r.width), topPx=74, botPx=8;
+    const wpp=Math.max((L+7)/(Hp-topPx-botPx),(W+5)/Wp); // метров на пиксель
+    const hH=wpp*Hp/2, cz=2.5-(topPx-botPx)/2*wpp; // участок ниже кнопок; +2,5 м — место для размера и подписи улицы
+    Object.assign(camO,{top:hH,bottom:-hH,left:-hH*asp,right:hH*asp,zoom:1});camO.updateProjectionMatrix();
+    camO.position.set(0,200,cz+.001);ctr.target.set(0,0,cz);
+  }else{
+    cam=camP;ctr.object=camP;ctr.enableRotate=true;ctr.touches.ONE=THREE.TOUCH.ROTATE;ctr.mouseButtons.LEFT=THREE.MOUSE.ROTATE;
+    camP.aspect=asp;camP.updateProjectionMatrix();
+    const rad=.5*Math.hypot(W,L)+2, fv=camP.fov*Math.PI/180, fh=2*Math.atan(Math.tan(fv/2)*asp);
+    const dist=rad/Math.sin(Math.min(fv,fh)/2)*(view==="iso"?.9:.8);
+    const dir=view==="iso"?[.42,.95,1]:[0,.42,1];
+    const t=new THREE.Vector3(0,0,view==="iso"?-.1*L:.06*L);
+    camP.position.copy(t).add(new THREE.Vector3(...dir).normalize().multiplyScalar(dist));ctr.target.copy(t);
+  }
+  ctr.update();
+}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x===b));curView=b.dataset.v;$("hint").style.opacity=0;fit(curView)});
+function resize(){const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false)}
+new ResizeObserver(()=>{resize();fit(curView)}).observe(stage);
+const tmp=new THREE.Vector3();
+/* подписи: постоянный размер + если две подписи наезжают друг на друга, остаётся более важная
+   (отступы выбранного > расстояния до построек > размеры участка > названия) */
+function sizeLabels(){const H=stage.clientHeight||1, Wd=stage.clientWidth||1;
+  const k=cam.isPerspectiveCamera?2*Math.tan(cam.fov*Math.PI/360)/H:(cam.top-cam.bottom)/cam.zoom/H;
+  const all=[];
+  for(const g of [plot,over])for(const s of g.children)if(s.isSprite){const h=s.userData.px*k;s.scale.set(h*s.userData.ar,h,1);
+    s.visible=!(s.userData.hideTop&&cam===camO);if(s.visible)all.push(s)}
+  all.sort((a,b)=>(b.userData.pr||0)-(a.userData.pr||0));
+  const placed=[];
+  for(const s of all){tmp.copy(s.position).project(cam);if(tmp.z>1){s.visible=false;continue}
+    const x=(tmp.x+1)/2*Wd, y=(1-tmp.y)/2*H, hw=s.userData.px*s.userData.ar/2*.92, hh=s.userData.px*.42;
+    const r=[x-hw,y-hh,x+hw,y+hh];
+    if(placed.some(q=>r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3])){s.visible=false;continue}
+    placed.push(r)}}
+renderer.setAnimationLoop(()=>{ctr.update();sizeLabels();renderer.render(scene,cam)});
+
+/* выбор объекта касанием */
+const ray=new THREE.Raycaster();let down=null;
+cv.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY]});
+cv.addEventListener("pointerup",e=>{if(!down)return;const m=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(m>8)return;
+  const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);
+  const hit=ray.intersectObjects(objRoot.children,true)[0];if(hit&&hit.object.userData.oid){st.sel=hit.object.userData.oid;update()}});
+
+/* ---------- интерфейс ---------- */
+function setNum(k,v){v=Math.round((+String(v).replace(",",".")||0)*2)/2;v=Math.max(LIM[k][0],Math.min(LIM[k][1],v));st[k]=v;$("i"+k).value=fm(v);
+  st.objs.forEach(clampO);buildPlot();update();fit(curView)}
+document.querySelectorAll(".num button").forEach(b=>b.onclick=()=>setNum(b.dataset.n,st[b.dataset.n]+(+b.dataset.s)));
+["W","L"].forEach(k=>$("i"+k).addEventListener("change",e=>setNum(k,e.target.value)));
+/* кнопки создаются один раз, дальше только подсвечиваются — иначе нажатие может «потеряться» при перерисовке */
+function buildStatic(){
+  const p=$("presets");for(const r of PRESETS){const b=document.createElement("button");b.innerHTML=`${r.t}<small>${r.W} × ${r.L} м</small>`;
+    b.onclick=()=>{st.W=r.W;st.L=r.L;$("iW").value=fm(r.W);$("iL").value=fm(r.L);st.objs.forEach(clampO);buildPlot();update();fit(curView)};p.appendChild(b)}
+  const c=$("cat");for(const k of CAT){const b=document.createElement("button");if(k.exist)b.classList.add("ex");
+    b.innerHTML=`${k.name}<small>${k.exist?"уже есть · для ориентира":(fm(k.w)+" × "+fm(k.d)+" м · ≈ "+mln(k.price))}</small><i></i>`;
+    b.onclick=()=>addObj(k.k);c.appendChild(b)}
+}
+const rows=new Map(); // id -> строка списка
+function gapTxt(o){const G=gaps(o);return `слева ${fmM(G.l)} · справа ${fmM(G.r)} · сзади ${fmM(G.b)} · до улицы ${fmM(G.f)}`}
+function total(){return st.objs.reduce((s,o)=>s+CK(o.k).price,0)}
+function ui(r){
+  const sel=st.objs.find(o=>o.id===st.sel);
+  [...$("presets").children].forEach((b,i)=>b.className=(PRESETS[i].W===st.W&&PRESETS[i].L===st.L)?"on":"");
+  [...$("cat").children].forEach((b,i)=>{const k=CAT[i],n=st.objs.filter(o=>o.k===k.k).length;
+    b.classList.toggle("has",n>0);b.classList.toggle("on",!!sel&&sel.k===k.k);b.querySelector("i").textContent=n>1?"×"+n:"✓"});
+  // список «На участке»: строки по id, текст обновляется на месте
+  const L=$("list");
+  for(const [id,el] of rows)if(!st.objs.find(o=>o.id===id)){el.remove();rows.delete(id)}
+  for(const o of st.objs){let el=rows.get(o.id);const c=CK(o.k);
+    if(!el){el=document.createElement("div");el.className="item"+(c.exist?" ex":"");el.innerHTML=`<div><span></span><small></small></div><button>Убрать</button>`;
+      el.onclick=()=>{st.sel=o.id;update()};el.querySelector("button").onclick=e=>{e.stopPropagation();delObj(o.id)};rows.set(o.id,el);L.appendChild(el)}
+    el.classList.toggle("on",o.id===st.sel);
+    el.querySelector("span").textContent=(c.exist?"Дом 8×10 (уже есть)":c.name)+(o.rot?" · повёрнута":"")+(c.exist?"":" · ≈ "+mln(c.price));
+    el.querySelector("small").textContent=gapTxt(o)}
+  let em=$("emptyL");if(!st.objs.length){if(!em){em=document.createElement("div");em.id="emptyL";em.className="empty";em.textContent="Пока пусто — выберите в каталоге выше.";L.appendChild(em)}}else if(em)em.remove();
+  // панель стрелок
+  ["mL","mR","mU","mD","rot","del"].forEach(id=>$(id).disabled=!sel);
+  if(sel){const c=CK(sel.k),G=gaps(sel);$("mTxt").innerHTML=`${c.exist?"Дом (уже есть)":c.name}<small>слева ${fmM(G.l)} · справа ${fmM(G.r)}<br>сзади ${fmM(G.b)} · до улицы ${fmM(G.f)}</small>`}
+  else $("mTxt").innerHTML=`Ничего не выбрано<small>выберите объект в каталоге или нажмите на него в 3D</small>`;
+  $("vW").textContent=fmM(st.W);$("vL").textContent=fmM(st.L);
+  $("dims").innerHTML=`Участок ${fm(st.W)} × ${fm(st.L)} м<small>${sotki(st.W,st.L)} · ${fmt(Math.round(st.W*st.L))} м²</small>`;
+  const buy=st.objs.filter(o=>!CK(o.k).exist), sum=total();
+  $("price").innerHTML=buy.length?`Примерно <b>${fmt(sum)} ₸</b><small>пример расчёта: ${buy.map(o=>CK(o.k).name.toLowerCase()+" ≈ "+mln(CK(o.k).price)).join(" + ")}. Дом не считается. В вашей версии — ваши цены.</small>`
+    :`Примерно <b>0 ₸</b><small>добавьте баню или беседку — сумма посчитается по объектам. Цены — пример.</small>`;
+  // текст заказа
+  const lines=st.objs.map(o=>{const c=CK(o.k),G=gaps(o);return `— ${c.exist?"уже есть: дом 8×10 м":c.name+" м"}${o.rot?" (повёрнута на 90°)":""}: от забора слева ${fmM(G.l)}, справа ${fmM(G.r)}, сзади ${fmM(G.b)}, со стороны улицы ${fmM(G.f)}`});
+  const msg=`Здравствуйте! Хочу поставить на участок:\n— мой участок: ${fm(st.W)} × ${fm(st.L)} м (${sotki(st.W,st.L)}), ширина — вдоль улицы\n`+(lines.length?lines.join("\n"):"— пока не выбрал, подскажите вариант")+
+    `\n— на сайте примерно ${fmt(sum)} ₸`+(r&&r.c!=="ok"&&r.c!=="none"?`\n(на сайте показало: ${r.t.replace(/^[✕⚠]\s*/,"")})`:"")+`\nКогда можно приехать на замер участка?`;
+  $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+  $("send").classList.toggle("off",!buy.length);
+}
+function delObj(id){st.objs=st.objs.filter(o=>o.id!==id);if(st.sel===id){const b=st.objs.filter(o=>!CK(o.k).exist);st.sel=(b[b.length-1]||st.objs[st.objs.length-1]||{}).id??null}update()}
+$("del").onclick=()=>{if(st.sel!=null)delObj(st.sel)};
+$("rot").onclick=()=>{const o=st.objs.find(v=>v.id===st.sel);if(!o)return;const w0=fw(o),d0=fd(o);o.rot=!o.rot;o.ex+=(w0-fw(o))/2;o.ez+=(d0-fd(o))/2;clampO(o);update()};
+/* стрелки: шаг 0,5 м, если держать — едет; в забор упирается */
+function nudge(dx,dz){const o=st.objs.find(v=>v.id===st.sel);if(!o)return;const ex=o.ex,ez=o.ez;o.ex+=dx*.5;o.ez+=dz*.5;clampO(o);if(o.ex!==ex||o.ez!==ez)update()}
+for(const [id,dx,dz] of [["mL",-1,0],["mR",1,0],["mU",0,-1],["mD",0,1]]){const b=$(id);let t1=null,t2=null;
+  const stop=()=>{clearTimeout(t1);clearInterval(t2);t1=t2=null};
+  b.addEventListener("pointerdown",e=>{e.preventDefault();stop();nudge(dx,dz);t1=setTimeout(()=>{t2=setInterval(()=>nudge(dx,dz),110)},380)});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener("contextmenu",e=>e.preventDefault());}
+
+/* старт: дом уже стоит, баня 4×6 в дальнем углу */
+st.objs.push({id:uid++,k:"house",ex:3,ez:14,rot:false},{id:uid++,k:"b46",ex:14,ez:2,rot:false});st.sel=2;
+buildStatic();buildPlot();update();resize();fit(curView);
+window.__ready=true;
+</script>
+<script>{/* счётчик DIGITAL FLOW: открытия и нажатия «Отправить заказ» (без личных данных) */
+const NS="dflow-kz",SL="uchastok",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+const hit=k=>{if(me)return;try{fetch("https://api.counterapi.dev/v1/"+NS+"/"+SL+"-"+k+"/up",{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(e){}};
+hit("open");hit("open-"+D);
+const s=document.getElementById("send");if(s)s.addEventListener("click",()=>{hit("order");hit("order-"+D)});
+}</script>
+</body>
+</html>
