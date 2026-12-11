@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Вывеска для вашего магазина — пример DIGITAL FLOW</title>
+<meta name="description" content="Впишите название, выберите световые буквы, лайтбокс или табличку — посмотрите вывеску на фасаде днём и ночью. Заказ в WhatsApp в одну кнопку.">
+<meta property="og:title" content="Вывеска для вашего магазина — пример">
+<meta property="og:description" content="Впишите название магазина — вывеска появится на фасаде в 3D, днём и ночью, и сразу видно, поместится ли она. Заказ с размерами в WhatsApp.">
+<meta name="theme-color" content="#1d2733">
+<style>
+:root{--ink:#17202a;--mute:#66727f;--line:#e2e6ea;--bg:#f3f5f7;--card:#fff;--acc:#f28c18;--acc2:#d97300;--wa:#25b264;--dark:#1d2733}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{background:var(--dark);color:#fff;padding:12px 16px}
+.top{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.04em}
+.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;color:#aeb8c3;text-transform:uppercase;margin-top:2px}
+.logo b{color:var(--acc)}
+.wa{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--wa)}
+.wa svg{width:22px;height:22px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.wrap>*{min-width:0}
+html,body{overflow-x:hidden}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:20px 16px}.stage{border-radius:18px}.panel{border-radius:18px}}
+.stage{position:relative;height:56vh;min-height:330px;background:linear-gradient(180deg,#dfe9f2 0%,#f4f6f8 100%);overflow:hidden;touch-action:none;transition:background .4s}
+.stage.night{background:linear-gradient(180deg,#070c16 0%,#18212f 100%)}
+@media(min-width:900px){.stage{height:640px}}
+#cv{width:100%;height:100%;display:block}
+.dims{position:absolute;left:12px;top:12px;max-width:62%;background:rgba(255,255,255,.92);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.dims small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12.5px;color:var(--mute);pointer-events:none;transition:opacity .4s}
+.stage.night .hint{color:#9aa7b5}
+.views{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.views button{background:rgba(255,255,255,.94);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.views button.on{background:var(--dark);color:#fff}
+.views .nb{margin-top:6px;background:#1d2733;color:#ffd36b}
+.stage.night .views .nb{background:#fff6dc;color:#1d2733}
+.panel{background:var(--card);padding:16px 16px 110px}
+h2{font-size:17px;margin:4px 0 10px}
+.presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:none}
+.presets button{flex:0 0 auto;border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;text-align:left;font-size:13px;font-weight:700;background:#fff}
+.presets button small{display:block;font-weight:600;color:var(--mute);font-size:11.5px}
+.presets button.on{border-color:var(--acc);background:#fff6ec}
+.row{margin-top:14px}
+.lbl{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--mute);font-weight:600;margin-bottom:7px}
+.lbl b{color:var(--ink);text-align:right}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{min-width:58px;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
+.opts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.sw{display:flex;align-items:center;gap:8px}
+.sw i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.note{font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:12px}
+.send{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.send a{display:flex;align-items:center;justify-content:center;gap:8px;max-width:640px;margin:0 auto;height:52px;border-radius:14px;background:var(--wa);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.fit{position:absolute;left:12px;right:12px;bottom:34px;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13.5px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.fit.ok{background:rgba(232,248,238,.96);color:#137a3f}
+.fit.bad{background:rgba(253,236,234,.97);color:#b3261e}
+.fit.info{background:rgba(255,255,255,.94);color:var(--ink)}
+.num{display:flex;align-items:center;gap:8px}
+.num button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);font-size:20px;font-weight:700;background:#fff}
+.num input{width:96px;height:40px;border-radius:10px;border:1.5px solid var(--line);text-align:center;font:800 16px -apple-system,Roboto,Arial,sans-serif;color:var(--ink)}
+.num span{color:var(--mute);font-weight:600;font-size:13px}
+.txt{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);padding:0 14px;font:800 18px -apple-system,Roboto,Arial,sans-serif;color:var(--ink);letter-spacing:.04em}
+.txt:focus,.num input:focus{outline:none;border-color:var(--acc)}
+.sec{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);margin:18px 0 2px}
+.posts{margin-top:14px;display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.posts b{font-size:18px;color:var(--ink);min-width:24px;text-align:center;white-space:nowrap}
+.price{margin-top:16px;background:#fff6ec;border-radius:14px;padding:12px 14px;font-weight:700}
+.price b{font-size:22px;color:var(--acc2)}.price small{display:block;color:var(--mute);font-weight:500;font-size:12.5px;margin-top:2px}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120px}
+</style>
+<style>
+#dfGate{position:fixed;inset:0;z-index:99;background:#f3f5f7;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:20px 16px;font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#17202a}
+#dfGate .dfBox{max-width:440px;width:100%;background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 6px 30px rgba(0,0,0,.08);text-align:left}
+#dfGate .dfTag{display:inline-block;background:#1d2733;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;margin-bottom:12px}
+#dfGate h1{font-size:23px;line-height:1.25;margin:0 0 8px}
+#dfGate .dfSub{color:#66727f;margin:0 0 16px}
+#dfGate .dfPrice{background:#fff4e6;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+#dfGate .dfPrice span{font-size:26px;font-weight:800;color:#d97300}
+#dfGate .dfPrice small{color:#66727f;font-weight:500}
+#dfGate ul{margin:0 0 18px;padding-left:20px}#dfGate li{margin:4px 0}
+#dfGate .dfBtn{display:block;text-align:center;background:#25b264;color:#fff;font-weight:800;font-size:17px;padding:15px;border-radius:14px;text-decoration:none}
+#dfGate .dfFoot{text-align:center;color:#66727f;font-size:13px;margin:12px 0 0}
+#dfLeft{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:50;background:rgba(29,39,51,.88);color:#fff;font:600 12.5px/1 -apple-system,Roboto,Arial,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none}
+body.dfLock{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style>
+<script>
+/* Демо-просмотр: 5 минут с первого открытия на этом устройстве, потом заставка.
+   Телефон Ерлана (df-me = 1, ставится на странице статистики) — без ограничения. */
+(function(){
+  var MIN=5,KEY="df-vyveska-first",me=false,first=0,now=Date.now();
+  try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+  if(me)return;
+  try{first=+localStorage.getItem(KEY)||0;if(!first){first=now;localStorage.setItem(KEY,String(now))}}catch(e){first=now}
+  var end=first+MIN*60000;
+  function close(){
+    window.DF_CLOSED=true;
+    var g=document.getElementById("dfGate");if(g)return;
+    var wa="https://wa.me/77773666265?text="+encodeURIComponent("Здравствуйте, Ерлан! Посмотрел 3D-вывеску на фасаде. Хочу такой каталог для своих товаров.");
+    document.body.innerHTML='<div id="dfGate"><div class="dfBox">'+
+      '<div class="dfTag">Демо-просмотр закончился</div>'+
+      '<h1>3D-примерка вывесок для ваших клиентов</h1>'+
+      '<p class="dfSub">Покупатель вписывает название, выбирает тип вывески, высоту букв и цвета, видит её на фасаде днём и ночью, сразу видит примерную цену и одной кнопкой отправляет заказ с размерами вам в WhatsApp.</p>'+
+      '<div class="dfPrice"><span>от 30 000 ₸</span> разово<br><small>стартовая цена для первых клиентов · обновления — 5 000 ₸ в месяц · можно частями: 15 000 ₸ сейчас, остальное после запуска</small></div>'+
+      '<ul><li>Ваши типы вывесок, цвета и цены</li><li>Заказ приходит на ваш WhatsApp</li><li>Ссылка для Instagram, 2ГИС и рассылки</li><li>Пример на 1–2 ваших изделиях — бесплатно</li></ul>'+
+      '<a class="dfBtn" href="'+wa+'">Написать в WhatsApp</a>'+
+      '<p class="dfFoot">Ерлан · DIGITAL FLOW · +7 777 366 62 65</p>'+
+      '</div></div>';
+  }
+  if(now>=end){window.DF_CLOSED=true;document.addEventListener("DOMContentLoaded",close);return}
+  document.addEventListener("DOMContentLoaded",function(){
+    document.body.classList.add("dfLock");
+    document.addEventListener("contextmenu",function(e){e.preventDefault()});
+    var t=document.createElement("div");t.id="dfLeft";document.body.appendChild(t);
+    (function tick(){var s=Math.max(0,Math.round((end-Date.now())/1000));
+      if(s<=0){close();return}
+      t.textContent="Демо-просмотр: осталось "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+      setTimeout(tick,1000)})();
+  });
+})();
+</script>
+</head>
+<body>
+<div style="background:#0f151c;color:#fff;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:8px max(5vw,16px)">Пример каталога от DIGITAL FLOW · так может выглядеть ваш сайт</div>
+
+<header><div class="top">
+  <div class="logo">ВАШИ <b>ВЫВЕСКИ</b><small>Световые буквы и вывески · пример каталога</small></div>
+  <a class="wa" href="https://wa.me/77773666265" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+</div></header>
+
+<div class="wrap">
+  <div><div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="dims" id="dims"></div>
+    <div class="views"><button data-v="iso" class="on">3D</button><button data-v="front">Спереди</button><button data-v="side">Сбоку</button><button class="nb" id="nb">☾ Ночь</button></div>
+    <div class="fit" id="fit"></div>
+    <div class="hint" id="hint">Крутите пальцем · сведите пальцы, чтобы приблизить</div>
+  </div></div>
+
+  <div class="panel">
+    <h2>Вывеска для вашего магазина: как она будет смотреться?</h2>
+    <div class="presets" id="presets" style="margin-top:8px"></div>
+    <div class="sec">Текст вывески</div>
+    <div class="row"><div class="lbl">Название <span id="vT"></span></div>
+      <input class="txt" id="iT" maxlength="20" value="ВАШ МАГАЗИН" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="Текст вывески"></div>
+    <div class="row"><div class="lbl">Тип вывески <b id="vY"></b></div><div class="opts" id="oY"></div></div>
+    <div class="sec">Размер</div>
+    <div class="row"><div class="lbl">Высота букв <b id="vH"></b></div><div class="opts" id="oH"></div></div>
+    <div class="row"><div class="lbl">Ширина фасада <span>от 3 до 15 м</span></div><div class="num"><button data-n="F" data-s="-0.5" aria-label="Уже">−</button><input id="iF" inputmode="decimal" value="6"><button data-n="F" data-s="0.5" aria-label="Шире">+</button><span>м</span></div></div>
+    <div class="posts"><b id="vL"></b><span id="vLt"></span></div>
+    <div class="sec">Цвет и свет</div>
+    <div class="row"><div class="lbl"><span id="lF">Цвет лица букв</span> <b id="vF"></b></div><div class="opts" id="oF"></div></div>
+    <div class="row"><div class="lbl"><span id="lS">Цвет боковины</span> <b id="vS"></b></div><div class="opts" id="oS"></div></div>
+    <div class="row"><div class="lbl">Подсветка <b id="vG"></b></div><div class="opts" id="oG"></div></div>
+    <div class="row"><div class="lbl">Как смотреть <b id="vN"></b></div><div class="opts" id="oN"></div></div>
+    <div class="price" id="price"></div>
+    <p class="note">Это пример: типы вывесок, цвета и цены — для показа. В вашей версии будут ваши изделия и ваш расчёт цены. Монтаж и точная цена — после замера фасада.</p>
+  </div>
+</div>
+<footer>Пример сделан DIGITAL FLOW · Ерлан, +7 777 366 62 65</footer>
+<div class="send"><a id="send" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+if(window.DF_CLOSED)throw new Error("demo closed");
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const PHONE="77773666265"; // пример: заказы приходят Ерлану
+const $=id=>document.getElementById(id);
+const DEF="ВАШ МАГАЗИН";
+const TYPES=[{k:"letters",name:"Световые буквы"},{k:"box",name:"Лайтбокс"},{k:"plate",name:"Табличка"}];
+const HOPT=[20,30,40,60];
+const FACE=[{k:"white",name:"Белый",c:0xf4f4f0},{k:"red",name:"Красный",c:0xd7262b},{k:"yellow",name:"Жёлтый",c:0xf6c21c},{k:"blue",name:"Синий",c:0x1f5fc4},{k:"green",name:"Зелёный",c:0x1f9d55},{k:"black",name:"Чёрный",c:0x1d1d1f}];
+const SIDE=[{k:"black",name:"Чёрный",c:0x1d1d1f},{k:"white",name:"Белый",c:0xf0f0ec},{k:"silver",name:"Серебро",c:0xb8bdc3,metal:1},{k:"gold",name:"Золото",c:0xc9a24a,metal:1}];
+const LIGHT=[{k:"face",name:"Лицевая",rate:2000},{k:"back",name:"Контражур",rate:2500},{k:"none",name:"Без подсветки",rate:1500}];
+const RATE_BOX=60000, RATE_PLATE=20000; // ₸ за м², пример
+const PRESETS=[
+ {t:"Кофейня",s:"буквы 40 см · лицевая",T:"КОФЕЙНЯ",y:"letters",h:40,f:"white",sd:"black",g:"face",F:6},
+ {t:"Пекарня",s:"лайтбокс 30 см",T:"ДӘМДІ НАН",y:"box",h:30,f:"red",sd:"white",g:"face",F:5},
+ {t:"Цветы",s:"контражур 60 см",T:"ЦВЕТЫ",y:"letters",h:60,f:"black",sd:"black",g:"back",F:6},
+ {t:"Салон",s:"табличка 20 см",T:"SALON BEAUTY",y:"plate",h:20,f:"black",sd:"white",g:"none",F:4}
+];
+const st={T:DEF,y:"letters",h:30,f:"white",sd:"black",g:"face",F:6,n:false};
+const FH=4.6, SY=3.65; // высота фасада, центр вывески над входом
+const fm=v=>(Math.round(v*100)/100).toLocaleString("ru-RU",{maximumFractionDigits:2});
+const fmt=v=>v.toLocaleString("ru-RU");
+const r05=v=>Math.round(v*20)/20;
+const nm=(A,k)=>A.find(x=>x.k===k).name;
+const fnd=(A,k)=>A.find(x=>x.k===k);
+const plural=(n,a,b,c)=>{const m=n%100,d=n%10;return m>10&&m<20?c:d===1?a:d>=2&&d<=4?b:c};
+const nLet=()=>[...st.T.replace(/\s/g,"")].length;
+const nSp=()=>(st.T.trim().match(/\s+/g)||[]).length;
+const H=()=>st.h/100;
+/* длина текста: ≈ высота × 0,7 на букву + 0,5 высоты на пробел */
+const textLen=()=>r05(H()*(.7*nLet()+.5*nSp()));
+function signSize(){const L=textLen(),h=H();
+  if(st.y==="letters")return {w:L,hh:h,L};
+  if(st.y==="box")return {w:r05(Math.max(.6,L+h*.9)),hh:r05(h*1.9),L};
+  return {w:r05(Math.max(.5,L+h*.8)),hh:r05(h*1.7),L}}
+const lightOn=()=>st.y!=="plate"&&st.g!=="none";
+function price(){const s=signSize();
+  if(st.y==="letters")return Math.round(fnd(LIGHT,st.g).rate*st.h*nLet()/1000)*1000;
+  return Math.round(s.w*s.hh*(st.y==="box"?RATE_BOX:RATE_PLATE)/1000)*1000}
+function fitCheck(){const s=signSize(),m=Math.floor((st.F-s.w)/2*20+1e-9)/20;return {w:s.w,m,ok:m>=.15-1e-9}}
+
+/* ---------- сцена ---------- */
+const cv=$("cv"), stage=$("stage");
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setClearColor(0,0); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xeef2f5,30,80);
+const pmrem=new THREE.PMREMGenerator(renderer);
+const ENV=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+scene.environment=ENV;
+const cam=new THREE.PerspectiveCamera(38,1,.1,200);
+const ctr=new OrbitControls(cam,cv);
+ctr.enableDamping=true; ctr.dampingFactor=.08; ctr.minDistance=1.2; ctr.maxDistance=45; ctr.maxPolarAngle=Math.PI*.49;
+ctr.minAzimuthAngle=-Math.PI*.45; ctr.maxAzimuthAngle=Math.PI*.45; /* не заходим за стену */
+let touched=false;
+ctr.addEventListener("start",()=>{if(!touched){touched=true;$("hint").style.opacity=0}});
+const hemi=new THREE.HemisphereLight(0xffffff,0xbfb6a8,.75); scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,1.6);
+sun.position.set(6,10,9); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-11,right:11,top:9,bottom:-5,near:1,far:40}); sun.shadow.bias=-.0005; scene.add(sun);
+const glow=new THREE.PointLight(0xfff1d6,0,7,2); scene.add(glow); /* ночью — свет вывески на стену и тротуар */
+
+function canvasTex(draw,size=256){const c=document.createElement("canvas");c.width=c.height=size;draw(c.getContext("2d"),size);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const texPave=canvasTex((x,S)=>{x.fillStyle="#a9a397";x.fillRect(0,0,S,S);const n=4,p=S/n;
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){const v=196+((r*7+c*13)%5)*6;x.fillStyle=`rgb(${v},${v-6},${v-16})`;x.fillRect(c*p+2,r*p+2,p-4,p-4)}});
+const texRoad=canvasTex((x,S)=>{x.fillStyle="#4a4d52";x.fillRect(0,0,S,S);for(let i=0;i<900;i++){const v=60+Math.random()*40|0;x.fillStyle=`rgb(${v},${v},${v+3})`;x.fillRect(Math.random()*S,Math.random()*S,2,2)}});
+const texWall=canvasTex((x,S)=>{x.fillStyle="#fff";x.fillRect(0,0,S,S);x.fillStyle="rgba(0,0,0,.07)";for(let i=0;i<4;i++)x.fillRect(0,i*S/4,S,2);x.fillRect(0,0,2,S)});
+
+let street=new THREE.Group(), sign=new THREE.Group(), dims3=new THREE.Group(); scene.add(street,sign,dims3);
+let TMP=[]; // временные текстуры вывески
+function dispose(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map&&o.material.map.userData.tmp)o.material.map.dispose()})}
+let LS=1;
+function label(t,col="#f28c18"){const c=document.createElement("canvas");c.width=320;c.height=80;const x=c.getContext("2d");
+  x.font="800 34px -apple-system,Segoe UI,Roboto,Arial";const tw=Math.min(300,x.measureText(t).width+44);
+  x.fillStyle="rgba(255,255,255,.96)";x.beginPath();x.roundRect(160-tw/2,10,tw,60,30);x.fill();x.strokeStyle=col;x.lineWidth=4;x.stroke();
+  x.fillStyle="#17202a";x.textAlign="center";x.textBaseline="middle";x.fillText(t,160,41);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;tx.userData.tmp=true;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,sizeAttenuation:false}));s.scale.set(.2,.05,1); /* постоянный размер на экране */s.renderOrder=10;return s}
+const hex=c=>"#"+c.toString(16).padStart(6,"0");
+function seg(g,a,b,col){const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]);const l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:col,depthTest:false}));l.renderOrder=9;g.add(l)}
+function dimH(g,x0,x1,y,z,txt,col){const t=.06*LS;seg(g,[x0,y,z],[x1,y,z],col);seg(g,[x0,y-t,z],[x0,y+t,z],col);seg(g,[x1,y-t,z],[x1,y+t,z],col);const l=label(txt,hex(col));l.position.set((x0+x1)/2,y,z);g.add(l)}
+function dimV(g,x,y0,y1,z,txt,col){const t=.06*LS;seg(g,[x,y0,z],[x,y1,z],col);seg(g,[x-t,y0,z],[x+t,y0,z],col);seg(g,[x-t,y1,z],[x+t,y1,z],col);const l=label(txt,hex(col));l.position.set(x,(y0+y1)/2,z);g.add(l)}
+
+/* ---------- текст на canvas: работает с любым алфавитом (кириллица, қазақша, латиница) ---------- */
+const FONT='"Helvetica Neue",Arial,Roboto,"Noto Sans","DejaVu Sans",sans-serif';
+let CAP=.72;
+{const x=document.createElement("canvas").getContext("2d");x.font=`800 100px ${FONT}`;const m=x.measureText("Н");if(m.actualBoundingBoxAscent>30)CAP=m.actualBoundingBoxAscent/100}
+/* рисует текст так, чтобы заглавная буква была capPx в высоту, а строка — Lpx в длину */
+/* буквы ставим по одной: между буквами зазор, пробел — 0,5 высоты, как в расчёте длины */
+function drawText(x,txt,cx,base,capPx,Lpx,off=0,stroke=false){const F=capPx/CAP;x.font=`800 ${F}px ${FONT}`;
+  const ch=[...txt],g=.1*capPx,spW=.5*capPx,ws=ch.map(c=>c===" "?spW:x.measureText(c).width);
+  let tw=0;ch.forEach((c,i)=>{tw+=ws[i];if(i&&c!==" "&&ch[i-1]!==" ")tw+=g});tw=tw||1;
+  const sx=Math.max(.55,Math.min(1.7,Lpx/tw));
+  x.save();x.translate(cx-off-tw*sx/2,base);x.scale(sx,1);x.textAlign="left";x.textBaseline="alphabetic";
+  let cur=0;ch.forEach((c,i)=>{if(i&&c!==" "&&ch[i-1]!==" ")cur+=g;if(c!==" "){if(stroke)x.strokeText(c,cur,0);else x.fillText(c,cur,0)}cur+=ws[i]});x.restore()}
+function tex(c){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.userData.tmp=true;TMP.push(t);return t}
+/* маска букв (белые буквы на прозрачном) и «ореол» (размытые буквы) — общий макет, чтобы совпадали */
+function lettersCanvas(blurs){const h=H(),L=textLen(),p=.45*h,W=L+2*p,Hh=1.7*h+2*p;
+  const ppm=Math.min(300/(1.7*h),4096/W), c=document.createElement("canvas");c.width=Math.ceil(W*ppm);c.height=Math.ceil(Hh*ppm);
+  const x=c.getContext("2d"), base=(p+1.3*h)*ppm;
+  if(!blurs){x.fillStyle="#fff";drawText(x,st.T,c.width/2,base,h*ppm,L*ppm)}
+  else for(const b of blurs){const OFF=c.width+200;x.shadowColor=b.c;x.shadowBlur=b.r*h*ppm;x.shadowOffsetX=OFF;x.fillStyle="#fff";
+    for(let i=0;i<b.k;i++)drawText(x,st.T,c.width/2,base,h*ppm,L*ppm,OFF)}
+  return {c,W,Hh,yc:SY-.05*h}}
+/* лицо короба / таблички: фон + текст */
+function faceCanvas(w,hh,bg,fg,frame){const h=H(),L=textLen(),ppm=Math.min(300/hh,4096/w),c=document.createElement("canvas");
+  c.width=Math.ceil(w*ppm);c.height=Math.ceil(hh*ppm);const x=c.getContext("2d");
+  x.fillStyle=hex(bg);x.fillRect(0,0,c.width,c.height);
+  if(frame){x.strokeStyle=frame;x.lineWidth=Math.max(3,.035*hh*ppm);x.strokeRect(x.lineWidth/2,x.lineWidth/2,c.width-x.lineWidth,c.height-x.lineWidth)}
+  const same=bg===fg;x.fillStyle=hex(fg);
+  if(same){x.lineWidth=Math.max(2,.05*h*ppm);x.strokeStyle=fg===0x1d1d1f?"#8a8f96":"#2a2d31"}
+  const base=c.height/2+h*ppm/2;drawText(x,st.T,c.width/2,base,h*ppm,L*ppm);
+  if(same)drawText(x,st.T,c.width/2,base,h*ppm,L*ppm,0,true);
+  return c}
+/* маска фона (весь прямоугольник белый) — для подсветки лица короба */
+function glowRect(w,hh,r,col){const p=r*1.6,W=w+2*p,Hh=hh+2*p,ppm=Math.min(260/Hh,2048/W),c=document.createElement("canvas");c.width=Math.ceil(W*ppm);c.height=Math.ceil(Hh*ppm);
+  const x=c.getContext("2d"),OFF=c.width+200;x.shadowColor=col;x.shadowBlur=r*ppm;x.shadowOffsetX=OFF;x.fillStyle="#fff";
+  for(let i=0;i<2;i++)x.fillRect(p*ppm-OFF,p*ppm,w*ppm,hh*ppm);return {c,W,Hh}}
+
+/* ---------- улица и фасад ---------- */
+function buildStreet(){
+  scene.remove(street); dispose(street); street=new THREE.Group();
+  const F=st.F,N=st.n;
+  // тротуар, бордюр, дорога
+  const gr=new THREE.Mesh(new THREE.PlaneGeometry(80,4),new THREE.MeshStandardMaterial({color:0xffffff,map:texPave,roughness:.95}));
+  texPave.repeat.set(80/.6,4/.6); gr.rotation.x=-Math.PI/2; gr.position.set(0,0,2); gr.receiveShadow=true; street.add(gr);
+  const curb=new THREE.Mesh(new THREE.BoxGeometry(80,.14,.25),new THREE.MeshStandardMaterial({color:0x9a958c,roughness:.9})); curb.position.set(0,.0,4.1); curb.receiveShadow=true; street.add(curb);
+  const road=new THREE.Mesh(new THREE.PlaneGeometry(80,40),new THREE.MeshStandardMaterial({color:0xffffff,map:texRoad,roughness:1})); texRoad.repeat.set(40,20);
+  road.rotation.x=-Math.PI/2; road.position.set(0,-.07,24.2); road.receiveShadow=true; street.add(road);
+  // фасад магазина
+  const mWall=new THREE.MeshStandardMaterial({color:N?0x5d6670:0x93a0ad,map:texWall,roughness:.95});
+  texWall.repeat.set(F/1.2,FH/1.2);
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(F,FH,.4),mWall); wall.position.set(0,FH/2,-.2); wall.castShadow=wall.receiveShadow=true; street.add(wall);
+  const cap=new THREE.Mesh(new THREE.BoxGeometry(F+.1,.22,.6),new THREE.MeshStandardMaterial({color:0x5e554c,roughness:.8})); cap.position.set(0,FH+.11,-.2); cap.castShadow=true; street.add(cap);
+  // края фасада — тёмные пилястры, чтобы видно было границу
+  const mPil=new THREE.MeshStandardMaterial({color:0x6d655c,roughness:.85});
+  for(const s of [-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.14,FH,.48),mPil);p.position.set(s*(F/2-.07),FH/2,-.2);p.castShadow=true;p.receiveShadow=true;street.add(p)}
+  // соседние здания
+  const NB=[{c:0xbfc4c9,h:5.6},{c:0xcdb7a0,h:4.1}];
+  NB.forEach((b,i)=>{const s=i?1:-1,w=9;const m=new THREE.Mesh(new THREE.BoxGeometry(w,b.h,.4),new THREE.MeshStandardMaterial({color:N?0x3c3f45:b.c,roughness:.95}));
+    m.position.set(s*(F/2+w/2),b.h/2,-.35);m.receiveShadow=true;m.castShadow=true;street.add(m);
+    const mG=new THREE.MeshStandardMaterial({color:0x2d4656,metalness:.3,roughness:.2,emissive:N?0x5a4a30:0,emissiveIntensity:.5});
+    for(let k=0;k<3;k++){const wx=s*(F/2+1.4+k*2.6);const g=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.5,.06),mG);g.position.set(wx,1.8,-.14);street.add(g)}});
+  // витрина и дверь
+  const SW=Math.min(F-.8,5.6), top=2.55;
+  const mFr=new THREE.MeshStandardMaterial({color:0x2a2e33,metalness:.5,roughness:.4});
+  const mGl=new THREE.MeshStandardMaterial({color:N?0x1c2026:0x2d4656,metalness:.4,roughness:.12,emissive:N?0xe0a860:0,emissiveIntensity:N?.16:0});
+  const glass=new THREE.Mesh(new THREE.BoxGeometry(SW-.1,top-.45,.04),mGl); glass.position.set(0,(top+.45)/2,.02); street.add(glass);
+  const plinth=new THREE.Mesh(new THREE.BoxGeometry(SW,.45,.08),new THREE.MeshStandardMaterial({color:0x7c746a,roughness:.9})); plinth.position.set(0,.225,.03); street.add(plinth);
+  const add=(w,h,x,y)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,.1),mFr);o.position.set(x,y,.05);o.castShadow=true;street.add(o)};
+  add(SW,.08,0,top); add(.08,top,-SW/2,top/2); add(.08,top,SW/2,top/2);
+  const dw=1; add(.08,2.3,-dw/2,1.15); add(.08,2.3,dw/2,1.15); add(dw,.08,0,2.3);
+  const nP=Math.max(0,Math.round((SW-dw)/2/1.4));
+  for(const s of [-1,1])for(let i=1;i<nP;i++){const x=s*(dw/2+(SW/2-dw/2)*i/nP);add(.06,top-.45,x,(top+.45)/2)}
+  const door=new THREE.Mesh(new THREE.BoxGeometry(dw-.08,2.26,.05),mGl); door.position.set(0,1.13,.04); street.add(door);
+  const handle=new THREE.Mesh(new THREE.BoxGeometry(.04,.5,.05),new THREE.MeshStandardMaterial({color:0xc9ced3,metalness:.9,roughness:.3})); handle.position.set(.32,1.1,.1); street.add(handle);
+  const step=new THREE.Mesh(new THREE.BoxGeometry(1.6,.12,.5),new THREE.MeshStandardMaterial({color:0x9a958c,roughness:.9})); step.position.set(0,.06,.25); step.receiveShadow=true; street.add(step);
+  // человек для масштаба (1,75 м)
+  const mP=new THREE.MeshStandardMaterial({color:N?0x2b3138:0x6b7785,roughness:.8});
+  const man=new THREE.Group();const b=new THREE.Mesh(new THREE.CapsuleGeometry(.19,1.08,4,12),mP);b.position.y=.73;man.add(b);
+  const hd=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),mP);hd.position.y=1.63;man.add(hd);man.traverse(o=>{o.castShadow=true});
+  man.position.set(Math.min(F/2-.6,SW/2+.55),0,1.3); street.add(man);
+  scene.add(street);
+}
+
+/* ---------- вывеска ---------- */
+function buildSign(){
+  scene.remove(sign,dims3); dispose(sign); dispose(dims3); TMP.forEach(t=>t.dispose()); TMP=[];
+  sign=new THREE.Group(); dims3=new THREE.Group();
+  const h=H(),s=signSize(),N=st.n,face=fnd(FACE,st.f),side=fnd(SIDE,st.sd);
+  LS=Math.max(1.4,st.F*.22);
+  const glowCol=st.f==="black"?0xffffff:face.c; /* чёрные буквы «день-ночь» ночью светятся белым */
+  let glowI=0;
+  if(st.y==="letters"){
+    const m=lettersCanvas(), mask=tex(m.c), geo=new THREE.PlaneGeometry(m.W,m.Hh);
+    const back=st.g==="back", z0=back?.045:.01, d=.05+.1*h, n=Math.max(14,Math.round(d/.004));
+    const lit=N&&st.g==="face";
+    const mSide=new THREE.MeshStandardMaterial({color:side.c,map:mask,alphaTest:.5,alphaToCoverage:true,roughness:side.metal?.3:.55,metalness:side.metal?.8:.1});
+    const mFace=new THREE.MeshStandardMaterial({color:lit?0xffffff:face.c,map:mask,alphaTest:.3,alphaToCoverage:true,roughness:.3,metalness:0,
+      emissive:lit?glowCol:0,emissiveMap:mask,emissiveIntensity:lit?1.15:0});
+    if(lit)mFace.color.setHex(face.c).lerp(new THREE.Color(0xffffff),.35);
+    for(let i=0;i<=n;i++){const o=new THREE.Mesh(geo,i===n?mFace:mSide);o.position.set(0,m.yc,z0+d*i/n);o.castShadow=!N;sign.add(o)}
+    // кронштейны-шпильки для контражура (видны сбоку)
+    if(N&&st.g!=="none"){
+      const hc=lettersCanvas(back?[{r:.5,k:3,c:"#fff"},{r:.12,k:2,c:"#fff"}]:[{r:.45,k:2,c:"#fff"}]);
+      const hm=new THREE.Mesh(new THREE.PlaneGeometry(hc.W,hc.Hh),new THREE.MeshBasicMaterial({map:tex(hc.c),color:back?0xfff1d8:glowCol,transparent:true,opacity:back?1:.55,blending:THREE.AdditiveBlending,depthWrite:false}));
+      hm.position.set(0,hc.yc,.006);hm.renderOrder=2;sign.add(hm);
+      if(back){const m2=hm.clone();m2.position.z=.007;sign.add(m2)}
+      glowI=back?.9:1.3}
+  }else{
+    const isBox=st.y==="box", dep=isBox?.14:.01, z0=isBox?0:.035;
+    const fc=faceCanvas(s.w,s.hh,side.c,face.c,isBox?null:(st.sd==="white"?"#d9d9d4":null)), ft=tex(fc);
+    const mBody=new THREE.MeshStandardMaterial({color:isBox?0x8d9399:0xe9e9e6,metalness:isBox?.6:.1,roughness:.4});
+    const body=new THREE.Mesh(new THREE.BoxGeometry(s.w,s.hh,dep),mBody);body.position.set(0,SY,z0+dep/2);body.castShadow=!N;sign.add(body);
+    const lit=N&&isBox&&st.g!=="none";
+    const mF=new THREE.MeshStandardMaterial({color:0xffffff,map:ft,roughness:.35,emissive:lit?0xffffff:0,emissiveMap:lit?ft:null,emissiveIntensity:lit?.95:0});
+    const fm_=new THREE.Mesh(new THREE.PlaneGeometry(s.w-(isBox?.04:0),s.hh-(isBox?.04:0)),mF);fm_.position.set(0,SY,z0+dep+.002);sign.add(fm_);
+    if(isBox){// кант короба
+      const mE=new THREE.MeshStandardMaterial({color:0x6d7379,metalness:.7,roughness:.35});
+      for(const [w,hh,x,y] of [[s.w,.03,0,SY+s.hh/2-.015],[s.w,.03,0,SY-s.hh/2+.015],[.03,s.hh,-s.w/2+.015,SY],[.03,s.hh,s.w/2-.015,SY]]){const e=new THREE.Mesh(new THREE.BoxGeometry(w,hh,.02),mE);e.position.set(x,y,dep+.006);sign.add(e)}}
+    else{// дистанционные держатели таблички
+      const mB=new THREE.MeshStandardMaterial({color:0xc9ced3,metalness:.9,roughness:.25});
+      for(const sx of [-1,1])for(const sy of [-1,1]){const b=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.05,14),mB);b.rotation.x=Math.PI/2;b.position.set(sx*(s.w/2-.06),SY+sy*(s.hh/2-.06),.035+.012);sign.add(b)}}
+    if(lit){const g=glowRect(s.w,s.hh,.35,"#fff");const hm=new THREE.Mesh(new THREE.PlaneGeometry(g.W,g.Hh),new THREE.MeshBasicMaterial({map:tex(g.c),color:0xfff6e6,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));
+      hm.position.set(0,SY,.006);sign.add(hm);glowI=1.6}
+  }
+  glow.position.set(0,SY-.2,.9); glow.color.setHex(st.y==="letters"&&st.g==="face"?glowCol:0xfff1d6).lerp(new THREE.Color(0xffffff),.4);
+  glow.intensity=glowI*Math.min(6,1.5+s.w)*1.4; glow.distance=Math.max(6,s.w*1.4);
+  scene.add(sign);
+  // размеры
+  const orange=0xf28c18, green=0x1f9d55, red=0xd93025, blue=0x2a6fb0, fc=fitCheck();
+  const gF=new THREE.Group(),gL=new THREE.Group(),gH=new THREE.Group(),gG=new THREE.Group();gF.name="f";gL.name="l";gH.name="h";gG.name="g";dims3.add(gF,gL,gH,gG);
+  dimH(gF,-st.F/2,st.F/2,.04,.75,"фасад "+fm(st.F)+" м",orange);
+  dimH(gL,-s.w/2,s.w/2,SY-s.hh/2-(st.y==="letters"?.45*h:0)-.22,.25,"≈ "+fm(s.w)+" м",fc.ok?orange:red);
+  {/* высота — линия у края вывески, подпись отнесена влево, чтобы не закрывать первую букву */
+   const x=-s.w/2-.12,y0=st.y==="letters"?SY-h/2:SY-s.hh/2,y1=st.y==="letters"?SY+h/2:SY+s.hh/2,t=.05;
+   seg(gH,[x,y0,.25],[x,y1,.25],blue);seg(gH,[x-t,y0,.25],[x+t,y0,.25],blue);seg(gH,[x-t,y1,.25],[x+t,y1,.25],blue);seg(gH,[x,SY,.25],[x-.45,SY,.25],blue);
+   const l=label(st.y==="letters"?st.h+" см":fm(s.hh)+" м",hex(blue));l.position.set(x-.8,SY,.25);gH.add(l)}
+  if(fc.ok&&fc.m>.25){const ym=SY-s.hh/2-(st.y==="letters"?.45*h:0)-.22;dimH(gG,-st.F/2,-s.w/2,ym,.2,fm(fc.m)+" м",green);dimH(gG,s.w/2,st.F/2,ym,.2,fm(fc.m)+" м",green)}
+  scene.add(dims3); dimVis();
+  const f=$("fit");
+  if(fc.ok){f.className="fit ok";f.textContent=`✓ Вывеска помещается: длина ≈ ${fm(s.w)} м, по краям ${fm(fc.m)} м`}
+  else{f.className="fit bad";f.textContent=`✕ Длиннее фасада — уменьшите высоту букв или текст (≈ ${fm(s.w)} м при фасаде ${fm(st.F)} м)`}
+  ui();
+}
+function applyTime(){const N=st.n;
+  stage.classList.toggle("night",N);
+  hemi.intensity=N?.1:.75; hemi.color.setHex(N?0x7d8db0:0xffffff); sun.intensity=N?0:1.6; sun.castShadow=!N;
+  scene.environment=N?null:ENV; scene.fog.color.setHex(N?0x0b111c:0xeef2f5);
+  $("nb").textContent=N?"☀ День":"☾ Ночь"}
+function build(){applyTime();buildStreet();buildSign()}
+
+function fit(view){
+  const s=signSize(), F=st.F;
+  const fv=cam.fov*Math.PI/180, fh=2*Math.atan(Math.tan(fv/2)*cam.aspect);
+  let t,dist,dir;
+  if(view==="side"){t=new THREE.Vector3(-s.w*.15,SY-.1,.1);const r=Math.max(1.3,s.hh*2.2,s.w*.45);dist=r/Math.tan(Math.min(fv,fh)/2);dir=[1,.12,.55]}
+  else{const iso=view==="iso",W=Math.max(iso?Math.min(F+1.2,Math.max(4.6,s.w+2.4)):F+1.2,s.w+.8), Hh=iso?4.4:FH+.6;t=new THREE.Vector3(0,iso?2.6:FH*.5,0);
+    dist=Math.max(W/2/Math.tan(fh/2),Hh/2/Math.tan(fv/2));
+    if(view==="iso"){dist*=1.04;dir=[.5,.16,1]}else dir=[0,.06,1]}
+  cam.position.copy(t).add(new THREE.Vector3(...dir).normalize().multiplyScalar(dist)); ctr.target.copy(t); ctr.update();
+}
+let curView="iso";
+function dimVis(){const hide={iso:[],front:[],side:["f","g"]}[curView];dims3.children.forEach(g=>g.visible=!hide.includes(g.name))}
+document.querySelectorAll(".views button[data-v]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".views button[data-v]").forEach(x=>x.classList.toggle("on",x===b));curView=b.dataset.v;dimVis();fit(curView)});
+$("nb").onclick=()=>{st.n=!st.n;build()};
+function resize(){const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;
+  cam.setViewOffset(r.width,r.height,0,-r.height*.04,r.width,r.height); /* сцена чуть ниже — вывеска не прячется под подписью размеров сверху; снизу под плашкой только тротуар */
+  cam.updateProjectionMatrix()}
+new ResizeObserver(()=>{resize();fit(curView)}).observe(stage);
+renderer.setAnimationLoop(()=>{ctr.update();renderer.render(scene,cam)});
+
+/* ---------- интерфейс ---------- */
+const LIM={F:[3,15]};
+function setNum(k,v){v=parseFloat(String(v).replace(",","."));if(!isFinite(v))v=st[k];v=Math.round(v*2)/2;v=Math.max(LIM[k][0],Math.min(LIM[k][1],v));st[k]=v;$("i"+k).value=fm(v);buildStreet();buildSign();fit(curView)}
+document.querySelectorAll(".num button").forEach(b=>b.onclick=()=>setNum(b.dataset.n,st[b.dataset.n]+(+b.dataset.s)));
+$("iF").addEventListener("change",e=>setNum("F",e.target.value));
+/* текст: любые буквы (кириллица, казахские, латиница), цифры и простые знаки; до 20 символов */
+const clean=v=>v.replace(/[^\p{L}\p{N} \-.,&'"«»№!+]/gu,"").replace(/ {2,}/g," ").slice(0,20);
+let tT=0;
+$("iT").addEventListener("input",e=>{const v=clean(e.target.value);if(v!==e.target.value)e.target.value=v;
+  if(!v.trim()){$("vT").textContent="впишите название";return}
+  st.T=v.trim();clearTimeout(tT);tT=setTimeout(()=>{buildSign();fit(curView)},150)});
+$("iT").addEventListener("change",e=>{if(!clean(e.target.value).trim()){st.T=DEF;e.target.value=DEF;buildSign()}});
+$("iT").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+/* кнопки создаются один раз, дальше только подсвечиваются — иначе нажатие может «потеряться» при перерисовке */
+function opts(el,arr,key,lab,after){const E=$(el);if(!E.children.length){for(const v of arr){const b=document.createElement("button");b.innerHTML=lab(v);b.onclick=()=>{st[key]=v;if(after)after();else buildSign()};E.appendChild(b)}}
+  [...E.children].forEach((b,i)=>b.className=st[key]===arr[i]?"on":"")}
+const sw=(A,k)=>`<span class="sw"><i style="background:${hex(fnd(A,k).c)}"></i>${nm(A,k)}</span>`;
+function lightTxt(){return st.y==="plate"?"без подсветки (табличка не светится)":nm(LIGHT,st.g).toLowerCase()}
+function ui(){
+  opts("oY",TYPES.map(t=>t.k),"y",k=>nm(TYPES,k),()=>{if(st.y==="box"&&st.g==="back")st.g="face";buildSign();fit(curView)});
+  opts("oH",HOPT,"h",v=>v+" см",()=>{buildSign();fit(curView)});
+  opts("oF",FACE.map(c=>c.k),"f",k=>sw(FACE,k));
+  opts("oS",SIDE.map(c=>c.k),"sd",k=>sw(SIDE,k));
+  opts("oG",LIGHT.map(c=>c.k),"g",k=>nm(LIGHT,k));
+  opts("oN",[false,true],"n",v=>v?"☾ Ночь":"☀ День",()=>build());
+  // контражур — только у объёмных букв; табличка без подсветки
+  const gB=[...$("oG").children];gB[1].style.display=st.y==="letters"?"":"none";$("oG").parentElement.style.display=st.y==="plate"?"none":"";
+  const isL=st.y==="letters";
+  $("lF").textContent=isL?"Цвет лица букв":"Цвет букв"; $("lS").textContent=isL?"Цвет боковины":(st.y==="box"?"Цвет фона короба":"Цвет фона таблички");
+  const s=signSize(),n=nLet(),fc=fitCheck();
+  $("vT").textContent=`${n} ${plural(n,"буква","буквы","букв")} · до 20 символов`;
+  $("vY").textContent=nm(TYPES,st.y); $("vH").textContent=st.h+" см"; $("vF").textContent=nm(FACE,st.f); $("vS").textContent=nm(SIDE,st.sd);
+  $("vG").textContent=nm(LIGHT,st.g); $("vN").textContent=st.n?"ночью":"днём";
+  $("vL").textContent="≈ "+fm(s.w)+" м";
+  $("vLt").textContent=isL?`длина вывески — считается сама: ${st.h} см × 0,7 на букву + пробелы`:`размер ${st.y==="box"?"короба":"таблички"} ${fm(s.w)} × ${fm(s.hh)} м — считается сам по тексту и высоте букв`;
+  const sizeTxt=isL?`≈ ${fm(s.w)} м`:`${fm(s.w)} × ${fm(s.hh)} м`;
+  $("dims").innerHTML=`${nm(TYPES,st.y)} ${sizeTxt}<small>буквы ${st.h} см · ${n} ${plural(n,"буква","буквы","букв")} · фасад ${fm(st.F)} м</small>`;
+  let pTxt;
+  if(isL){const r=fnd(LIGHT,st.g).rate;pTxt=`пример расчёта: ${st.h} см × ${n} ${plural(n,"буква","буквы","букв")} × ${fmt(r)} ₸ за 1 см высоты буквы (${nm(LIGHT,st.g).toLowerCase()})`}
+  else{const r=st.y==="box"?RATE_BOX:RATE_PLATE;pTxt=`пример расчёта: ${fm(s.w)} × ${fm(s.hh)} м = ${fm(s.w*s.hh)} м² × ${fmt(r)} ₸/м² (${st.y==="box"?"лайтбокс":"табличка, композит"})`}
+  $("price").innerHTML=`Примерно <b>${fmt(price())} ₸</b><small>${pTxt}, без монтажа. В вашей версии — ваши цены.</small>`;
+  const p=$("presets");
+  if(!p.children.length)for(const r of PRESETS){const b=document.createElement("button");b.innerHTML=`${r.t}<small>${r.s}</small>`;b.onclick=()=>{Object.assign(st,{T:r.T,y:r.y,h:r.h,f:r.f,sd:r.sd,g:r.g,F:r.F});$("iT").value=st.T;$("iF").value=fm(st.F);build();fit(curView)};p.appendChild(b)}
+  [...p.children].forEach((b,i)=>{const r=PRESETS[i];b.className=(r.T===st.T&&r.y===st.y&&r.h===st.h&&r.f===st.f&&r.sd===st.sd&&r.g===st.g&&r.F===st.F)?"on":""});
+  const colTxt=isL?`лицо — ${nm(FACE,st.f).toLowerCase()}, боковина — ${nm(SIDE,st.sd).toLowerCase()}`:`буквы — ${nm(FACE,st.f).toLowerCase()}, фон — ${nm(SIDE,st.sd).toLowerCase()}`;
+  const msg=`Здравствуйте! Хочу вывеску:\n— текст: «${st.T}» (${n} ${plural(n,"буква","буквы","букв")})\n— тип: ${nm(TYPES,st.y).toLowerCase()}\n— высота букв: ${st.h} см\n— ${isL?"длина вывески: ≈ "+fm(s.w)+" м":"размер: "+fm(s.w)+" × "+fm(s.hh)+" м"}\n— цвета: ${colTxt}\n— подсветка: ${lightTxt()}\n— ширина фасада: ${fm(st.F)} м (на сайте: ${fc.ok?"помещается, по краям "+fm(fc.m)+" м":"длиннее фасада — подскажите вариант"})\n— на сайте примерно ${fmt(price())} ₸ (без монтажа)\nПодскажите сроки и стоимость монтажа.`;
+  $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+}
+$("iF").value=fm(st.F); $("iT").value=st.T;
+build(); resize(); fit(curView);
+window.__ready=true;
+</script>
+<script>{/* счётчик DIGITAL FLOW: открытия и нажатия «Отправить заказ» (без личных данных) */
+const NS="dflow-kz",SL="vyveska",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+const hit=k=>{if(me)return;try{fetch("https://api.counterapi.dev/v1/"+NS+"/"+SL+"-"+k+"/up",{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(e){}};
+hit("open");hit("open-"+D);
+const s=document.getElementById("send");if(s)s.addEventListener("click",()=>{hit("order");hit("order-"+D)});
+}</script>
+</body>
+</html>

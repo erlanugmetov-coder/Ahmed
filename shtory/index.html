@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шторы на ваше окно — пример DIGITAL FLOW</title>
+<meta name="description" content="Введите размер окна, выберите вид шторы, ткань и цвет — посмотрите в 3D днём и вечером. Заказ с размерами в WhatsApp в одну кнопку.">
+<meta property="og:title" content="Шторы на ваше окно — пример">
+<meta property="og:description" content="Рулонные шторы, «день-ночь» и жалюзи на ваше окно в 3D: размер полотна, примерная цена и заказ в WhatsApp.">
+<meta name="theme-color" content="#1d2733">
+<style>
+:root{--ink:#17202a;--mute:#66727f;--line:#e2e6ea;--bg:#f3f5f7;--card:#fff;--acc:#f28c18;--acc2:#d97300;--wa:#25b264;--dark:#1d2733}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{background:var(--dark);color:#fff;padding:12px 16px}
+.top{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.04em}
+.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;color:#aeb8c3;text-transform:uppercase;margin-top:2px}
+.logo b{color:var(--acc)}
+.wa{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--wa)}
+.wa svg{width:22px;height:22px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.wrap>*{min-width:0}
+html,body{overflow-x:hidden}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:20px 16px}.stage{border-radius:18px}.panel{border-radius:18px}}
+.stage{position:relative;height:56vh;min-height:330px;background:linear-gradient(180deg,#e9e3da 0%,#f4f1ec 100%);overflow:hidden;touch-action:none}
+@media(min-width:900px){.stage{height:640px}}
+#cv{width:100%;height:100%;display:block}
+.dims{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.dims small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12.5px;color:var(--mute);pointer-events:none;transition:opacity .4s}
+.views{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.views button{background:rgba(255,255,255,.94);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.views button.on{background:var(--dark);color:#fff}
+.panel{background:var(--card);padding:16px 16px 110px}
+h2{font-size:17px;margin:4px 0 10px}
+.presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:none}
+.presets button{flex:0 0 auto;border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;text-align:left;font-size:13px;font-weight:700;background:#fff}
+.presets button small{display:block;font-weight:600;color:var(--mute);font-size:11.5px}
+.presets button.on{border-color:var(--acc);background:#fff6ec}
+.row{margin-top:14px}
+.lbl{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--mute);font-weight:600;margin-bottom:7px}
+.lbl b{color:var(--ink);text-align:right}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{min-width:58px;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
+.opts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.opts button[hidden]{display:none}
+.sw{display:flex;align-items:center;gap:8px}
+.sw i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.note{font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:12px}
+.send{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.send a{display:flex;align-items:center;justify-content:center;gap:8px;max-width:640px;margin:0 auto;height:52px;border-radius:14px;background:var(--wa);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.fit{position:absolute;left:12px;right:12px;bottom:34px;border-radius:12px;padding:7px 12px;font-weight:700;font-size:13px;line-height:1.35;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.fit.ok{background:rgba(232,248,238,.96);color:#137a3f}
+.fit.bad{background:rgba(253,236,234,.97);color:#b3261e}
+.fit.info{background:rgba(255,255,255,.94);color:var(--ink)}
+.num{display:flex;align-items:center;gap:8px}
+.num button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);font-size:20px;font-weight:700;background:#fff;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.num input{width:96px;height:40px;border-radius:10px;border:1.5px solid var(--line);text-align:center;font:800 16px -apple-system,Roboto,Arial,sans-serif;color:var(--ink)}
+.num span{color:var(--mute);font-weight:600;font-size:13px}
+.sec{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);margin:18px 0 2px}
+.posts{margin-top:14px;display:flex;align-items:flex-start;gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;color:var(--mute);line-height:1.45}
+.posts b{color:var(--ink)}
+.rng{width:100%;margin-top:10px;accent-color:var(--acc);height:28px}
+.price{margin-top:16px;background:#fff6ec;border-radius:14px;padding:12px 14px;font-weight:700}
+.price b{font-size:22px;color:var(--acc2)}.price small{display:block;color:var(--mute);font-weight:500;font-size:12.5px;margin-top:2px;line-height:1.45}
+.sizes{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55}
+.sizes b{font-weight:800}
+.sizes small{color:var(--mute);font-size:12.5px}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120px}
+</style>
+<style>
+#dfGate{position:fixed;inset:0;z-index:99;background:#f3f5f7;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:20px 16px;font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#17202a}
+#dfGate .dfBox{max-width:440px;width:100%;background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 6px 30px rgba(0,0,0,.08);text-align:left}
+#dfGate .dfTag{display:inline-block;background:#1d2733;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;margin-bottom:12px}
+#dfGate h1{font-size:23px;line-height:1.25;margin:0 0 8px}
+#dfGate .dfSub{color:#66727f;margin:0 0 16px}
+#dfGate .dfPrice{background:#fff4e6;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+#dfGate .dfPrice span{font-size:26px;font-weight:800;color:#d97300}
+#dfGate .dfPrice small{color:#66727f;font-weight:500}
+#dfGate ul{margin:0 0 18px;padding-left:20px}#dfGate li{margin:4px 0}
+#dfGate .dfBtn{display:block;text-align:center;background:#25b264;color:#fff;font-weight:800;font-size:17px;padding:15px;border-radius:14px;text-decoration:none}
+#dfGate .dfFoot{text-align:center;color:#66727f;font-size:13px;margin:12px 0 0}
+#dfLeft{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:50;background:rgba(29,39,51,.88);color:#fff;font:600 12.5px/1 -apple-system,Roboto,Arial,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none}
+body.dfLock{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style>
+<script>
+/* Демо-просмотр: 5 минут с первого открытия на этом устройстве, потом заставка.
+   Телефон Ерлана (df-me = 1, ставится на странице статистики) — без ограничения. */
+(function(){
+  var MIN=5,KEY="df-shtory-first",me=false,first=0,now=Date.now();
+  try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+  if(me)return;
+  try{first=+localStorage.getItem(KEY)||0;if(!first){first=now;localStorage.setItem(KEY,String(now))}}catch(e){first=now}
+  var end=first+MIN*60000;
+  function close(){
+    window.DF_CLOSED=true;
+    var g=document.getElementById("dfGate");if(g)return;
+    var wa="https://wa.me/77773666265?text="+encodeURIComponent("Здравствуйте, Ерлан! Посмотрел 3D-шторы на окно. Хочу такой каталог для своих товаров.");
+    document.body.innerHTML='<div id="dfGate"><div class="dfBox">'+
+      '<div class="dfTag">Демо-просмотр закончился</div>'+
+      '<h1>3D-подбор штор для ваших клиентов</h1>'+
+      '<p class="dfSub">Покупатель вводит размер своего окна, выбирает вид, ткань и цвет, видит штору на окне днём и вечером, сразу видит размер полотна и примерную цену и одной кнопкой отправляет заказ вам в WhatsApp.</p>'+
+      '<div class="dfPrice"><span>от 30 000 ₸</span> разово<br><small>стартовая цена для первых клиентов · обновления — 5 000 ₸ в месяц · можно частями: 15 000 ₸ сейчас, остальное после запуска</small></div>'+
+      '<ul><li>Ваши виды штор, ткани, цвета и цены за м²</li><li>Заказ с размерами приходит на ваш WhatsApp</li><li>Ссылка для Instagram, 2ГИС и рассылки</li><li>Пример на 1–2 ваших изделиях — бесплатно</li></ul>'+
+      '<a class="dfBtn" href="'+wa+'">Написать в WhatsApp</a>'+
+      '<p class="dfFoot">Ерлан · DIGITAL FLOW · +7 777 366 62 65</p>'+
+      '</div></div>';
+  }
+  if(now>=end){window.DF_CLOSED=true;document.addEventListener("DOMContentLoaded",close);return}
+  document.addEventListener("DOMContentLoaded",function(){
+    document.body.classList.add("dfLock");
+    document.addEventListener("contextmenu",function(e){e.preventDefault()});
+    var t=document.createElement("div");t.id="dfLeft";document.body.appendChild(t);
+    (function tick(){var s=Math.max(0,Math.round((end-Date.now())/1000));
+      if(s<=0){close();return}
+      t.textContent="Демо-просмотр: осталось "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+      setTimeout(tick,1000)})();
+  });
+})();
+</script>
+</head>
+<body>
+<div style="background:#0f151c;color:#fff;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:8px max(5vw,16px)">Пример каталога от DIGITAL FLOW · так может выглядеть ваш сайт</div>
+
+<header><div class="top">
+  <div class="logo">ВАШИ <b>ШТОРЫ</b><small>Рулонные шторы и жалюзи · пример каталога</small></div>
+  <a class="wa" href="https://wa.me/77773666265" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+</div></header>
+
+<div class="wrap">
+  <div><div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="dims" id="dims"></div>
+    <div class="views"><button data-v="iso" class="on">3D</button><button data-v="front">Спереди</button><button data-v="side">Сбоку</button></div>
+    <div class="fit info" id="fit"></div>
+    <div class="hint" id="hint">Крутите пальцем · сведите пальцы, чтобы приблизить</div>
+  </div></div>
+
+  <div class="panel">
+    <h2>Шторы на ваше окно: как будет выглядеть и сколько ткани</h2>
+    <div class="presets" id="presets" style="margin-top:8px"></div>
+    <div class="sec">Размер окна</div>
+    <div class="row"><div class="lbl">Ширина окна <span>от 50 до 300 см</span></div><div class="num"><button data-n="W" data-s="-5" aria-label="Уже">−</button><input id="iW" inputmode="numeric" value="140"><button data-n="W" data-s="5" aria-label="Шире">+</button><span>см</span></div></div>
+    <div class="row"><div class="lbl">Высота окна <span>от 50 до 250 см</span></div><div class="num"><button data-n="H" data-s="-5" aria-label="Ниже">−</button><input id="iH" inputmode="numeric" value="150"><button data-n="H" data-s="5" aria-label="Выше">+</button><span>см</span></div></div>
+    <div class="row"><div class="lbl">Створок <b id="vN"></b></div><div class="opts" id="oN"></div></div>
+    <div class="row" id="rowP"><div class="lbl">Сколько штор <b id="vP"></b></div><div class="opts" id="oP"></div></div>
+    <div class="sec">Штора</div>
+    <div class="row"><div class="lbl">Вид <b id="vT"></b></div><div class="opts" id="oT"></div></div>
+    <div class="row" id="rowF"><div class="lbl">Ткань <b id="vF"></b></div><div class="opts" id="oF"></div></div>
+    <div class="row"><div class="lbl">Цвет <b id="vC"></b></div><div class="opts" id="oC"></div></div>
+    <div class="row"><div class="lbl">Монтаж <b id="vM"></b></div><div class="opts" id="oM"></div></div>
+    <div class="sec">Посмотреть</div>
+    <div class="row"><div class="lbl"><span id="tO">Открыто</span> <b id="vO"></b></div><div class="opts" id="oO"></div>
+      <input class="rng" id="rO" type="range" min="0" max="100" step="5" value="0" aria-label="Насколько открыто"></div>
+    <div class="row"><div class="lbl">Время суток <b id="vD"></b></div><div class="opts" id="oD"></div></div>
+    <div class="posts" id="light"></div>
+    <div class="sizes" id="sizes"></div>
+    <div class="price" id="price"></div>
+    <p class="note">Это пример: виды штор, ткани, цвета и цены — для показа. В вашей версии будут ваши изделия и ваш расчёт цены. Точный размер и цена — после замера.</p>
+  </div>
+</div>
+<footer>Пример сделан DIGITAL FLOW · Ерлан, +7 777 366 62 65</footer>
+<div class="send"><a id="send" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+if(window.DF_CLOSED)throw new Error("demo closed");
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const PHONE="77773666265"; // пример: заказы приходят Ерлану
+const $=id=>document.getElementById(id);
+const TYPES=[
+ {k:"roll",name:"Рулонная",short:"рулонная штора"},
+ {k:"dn",name:"День-ночь",short:"рулонная «день-ночь»"},
+ {k:"hz",name:"Жалюзи горизонт.",short:"горизонтальные жалюзи"},
+ {k:"vt",name:"Жалюзи вертик.",short:"вертикальные жалюзи"}];
+const FAB=[{k:"linen",name:"Лён"},{k:"black",name:"Блэкаут"},{k:"dn",name:"День-ночь"}];
+/* ставки — ПРИМЕР за м² */
+function rate(){return st.t==="hz"?7000:st.t==="vt"?8000:st.t==="dn"?14000:(st.f==="black"?12000:9000)}
+const COL=[{k:"white",name:"Белый",c:0xf4f2ee},{k:"milk",name:"Молочный",c:0xece2cf},{k:"beige",name:"Бежевый",c:0xd2bc98},{k:"sand",name:"Песочный",c:0xb79c74},
+ {k:"grey",name:"Серый",c:0x9a9c9e},{k:"graph",name:"Графит",c:0x4a4e54},{k:"choc",name:"Шоколад",c:0x5e4232},{k:"olive",name:"Оливковый",c:0x7c8360}];
+const MOUNT=[{k:"in",name:"На створку / в проём"},{k:"wall",name:"На стену над окном"}];
+const PRESETS=[
+ {t:"Спальня",s:"140 × 150 · блэкаут на створки",W:140,H:150,n:2,p:"each",t2:"roll",f:"black",m:"in"},
+ {t:"Кухня",s:"120 × 130 · день-ночь",W:120,H:130,n:2,p:"each",t2:"dn",f:"linen",m:"in"},
+ {t:"Зал, 3 створки",s:"240 × 150 · вертикальные",W:240,H:150,n:3,p:"one",t2:"vt",f:"linen",m:"wall"},
+ {t:"Офис",s:"180 × 150 · жалюзи",W:180,H:150,n:2,p:"each",t2:"hz",f:"linen",m:"in"}];
+const st={W:140,H:150,n:2,p:"each",t:"roll",f:"linen",c:"beige",m:"in",o:0,d:"day"};
+const fm=v=>(Math.round(v*100)/100).toLocaleString("ru-RU",{maximumFractionDigits:2});
+const fmt=v=>v.toLocaleString("ru-RU");
+const fab=()=>st.t==="dn"?"dn":st.t==="hz"?"alu":st.f;
+const fabName=()=>({linen:"лён",black:"блэкаут",dn:"день-ночь (полосы)",alu:"алюминиевые ламели 25 мм"})[fab()];
+const nm=(A,k)=>A.find(x=>x.k===k).name;
+
+/* ---------- размеры полотна (см) ---------- */
+function shades(){
+  const W=st.W,H=st.H,cnt=st.n>1&&st.p==="each"?st.n:1,out=[];
+  for(let i=0;i<cnt;i++){let w,h,x;
+    if(st.m==="wall"){const T=W+20;w=Math.floor(T/cnt);h=H+10;x=-T/2+T/cnt*(i+.5)}
+    else if(cnt===1){w=W-1;h=H-1;x=0}
+    else{w=Math.round(W/cnt)-3;h=H-4;x=-W/2+W/cnt*(i+.5)}
+    out.push({w,h,x})}
+  return out}
+const sArea=s=>s.w*s.h/1e4;
+const totalArea=()=>shades().reduce((a,s)=>a+sArea(s),0);
+const billArea=()=>shades().reduce((a,s)=>a+Math.max(.8,sArea(s)),0);
+const price=()=>Math.round(billArea()*rate()/100)*100;
+
+/* ---------- сцена ---------- */
+const cv=$("cv"), stage=$("stage");
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setClearColor(0xefe9e1,1); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+const envTex=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+scene.environment=envTex;
+const cam=new THREE.PerspectiveCamera(40,1,.05,60);
+const ctr=new OrbitControls(cam,cv);
+ctr.enableDamping=true; ctr.dampingFactor=.08; ctr.minDistance=.8; ctr.maxDistance=9;
+ctr.minAzimuthAngle=-1.25; ctr.maxAzimuthAngle=1.25; ctr.minPolarAngle=.2; ctr.maxPolarAngle=Math.PI*.6;
+let touched=false;
+ctr.addEventListener("start",()=>{if(!touched){touched=true;$("hint").style.opacity=0}});
+const hemi=new THREE.HemisphereLight(0xffffff,0xc9b9a4,.9); scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff4e2,2.6);
+sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:25}); sun.shadow.bias=-.0006; scene.add(sun,sun.target);
+const lamp=new THREE.PointLight(0xffb468,0,9,1.6); lamp.castShadow=false; scene.add(lamp);
+const fill=new THREE.PointLight(0xffc98a,0,7,1.4); scene.add(fill);
+
+function canvasTex(draw,w=256,h=w){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+/* ткани: 1 текстура = 0,5 м (лён, блэкаут), 1 м (день-ночь) */
+const texLinen=canvasTex((x,S)=>{x.fillStyle="#efefef";x.fillRect(0,0,S,S);
+  for(let i=0;i<S;i+=2){x.fillStyle=`rgba(${rnd()<.5?255:150},${rnd()<.5?255:150},${rnd()<.5?255:150},${.05+rnd()*.12})`;x.fillRect(0,i,S,1);x.fillRect(i,0,1,S)}
+  for(let i=0;i<60;i++){x.fillStyle=`rgba(120,120,120,${.08+rnd()*.12})`;x.fillRect(rnd()*S,rnd()*S,4+rnd()*30,1)}});
+const texBlack=canvasTex((x,S)=>{x.fillStyle="#f2f2f2";x.fillRect(0,0,S,S);
+  for(let i=0;i<S;i+=3){x.fillStyle=`rgba(0,0,0,${.02+rnd()*.03})`;x.fillRect(0,i,S,1)}});
+/* «день-ночь»: плотные и прозрачные полосы по 5 см, прозрачность — в альфа-канале */
+const texDN=canvasTex((x,S)=>{x.clearRect(0,0,S,S);const n=10,p=S/n;
+  for(let i=0;i<n;i++){x.fillStyle="rgba(250,250,250,1)";x.fillRect(0,i*p,S,p/2);
+    x.fillStyle="rgba(255,255,255,.26)";x.fillRect(0,i*p+p/2,S,p/2);
+    x.fillStyle="rgba(0,0,0,.05)";for(let j=0;j<p/2;j+=2)x.fillRect(0,i*p+j,S,1)}},256,256);
+/* ламель вертикальных жалюзи: тень по краям, ткань по центру */
+const texVt=canvasTex((x,S)=>{const g=x.createLinearGradient(0,0,S,0);g.addColorStop(0,"#bdbdbd");g.addColorStop(.12,"#f4f4f4");g.addColorStop(.88,"#f4f4f4");g.addColorStop(1,"#a8a8a8");x.fillStyle=g;x.fillRect(0,0,S,S);
+  for(let i=0;i<S;i+=3){x.fillStyle=`rgba(0,0,0,${.02+rnd()*.04})`;x.fillRect(0,i,S,1)}});
+texVt.wrapS=THREE.ClampToEdgeWrapping;
+const texFloor=canvasTex((x,S)=>{const n=5,p=S/n;
+  for(let i=0;i<n;i++){let y=-(i*67%S);while(y<S){const L=S*(.45+rnd()*.4);const v=150+rnd()*40;
+    x.fillStyle=`rgb(${v+30},${v},${v-45})`;x.fillRect(i*p,y,p,L);
+    for(let k=0;k<6;k++){x.fillStyle=`rgba(90,55,25,${.06+rnd()*.08})`;x.fillRect(i*p+rnd()*p,y,1.5,L)}
+    x.fillStyle="rgba(60,35,15,.45)";x.fillRect(i*p,y,p,1.5);y+=L}
+    x.fillStyle="rgba(60,35,15,.45)";x.fillRect(i*p,0,1.5,S)}},512,512);
+function outsideTex(eve){return canvasTex((x,W,H)=>{
+  const g=x.createLinearGradient(0,0,0,H*.75);
+  if(eve){g.addColorStop(0,"#0d1530");g.addColorStop(.7,"#2c3560");g.addColorStop(1,"#6b5a70")}else{g.addColorStop(0,"#7fb3e6");g.addColorStop(.7,"#cfe4f4");g.addColorStop(1,"#eef5fa")}
+  x.fillStyle=g;x.fillRect(0,0,W,H);seed=11;
+  // дома во дворе
+  for(let i=0;i<9;i++){const bw=90+rnd()*120,bh=120+rnd()*200,bx=i*W/8-40+rnd()*40,by=H*.72-bh;
+    x.fillStyle=eve?`rgb(${30+i*3},${34+i*2},${52})`:`rgb(${205-i*6},${200-i*4},${190-i*3})`;x.fillRect(bx,by,bw,bh+10);
+    for(let r=by+14;r<H*.7;r+=24)for(let c=bx+10;c<bx+bw-14;c+=22){const on=rnd();
+      x.fillStyle=eve?(on<.45?`rgba(255,${190+rnd()*40},110,.9)`:"rgba(20,24,40,.9)"):"rgba(110,140,165,.55)";x.fillRect(c,r,12,14)}}
+  // деревья
+  for(let i=0;i<10;i++){const tx=rnd()*W,ty=H*.72,r=12+rnd()*14;x.fillStyle=eve?"#1a2420":`rgb(${70+rnd()*30},${120+rnd()*30},${60})`;
+    x.beginPath();x.arc(tx,ty-r*.6,r,0,7);x.fill();x.fillStyle=eve?"#141a16":"#6b5440";x.fillRect(tx-4,ty-r*.2,8,r*.6)}
+  // двор
+  x.fillStyle=eve?"#1d2127":"#b9b6ae";x.fillRect(0,H*.72,W,H*.28);
+  if(eve)for(let i=0;i<6;i++){const lx=60+i*W/6;const gg=x.createRadialGradient(lx,H*.74,2,lx,H*.74,60);gg.addColorStop(0,"rgba(255,210,140,.9)");gg.addColorStop(1,"rgba(255,210,140,0)");x.fillStyle=gg;x.fillRect(lx-60,H*.74-60,120,120)}
+},1024,512)}
+const texDay=outsideTex(false), texEve=outsideTex(true);
+[texDay,texEve].forEach(t=>{t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping});
+
+let room=new THREE.Group(), blinds=new THREE.Group(), dims3=new THREE.Group(); scene.add(room,blinds,dims3);
+function dispose(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map&&o.material.map.userData.tmp)o.material.map.dispose()})}
+function label(t,col="#f28c18"){const c=document.createElement("canvas");c.width=320;c.height=80;const x=c.getContext("2d");
+  x.font="800 34px -apple-system,Segoe UI,Roboto,Arial";const tw=Math.min(300,x.measureText(t).width+44);
+  x.fillStyle="rgba(255,255,255,.96)";x.beginPath();x.roundRect(160-tw/2,10,tw,60,30);x.fill();x.strokeStyle=col;x.lineWidth=4;x.stroke();
+  x.fillStyle="#17202a";x.textAlign="center";x.textBaseline="middle";x.fillText(t,160,41);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;tx.userData.tmp=true;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,sizeAttenuation:false,toneMapped:false}));s.scale.set(.2,.05,1); /* постоянный размер на экране */s.renderOrder=10;return s}
+const hex=c=>"#"+c.toString(16).padStart(6,"0");
+function seg(g,a,b,col){const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]);const l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:col,depthTest:false,toneMapped:false}));l.renderOrder=9;g.add(l)}
+function dimH(g,x0,x1,y,z,txt,col){const t=.04;seg(g,[x0,y,z],[x1,y,z],col);seg(g,[x0,y-t,z],[x0,y+t,z],col);seg(g,[x1,y-t,z],[x1,y+t,z],col);const l=label(txt,hex(col));l.position.set((x0+x1)/2,y,z);g.add(l)}
+function dimV(g,x,y0,y1,z,txt,col){const t=.04;seg(g,[x,y0,z],[x,y1,z],col);seg(g,[x-t,y0,z],[x+t,y0,z],col);seg(g,[x-t,y1,z],[x+t,y1,z],col);const l=label(txt,hex(col));l.position.set(x,(y0+y1)/2,z);g.add(l)}
+function box(g,w,h,d,m,x,y,z,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;g.add(o);return o}
+
+/* окно: низ проёма (подоконник) и высота комнаты */
+const sillY=()=>{const H=st.H/100;return H>1.7?Math.max(.25,2.5-H):(H<1?1:.85)};
+const roomH=()=>Math.max(2.8,sillY()+st.H/100+.5);
+const WT=.3; // толщина стены, стена z от -0.3 до 0, комната z > 0
+const mWall=new THREE.MeshStandardMaterial({color:0xefe8dd,roughness:.95});
+const mPVC=new THREE.MeshStandardMaterial({color:0xfbfbf9,roughness:.4,metalness:.02});
+const mGlass=new THREE.MeshStandardMaterial({color:0xcfe6f2,transparent:true,opacity:.12,roughness:.05,metalness:.2,depthWrite:false});
+const mOut=new THREE.MeshBasicMaterial({map:texDay,toneMapped:false,fog:false});
+const mCeil=new THREE.MeshStandardMaterial({color:0xf7f5f1,roughness:.95,emissive:0xf3efe8,emissiveIntensity:.55});
+const mFloor=new THREE.MeshStandardMaterial({color:0xffffff,map:texFloor,roughness:.7});
+texFloor.repeat.set(10/1.4,8/1.4);
+
+function buildRoom(){
+  scene.remove(room); dispose(room); room=new THREE.Group();
+  const W=st.W/100,H=st.H/100,S=sillY(),RH=roomH(),HW=Math.max(3.6,W/2+2.2);
+  // пол
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(HW*2,8),mFloor);fl.rotation.x=-Math.PI/2;fl.position.set(0,0,4);fl.receiveShadow=true;room.add(fl);
+  // стена с проёмом: слева, справа, над и под окном
+  const zc=-WT/2;
+  box(room,HW-W/2,RH,WT,mWall,-(HW+W/2)/2,RH/2,zc);
+  box(room,HW-W/2,RH,WT,mWall,(HW+W/2)/2,RH/2,zc);
+  box(room,W,RH-S-H,WT,mWall,0,S+H+(RH-S-H)/2,zc);
+  box(room,W,S,WT,mWall,0,S/2,zc);
+  // плинтус
+  box(room,HW*2,.08,.02,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6}),0,.04,.01,false);
+  // за окном: двор (картинка)
+  const out=new THREE.Mesh(new THREE.PlaneGeometry(44,22),mOut);out.position.set(0,3.3,-14) /* горизонт двора ниже подоконника — в окне дома и деревья */;room.add(out);
+  // потолок
+  const ce=new THREE.Mesh(new THREE.PlaneGeometry(HW*2,8),mCeil);ce.rotation.x=Math.PI/2;ce.position.set(0,RH,4);room.add(ce);
+  // рама ПВХ
+  const fz=-.18,fd=.08,f=.065;
+  box(room,W,f,fd,mPVC,0,S+H-f/2,fz);box(room,W,f,fd,mPVC,0,S+f/2,fz);
+  box(room,f,H,fd,mPVC,-W/2+f/2,S+H/2,fz);box(room,f,H,fd,mPVC,W/2-f/2,S+H/2,fz);
+  const n=st.n,sw=W/n;
+  for(let i=1;i<n;i++)box(room,.08,H-f*2,fd,mPVC,-W/2+sw*i,S+H/2,fz);
+  // створки: рамка + стекло + ручка (открывающиеся — с ручкой)
+  const sf=.05,sz=-.14;
+  const mHandle=new THREE.MeshStandardMaterial({color:0xf0f0f0,roughness:.3,metalness:.3});
+  for(let i=0;i<n;i++){const cx=-W/2+sw*(i+.5),iw=sw-(i===0?f:.04)-(i===n-1?f:.04),ih=H-f*2,cxi=cx+((i===0?f:.04)-(i===n-1?f:.04))/2;
+    box(room,iw,sf,.06,mPVC,cxi,S+H-f-sf/2,sz);box(room,iw,sf,.06,mPVC,cxi,S+f+sf/2,sz);
+    box(room,sf,ih,.06,mPVC,cxi-iw/2+sf/2,S+H/2,sz);box(room,sf,ih,.06,mPVC,cxi+iw/2-sf/2,S+H/2,sz);
+    const gl=new THREE.Mesh(new THREE.PlaneGeometry(iw-sf*2,ih-sf*2),mGlass);gl.position.set(cxi,S+H/2,-.17);room.add(gl);
+    if(n===1||i!==Math.floor(n/2)||n===2){const hx=(n>1&&i<n/2)?cxi+iw/2-sf/2:cxi-iw/2+sf/2;box(room,.025,.14,.016,mHandle,hx,S+H*.5,-.106,false)}}
+  // подоконник
+  box(room,W+.14,.03,.24,new THREE.MeshStandardMaterial({color:0xfafaf8,roughness:.35}),0,S-.015,-.04);
+  // откосы (белые)
+  // батарея под окном
+  if(S>=.6){const rw=Math.min(W*.8,1.4),rh=Math.min(.55,S-.25),mR=new THREE.MeshStandardMaterial({color:0xf6f6f4,roughness:.4});
+    for(let x=-rw/2+.04;x<=rw/2-.04;x+=.08)box(room,.07,rh,.08,mR,x,.12+rh/2,.07)}
+  // растение на подоконнике (при монтаже на стену штора идёт перед ним — ставим на пол)
+  if(st.m!=="wall"&&W>=.7){const pl=plant(1);pl.position.set(W/2-Math.min(.22,W*.2),S,.0);room.add(pl)}
+  // торшер справа
+  const lx=-W/2-.75,lz=.55,mMet=new THREE.MeshStandardMaterial({color:0x2d2f33,metalness:.6,roughness:.4});
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.14,.16,.03,24),mMet);base.position.set(lx,.015,lz);room.add(base);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.5,8),mMet);pole.position.set(lx,.75,lz);pole.castShadow=true;room.add(pole);
+  lampShade=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,.26,28,1,true),new THREE.MeshStandardMaterial({color:0xf3e6cf,roughness:.8,side:THREE.DoubleSide,emissive:0xffb060,emissiveIntensity:0}));
+  lampShade.position.set(lx,1.55,lz);room.add(lampShade);
+  lamp.position.set(lx,1.5,lz); fill.position.set(0,RH-.3,2.2);
+  scene.add(room); setTime();
+}
+let lampShade=null;
+function plant(s){const g=new THREE.Group();
+  const pot=new THREE.Mesh(new THREE.CylinderGeometry(.065*s,.05*s,.11*s,20),new THREE.MeshStandardMaterial({color:0xc8734a,roughness:.8}));pot.position.y=.055*s;pot.castShadow=true;g.add(pot);
+  const mLeaf=new THREE.MeshStandardMaterial({color:0x4f8a45,roughness:.7});
+  for(let i=0;i<9;i++){const a=i*2.4,r=.03*s,l=new THREE.Mesh(new THREE.SphereGeometry(.035*s,10,8),mLeaf);l.scale.set(1,.45,2.2);
+    l.position.set(Math.cos(a)*r,(.13+(i%3)*.04)*s,Math.sin(a)*r);l.rotation.y=-a;l.rotation.x=-.5;l.castShadow=true;g.add(l)}
+  if(s>1){const st2=new THREE.Mesh(new THREE.CylinderGeometry(.008*s,.01*s,.25*s),new THREE.MeshStandardMaterial({color:0x5b4632}));st2.position.y=.2*s;g.add(st2)}
+  return g}
+
+/* материал ткани: на просвет (лён днём) — через emissive */
+function fabricMat(){const col=COL.find(c=>c.k===st.c).c,F=fab(),eve=st.d==="eve";
+  const map=F==="linen"?texLinen:F==="black"?texBlack:texDN;
+  const glow=F==="linen"?(eve?.05:.32):F==="dn"?(eve?.04:.3):0;
+  const m=new THREE.MeshStandardMaterial({color:col,map,roughness:.92,side:THREE.DoubleSide,emissive:col,emissiveMap:map,emissiveIntensity:glow});
+  if(F==="dn"){m.transparent=true;m.depthWrite=false}
+  return m}
+/* плоскость ткани с uv в метрах — рисунок не растягивается */
+function cloth(w,h,k){const g=new THREE.PlaneGeometry(w,h),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w*k,uv.getY(i)*h*k);return g}
+
+function buildBlinds(){
+  scene.remove(blinds,dims3); dispose(blinds); dispose(dims3); blinds=new THREE.Group(); dims3=new THREE.Group();
+  const W=st.W/100,H=st.H/100,S=sillY(),o=st.o/100,col=COL.find(c=>c.k===st.c).c;
+  const list=shades();
+  const z=st.m==="wall"?.1:(list.length>1?-.092:-.07);
+  const mCas=new THREE.MeshStandardMaterial({color:st.c==="graph"||st.c==="choc"?0x45484d:0xf6f6f4,roughness:.35,metalness:.2});
+  const F=fab(),mFab=fabricMat();
+  for(const s of list){const w=s.w/100,h=s.h/100,top=st.m==="wall"?S+H+.11:(list.length>1?S+H-.03:S+H-.01);
+    const x=st.m==="wall"?s.x/100:s.x/100;
+    if(st.t==="roll"||st.t==="dn"){
+      box(blinds,w+.02,.06,.07,mCas,x,top+.03,z-.01);
+      const vis=Math.max(.04,h*(1-o));
+      const k=F==="dn"?1:2, cl=new THREE.Mesh(cloth(w,vis,k),mFab);cl.position.set(x,top-vis/2,z);cl.castShadow=F==="black";cl.receiveShadow=true;cl.renderOrder=F==="dn"?4:0;blinds.add(cl);
+      if(F==="dn"){/* второй слой — полосы сдвинуты, как у настоящей «день-ночь» */const c2=new THREE.Mesh(cloth(w,vis,k),mFab);c2.position.set(x,top-vis/2,z+.012);c2.renderOrder=4;blinds.add(c2)}
+      box(blinds,w,.022,.018,mCas,x,top-vis,z+.004,true);
+    }else if(st.t==="hz"){
+      box(blinds,w+.01,.025,.03,mCas,x,top+.012,z);
+      const sp=.022,cnt=Math.max(2,Math.floor(h/sp)),ang=(1-o)*1.35+.05;
+      const mL=new THREE.MeshStandardMaterial({color:col,roughness:.4,metalness:.35,side:THREE.DoubleSide});
+      const im=new THREE.InstancedMesh(new THREE.BoxGeometry(w-.01,.0012,.025),mL,cnt);const M=new THREE.Matrix4(),Q=new THREE.Quaternion().setFromEuler(new THREE.Euler(ang,0,0)),V=new THREE.Vector3(1,1,1);
+      for(let i=0;i<cnt;i++){M.compose(new THREE.Vector3(x,top-.02-i*sp,z),Q,V);im.setMatrixAt(i,M)}
+      im.castShadow=true;im.receiveShadow=true;blinds.add(im);
+      box(blinds,w-.01,.012,.025,mCas,x,top-.02-cnt*sp,z);
+      const mStr=new THREE.MeshBasicMaterial({color:0xdddddd});
+      for(const sx of [-1,1]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.0012,.0012,cnt*sp),mStr);c.position.set(x+sx*(w/2-Math.min(.12,w*.2)),top-.02-cnt*sp/2,z);blinds.add(c)}
+    }else{
+      box(blinds,w+.01,.035,.05,mCas,x,top+.018,z);
+      const sp=.08,cnt=Math.max(1,Math.round(w/sp)),ang=o*1.45+.08,lh=h-.02;
+      const mV=fabricMat();mV.transparent=false;mV.map=texVt;mV.emissiveMap=texVt;
+      const im=new THREE.InstancedMesh(new THREE.BoxGeometry(.089,lh,.003),mV,cnt);const M=new THREE.Matrix4(),Q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ang,0)),V=new THREE.Vector3(1,1,1);
+      for(let i=0;i<cnt;i++){M.compose(new THREE.Vector3(x-w/2+sp*(i+.5)*(w/(cnt*sp)),top-lh/2,z),Q,V);im.setMatrixAt(i,M)}
+      im.castShadow=F==="black";im.receiveShadow=true;blinds.add(im);
+      // грузики внизу и цепочка — видно каждую ламель
+      const wm=new THREE.InstancedMesh(new THREE.BoxGeometry(.08,.012,.006),mCas,cnt);
+      for(let i=0;i<cnt;i++){M.compose(new THREE.Vector3(x-w/2+sp*(i+.5)*(w/(cnt*sp)),top-lh+.008,z),Q,V);wm.setMatrixAt(i,M)}blinds.add(wm);
+      seg(blinds,[x-w/2+.04,top-lh+.03,z],[x+w/2-.04,top-lh+.03,z],0xb8b8b8);
+    }
+  }
+  scene.add(blinds);
+  // размеры окна
+  const orange=0xf28c18, blue=0x2a6fb0;
+  const gW=new THREE.Group(),gH=new THREE.Group(),gS=new THREE.Group();gW.name="w";gH.name="h";gS.name="s";dims3.add(gW,gH,gS);
+  const xl=-W/2-(st.m==="wall"?.3:.22);
+  dimH(gW,-W/2,W/2,S-.12,.14,st.W+" см",orange);
+  dimV(gH,xl,S,S+H,.06,st.H+" см",orange);
+  // размер каждого полотна — подпись на шторе
+  if(st.o<100||st.t==="hz"||st.t==="vt")for(const s of list){const l=label(s.w+" × "+s.h,"#2a6fb0");const top=st.m==="wall"?S+H+.11:S+H;
+    const vis=(st.t==="roll"||st.t==="dn")?Math.max(.04,s.h/100*(1-st.o/100)):s.h/100;const i=list.indexOf(s);l.position.set(s.x/100,top-Math.min(vis*.5,.35)-(list.length>1&&i%2?Math.min(.2,vis*.3+.05):0),z+.06);gS.add(l)}
+  scene.add(dims3); dimVis();
+  // плашка
+  const f=$("fit"),a=totalArea();
+  f.className="fit info";
+  f.innerHTML=(list.length===1?`1 штора ${list[0].w} × ${list[0].h} см`:`${list.length} шторы по ${list[0].w} × ${list[0].h} см`)+` · ${fm(a)} м²`;
+  ui();
+}
+function build(){buildRoom();buildBlinds()}
+
+/* день / вечер */
+function setTime(){const eve=st.d==="eve",W=st.W/100,H=st.H/100,S=sillY();
+  mOut.map=eve?texEve:texDay;mOut.needsUpdate=true;
+  sun.intensity=eve?0:2.6;sun.position.set(-1.6,S+H+5,-7);sun.target.position.set(0,0,1.6);
+  hemi.intensity=eve?.12:.9;hemi.color.set(eve?0xffd7a8:0xffffff);
+  lamp.intensity=eve?5.5:0; fill.intensity=eve?3:0;
+  scene.environment=eve?null:envTex;
+  renderer.toneMappingExposure=eve?1.05:1;
+  renderer.setClearColor(eve?0x2a2420:0xefe9e1,1);
+  mCeil.emissiveIntensity=eve?.06:.55;
+  if(lampShade)lampShade.material.emissiveIntensity=eve?1.2:0;
+}
+
+function fit(view){
+  const W=st.W/100+(st.m==="wall"?1:.9),H=st.H/100+.5,S=sillY();
+  const t=new THREE.Vector3(0,S+st.H/200-.05,0);
+  const rs={iso:.5*Math.hypot(W+.5,H+.3),front:.5*Math.hypot(W,H),side:.5*Math.hypot(W*.75+.5,H+.3)};
+  const fv=cam.fov*Math.PI/180, fh=2*Math.atan(Math.tan(fv/2)*cam.aspect);
+  const dist=rs[view]/Math.sin(Math.min(fv,fh)/2);
+  const dirs={iso:[.55,.12,1],front:[0,.05,1],side:[1,.1,.55]};
+  cam.position.copy(t).add(new THREE.Vector3(...dirs[view]).normalize().multiplyScalar(dist)); ctr.target.copy(t); ctr.update();
+}
+let curView="iso";
+function dimVis(){const hide={iso:[],front:[],side:shades().length>1?["w","s"]:["w"]}[curView];dims3.children.forEach(g=>g.visible=!hide.includes(g.name))}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x===b));curView=b.dataset.v;dimVis();fit(curView)});
+function resize(){const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;
+  cam.setViewOffset(r.width,r.height,0,r.height*.06,r.width,r.height); /* модель чуть выше — плашка снизу её не закрывает */
+  cam.updateProjectionMatrix()}
+new ResizeObserver(()=>{resize();fit(curView)}).observe(stage);
+renderer.setAnimationLoop(()=>{ctr.update();renderer.render(scene,cam)});
+
+/* ---------- интерфейс ---------- */
+const LIM={W:[50,300],H:[50,250]};
+function setNum(k,v){v=parseFloat(String(v).replace(",","."));if(!isFinite(v))v=st[k];v=Math.round(v/5)*5;v=Math.max(LIM[k][0],Math.min(LIM[k][1],v));
+  const ch=v!==st[k];st[k]=v;$("i"+k).value=v;if(ch){build();fit(curView)}}
+/* −/+ : шаг 5 см, если держать — едет */
+document.querySelectorAll(".num button").forEach(b=>{let t1=null,t2=null;
+  const stop=()=>{clearTimeout(t1);clearInterval(t2);t1=t2=null};
+  const go=()=>setNum(b.dataset.n,st[b.dataset.n]+(+b.dataset.s));
+  b.addEventListener("pointerdown",e=>{e.preventDefault();stop();go();t1=setTimeout(()=>{t2=setInterval(go,90)},400)});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener("contextmenu",e=>e.preventDefault())});
+["W","H"].forEach(k=>$("i"+k).addEventListener("change",e=>setNum(k,e.target.value)));
+$("rO").addEventListener("input",e=>{st.o=+e.target.value;buildBlinds()});
+/* кнопки создаются один раз, дальше только подсвечиваются — иначе нажатие может «потеряться» при перерисовке */
+function opts(el,arr,key,lab,after,on){const E=$(el);if(!E.children.length){for(const v of arr){const b=document.createElement("button");b.innerHTML=lab(v);b.onclick=()=>{if(on)on(v);else st[key]=v;if(after)after();else buildBlinds()};E.appendChild(b)}}
+  [...E.children].forEach((b,i)=>b.className=(on&&key==="f"?fab()===arr[i]:st[key]===arr[i])?"on":"")}
+function ui(){
+  opts("oN",[1,2,3],"n",v=>String(v),()=>{build();fit(curView)});
+  opts("oP",["one","each"],"p",v=>v==="one"?"Одна на окно":"На каждую створку");
+  opts("oT",TYPES.map(t=>t.k),"t",k=>nm(TYPES,k));
+  opts("oF",FAB.map(f=>f.k),"f",k=>nm(FAB,k),null,k=>{if(k==="dn")st.t="dn";else{st.f=k;if(st.t==="dn")st.t="roll"}});
+  opts("oC",COL.map(c=>c.k),"c",k=>`<span class="sw"><i style="background:${hex(COL.find(c=>c.k===k).c)}"></i>${nm(COL,k)}</span>`);
+  opts("oM",MOUNT.map(m=>m.k),"m",k=>nm(MOUNT,k),()=>{build();fit(curView)});
+  opts("oO",[0,50,100],"o",v=>v+"%",()=>{$("rO").value=st.o;buildBlinds()});
+  opts("oD",["day","eve"],"d",v=>v==="day"?"День":"Вечер",()=>{setTime();buildBlinds()});
+  $("rO").value=st.o;
+  const cnt=shades().length,list=shades(),blindsT=st.t==="hz"||st.t==="vt";
+  $("rowP").style.display=st.n>1?"":"none";
+  $("vN").textContent=st.n; $("vP").textContent=cnt===1?"1 штора":cnt+" шторы";
+  $("vT").textContent=nm(TYPES,st.t); $("vC").textContent=nm(COL,st.c); $("vM").textContent=nm(MOUNT,st.m);
+  // ткань: у горизонтальных жалюзи — ламели, у вертикальных — без «день-ночь»
+  $("rowF").querySelector(".opts").style.display=st.t==="hz"?"none":"";
+  [...$("oF").children].forEach((b,i)=>b.hidden=st.t==="vt"&&FAB[i].k==="dn");
+  $("vF").textContent=fabName().replace(/^./,c=>c.toUpperCase());
+  $("tO").textContent=blindsT?"Ламели открыты":"Открыто"; $("vO").textContent=st.o+"%"+(blindsT?"":st.o===0?" — опущена":st.o===100?" — поднята":"");
+  $("vD").textContent=st.d==="day"?"день":"вечер, в комнате свет";
+  const F=fab(),eve=st.d==="eve";
+  $("light").innerHTML=F==="black"?(eve?"<span><b>Блэкаут вечером:</b> не просвечивает — с улицы не видно ни света, ни силуэтов.</span>":"<span><b>Блэкаут днём:</b> почти не пропускает свет — в комнате темно, удобно для спальни.</span>")
+    :F==="linen"?(eve?"<span><b>Лён вечером:</b> при включённом свете просвечивает — с улицы видно свет и силуэты.</span>":"<span><b>Лён днём:</b> мягко рассеивает свет — в комнате светло, с улицы не видно.</span>")
+    :F==="dn"?"<span><b>День-ночь:</b> два слоя полос — совместили прозрачные, и свет проходит; сдвинули — плотные закрывают окно.</span>"
+    :"<span><b>Жалюзи:</b> поворачиваете ламели — регулируете свет и обзор, не поднимая.</span>";
+  $("dims").innerHTML=`Окно ${st.W} × ${st.H} см<small>створок: ${st.n} · штор: ${cnt}</small>`;
+  const a=totalArea(),ba=billArea();
+  $("sizes").innerHTML=`<b>Размер полотна</b>`+list.map((s,i)=>`<br>${cnt>1?"Штора "+(i+1)+": ":""}${s.w} × ${s.h} см · ${fm(sArea(s))} м²`).join("")+
+    `<br><small>${st.m==="wall"?"на стену: шире окна на 10 см с каждой стороны, выше на 10 см":cnt>1?"на створку: по размеру створки":"в проём: по размеру проёма"} · всего ${fm(a)} м²</small>`;
+  $("price").innerHTML=`Примерно <b>${fmt(price())} ₸</b><small>пример расчёта: ${fm(ba)} м² × ${fmt(rate())} ₸/м² (${nm(TYPES,st.t).toLowerCase()}${st.t==="roll"?", "+fabName():""})${Math.abs(ba-a)>.001?"; минимум 0,8 м² на штору":""}. В вашей версии — ваши цены.</small>`;
+  const p=$("presets");
+  if(!p.children.length)for(const r of PRESETS){const b=document.createElement("button");b.innerHTML=`${r.t}<small>${r.s}</small>`;b.onclick=()=>{Object.assign(st,{W:r.W,H:r.H,n:r.n,p:r.p,t:r.t2,f:r.f,m:r.m});$("iW").value=st.W;$("iH").value=st.H;build();fit(curView)};p.appendChild(b)}
+  [...p.children].forEach((b,i)=>{const r=PRESETS[i];b.className=(r.W===st.W&&r.H===st.H&&r.n===st.n&&(r.n===1||r.p===st.p)&&r.t2===st.t&&(r.t2!=="roll"||r.f===st.f)&&r.m===st.m)?"on":""});
+  const shTxt=cnt===1?`1 на всё окно, размер ${list[0].w} × ${list[0].h} см`:`${cnt} (на каждую створку), размер каждой ${list[0].w} × ${list[0].h} см`;
+  const msg=`Здравствуйте! Хочу шторы на окно:\n— окно: ${st.W} × ${st.H} см, створок: ${st.n}\n— штор: ${shTxt}\n— вид: ${TYPES.find(t=>t.k===st.t).short}\n— ткань: ${fabName()}, цвет: ${nm(COL,st.c).toLowerCase()}\n— монтаж: ${st.m==="wall"?"на стену над окном":cnt>1?"на створку":"в проём"}\n— площадь: ${fm(a)} м²\n— на сайте примерно ${fmt(price())} ₸\nКогда можно приехать на замер?`;
+  $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+}
+$("iW").value=st.W; $("iH").value=st.H;
+build(); resize(); fit(curView);
+window.__ready=true;
+</script>
+<script>{/* счётчик DIGITAL FLOW: открытия и нажатия «Отправить заказ» (без личных данных) */
+const NS="dflow-kz",SL="shtory",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+const hit=k=>{if(me)return;try{fetch("https://api.counterapi.dev/v1/"+NS+"/"+SL+"-"+k+"/up",{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(e){}};
+hit("open");hit("open-"+D);
+const s=document.getElementById("send");if(s)s.addEventListener("click",()=>{hit("order");hit("order-"+D)});
+}</script>
+</body>
+</html>
