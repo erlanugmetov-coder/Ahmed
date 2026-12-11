@@ -220,8 +220,8 @@ function dimV(g,x,y0,y1,z,txt,col){seg(g,[x,y0,z],[x,y1,z],col);seg(g,[x-.03,y0,
 function buildRoom(){
   scene.remove(room); dispose(room); room=new THREE.Group();
   const W=st.W/1000, C=st.C/1000, D=1.6;
-  const mWall=new THREE.MeshStandardMaterial({color:0xf4efe8,roughness:.95});
-  const mSide=new THREE.MeshStandardMaterial({color:0xece6dd,roughness:.95});
+  const mWall=new THREE.MeshStandardMaterial({color:0x9fb5b0,roughness:.95});
+  const mSide=new THREE.MeshStandardMaterial({color:0x8ea49f,roughness:.95});
   const mFloor=new THREE.MeshStandardMaterial({color:0xc8a27a,roughness:.8});
   const back=new THREE.Mesh(new THREE.BoxGeometry(W+.24,C,.12),mWall); back.position.set(0,C/2,-.06); back.receiveShadow=true; room.add(back);
   for(const sx of [-1,1]){const s=new THREE.Mesh(new THREE.BoxGeometry(.12,C,D),mSide); s.position.set(sx*(W/2+.06),C/2,D/2-.12); s.receiveShadow=true; room.add(s)}
@@ -252,6 +252,7 @@ function buildCab(){
   add(new THREE.BoxGeometry(w-2*T,.07,d-.02),mBody,0,.035,d/2-.01);
   add(new THREE.BoxGeometry(w-2*T,T,d-.06),mIn,0,.07+T/2,d/2-.03);
   add(new THREE.BoxGeometry(w-2*T,h-.07-T,.004),mIn,0,(h+.07-T)/2,.002);
+  {const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),new THREE.LineBasicMaterial({color:0x3a4148,transparent:true,opacity:.55}));e.position.set(0,h/2,d/2);g.add(e)}
   // внутри: секции по числу дверей
   const iw=(w-2*T)/n, dz=d-.08;
   for(let i=0;i<n;i++){
