@@ -55,6 +55,7 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100d
   <h2>Путь жизни</h2>
   <p>Ты — крошечная клетка в древнем океане. Ешь крошки и тех, кто меньше тебя. Уплывай от больших!</p>
   <p class="note">Как играть: держи палец на экране — клетка плывёт к нему.</p>
+  <button class="pbtn gold" id="bCont" style="display:none">Продолжить</button>
   <button class="pbtn gold" id="bStart">Начать</button>
   <div class="copy">© 2026 Ерлан Нугметов · dflowkz.com</div>
 </div></div>
@@ -101,14 +102,21 @@ const R=(a,b)=>a+Math.random()*(b-a);
 const WORLD=4200;
 let stage=0;          /* 0 — заставка, 1 — клетка, 2 — рыба */
 let running=false, perk='', cam=0, t=0;
-const P={x:200,y:0,vx:0,vy:0,r:12,inv:0,dir:1};
+const P={x:200,y:0,vx:0,vy:0,r:12,inv:0,dir:1,dash:0,dcd:0};
 let food=[],mobs=[],bubbles=[],fx=[];
 let bub=null,bubN=0,bubWait=0,bubSeen=false; /* «пузырь знаний»: по одному на каждой ступени */
 function bubSteps(){return stage===1?STEPS:[0,.5]}
 const ptr={on:false,sx:0,sy:0}; const keys={};
-const S1={r0:12,r1:46}, S2={r0:16,r1:40};
-const STEPS=[0,.2,.4,.6,.8]; let sub=0; /* ступени главы 1: клетка → клетка со жгутиком → колония → большая колония → почти многоклеточный */
+const S1={r0:12,r1:34}, S2={r0:16,r1:40};
+const STEPS=[0,.1,.2,.3,.4,.5,.6,.7,.8,.9]; let sub=0;
+/* ступени главы 1: клетка → жгутик → глазок → зелёная (свет) → колония → большая колония (колючие враги) → многоклеточный (рывок) → губка (притягивает крошки) → медуза (жалит колючих) → червячок с головой */
+const STEP_MSG=['','Ступень 2: у тебя вырос жгутик — плывёшь быстрее!','Ступень 3: появился глазок — крошки видно издалека!','Ступень 4: ты зелёный! В лучах света растёшь сам ☀️','Ступень 5: клетки держатся вместе — это колония!','Ступень 6: колония растёт! Осторожно: колючие клетки','Ступень 7: ты многоклеточный! Коснись экрана — рывок!','Ступень 8: ты губка — крошки сами плывут к тебе!','Ступень 9: ты медуза — жаль колючих щупальцами!','Ступень 10: ты червячок — у тебя есть голова!'];
+const trail=[]; /* следы героя — для тела червячка */
 function goal(){return stage===1?S1:S2}
+/* сохранение: глава, ступень, выбор — можно выйти и продолжить */
+function saveGame(){try{localStorage.setItem('zhol-save',JSON.stringify({st:stage,sub:stage===1?sub:0,perk}))}catch(e){}}
+function loadSave(){try{const v=JSON.parse(localStorage.getItem('zhol-save')||'null');return v&&v.st?v:null}catch(e){return null}}
+function clearSave(){try{localStorage.removeItem('zhol-save')}catch(e){}}
 function progress(){const g=goal();return Math.max(0,Math.min(1,(P.r-g.r0)/(g.r1-g.r0)))}
 
 /* ---------- сообщения ---------- */
@@ -122,39 +130,41 @@ function spawnFood(x){
   return {x:x??R(0,WORLD),y:R(90,H-40),r:shrimp?R(5,7):R(6,9),k:shrimp?'shrimp':'fry',ph:R(0,6),vx:R(-.4,.4)};
 }
 function spawnMob(x){
+  if(stage===1&&sub>=5&&Math.random()<.13)return {x:x??R(0,WORLD),y:R(110,H-50),r:P.r*R(.5,.85)+3,vx:R(-.5,.5),vy:R(-.3,.3),ph:R(0,6),pred:true,k:'spiky',stun:0};
   /* меньше и больше героя — примерно поровну, чтобы было кого есть и от кого убегать */
   const big=Math.random()<(stage===1?.22:.2);
-  const r=big?(stage===1?P.r*R(1.3,1.8)+4:P.r*R(1.35,2.1)+6):P.r*R(.45,.8);
+  const r=big?(stage===1?P.r*R(1.25,1.6)+3:P.r*R(1.35,2.1)+6):P.r*R(.45,.8);
   return {x:x??R(0,WORLD),y:R(90,H-50),r,vx:R(-.6,.6),vy:R(-.3,.3),ph:R(0,6),pred:big,k:stage===1?'cell':(big?'pred':'small'),hue:R(0,360)};
 }
 function fill(){
   food=[];mobs=[];
   for(let i=0;i<(stage===1?90:60);i++)food.push(spawnFood());
-  for(let i=0;i<(stage===1?24:20);i++){const m=spawnMob();if(m.x-P.x<450&&m.x-P.x>-200)m.x+=600;mobs.push(m)}
+  for(let i=0;i<(stage===1?20:20);i++){const m=spawnMob();if(m.x-P.x<450&&m.x-P.x>-200)m.x+=600;mobs.push(m)}
   bubbles=[];for(let i=0;i<40;i++)bubbles.push({x:R(0,WORLD),y:R(0,H),r:R(1,3.5),v:R(.2,.7)});
 }
 function startStage(n){
-  stage=n;cam=0;P.x=200;P.y=H/2;P.vx=P.vy=0;P.r=goal().r0;P.inv=60;sub=0;bub=null;bubN=0;bubWait=180;
+  stage=n;cam=0;P.x=200;P.y=H/2;P.vx=P.vy=0;P.r=goal().r0;P.inv=60;P.dash=0;P.dcd=0;sub=0;bub=null;bubN=0;bubWait=180;trail.length=0;lastLab='';
   $('chap').textContent=n===1?'Глава 1: Клетка':'Глава 2: Рыба';
-  fill();running=true;
+  fill();running=true;saveGame();
   say(n===1?'Ешь крошки — расти!':'Ешь рачков и мальков!',1800);
 }
 
 /* ---------- управление ---------- */
-cv.addEventListener('pointerdown',e=>{ptr.on=true;ptr.sx=e.clientX;ptr.sy=e.clientY});
+cv.addEventListener('pointerdown',e=>{ptr.on=true;ptr.sx=e.clientX;ptr.sy=e.clientY;tryDash()});
+function tryDash(){if(running&&stage===1&&sub>=6&&P.dcd<=0){P.dash=22;P.dcd=150;sfx('dash');for(let k=0;k<12;k++)fx.push({x:P.x,y:P.y,vx:-P.dir*R(1,4),vy:R(-1.5,1.5),l:24,c:'#bff7ff'})}}
 addEventListener('pointermove',e=>{if(ptr.on){ptr.sx=e.clientX;ptr.sy=e.clientY}});
 addEventListener('pointerup',()=>ptr.on=false);addEventListener('pointercancel',()=>ptr.on=false);
 addEventListener('keydown',e=>{keys[e.key]=true});addEventListener('keyup',e=>{keys[e.key]=false});
 
 /* ---------- шаг игры ---------- */
-function speed(){let s=stage===1?2.6:3.0;if(perk==='fins')s*=1.25;if(stage===1&&sub>=1)s*=1.08;return s*(1-Math.min(.3,(P.r-goal().r0)*.006))}
-let hits=0;
+function speed(){let s=stage===1?2.6:3.0;if(perk==='fins')s*=1.25;if(stage===1&&sub>=1)s*=1.08;if(stage===1&&sub>=9)s*=1.1;if(P.dash>0)s*=2.2;return s*(1-Math.min(.3,(P.r-goal().r0)*.006))}
+let hits=0,hurtBy='';
 function hurt(){
   if(P.inv>0)return;hits++;
   const loss=perk==='armor'?.07:.15;
   const g=goal();P.r=Math.max(g.r0,P.r-Math.min(P.r*loss,(g.r1-g.r0)*(stage===1?.04:1)));P.inv=70;
   sfx('hurt');
-  say(stage===1?'Ой! Эта клетка больше тебя':(perk==='armor'?'Панцирь спас!':'Ой! Хищник!'));
+  say(stage===1?(hurtBy==='spiky'?'Ой! Колючая клетка!':'Ой! Эта клетка больше тебя'):(perk==='armor'?'Панцирь спас!':'Ой! Хищник!'));
   for(let i=0;i<10;i++)fx.push({x:P.x,y:P.y,vx:R(-3,3),vy:R(-3,3),l:30,c:'#ff8a8a'});
 }
 function eat(o,gain){
@@ -164,46 +174,64 @@ function eat(o,gain){
   P.r=Math.sqrt(P.r*P.r+rr*rr*gain*(stage===1?P.r/goal().r0:1));sfx('eat');
   for(let i=0;i<5;i++)fx.push({x:o.x,y:o.y,vx:R(-1.5,1.5),vy:R(-1.5,1.5),l:20,c:'#d8ff8a'});
 }
+const FOOD1=.08, MOB1=.045; /* баланс главы 1: ≈1,5–2 мин на ступень у ребёнка */
+function inLight(sx,y){const f=y/H;for(let i=0;i<5;i++){const x=((i*330-cam*.3)%(W+400)+W+400)%(W+400)-200;if(sx>x+120*f&&sx<x+70+150*f)return true}return false}
+/* автопилот — только для проверок (window.__zhAuto) */
+function autoDir(){let ax=0,ay=0;for(const m of mobs)if(m.pred){const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy);if(d<m.r+P.r+90){ax+=dx/d*3;ay+=dy/d*3}}
+  let best=null,bd=1e9;const c=food.concat(mobs.filter(m=>!m.pred));if(bub)c.push(bub);
+  for(const f of c){if(f.x<P.x-60)continue;const d=Math.hypot(f.x-P.x,f.y-P.y);if(d<bd){bd=d;best=f}}
+  if(best){ax+=(best.x-P.x)/bd;ay+=(best.y-P.y)/bd}else ax+=1;const n=Math.hypot(ax,ay)||1;return [ax/n,ay/n]}
 function step(){
   t++;
   if(!running)return;
   /* куда плыть */
   let ax=0,ay=0;
   if(ptr.on){const tx=ptr.sx+cam,ty=ptr.sy,dx=tx-P.x,dy=ty-P.y,d=Math.hypot(dx,dy);if(d>6){ax=dx/d;ay=dy/d;const k=Math.min(1,d/60);ax*=k;ay*=k}}
+  if(window.__zhAuto){const a=autoDir();ax=a[0];ay=a[1];if(sub>=6&&Math.random()<.02)tryDash()}
   if(keys.ArrowLeft||keys.a)ax-=1;if(keys.ArrowRight||keys.d)ax+=1;if(keys.ArrowUp||keys.w)ay-=1;if(keys.ArrowDown||keys.s)ay+=1;
   const sp=speed();
   P.vx+=(ax*sp-P.vx)*.12;P.vy+=(ay*sp-P.vy)*.12;
   P.x=Math.max(P.r,Math.min(WORLD-P.r,P.x+P.vx));P.y=Math.max(104+P.r*.6,Math.min(H-P.r-8,P.y+P.vy));
   if(Math.abs(P.vx)>.3)P.dir=P.vx>0?1:-1;
-  if(P.inv>0)P.inv--;
+  if(P.inv>0)P.inv--;if(P.dash>0)P.dash--;if(P.dcd>0)P.dcd--;
+  trail.unshift(P.x,P.y);if(trail.length>160)trail.length=160;
   cam+=((P.x-W*.4)-cam)*.08;cam=Math.max(0,Math.min(WORLD-W,cam));
 
+  /* ступень 4+: в лучах света зелёная клетка растёт сама */
+  if(stage===1&&sub>=3&&inLight(P.x-cam,P.y)){P.r=Math.min(goal().r1,P.r+.0008);if(t%10===0)fx.push({x:P.x+R(-P.r,P.r),y:P.y+R(-P.r,P.r),vx:0,vy:-.6,l:26,c:'#9dff7a'})}
   /* еда */
+  const mag=stage===1&&sub>=7;
   for(const f of food){
     f.ph+=.05;f.y+=Math.sin(f.ph)*.25;if(f.vx)f.x+=f.vx;
-    if(Math.hypot(f.x-P.x,f.y-P.y)<P.r+f.r){eat(f,stage===1?.3:1.4);Object.assign(f,spawnFood(cam+W+R(40,400)))}
+    if(mag){const dx=P.x-f.x,dy=P.y-f.y,d=Math.hypot(dx,dy);if(d<P.r+80&&d>1){f.x+=dx/d*1.1;f.y+=dy/d*1.1}}
+    if(Math.hypot(f.x-P.x,f.y-P.y)<P.r+f.r){eat(f,stage===1?FOOD1:1.4);Object.assign(f,spawnFood(cam+W+R(40,400)))}
     if(f.x<cam-200)Object.assign(f,spawnFood(cam+W+R(40,600)));
   }
   /* соседи */
   for(const m of mobs){
     m.ph+=.04;
     const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy);
-    m.pred=m.r>P.r*1.08;
-    if(m.pred&&d<210&&P.inv===0){const v=stage===1?1.4:2.0;m.vx+=(dx/d*v-m.vx)*.05;m.vy+=(dy/d*v-m.vy)*.05}
+    if(m.k==='spiky'){
+      if(m.stun>0)m.stun--;
+      if(sub>=8&&!m.stun&&d<P.r+m.r+40){m.stun=200;sfx('no');for(let k=0;k<10;k++)fx.push({x:m.x,y:m.y,vx:R(-2,2),vy:R(-2,2),l:24,c:'#e7b6ff'})}
+      m.pred=!m.stun;
+    }else m.pred=m.r>P.r*1.08;
+    if(m.stun>0){m.vx*=.9;m.vy*=.9}
+    else if(m.pred&&d<210&&P.inv===0){const v=m.k==='spiky'?.8:(stage===1?1.4:2.0);m.vx+=(dx/d*v-m.vx)*.05;m.vy+=(dy/d*v-m.vy)*.05}
     else if(!m.pred&&d<200){const v=1.2;m.vx+=(-dx/d*v-m.vx)*.04;m.vy+=(-dy/d*v-m.vy)*.04}
     else{m.vx*=.99;m.vy=m.vy*.99+Math.sin(m.ph)*.02}
     m.x+=m.vx;m.y+=m.vy;m.y=Math.max(100+m.r*.5,Math.min(H-m.r*.6-6,m.y));
     if(d<P.r+m.r*.8){
-      if(!m.pred){eat(m,stage===1?.17:1.1);Object.assign(m,spawnMob(cam+W+R(80,500)))}
-      else{hurt();m.vx=-dx/d*3;m.vy=-dy/d*3}
+      if(!m.pred){eat(m,stage===1?MOB1:1.1);Object.assign(m,spawnMob(cam+W+R(80,500)))}
+      else{hurtBy=m.k;hurt();m.vx=-dx/d*3;m.vy=-dy/d*3}
     }
     if(m.x<cam-300||m.x>cam+W+900)Object.assign(m,spawnMob(cam+W+R(80,700)));
   }
   /* клетки, которые столкнулись, сливаются в одну — большая становится ещё больше */
   if(stage===1&&t%3===0)for(let i=0;i<mobs.length;i++)for(let j=i+1;j<mobs.length;j++){
-    const a=mobs[i],c=mobs[j];if(a.x<cam-100||a.x>cam+W+100||c.x<cam-100||c.x>cam+W+100)continue;
+    const a=mobs[i],c=mobs[j];if(a.k==='spiky'||c.k==='spiky')continue;if(a.x<cam-100||a.x>cam+W+100||c.x<cam-100||c.x>cam+W+100)continue;
     if(Math.hypot(a.x-c.x,a.y-c.y)<(a.r+c.r)*.7){
-      const big=a.r>=c.r?a:c,sm=big===a?c:a,cap=P.r*1.8+8;
+      const big=a.r>=c.r?a:c,sm=big===a?c:a,cap=P.r*1.5+6;
       big.r=Math.min(cap,Math.sqrt(big.r*big.r+sm.r*sm.r));big.merge=30;
       for(let k=0;k<8;k++)fx.push({x:sm.x,y:sm.y,vx:R(-2,2),vy:R(-2,2),l:24,c:'#ffb3b3'});
       Object.assign(sm,spawnMob(cam+W+R(150,700)));
@@ -212,11 +240,11 @@ function step(){
   for(const b of bubbles){b.y-=b.v;if(b.y<0){b.y=H;b.x=cam+R(0,W*1.2)}}
   for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.x+=f.vx;f.y+=f.vy;if(--f.l<=0)fx.splice(i,1)}
   /* в конце мира — бесконечно: переносим всех назад, если уплыли далеко */
-  if(P.x>WORLD-W){const sh=WORLD/2;P.x-=sh;cam-=sh;food.forEach(o=>o.x-=sh);mobs.forEach(o=>o.x-=sh);bubbles.forEach(o=>o.x-=sh)}
+  if(P.x>WORLD-W){const sh=WORLD/2;P.x-=sh;cam-=sh;food.forEach(o=>o.x-=sh);mobs.forEach(o=>o.x-=sh);for(let i=0;i<trail.length;i+=2)trail[i]-=sh;bubbles.forEach(o=>o.x-=sh)}
 
   const p=progress();
-  if(stage===1&&sub<STEPS.length-1&&p>=STEPS[sub+1]){sub++;P.inv=50;sfx('step');
-    say(['','Ступень 2: у тебя вырос жгутик — плывёшь быстрее!','Ступень 3: клетки держатся вместе — это колония!','Ступень 4: колония растёт — вас всё больше!','Ступень 5: клетки работают вместе — почти многоклеточный!'][sub],2200);
+  if(stage===1&&sub<STEPS.length-1&&p>=STEPS[sub+1]){sub++;P.inv=50;sfx('step');saveGame();
+    say(STEP_MSG[sub],2600);
     for(let k=0;k<24;k++)fx.push({x:P.x,y:P.y,vx:R(-4,4),vy:R(-4,4),l:30,c:'#fff3a0'})}
   /* пузырь знаний: появляется впереди, светится; подплыл — пауза и один вопрос */
   const th=bubSteps();
@@ -276,6 +304,44 @@ function shrimp(x,y,r,ph){
   ctx.strokeStyle='#ff9d7a';ctx.lineWidth=r*.55;ctx.lineCap='round';ctx.beginPath();ctx.arc(x,y,r,Math.PI*.15+Math.sin(ph)*.1,Math.PI*1.05);ctx.stroke();
   ctx.strokeStyle='#ffcbb5';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+r*.9,y+r*.2);ctx.lineTo(x+r*1.9,y-r*.6);ctx.stroke();
 }
+function smile(){ctx.strokeStyle='#7a4a00';ctx.lineWidth=Math.max(1.5,P.r*.07);ctx.beginPath();ctx.arc(P.x+P.dir*P.r*.3,P.y+P.r*.22,P.r*.18,.2,2.9);ctx.stroke()}
+function flag(col){ctx.strokeStyle=col;ctx.lineWidth=Math.max(2,P.r*.1);ctx.lineCap='round';ctx.beginPath();
+  for(let k=0;k<=12;k++){const d=P.r*(.9+k*.12),w=Math.sin(t*.35-k*.8)*P.r*.18*(k/12+.3);const x=P.x-P.dir*d,y=P.y+w;k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+/* герой главы 1 — свой вид на каждой ступени */
+function drawHero1(){
+  const r=P.r,x=P.x,y=P.y,d=P.dir;
+  if(P.dash>0){ctx.fillStyle='rgba(190,247,255,.35)';ctx.beginPath();ctx.ellipse(x-d*r*.8,y,r*1.4,r*.8,0,0,7);ctx.fill()}
+  if(sub<=3){ /* одна клетка: жгутик, глазок, зелёная */
+    const green=sub===3;
+    if(sub>=1)flag(green?'#3d9b3a':'#e0a500');
+    blob(x,y,r,green?'rgba(150,230,110,.95)':'rgba(255,236,120,.95)',green?'#3d9b3a':'#e0a500',t*.06);
+    if(green){ctx.fillStyle='rgba(40,140,40,.45)';for(let k=0;k<6;k++){const a=k*1.05+.3;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*r*.5,y+Math.sin(a)*r*.5,r*.14,r*.09,a,0,7);ctx.fill()}}
+    else{ctx.fillStyle='rgba(200,120,0,.35)';ctx.beginPath();ctx.arc(x-d*r*.25,y+r*.2,r*.32,0,7);ctx.fill()}
+    if(sub>=2){ctx.fillStyle='#e53935';ctx.beginPath();ctx.arc(x+d*r*.62,y-r*.42,Math.max(2,r*.13),0,7);ctx.fill()}
+    eyes(x,y,r,d,false);smile();return}
+  if(sub<=6){ /* колония → многоклеточный */
+    if(sub<=5){const n=sub===4?4:7;for(let k=0;k<n;k++){const a=k/n*Math.PI*2+t*.01,dd=r*.85;blob(x+Math.cos(a)*dd,y+Math.sin(a)*dd,r*.42,'rgba(255,224,110,.9)','#e0a500',t*.05+k)}}
+    blob(x,y,r*(sub<=5?.82:1),'rgba(255,236,120,.95)','#e0a500',t*.06);
+    if(sub===6){ctx.fillStyle='rgba(220,150,0,.28)';for(let k=0;k<7;k++){const a=k*.9+.4;ctx.beginPath();ctx.arc(x+Math.cos(a)*r*.5,y+Math.sin(a)*r*.5,r*.15,0,7);ctx.fill()}
+      if(P.dcd<=0){ctx.strokeStyle='rgba(190,247,255,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r*1.15,0,7);ctx.stroke()}}
+    eyes(x,y,r,d,false);smile();return}
+  if(sub===7){ /* губка: пористая, оранжевая */
+    blob(x,y,r,'rgba(255,170,70,.95)','#c96a00',t*.03);
+    ctx.fillStyle='rgba(120,50,0,.45)';for(let k=0;k<9;k++){const a=k*.7+1,rr=r*(.3+(k%3)*.2);ctx.beginPath();ctx.arc(x+Math.cos(a)*rr,y+Math.sin(a)*rr,r*.1,0,7);ctx.fill()}
+    eyes(x,y,r,d,false);smile();return}
+  if(sub===8){ /* медуза: купол и щупальца */
+    ctx.strokeStyle='rgba(255,150,200,.85)';ctx.lineWidth=Math.max(2,r*.08);ctx.lineCap='round';
+    for(let k=0;k<6;k++){const bx=x-r*.75+k*r*.3;ctx.beginPath();ctx.moveTo(bx,y+r*.2);for(let j=1;j<=8;j++)ctx.lineTo(bx+Math.sin(t*.12+j*.8+k)*r*.12,y+r*.2+j*r*.16);ctx.stroke()}
+    ctx.fillStyle='rgba(255,180,220,.85)';ctx.strokeStyle='#d0608f';ctx.lineWidth=Math.max(1.5,r*.07);
+    const pu=1+Math.sin(t*.1)*.05;ctx.beginPath();ctx.ellipse(x,y+r*.2,r*pu,r*.95/pu,0,Math.PI,0);ctx.closePath();ctx.fill();ctx.stroke();
+    eyes(x,y-r*.05,r*.9,d,false);return}
+  /* червячок: тело по следу, голова впереди */
+  const seg=7,gap=Math.max(4,Math.round(r*.22));
+  for(let k=seg;k>=1;k--){const i=Math.min(trail.length-2,k*gap*2)&~1;const sx=trail[i]??x,sy=trail[i+1]??y,sr=r*(.75-k*.05);
+    ctx.fillStyle=k%2?'#ffb07a':'#ff9a5e';ctx.strokeStyle='#c4622d';ctx.lineWidth=Math.max(1.5,r*.06);ctx.beginPath();ctx.arc(sx,sy,sr,0,7);ctx.fill();ctx.stroke()}
+  ctx.fillStyle='#ffc396';ctx.strokeStyle='#c4622d';ctx.beginPath();ctx.arc(x,y,r*.8,0,7);ctx.fill();ctx.stroke();
+  eyes(x,y,r*.8,d,false);ctx.strokeStyle='#7a3a10';ctx.lineWidth=Math.max(1.5,r*.06);ctx.beginPath();ctx.arc(x+d*r*.25,y+r*.18,r*.15,.2,2.9);ctx.stroke();
+}
 function draw(){
   bg();
   ctx.save();ctx.translate(-cam,0);
@@ -284,14 +350,20 @@ function draw(){
   if(stage>0){
     for(const f of food){
       if(f.x<cam-20||f.x>cam+W+20)continue;
-      if(f.k==='crumb'){ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}
+      if(f.k==='crumb'){if(stage===1&&sub>=2){ctx.fillStyle='rgba(255,250,170,.22)';ctx.beginPath();ctx.arc(f.x,f.y,f.r*2.8,0,7);ctx.fill()}ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}
       else if(f.k==='shrimp')shrimp(f.x,f.y,f.r,f.ph);
       else fish(f.x,f.y,f.r,f.vx>=0?1:-1,'#ffd166','#f4a259');
     }
     for(const m of mobs){
       if(m.x<cam-m.r*2||m.x>cam+W+m.r*2)continue;
       const dir=m.vx>=0?1:-1;
-      if(m.k==='cell'){
+      if(m.k==='spiky'){
+        const st=m.stun>0;ctx.strokeStyle=st?'#8d8d9e':'#7b2fa8';ctx.lineWidth=Math.max(2,m.r*.12);ctx.lineCap='round';
+        for(let k=0;k<10;k++){const a=k/10*Math.PI*2+m.ph*.3;ctx.beginPath();ctx.moveTo(m.x+Math.cos(a)*m.r*.85,m.y+Math.sin(a)*m.r*.85);ctx.lineTo(m.x+Math.cos(a)*m.r*1.35,m.y+Math.sin(a)*m.r*1.35);ctx.stroke()}
+        blob(m.x,m.y,m.r,st?'rgba(200,200,210,.8)':'rgba(190,120,240,.8)',st?'#8d8d9e':'#7b2fa8',m.ph);
+        if(st){ctx.fillStyle='#fff';ctx.font='800 '+Math.max(10,m.r*.6)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('z',m.x,m.y-m.r*1.1)}
+        eyes(m.x,m.y,m.r,dir,!st);
+      }else if(m.k==='cell'){
         blob(m.x,m.y,m.r,m.pred?'rgba(255,120,120,.75)':'rgba(170,255,190,.75)',m.pred?'#c0392b':'#2f9e6a',m.ph);
         ctx.fillStyle=m.pred?'rgba(120,20,20,.35)':'rgba(30,110,60,.35)';ctx.beginPath();ctx.arc(m.x-m.r*.2,m.y+m.r*.15,m.r*.3,0,7);ctx.fill();
         eyes(m.x,m.y,m.r,dir,m.pred);
@@ -300,20 +372,8 @@ function draw(){
     }
     /* герой */
     if(!(P.inv>0&&Math.floor(P.inv/5)%2)){
-      if(stage===1){
-        if(sub===1){ /* жгутик — волнистый хвостик сзади */
-          ctx.strokeStyle='#e0a500';ctx.lineWidth=Math.max(2,P.r*.1);ctx.lineCap='round';ctx.beginPath();
-          for(let k=0;k<=12;k++){const d=P.r*(.9+k*.12),w=Math.sin(t*.35-k*.8)*P.r*.18*(k/12+.3);const x=P.x-P.dir*d,y=P.y+w;k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
-        if(sub>=2){ /* колония: вокруг — клетки-друзья */
-          const n=sub===2?4:7;
-          for(let k=0;k<n;k++){const a=k/n*Math.PI*2+t*.01,d=P.r*.85;blob(P.x+Math.cos(a)*d,P.y+Math.sin(a)*d,P.r*.42,'rgba(255,224,110,.9)','#e0a500',t*.05+k)}
-        }
-        blob(P.x,P.y,P.r*(sub>=2?.82:1),'rgba(255,236,120,.95)','#e0a500',t*.06);
-        if(sub===4){ctx.fillStyle='rgba(220,150,0,.28)';for(let k=0;k<5;k++){const a=k*1.3+.4;ctx.beginPath();ctx.arc(P.x+Math.cos(a)*P.r*.45,P.y+Math.sin(a)*P.r*.45,P.r*.16,0,7);ctx.fill()}}
-        else{ctx.fillStyle='rgba(200,120,0,.35)';ctx.beginPath();ctx.arc(P.x-P.dir*P.r*.25,P.y+P.r*.2,P.r*.32,0,7);ctx.fill()}
-        eyes(P.x,P.y,P.r,P.dir,false);
-        ctx.strokeStyle='#7a4a00';ctx.lineWidth=Math.max(1.5,P.r*.07);ctx.beginPath();ctx.arc(P.x+P.dir*P.r*.3,P.y+P.r*.22,P.r*.18,.2,2.9);ctx.stroke();
-      }else fish(P.x,P.y,P.r,P.dir,'#ffd23f','#ff9f1c',{fins:perk==='fins',armor:perk==='armor'});
+      if(stage===1)drawHero1();
+      else fish(P.x,P.y,P.r,P.dir,'#ffd23f','#ff9f1c',{fins:perk==='fins',armor:perk==='armor'});
     }
     if(bub){const pr=1+Math.sin(t*.12)*.08,br=18*pr;
       const gl=ctx.createRadialGradient(bub.x,bub.y,br*.3,bub.x,bub.y,br*2.4);gl.addColorStop(0,'rgba(255,220,80,.55)');gl.addColorStop(1,'rgba(255,220,80,0)');
@@ -326,7 +386,7 @@ function draw(){
   }
   ctx.restore();
 }
-function loop(){step();draw();requestAnimationFrame(loop)}
+function loop(){const n=window.__zhSpd||1;for(let k=0;k<n;k++)step();draw();requestAnimationFrame(loop)}
 loop();
 
 /* ---------- звук: всё синтезируется кодом (WebAudio), без файлов ----------
@@ -377,6 +437,7 @@ function sfx(k){
   else if(k==='open'){[72,76,79,84].forEach((n,i)=>tone(n,t0+i*.07,.5,.06,'triangle'))}
   else if(k==='ok'){[72,76,79,84,88].forEach((n,i)=>tone(n,t0+i*.08,.6,.07,'sine'))}
   else if(k==='no'){tone(62,t0,.25,.06,'triangle');tone(58,t0+.18,.35,.06,'triangle')}
+  else if(k==='dash'){tone(300,t0,.25,.06,'sine',0,900)}
   else if(k==='step'){[67,72,76].forEach((n,i)=>tone(n,t0+i*.1,.7,.06,'triangle'))}
   else if(k==='win'){[60,64,67,72,67,72,76].forEach((n,i)=>tone(n,t0+i*.13,i===6?1.4:.5,.08,'triangle'))}
 }
@@ -396,12 +457,22 @@ const B1=[
   q:'Где началась жизнь на Земле?',opts:['В океане','В пустыне','На горе'],ok:0,topic:'Где началась жизнь',hint:'Подсказка: вспомни, где ты сейчас плаваешь.'},
  {em:'〰️',fact:'У многих клеток есть жгутик — тонкий хвостик. Он двигается, и клетка плывёт.',
   q:'Зачем клетке жгутик?',opts:['Чтобы плавать','Чтобы видеть','Чтобы спать'],ok:0,topic:'Жгутик клетки',hint:'Подсказка: перечитай факт выше.'},
+ {em:'👁️',fact:'У эвглены есть красное пятнышко — глазок. Он помогает ей плыть к свету. «Эвглена» по-гречески значит «красивый глаз».',
+  q:'Зачем эвглене глазок?',opts:['Чтобы найти свет','Чтобы слышать','Чтобы кусаться'],ok:0,topic:'Глазок эвглены',hint:'Подсказка: перечитай факт выше.'},
+ {em:'☀️',fact:'Некоторые клетки умеют делать себе еду с помощью солнечного света. Это фотосинтез. Растения так делают и сейчас.',
+  q:'Что помогает зелёным клеткам делать еду?',opts:['Солнечный свет','Темнота','Холод'],ok:0,topic:'Фотосинтез',hint:'Подсказка: вспомни, где ты сейчас растёшь сам.'},
  {em:'🦠',fact:'Когда клетки живут вместе, это называют колонией. Учёные думают, что из таких колоний появились первые многоклеточные.',
   q:'Как называют клетки, которые живут вместе?',opts:['Колония','Стадо','Отряд'],ok:0,topic:'Колония клеток',hint:'Подсказка: это слово было на экране, когда ты вырос.'},
  {em:'🔢',title:'Задача',fact:'',
   q:'В колонии 7 клеток. Приплыли ещё 5. Сколько клеток стало?',opts:['12','11','2'],ok:0,topic:'Сложение: колония клеток',hint:'Подсказка: 7 + 5. Досчитай от 7 ещё пять.'},
- {em:'🔢',title:'Задача',fact:'',
-  q:'Клетка делится пополам каждый час: из 1 получается 2. Сколько клеток будет через 3 часа?',opts:['6','8','3'],ok:1,topic:'Удвоение: деление клеток',hint:'Подсказка: 1 → 2 → 4 → … удваивай 3 раза.'}
+ {em:'🔢',title:'Задача',fact:'В многоклеточном существе у каждой клетки своя работа: одни помогают двигаться, другие переваривают еду.',
+  q:'Клетка делится пополам каждый час: из 1 получается 2. Сколько клеток будет через 3 часа?',opts:['6','8','3'],ok:1,topic:'Удвоение: деление клеток',hint:'Подсказка: 1 → 2 → 4 → … удваивай 3 раза.'},
+ {em:'🧽',fact:'Губка — одно из самых простых животных. У неё нет мозга и мышц. Она процеживает воду через крошечные дырочки и так добывает еду.',
+  q:'Чего нет у губки?',opts:['Мозга','Дырочек','Тела'],ok:0,topic:'Губка — простое животное',hint:'Подсказка: перечитай факт выше.'},
+ {em:'🪼',fact:'У медузы нет мозга. Зато у неё есть щупальца с жгучими клетками — ими она ловит добычу.',
+  q:'Чем медуза ловит добычу?',opts:['Щупальцами','Зубами','Лапами'],ok:0,topic:'Медуза',hint:'Подсказка: перечитай факт выше.'},
+ {em:'🐛',fact:'У червячка есть голова и хвост, левая и правая сторона — как у тебя! У губки и медузы головы нет.',
+  q:'Что появилось у червячка?',opts:['Голова и хвост','Плавники','Перья'],ok:0,topic:'Голова и хвост',hint:'Подсказка: посмотри на своего героя.'}
 ];
 const B2=[
  {em:'🐟',fact:'Первые рыбы появились около 500 миллионов лет назад. У самых первых рыб не было челюстей.',
@@ -425,14 +496,14 @@ function nextQ(){
   q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
     b.onclick=()=>{
       if($('qNext').style.display!=='none')return;
-      if(i===q.ok){b.classList.add('ok');if(first)window.DF_LOG&&DF_LOG(q.topic,true);$('qHint').textContent='';$('qNext').style.display='block';$('qNext').textContent=qBonus?(stage===1?'Верно! +5% роста':'Верно! +10% роста'):'Верно! Дальше';if(qBonus)bonus();sfx('ok')}
+      if(i===q.ok){b.classList.add('ok');if(first)window.DF_LOG&&DF_LOG(q.topic,true);$('qHint').textContent='';$('qNext').style.display='block';$('qNext').textContent=qBonus?(stage===1?'Верно! +3% роста':'Верно! +10% роста'):'Верно! Дальше';if(qBonus)bonus();sfx('ok')}
       else{b.classList.add('no');sfx('no');if(first){window.DF_LOG&&DF_LOG(q.topic,false,q.hint);window.DF_ERR&&DF_ERR(q.topic,q.q+' — ответ: '+o)}$('qHint').textContent=q.hint}
       first=false};
     box.appendChild(b)});
   m.classList.add('on');
 }
 $('qNext').onclick=nextQ;
-function bonus(){const g=goal();P.r=Math.min(g.r1,P.r+(g.r1-g.r0)*(stage===1?.05:.1));for(let k=0;k<20;k++)fx.push({x:P.x,y:P.y,vx:R(-4,4),vy:R(-4,4),l:30,c:'#ffe066'})}
+function bonus(){const g=goal();P.r=Math.min(g.r1,P.r+(g.r1-g.r0)*(stage===1?.03:.1));for(let k=0;k<20;k++)fx.push({x:P.x,y:P.y,vx:R(-4,4),vy:R(-4,4),l:30,c:'#ffe066'})}
 function openBubble(){
   const q=(stage===1?B1:B2)[bubN];bubN++;bub=null;bubWait=240;
   running=false;ptr.on=false;sfx('open');
@@ -443,17 +514,22 @@ function openBubble(){
 function finishStage(){
   running=false;ptr.on=false;sfx('win');
   if(stage===1){
-    say('Клетки объединились — ты стал многоклеточным!',2200);
+    say('Глава 1 пройдена! Ты прошёл путь от клетки до червячка!',2600);
     setTimeout(()=>ask([F1],()=>$('mFish').classList.add('on')),1600);
   }else{
     say('Ты вырос в большую рыбу!',2000);
-    setTimeout(()=>ask([F2],()=>{try{localStorage.setItem('zhol-best','2')}catch(e){}$('mEnd').classList.add('on')}),1500);
+    setTimeout(()=>ask([F2],()=>{try{localStorage.setItem('zhol-best','2')}catch(e){}clearSave();$('mEnd').classList.add('on')}),1500);
   }
 }
 $('bStart').onclick=()=>{audioInit();$('mStart').classList.remove('on');perk='';startStage(1)};
+/* продолжить с сохранённой ступени */
+const SAVE=loadSave();
+if(SAVE&&(SAVE.st>1||SAVE.sub>0)){$('bCont').style.display='block';$('bStart').textContent='Сначала';$('bStart').className='pbtn'}
+$('bCont').onclick=()=>{audioInit();$('mStart').classList.remove('on');perk=SAVE.perk||'';startStage(SAVE.st);
+  if(SAVE.st===1&&SAVE.sub>0){sub=Math.min(SAVE.sub,STEPS.length-1);const g=goal();P.r=g.r0+(g.r1-g.r0)*STEPS[sub]+.05;bubN=sub;bubSeen=true;fill();say(STEP_MSG[sub],2400)}};
 function pick(p){perk=p;$('mFish').classList.remove('on');startStage(2)}
 $('cFins').onclick=()=>pick('fins');$('cArmor').onclick=()=>pick('armor');
-$('bAgain').onclick=()=>{audioInit();$('mEnd').classList.remove('on');perk='';startStage(1)};
+$('bAgain').onclick=()=>{clearSave();audioInit();$('mEnd').classList.remove('on');perk='';startStage(1)};
 /* для проверок */
 window.DF_ZHOL=()=>({stage,P,running,perk,cam,hits,t,progress:progress()});window.DF_ZHOL_W=()=>({food:food.map(o=>[o.x,o.y,o.r]),mobs:mobs.map(o=>[o.x,o.y,o.r,o.pred?1:0])});
 window.DF_ZHOL_B=()=>bub;window.DF_ZHOL_SND=()=>SND;window.DF_ZHOL_GROW=v=>{P.r=goal().r0+(goal().r1-goal().r0)*v};
