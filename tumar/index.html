@@ -3,178 +3,383 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Забор в 3D — пример для Tumar</title>
-<meta name="description" content="Выберите вид забора, длину, высоту и цвет — посмотрите в 3D и отправьте заявку в WhatsApp.">
-<meta name="theme-color" content="#1d1b18">
+<title>TUMAR — заборы, ворота, кровля и фасады</title>
+<meta name="description" content="Еврожалюзи, ранчо, евроштакетник, металлопланкен. Соберите забор в 3D, узнайте примерную цену и отправьте заявку в WhatsApp.">
+<meta name="theme-color" content="#16120e">
 <style>
-:root{--ink:#14212d;--mute:#5f6d7a;--line:#dfe6ec;--bg:#f2f6f9;--acc:#b8862e;--acc2:#8a6220;--wa:#25b264}
+:root{--ink:#1c1712;--mute:#6d6458;--line:#e6ddd0;--bg:#f6f2ec;--gold:#c9994f;--gold2:#9a6f2c;--dark:#16120e;--wa:#25b264}
 *{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
 body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.bn{background:#0b2233;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 16px}
-header{background:var(--acc);color:#fff;padding:12px 16px}
+img{display:block;max-width:100%}
+.bn{background:#000;color:#d9c7a6;font:600 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:40;background:rgba(22,18,14,.96);backdrop-filter:blur(8px);color:#fff;padding:10px 16px}
 .top{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{font-weight:800;font-size:20px;letter-spacing:.06em}.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;opacity:.85;text-transform:uppercase;margin-top:2px}
-.wa{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--wa)}.wa svg{width:22px;height:22px}
-.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr)}
+.logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:22px;letter-spacing:.08em;color:var(--gold);text-decoration:none}
+.logo small{display:block;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.22em;color:#cdb68f;margin-top:1px}
+nav{display:none;gap:18px;font-size:14px;font-weight:600}nav a{color:#e9dcc6;text-decoration:none}
+@media(min-width:760px){nav{display:flex}}
+.wa{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--wa);flex:none}.wa svg{width:22px;height:22px}
+.hero{background:radial-gradient(ellipse at 50% 30%,#2a2119 0%,#16120e 70%);color:#fff;padding:22px 16px 34px;text-align:center}
+.hero img{width:min(300px,68%);margin:0 auto;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.hero h1{font-size:clamp(24px,6vw,38px);line-height:1.15;margin:22px auto 10px;max-width:720px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#d6c9b4;font-size:16px;line-height:1.5;max-width:560px;margin:0 auto}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 22px;border-radius:14px;font-weight:800;font-size:15.5px;text-decoration:none}
+.btn.g{background:var(--gold);color:#1b140b}.btn.o{border:1.5px solid #6d5a3e;color:#f0e3cc}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.facts span{background:rgba(255,255,255,.06);border:1px solid rgba(201,153,79,.3);color:#e9dcc6;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+section{padding:34px 16px}
+.in{max-width:1100px;margin:0 auto}
+.h{font-size:24px;line-height:1.2;margin-bottom:6px}
+.sub{color:var(--mute);font-size:15px;line-height:1.5;margin-bottom:18px}
+.kick{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
+/* типы */
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:900px){.types{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ty{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(60,40,10,.06);text-align:left;display:flex;flex-direction:column}
+.ty img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.ty div{padding:10px 12px 12px}.ty b{display:block;font-size:15px}.ty span{display:block;color:var(--gold2);font-weight:800;font-size:13.5px;margin-top:3px}
+.ty small{display:block;color:var(--mute);font-size:12px;margin-top:3px;line-height:1.35}
+/* конструктор */
+#cfg{background:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 .wrap>*{min-width:0}
-@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:20px 16px}.stage,.panel{border-radius:18px}}
-.stage{position:relative;height:54vh;min-height:320px;background:linear-gradient(180deg,#d9e8f3 0%,#f3f6f8 100%);overflow:hidden;touch-action:none}
-@media(min-width:900px){.stage{height:640px}}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px}}
+.stage{position:relative;height:56vh;min-height:320px;background:linear-gradient(180deg,#d9e8f3 0%,#f3f6f8 100%);overflow:hidden;touch-action:none;border-radius:18px;margin:0 -16px}
+@media(min-width:900px){.stage{height:640px;margin:0;position:sticky;top:76px}}
 #cv{width:100%;height:100%;display:block}
-.dims{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.93);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.dims{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .dims small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
 .views{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
-.views button{background:rgba(255,255,255,.94);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.views button.on{background:var(--acc);color:#fff}
+.views button{background:rgba(255,255,255,.95);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.views button.on{background:var(--dark);color:var(--gold)}
 .hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12.5px;color:var(--mute);pointer-events:none;transition:opacity .4s}
-.panel{background:#fff;padding:16px 16px 110px}
-h2{font-size:17px;margin:4px 0 6px}
-.sec{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);margin:18px 0 2px}
+.panel{padding-top:16px}
+.sec{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin:18px 0 2px}
 .row{margin-top:12px}
 .lbl{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--mute);font-weight:600;margin-bottom:7px}.lbl b{color:var(--ink);text-align:right}
 .opts{display:flex;flex-wrap:wrap;gap:7px}
-.opts button{min-width:52px;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
-.opts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
-.opts button small{font-weight:600;opacity:.75;margin-left:4px}
-.sw{display:flex;align-items:center;gap:8px}.sw i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
-.sum{margin-top:16px;background:#f8f1e4;border-radius:14px;padding:12px 14px;font-weight:700}
-.sum b{font-size:22px;color:var(--acc2)}.sum small{display:block;color:var(--mute);font-weight:500;font-size:12.5px;margin-top:4px;line-height:1.45}
-.note{font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:12px}
-.send{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-.send a{display:flex;align-items:center;justify-content:center;max-width:640px;margin:0 auto;height:52px;border-radius:14px;background:var(--wa);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
-footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120px}
+.opts button{min-width:52px;min-height:40px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
+.opts button.on{border-color:var(--dark);background:var(--dark);color:var(--gold)}
+.sw{display:flex;align-items:center;gap:7px}.sw i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.18);flex:none}
+input[type=range]{width:100%;accent-color:var(--gold2);height:28px}
+.sum{margin-top:18px;background:var(--dark);color:#fff;border-radius:16px;padding:14px 16px}
+.sum .t{font-size:13px;color:#cdb68f;font-weight:700}
+.sum .p{font-size:28px;font-weight:800;color:var(--gold);margin:2px 0 8px}
+.sum ul{list-style:none;padding:0;font-size:13.5px;line-height:1.55;color:#e9dcc6}
+.sum li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.08);padding:5px 0}
+.sum li b{white-space:nowrap;color:#fff}
+.sum small{display:block;color:#b5a68e;font-size:12px;line-height:1.45;margin-top:8px}
+/* цены */
+.pt{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(60,40,10,.06);font-size:14.5px}
+.pt td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.pt tr:first-child td{border-top:0}
+.pt td:last-child{text-align:right;font-weight:800;white-space:nowrap;color:var(--gold2)}
+.pt .g td{background:#fbf7f0;font-weight:800;color:var(--ink);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.pt small{display:block;color:var(--mute);font-weight:500;font-size:12.5px;margin-top:2px}
+/* галерея */
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.chips button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13.5px}
+.chips button.on{background:var(--dark);border-color:var(--dark);color:var(--gold)}
+.gal{columns:2;column-gap:8px}
+@media(min-width:760px){.gal{columns:3}}@media(min-width:1000px){.gal{columns:4}}
+.gal button{display:block;width:100%;margin-bottom:8px;break-inside:avoid;border-radius:12px;overflow:hidden;background:#ddd}
+.gal img{width:100%;height:auto}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}.lb img{max-height:88vh;border-radius:10px}
+.lb button{position:absolute;top:12px;right:14px;color:#fff;font-size:30px;width:44px;height:44px}
+/* шаги */
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.st{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(60,40,10,.06)}
+.st:before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--dark);color:var(--gold);font-weight:800;margin-bottom:8px}
+.st b{display:block;font-size:15.5px}.st p{color:var(--mute);font-size:14px;line-height:1.45;margin-top:4px}
+.also{background:var(--dark);color:#e9dcc6;border-radius:18px;padding:20px 18px}
+.also h3{color:var(--gold);font-size:19px;margin-bottom:6px}.also p{font-size:14.5px;line-height:1.5}
+footer{background:var(--dark);color:#b5a68e;text-align:center;font-size:13px;line-height:1.6;padding:24px 16px 110px}
+footer a{color:var(--gold)}footer .tel{font-size:18px;font-weight:800;color:#fff;text-decoration:none}
+.send{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(22,18,14,.96);backdrop-filter:blur(8px)}
+.send a{display:flex;align-items:center;justify-content:center;gap:8px;max-width:640px;margin:0 auto;height:52px;border-radius:14px;background:var(--wa);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.send a span{font-weight:600;opacity:.9;font-size:14px}
 </style>
 </head>
 <body>
-<div class="bn">Пример для Tumar от DIGITAL FLOW · виды забора из вашего каталога, цены — по запросу</div>
-<header style="background:#1d1b18"><div class="top">
-  <div class="logo">TUMAR<small>Центр кровли и ограждений · пример</small></div>
-  <a class="wa" href="https://wa.me/77773666265" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.7c1.56.67 2.17.73 2.95.62a2.5 2.5 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.1-.23-.16-.48-.28z"/></svg></a>
+<div class="bn">Демо-сайт для TUMAR от DIGITAL FLOW · цены из вашего прайса</div>
+<header><div class="top">
+  <a class="logo" href="#top">TUMAR<small>ФАСАД · КРОВЛЯ · ЗАБОРЫ</small></a>
+  <nav><a href="#types">Заборы</a><a href="#cfg">3D-конструктор</a><a href="#price">Цены</a><a href="#works">Наши работы</a></nav>
+  <a class="wa" id="waTop" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.7c1.56.67 2.17.73 2.95.62a2.5 2.5 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.1-.23-.16-.48-.28z"/></svg></a>
 </div></header>
-<div class="wrap">
-  <div><div class="stage" id="stage"><canvas id="cv"></canvas>
-    <div class="dims" id="dims"></div>
-    <div class="views"><button data-v="iso" class="on">3D</button><button data-v="front">Спереди</button><button data-v="close">Ближе</button></div>
-    <div class="hint" id="hint">Крутите пальцем · сведите пальцы, чтобы приблизить</div>
-  </div></div>
-  <div class="panel">
-    <h2>Соберите забор и посмотрите в 3D</h2>
-    <div class="sec">Забор</div>
-    <div class="row"><div class="lbl">Вид <b id="vT"></b></div><div class="opts" id="oT"></div></div>
-    <div class="row"><div class="lbl">Длина забора <b id="vL"></b></div><div class="opts" id="oL"></div></div>
-    <div class="row"><div class="lbl">Высота <b id="vH"></b></div><div class="opts" id="oH"></div></div>
-    <div class="row"><div class="lbl">Цвет <b id="vC"></b></div><div class="opts" id="oC"></div></div>
-    <div class="sec">Столбы, цоколь и вход</div>
-    <div class="row"><div class="lbl">Столбы <b id="vP"></b></div><div class="opts" id="oP"></div></div>
-    <div class="row"><div class="lbl">Цоколь <b id="vB"></b></div><div class="opts" id="oB"></div></div>
-    <div class="row"><div class="lbl">Ворота и калитка <b id="vG"></b></div><div class="opts" id="oG"></div></div>
-    <div class="sum" id="sum"></div>
-    <p class="note">Это пример: виды забора — из вашего каталога, цвета и размеры для показа. В рабочей версии — ваши модели, цены за метр и расчёт. Точная цена — после замера.</p>
-  </div>
+
+<div class="hero" id="top">
+  <img src="img/logo.jpg" alt="TUMAR — фасад, кровля, заборы" width="720" height="490">
+  <h1>Заборы и ворота — <em>соберите свой в 3D</em> и узнайте цену</h1>
+  <p>Еврожалюзи, ранчо, евроштакетник и металлопланкен. Выберите вид, цвет и размеры — посмотрите, как будет выглядеть, и отправьте расчёт нам в WhatsApp.</p>
+  <div class="cta"><a class="btn g" href="#cfg">Собрать забор в 3D</a><a class="btn o" href="#works">Наши работы</a></div>
+  <div class="facts"><span>4 вида заборов</span><span>Ворота и калитки с монтажом</span><span>Высота от 1,5 до 2 м</span></div>
 </div>
-<footer>Пример сделан DIGITAL FLOW · Ерлан, +7 777 366 62 65</footer>
-<div class="send"><a id="send" href="#" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a></div>
+
+<section id="types"><div class="in">
+  <div class="kick">Что мы делаем</div>
+  <h2 class="h">Виды заборов</h2>
+  <p class="sub">Нажмите на вид — он откроется в 3D-конструкторе.</p>
+  <div class="types" id="tyCards"></div>
+</div></section>
+
+<section id="cfg"><div class="in">
+  <div class="kick">3D-конструктор</div>
+  <h2 class="h">Соберите забор</h2>
+  <p class="sub">Крутите, приближайте, меняйте цвет и размеры. Цена считается сразу по нашему прайсу.</p>
+  <div class="wrap">
+    <div><div class="stage" id="stage"><canvas id="cv"></canvas>
+      <div class="dims" id="dims"></div>
+      <div class="views"><button data-v="iso" class="on">3D</button><button data-v="front">Спереди</button><button data-v="close">Ближе</button></div>
+      <div class="hint" id="hint">Крутите пальцем · сведите пальцы, чтобы приблизить</div>
+    </div></div>
+    <div class="panel">
+      <div class="sec">Забор</div>
+      <div class="row"><div class="lbl">Вид <b id="vT"></b></div><div class="opts" id="oT"></div></div>
+      <div class="row" id="rX"><div class="lbl"><span id="lX"></span> <b id="vX"></b></div><div class="opts" id="oX"></div></div>
+      <div class="row"><div class="lbl">Длина забора <b id="vL"></b></div><input type="range" id="iL" min="5" max="60" step="1"></div>
+      <div class="row"><div class="lbl">Высота <b id="vH"></b></div><input type="range" id="iH" min="1.5" max="2" step="0.1"></div>
+      <div class="row"><div class="lbl">Цвет <b id="vC"></b></div><div class="opts" id="oC"></div></div>
+      <div class="sec">Столбы, цоколь и вход</div>
+      <div class="row"><div class="lbl">Столбы <b id="vP"></b></div><div class="opts" id="oP"></div></div>
+      <div class="row"><div class="lbl">Цоколь <b id="vB"></b></div><div class="opts" id="oB"></div></div>
+      <div class="row"><div class="lbl">Ворота и калитка <b id="vG"></b></div><div class="opts" id="oG"></div></div>
+      <div class="sum" id="sum"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="price"><div class="in">
+  <div class="kick">Прайс</div>
+  <h2 class="h">Цены</h2>
+  <p class="sub">Точную сумму скажем после замера — она зависит от зазора, укладки и высоты.</p>
+  <table class="pt">
+    <tr class="g"><td colspan="2">Еврожалюзи, за м²</td></tr>
+    <tr><td>Глянец</td><td>22 000 ₸</td></tr>
+    <tr><td>Матовые двусторонние</td><td>24 000 ₸</td></tr>
+    <tr><td>Под дерево</td><td>26 000 ₸</td></tr>
+    <tr><td>V-образные «реснички»</td><td>26 000 ₸</td></tr>
+    <tr class="g"><td colspan="2">Ранчо</td></tr>
+    <tr><td>Ламель, за погонный метр<small>Количество ламелей зависит от зазора между ними</small></td><td>3 200 ₸</td></tr>
+    <tr class="g"><td colspan="2">Евроштакетник</td></tr>
+    <tr><td>Планка, за погонный метр<small>Зависит от укладки (в один ряд или шахматкой) и зазора</small></td><td>от 650 ₸</td></tr>
+    <tr class="g"><td colspan="2">Металлопланкен</td></tr>
+    <tr><td>Цена по запросу</td><td>—</td></tr>
+    <tr class="g"><td colspan="2">Ворота, с монтажом</td></tr>
+    <tr><td>Распашные ворота с калиткой<small>Каркас и монтаж. Заполнение — на выбор клиента</small></td><td>350 000 ₸</td></tr>
+    <tr><td>Откатные ворота и калитка<small>Каркас и монтаж. Заполнение — на выбор клиента</small></td><td>450 000 ₸</td></tr>
+  </table>
+</div></section>
+
+<section id="works"><div class="in">
+  <div class="kick">Портфолио</div>
+  <h2 class="h">Наши работы</h2>
+  <p class="sub">Заборы и ворота, которые мы поставили.</p>
+  <div class="chips" id="chips"></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section><div class="in">
+  <div class="kick">Как заказать</div>
+  <h2 class="h">4 шага до готового забора</h2>
+  <div class="steps" style="margin-top:14px">
+    <div class="st"><b>Соберите в 3D</b><p>Вид, цвет, длина, высота, ворота — сразу видно примерную цену.</p></div>
+    <div class="st"><b>Отправьте в WhatsApp</b><p>Одна кнопка — все параметры уже в сообщении.</p></div>
+    <div class="st"><b>Замер</b><p>Уточним зазор, укладку и точную сумму.</p></div>
+    <div class="st"><b>Изготовление и монтаж</b><p>Ставим забор, ворота и калитку.</p></div>
+  </div>
+  <div class="also" style="margin-top:18px"><h3>Ещё делаем кровлю и фасады</h3><p>Напишите в WhatsApp, что нужно, — подскажем по материалам и посчитаем.</p></div>
+</div></section>
+
+<footer>
+  <div style="font-family:Georgia,serif;font-size:22px;color:var(--gold);letter-spacing:.08em">TUMAR</div>
+  <div>Центр кровли и ограждений</div>
+  <div style="margin:8px 0"><a class="tel" href="tel:+77055368289">8 705 536 82 89</a></div>
+  <div style="margin-top:14px;font-size:12px">Сайт сделан в <a href="https://wa.me/77773666265" target="_blank" rel="noopener">DIGITAL FLOW</a></div>
+</footer>
+<div class="send"><a id="send" href="#" target="_blank" rel="noopener">Отправить расчёт в WhatsApp</a></div>
+<div class="lb" id="lb"><button aria-label="Закрыть">×</button><img alt=""></div>
+
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {setupLook,brick,gravel,grass,paving,metal,isMobile} from "../lib/look.js";
-const PHONE="77773666265";
+const PHONE="77055368289";
 const $=id=>document.getElementById(id);
-const TY=[{k:"rancho",name:"Ранчо"},{k:"shtak",name:"Евроштакетник"},{k:"jal",name:"Еврожалюзи"}];
-const LS=[10,15,20,30,40];const HS=[1.5,1.8,2];
-const COL=[{k:"7024",name:"Графит",c:0x3f4447},{k:"8017",name:"Шоколад",c:0x4a3328},{k:"3011",name:"Терракот",c:0x8e3a26},{k:"6005",name:"Зелёный",c:0x1f5a45},{k:"9005",name:"Чёрный",c:0x1b1c1e},{k:"wood",name:"Под дерево",c:0x8a5a34}];
-const BS=[{k:"brick",name:"Кирпичный цоколь"},{k:"none",name:"Без цоколя"}];
-const PO=[{k:"metal",name:"Металл"},{k:"brick",name:"Кирпич"}];
-const GT=[{k:"none",name:"Без ворот"},{k:"wick",name:"Калитка"},{k:"swing",name:"Ворота + калитка"},{k:"slide",name:"Откатные + калитка"}];
-const st={t:"jal",L:15,H:1.8,c:"7024",p:"brick",g:"slide",b:"brick"};
-const SEC=2.5;
 const fm=v=>(Math.round(v*100)/100).toLocaleString("ru-RU",{maximumFractionDigits:2});
+const money=v=>Math.round(v/1000)*1000;
+const tg=v=>money(v).toLocaleString("ru-RU")+" ₸";
 const nm=(A,k)=>A.find(x=>x.k===k).name;
+
+/* ---------- данные ---------- */
+const TY=[
+ {k:"jal",name:"Еврожалюзи",price:"22 000–26 000 ₸/м²",about:"Наклонные ламели: продувается, но не просматривается",img:"w02.jpg"},
+ {k:"rancho",name:"Ранчо",price:"3 200 ₸/п.м. ламели",about:"Горизонтальные ламели с зазором",img:"w12.jpg"},
+ {k:"shtak",name:"Евроштакетник",price:"от 650 ₸/п.м. планки",about:"В один ряд или шахматкой, много цветов",img:"w20.jpg"},
+ {k:"planken",name:"Металлопланкен",price:"цена по запросу",about:"Сплошные горизонтальные панели",img:"w18.jpg"}];
+const XO={
+ jal:{lab:"Покрытие",o:[{k:"gl",name:"Глянец",p:22000},{k:"mat",name:"Матовые двусторонние",p:24000},{k:"v",name:"V-образные «реснички»",p:26000}]},
+ rancho:{lab:"Зазор между ламелями",o:[{k:"2",name:"2 см",g:.02},{k:"4",name:"4 см",g:.04},{k:"6",name:"6 см",g:.06}]},
+ shtak:{lab:"Укладка",o:[{k:"1a",name:"В один ряд, зазор 3 см",g:.03},{k:"1b",name:"В один ряд, зазор 5 см",g:.05},{k:"ch",name:"Шахматка",g:0}]},
+ planken:null};
+const COL=[{k:"7024",name:"Графит",c:0x3f4447},{k:"8017",name:"Шоколад",c:0x45302a},{k:"wood",name:"Под дерево",c:0x9a6236},{k:"9005",name:"Чёрный",c:0x1b1c1e},{k:"9003",name:"Белый",c:0xeceae4},{k:"3005",name:"Вишня",c:0x5e2028},{k:"6005",name:"Зелёный",c:0x1f4a3a},{k:"5021",name:"Бирюза",c:0x1f8a8f}];
+const PO=[{k:"metal",name:"Металл"},{k:"yb",name:"Кирпич жёлтый"},{k:"rb",name:"Кирпич красный"},{k:"white",name:"Белые (штукатурка)"},{k:"gran",name:"Гранит"}];
+const BS=[{k:"brick",name:"Кирпичный"},{k:"white",name:"Белый"},{k:"gran",name:"Гранит"},{k:"none",name:"Без цоколя"}];
+const GT=[{k:"none",name:"Без ворот"},{k:"wick",name:"Калитка"},{k:"swing",name:"Распашные + калитка",p:350000},{k:"slide",name:"Откатные + калитка",p:450000}];
+const st={t:"jal",x:"mat",L:20,H:1.8,c:"7024",p:"yb",g:"slide",b:"gran"};
+const SEC=2.5;
+
+/* ---------- цена ---------- */
+function perMeter(Hf){ // заполнение за погонный метр забора
+  const x=XO[st.t]&&XO[st.t].o.find(o=>o.k===st.x);
+  if(st.t==="jal"){const p=st.c==="wood"?26000:x.p;return {v:Hf*p,how:`${fm(Hf)} м² × ${p.toLocaleString("ru-RU")} ₸`}}
+  if(st.t==="rancho"){const n=Math.floor(Hf/(.15+x.g));return {v:n*3200,how:`${n} ламелей × 3 200 ₸`}}
+  if(st.t==="shtak"){const per=st.x==="ch"?2/(.118*2):1/(.118+x.g);const n=Math.round(per*10)/10;return {v:n*Hf*650,how:`≈${fm(n)} планки × ${fm(Hf)} м × 650 ₸`}}
+  return null}
+
+/* ---------- 3D ---------- */
 const cv=$("cv"),stage=$("stage");
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,isMobile?2:2));
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene();
 setupLook(R,scene,{span:24,sunDir:[-.7,.6,-.35],exposure:.66,ambient:.3});scene.environmentIntensity=.5;scene.fog.near=70;scene.fog.far=260;
 const cam=new THREE.PerspectiveCamera(36,1,.1,3000);
-const ctr=new OrbitControls(cam,cv);ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*.48;ctr.minDistance=2;ctr.maxDistance=60;
+const ctr=new OrbitControls(cam,cv);ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*.48;ctr.minDistance=2;ctr.maxDistance=80;
 ctr.addEventListener("start",()=>$("hint").style.opacity=0);
-const BR=brick({base:[214,170,120]}), BRc=brick({base:[196,150,110],rows:6});
 function mat(o,rep){const m=new THREE.MeshStandardMaterial({...o});for(const k of ["map","bumpMap"])if(m[k]){m[k]=m[k].clone();m[k].needsUpdate=true;m[k].repeat.set(...rep)}return m}
+function canv(w,h,f){const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+const woodTex=canv(512,128,(x,w,h)=>{x.fillStyle="#9a6236";x.fillRect(0,0,w,h);for(let i=0;i<90;i++){const y=Math.random()*h,a=Math.random()*.25;x.strokeStyle=Math.random()<.5?`rgba(60,30,10,${a})`:`rgba(220,170,110,${a*.7})`;x.lineWidth=.5+Math.random()*2.5;x.beginPath();x.moveTo(0,y);for(let X=0;X<=w;X+=32)x.lineTo(X,y+Math.sin(X/60+i)*2.5);x.stroke()}
+  for(let k=0;k<4;k++){const cx=Math.random()*w,cy=Math.random()*h;x.fillStyle="rgba(70,35,12,.35)";x.beginPath();x.ellipse(cx,cy,10,3,0,0,7);x.fill()}});
+const woodTexV=woodTex.clone();woodTexV.rotation=Math.PI/2;woodTexV.center.set(.5,.5);woodTexV.needsUpdate=true;
+const plasterTex=canv(256,256,(x,w,h)=>{x.fillStyle="#ece8e0";x.fillRect(0,0,w,h);for(let i=0;i<4000;i++){const v=200+Math.random()*50|0;x.fillStyle=`rgba(${v},${v-3},${v-8},.5)`;x.fillRect(Math.random()*w,Math.random()*h,2,2)}});
 const G=grass(),GV=gravel(),PV=paving();
 const gr=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat(G,[160,160]));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;scene.add(gr);
-const strip=new THREE.Mesh(new THREE.PlaneGeometry(60,2.2),mat(GV,[40,1.5]));strip.rotation.x=-Math.PI/2;strip.position.set(0,.005,3.1);strip.receiveShadow=true;scene.add(strip);
-const yard=new THREE.Mesh(new THREE.PlaneGeometry(60,10),mat(PV,[30,5]));yard.rotation.x=-Math.PI/2;yard.position.set(0,.004,-3.2);yard.receiveShadow=true;scene.add(yard);
+const strip=new THREE.Mesh(new THREE.PlaneGeometry(90,2.2),mat(GV,[60,1.5]));strip.rotation.x=-Math.PI/2;strip.position.set(0,.005,3.1);strip.receiveShadow=true;scene.add(strip);
+const yard=new THREE.Mesh(new THREE.PlaneGeometry(90,10),mat(PV,[45,5]));yard.rotation.x=-Math.PI/2;yard.position.set(0,.004,-3.2);yard.receiveShadow=true;scene.add(yard);
 const hb=mat(brick({base:[226,196,150],rows:8}),[20,6.4]);
 const house=new THREE.Mesh(new THREE.BoxGeometry(11,3.4,8),hb);house.position.set(-1,1.7,-11);house.castShadow=house.receiveShadow=true;scene.add(house);
-const roofM=new THREE.MeshStandardMaterial({color:0x5b3426,roughness:.55,metalness:.3});
-const roof=new THREE.Mesh(new THREE.ConeGeometry(8.1,2.4,4,1),roofM);roof.position.set(-1,4.6,-11);roof.rotation.y=Math.PI/4;roof.scale.set(1,1,.74);roof.castShadow=true;scene.add(roof);
+const roof=new THREE.Mesh(new THREE.ConeGeometry(8.1,2.4,4,1),new THREE.MeshStandardMaterial({color:0x5b3426,roughness:.55,metalness:.3}));roof.position.set(-1,4.6,-11);roof.rotation.y=Math.PI/4;roof.scale.set(1,1,.74);roof.castShadow=true;scene.add(roof);
 const winM=new THREE.MeshStandardMaterial({color:0x22313d,metalness:.6,roughness:.08}),frM=new THREE.MeshStandardMaterial({color:0xf4f4f2,roughness:.4});
 for(const x of [-4.5,-1.5,2.5]){const f=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.5,.08),frM);f.position.set(x,1.9,-6.98);scene.add(f);const w=new THREE.Mesh(new THREE.BoxGeometry(1.24,1.34,.1),winM);w.position.set(x,1.9,-6.97);scene.add(w)}
 let F=new THREE.Group();scene.add(F);
 function box(w,h,d,m,x,y,z,g,rx=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.rotation.x=rx;o.castShadow=o.receiveShadow=true;g.add(o);return o}
-function infill(g,x0,x1,H,m,mF,y0=0){const w=x1-x0,cx=(x0+x1)/2,b=y0+.06;
-  box(w,.04,.04,mF,cx,b+.05,0,g);box(w,.04,.04,mF,cx,H-.08,0,g);
-  if(st.t==="shtak"){const pw=.118,gap=.035,n=Math.floor(w/(pw+gap)),s0=cx-(n-1)*(pw+gap)/2,h=H-b-.08;
-    for(let i=0;i<n;i++){const x=s0+i*(pw+gap);box(pw,h,.012,m,x,b+h/2,.03,g);
-      const c=new THREE.Mesh(new THREE.CylinderGeometry(pw/2,pw/2,.012,14,1,false,-Math.PI/2,Math.PI),m);c.rotation.x=Math.PI/2;c.position.set(x,b+h,.03);c.castShadow=true;g.add(c)}}
-  else if(st.t==="rancho"){const bh=.15,gap=.06,n=Math.floor((H-b)/(bh+gap));for(let i=0;i<n;i++)box(w,bh,.025,m,cx,b+.03+bh/2+i*(bh+gap),.03,g)}
-  else{const step=.085,n=Math.floor((H-b-.04)/step);for(let i=0;i<n;i++)box(w,.1,.012,m,cx,b+.07+i*step,.03,g,-.6)}}
+function stoneMat(k,h){
+  if(k==="yb")return mat(brick({base:[214,170,110],rows:6}),[.8,h*2]);
+  if(k==="rb"||k==="brick")return mat(brick({base:[160,78,52],rows:6}),[.8,h*2]);
+  if(k==="white")return new THREE.MeshStandardMaterial({map:plasterTex,roughness:.92,color:0xffffff});
+  if(k==="gran")return mat({...GV,roughness:.75},[.5,h*.9]);
+  return null}
+function infill(g,x0,x1,H,m,mV,mF,y0=0){const w=x1-x0,cx=(x0+x1)/2,b=y0+.06;
+  box(w,.04,.04,mF,cx,b+.03,0,g);box(w,.04,.04,mF,cx,H-.06,0,g);
+  const x=XO[st.t]&&XO[st.t].o.find(o=>o.k===st.x);
+  if(st.t==="shtak"){const pw=.118,ch=st.x==="ch",gap=ch?pw:x.g,step=pw+gap,n=Math.floor(w/step),s0=cx-(n-1)*step/2,h=H-b-.06;
+    box(w,.04,.04,mF,cx,b+h*.5,0,g);
+    const put=(xx,z)=>{box(pw,h,.012,mV,xx,b+h/2,z,g);const c=new THREE.Mesh(new THREE.CylinderGeometry(pw/2,pw/2,.012,14,1,false,-Math.PI/2,Math.PI),mV);c.rotation.x=Math.PI/2;c.position.set(xx,b+h,z);c.castShadow=true;g.add(c)};
+    for(let i=0;i<n;i++)put(s0+i*step,.035);
+    if(ch)for(let i=0;i<n-1;i++)put(s0+i*step+step/2,-.035)}
+  else if(st.t==="rancho"){const bh=.15,n=Math.floor((H-b)/(bh+x.g));for(let i=0;i<n;i++)box(w,bh,.025,m,cx,b+.03+bh/2+i*(bh+x.g),.03,g)}
+  else if(st.t==="planken"){const bh=.2,n=Math.floor((H-b-.02)/bh);for(let i=0;i<n;i++){box(w,bh-.008,.022,m,cx,b+.02+bh/2+i*bh,.03,g)}}
+  else{const v=st.x==="v",step=.085,n=Math.floor((H-b-.04)/step);for(let i=0;i<n;i++){box(w,.1,.012,m,cx,b+.07+i*step,.03,g,v?(i%2?.5:-.5):-.6)}}}
 function build(){
   scene.remove(F);F.traverse(o=>o.geometry&&o.geometry.dispose());F=new THREE.Group();
-  const L=st.L,H=st.H,col=COL.find(x=>x.k===st.c).c;
-  const m=metal(col,{rough:st.c==="wood"?.6:.36,metal:st.c==="wood"?.2:.55});m.side=THREE.DoubleSide;
-  const mF=metal(col,{rough:.45,metal:.6});
-  const mB=mat(BRc,[.8,(H+.25)*2]);
-  const mCap=new THREE.MeshStandardMaterial({color:0x4c4740,roughness:.45,metalness:.35});
-  const mB2=mat(BR,[SEC*2,1]);
-  const brick=st.p==="brick", pw=brick?.38:.08, B=st.b==="brick"?.45:0;
-  // проём под ворота/калитку по центру
+  const L=st.L,H=st.H,wood=st.c==="wood",col=COL.find(x=>x.k===st.c).c;
+  let m,mV;
+  if(wood){m=new THREE.MeshStandardMaterial({map:woodTex,roughness:.55,metalness:.15,side:THREE.DoubleSide});mV=new THREE.MeshStandardMaterial({map:woodTexV,roughness:.55,metalness:.15,side:THREE.DoubleSide})}
+  else{m=metal(col,{rough:st.t==="jal"&&st.x==="gl"?.25:.4,metal:.55});m.side=THREE.DoubleSide;mV=m}
+  const mF=metal(wood?0x3f4447:col,{rough:.45,metal:.6});
+  const ston=st.p!=="metal", pw=ston?.4:.08, B=st.b==="none"?0:.45;
+  const mPost=stoneMat(st.p,H+.25);
+  const mCap=st.p==="white"?new THREE.MeshStandardMaterial({color:0xf2efe8,roughness:.6}):new THREE.MeshStandardMaterial({color:0x4c4740,roughness:.45,metalness:.35});
+  const bKey=st.b==="brick"?(st.p==="rb"?"rb":"yb"):st.b;
+  const mBase=B?stoneMat(bKey,1):null; if(mBase&&mBase.map&&bKey!=="white"){mBase.map.repeat.set(SEC*1.6,1);if(mBase.bumpMap)mBase.bumpMap.repeat.set(SEC*1.6,1)}
+  const mBcap=st.b==="white"?mCap:new THREE.MeshStandardMaterial({color:0x6b665f,roughness:.6});
   const gw=st.g==="none"?0:st.g==="wick"?1:st.g==="swing"?4.6:5.6;
   const gx0=-gw/2, gx1=gw/2, x0=-L/2, x1=L/2;
-  const seg=[];if(gw){seg.push([x0,gx0-(brick?.2:0)],[gx1+(brick?.2:0),x1])}else seg.push([x0,x1]);
+  const seg=[];if(gw){seg.push([x0,gx0-(ston?.2:0)],[gx1+(ston?.2:0),x1])}else seg.push([x0,x1]);
   const posts=new Set();
+  const post=px=>{if(ston){box(pw,H+.25,pw,mPost,px,(H+.25)/2,0,F);box(pw+.06,.07,pw+.06,mCap,px,H+.285,0,F);if(st.p==="white")box(pw-.08,.06,pw-.08,mCap,px,H+.35,0,F)}else box(pw,H+.15,pw,mF,px,(H+.15)/2,0,F)};
   for(const [a,b] of seg){const n=Math.max(1,Math.round((b-a)/SEC));for(let i=0;i<=n;i++)posts.add(+(a+(b-a)*i/n).toFixed(3));
-    for(let i=0;i<n;i++){const s0=a+(b-a)*i/n+pw/2,s1=a+(b-a)*(i+1)/n-pw/2;infill(F,s0,s1,H,m,mF,B);if(B){box(s1-s0,B,.3,mB2,(s0+s1)/2,B/2,0,F);box(s1-s0+.02,.05,.36,mCap,(s0+s1)/2,B+.025,0,F)}}}
-  for(const px of posts){if(brick){box(pw,H+.25,pw,mB,px,(H+.25)/2,0,F);box(pw+.06,.08,pw+.06,mCap,px,H+.29,0,F)}else box(pw,H+.15,pw,mF,px,(H+.15)/2,0,F)}
+    for(let i=0;i<n;i++){const s0=a+(b-a)*i/n+pw/2,s1=a+(b-a)*(i+1)/n-pw/2;infill(F,s0,s1,H,m,mV,mF,B);if(B){box(s1-s0,B,.3,mBase,(s0+s1)/2,B/2,0,F);box(s1-s0+.02,.05,.36,mBcap,(s0+s1)/2,B+.025,0,F)}}}
+  for(const px of posts)post(px);
   if(gw){
-    if(st.g==="wick"){infill(F,gx0+.02,gx1-.02,H-.05,m,mF);box(.03,.12,.05,mCap,gx1-.12,1,.06,F)}
-    else{const ww=1,gate0=gx0,gate1=gx1-ww-(brick?.4:.1);
-      if(brick){box(pw,H+.25,pw,mB,gate1+pw/2+.05,(H+.25)/2,0,F);box(pw+.06,.08,pw+.06,mCap,gate1+pw/2+.05,H+.29,0,F)}
-      else box(pw,H+.15,pw,mF,gate1+.05,(H+.15)/2,0,F);
-      if(st.g==="swing"){const mid=(gate0+gate1)/2;infill(F,gate0+.02,mid-.01,H-.05,m,mF);infill(F,mid+.01,gate1-.02,H-.05,m,mF)}
-      else{infill(F,gate0+.02,gate1-.02,H-.05,m,mF);box(gate1-gate0,.06,.08,mF,(gate0+gate1)/2-(gate1-gate0)*.5,.04,.05,F)}
-      infill(F,gate1+(brick?.45:.12),gx1-.02,H-.05,m,mF);}
+    if(st.g==="wick"){infill(F,gx0+.02,gx1-.02,H-.05,m,mV,mF);box(.03,.12,.05,mCap,gx1-.12,1,.06,F)}
+    else{const ww=1,gate0=gx0,gate1=gx1-ww-(ston?.4:.1);
+      post(gate1+(ston?pw/2+.05:.05));
+      if(st.g==="swing"){const mid=(gate0+gate1)/2;infill(F,gate0+.02,mid-.01,H-.05,m,mV,mF);infill(F,mid+.01,gate1-.02,H-.05,m,mV,mF)}
+      else{infill(F,gate0+.02,gate1-.02,H-.05,m,mV,mF);box(gate1-gate0,.06,.08,mF,gate0-(gate1-gate0)*.5,.04,.05,F)}
+      infill(F,gate1+(ston?.45:.12),gx1-.02,H-.05,m,mV,mF);}
   }
-  F.position.z=2;scene.add(F);ui(posts.size,gw);
+  F.position.z=2;scene.add(F);ui(posts.size,gw,B);
 }
 let view="iso";
 function fit(){const L=st.L,H=st.H;const t=new THREE.Vector3(0,H*.55,2);
-  const rs={iso:.42*Math.hypot(L+2,H+2),front:.5*Math.hypot(L+1,H+1),close:.5*Math.hypot(6,H+1)};
+  const rs={iso:.3*Math.hypot(Math.min(L,24)+2,H+2),front:.5*Math.hypot(Math.min(L,30)+1,H+1),close:.5*Math.hypot(6,H+1)};
   const fv=cam.fov*Math.PI/180,fh=2*Math.atan(Math.tan(fv/2)*cam.aspect);const d=rs[view]/Math.sin(Math.min(fv,fh)/2);
-  const dir={iso:[.42,.26,1],front:[0,.06,1],close:[.45,.08,1]}[view];cam.position.copy(t).add(new THREE.Vector3(...dir).normalize().multiplyScalar(d));ctr.target.copy(t);ctr.update()}
+  const dir={iso:[.5,.22,1],front:[0,.06,1],close:[.45,.08,1]}[view];cam.position.copy(t).add(new THREE.Vector3(...dir).normalize().multiplyScalar(d));ctr.target.copy(t);ctr.update()}
 document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x===b));view=b.dataset.v;fit()});
 function resize(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
 new ResizeObserver(()=>{resize();fit()}).observe(stage);
-R.setAnimationLoop(()=>{ctr.update();R.render(scene,cam)});
-function opts(el,arr,key,lab,refit){const E=$(el);if(!E.children.length)arr.forEach(v=>{const b=document.createElement("button");b.innerHTML=lab(v);b.onclick=()=>{st[key]=v;build();if(refit)fit()};E.appendChild(b)});
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+R.setAnimationLoop(()=>{if(!vis)return;ctr.update();R.render(scene,cam)});
+
+/* ---------- панель ---------- */
+function opts(el,arr,key,lab,refit){const E=$(el);
+  if(E.dataset.sig!==arr.join()){E.innerHTML="";E.dataset.sig=arr.join();arr.forEach(v=>{const b=document.createElement("button");b.innerHTML=lab(v);b.onclick=()=>set(key,v,refit);E.appendChild(b)})}
   [...E.children].forEach((b,i)=>b.className=st[key]===arr[i]?"on":"")}
-function ui(np,gw){
+function set(key,v,refit){st[key]=v;if(key==="t"&&XO[v])st.x=XO[v].o[1].k;build();if(refit)fit()}
+const iL=$("iL"),iH=$("iH");iL.value=st.L;iH.value=st.H;
+let tm;iL.oninput=()=>{st.L=+iL.value;$("vL").textContent=st.L+" м";clearTimeout(tm);tm=setTimeout(()=>{build();fit()},60)};
+iH.oninput=()=>{st.H=+(+iH.value).toFixed(1);$("vH").textContent=fm(st.H)+" м";clearTimeout(tm);tm=setTimeout(()=>{build();fit()},60)};
+const hex=c=>"#"+c.toString(16).padStart(6,"0");
+function ui(np,gw,B){
   opts("oT",TY.map(x=>x.k),"t",k=>nm(TY,k));
-  opts("oL",LS,"L",v=>v+" м",1);
-  opts("oH",HS,"H",v=>fm(v)+" м",1);
-  opts("oC",COL.map(x=>x.k),"c",k=>`<span class="sw"><i style="background:#${COL.find(c=>c.k===k).c.toString(16).padStart(6,"0")}"></i>${nm(COL,k)}</span>`);
+  const X=XO[st.t];$("rX").style.display=X?"":"none";
+  if(X){$("lX").textContent=X.lab;opts("oX",X.o.map(o=>o.k),"x",k=>X.o.find(o=>o.k===k).name);$("vX").textContent=X.o.find(o=>o.k===st.x).name}
+  opts("oC",COL.map(x=>x.k),"c",k=>{const c=COL.find(c=>c.k===k);return `<span class="sw"><i style="background:${k==="wood"?"linear-gradient(90deg,#7a4724,#b57a45,#7a4724)":hex(c.c)}"></i>${c.name}</span>`});
   opts("oP",PO.map(x=>x.k),"p",k=>nm(PO,k));
+  opts("oB",BS.map(x=>x.k),"b",k=>nm(BS,k));
   opts("oG",GT.map(x=>x.k),"g",k=>nm(GT,k));
-  opts("oB",BS.map(x=>x.k),"b",k=>nm(BS,k));$("vB").textContent=nm(BS,st.b);
-  $("vT").textContent=nm(TY,st.t);$("vL").textContent=st.L+" м";$("vH").textContent=fm(st.H)+" м";$("vC").textContent=nm(COL,st.c)+(st.c!=="wood"?" · RAL "+st.c:"");$("vP").textContent=nm(PO,st.p);$("vG").textContent=nm(GT,st.g);
-  const fl=st.L-gw;
+  const xs=X?X.o.find(o=>o.k===st.x).name.toLowerCase():"";
+  $("vT").textContent=nm(TY,st.t);$("vL").textContent=st.L+" м";$("vH").textContent=fm(st.H)+" м";
+  $("vC").textContent=nm(COL,st.c)+(st.c!=="wood"?" · RAL "+st.c:"");$("vP").textContent=nm(PO,st.p);$("vB").textContent=nm(BS,st.b);$("vG").textContent=nm(GT,st.g);
+  const fl=Math.max(0,st.L-gw), Hf=Math.round((st.H-B-.06)*100)/100;
   $("dims").innerHTML=`${nm(TY,st.t)} · ${st.L} м<small>высота ${fm(st.H)} м · столбов ${np} · ${nm(GT,st.g).toLowerCase()}</small>`;
-  $("sum").innerHTML=`Забор <b>${fm(fl)} м</b><small>${nm(TY,st.t)}, высота ${fm(st.H)} м, ${nm(COL,st.c).toLowerCase()}, столбы: ${nm(PO,st.p).toLowerCase()} (${np} шт)${gw?`, проём ${fm(gw)} м — ${nm(GT,st.g).toLowerCase()}`:""}. Цена за метр — в вашей версии; сейчас расчёт пришлёт менеджер.</small>`;
-  const msg=`Здравствуйте! Хочу забор:\n— вид: ${nm(TY,st.t)}\n— длина: ${st.L} м (забор ${fm(fl)} м), высота ${fm(st.H)} м\n— цвет: ${nm(COL,st.c)}${st.c!=="wood"?" (RAL "+st.c+")":""}\n— столбы: ${nm(PO,st.p).toLowerCase()}, ${np} шт\n— ${nm(BS,st.b).toLowerCase()}\n— ${nm(GT,st.g).toLowerCase()}\nПосчитайте, пожалуйста, стоимость и когда можно на замер?`;
+  const pm=perMeter(Hf), gt=GT.find(g=>g.k===st.g);
+  const gFill=gw?Math.max(0,gw-.3):0;
+  let lines=[],total=0,ok=!!pm;
+  if(pm){const f=pm.v*fl;total+=f;lines.push([`Заполнение забора ${fm(fl)} м<br><small style="margin:0">${pm.how} за метр</small>`,tg(f)])}
+  else lines.push([`Металлопланкен ${fm(fl)} м`,"по запросу"]);
+  if(gw){if(gt.p){total+=gt.p;lines.push([`${gt.name}: каркас и монтаж`,tg(gt.p)])}else lines.push(["Каркас калитки","по запросу"]);
+    if(pm){const gf=pm.v*gFill;total+=gf;lines.push([`Заполнение ворот/калитки ${fm(gFill)} м`,tg(gf)])}}
+  lines.push([`Столбы (${np} шт), ${st.b!=="none"?"цоколь, ":""}монтаж забора`,"после замера"]);
+  $("sum").innerHTML=`<div class="t">Примерная стоимость${ok?"":" (без металлопланкена)"}</div><div class="p">${total?"≈ "+tg(total):"по запросу"}</div><ul>${lines.map(l=>`<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join("")}</ul><small>Расчёт по прайсу TUMAR. Точная цена — после замера.</small>`;
+  const msg=`Здравствуйте! Собрал забор на сайте:\n— вид: ${nm(TY,st.t)}${xs?", "+xs:""}\n— длина ${st.L} м (забор ${fm(fl)} м), высота ${fm(st.H)} м\n— цвет: ${nm(COL,st.c)}${st.c!=="wood"?" (RAL "+st.c+")":""}\n— столбы: ${nm(PO,st.p).toLowerCase()}, ${np} шт\n— цоколь: ${nm(BS,st.b).toLowerCase()}\n— ${nm(GT,st.g).toLowerCase()}\n${total?"Сайт посчитал примерно "+tg(total)+" (без столбов и монтажа забора).\n":""}Посчитайте точно, пожалуйста. Когда можно на замер?`;
   $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+  $("send").innerHTML=total?`Отправить расчёт в WhatsApp <span>≈ ${tg(total)}</span>`:"Отправить расчёт в WhatsApp";
 }
+$("waTop").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Здравствуйте! Пишу с сайта TUMAR.");
+
+/* ---------- карточки видов ---------- */
+$("tyCards").innerHTML=TY.map(t=>`<button class="ty" data-k="${t.k}"><img src="img/${t.img}" alt="${t.name}" loading="lazy"><div><b>${t.name}</b><span>${t.price}</span><small>${t.about}</small></div></button>`).join("");
+document.querySelectorAll(".ty").forEach(b=>b.onclick=()=>{set("t",b.dataset.k,1);$("cfg").scrollIntoView({behavior:"smooth"})});
+
+/* ---------- галерея ---------- */
+const W=[["w00","jal"],["w03","jal"],["w12","rancho"],["w20","shtak"],["w18","planken"],["w02","jal"],["w21","shtak"],["w01","jal"],["w08","rancho"],["w23","shtak"],["w04","jal"],["w19","shtak"],["w05","jal"],["w27","shtak"],["w09","jal"],["w06","planken"],["w26","shtak"],["w13","jal"],["w07","jal"],["w28","shtak"],["w15","jal"],["w29","shtak"],["w10","stand"],["w22","stand"],["w16","stand"],["w24","stand"],["w25","stand"]];
+const CH=[["all","Все"],["jal","Еврожалюзи"],["rancho","Ранчо"],["shtak","Евроштакетник"],["planken","Металлопланкен"],["stand","Образцы цветов"]];
+let cur="all";
+function gal(){$("chips").innerHTML=CH.map(c=>`<button data-k="${c[0]}" class="${cur===c[0]?"on":""}">${c[1]}</button>`).join("");
+  document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;gal()});
+  $("gal").innerHTML=W.filter(w=>cur==="all"?w[1]!=="stand":w[1]===cur).map(w=>`<button data-s="img/${w[0]}.jpg"><img src="img/${w[0]}.jpg" alt="Работа TUMAR" loading="lazy"></button>`).join("");
+  document.querySelectorAll("#gal button").forEach(b=>b.onclick=()=>{$("lb").querySelector("img").src=b.dataset.s;$("lb").classList.add("on")})}
+$("lb").onclick=()=>$("lb").classList.remove("on");
+gal();
 build();resize();fit();
 </script>
 </body>
