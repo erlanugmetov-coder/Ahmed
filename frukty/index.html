@@ -10,6 +10,7 @@
 <meta property="og:title" content="Фрукты ящиками и домашнее варенье">
 <meta property="og:description" content="Выберите фрукты и отправьте заказ в WhatsApp. Доставка бесплатно.">
 <link rel="canonical" href="https://dflowkz.com/frukty/">
+<meta property="og:image" content="https://dflowkz.com/frukty/img/mandarin.jpg">
 <meta name="theme-color" content="#fff1df">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -46,7 +47,7 @@ h2 small{font-size:13px;color:var(--mute);font-weight:600}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(232,115,12,.10)}
 .ph{aspect-ratio:1/1;background:var(--blush)}
-.ph{background:#fff}.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{background:#fff}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .info{padding:9px 11px 12px;display:flex;flex-direction:column;flex:1}
 .nm{font-size:14.5px;font-weight:800;line-height:1.25}
 .sb{font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.3}
@@ -106,14 +107,13 @@ footer a{color:var(--rose2)}
       <p>Мандарины, гранат, яблоки, груши, хурма, чернослив. Доставка бесплатно.</p>
       <div class="steps"><span>1. Выберите</span><span>2. В корзину</span><span>3. Отправьте в WhatsApp</span></div>
     </div>
-    <img src="img/hero.svg" alt="">
+    <img src="img/hero.jpg" alt="">
   </div>
 </header>
 <div class="bar"><div class="chips" id="chips"></div></div>
 <main id="main"></main>
 <footer>
-  Цена за ящик, коробку, упаковку, банку или кг — как указано в карточке. Наличие и время доставки подтвердим в WhatsApp. Доставка бесплатно.<br>
-  Картинки условные — в рабочей версии будут ваши фото.
+  Цена за ящик, коробку, упаковку, банку или кг — как указано в карточке. Наличие и время доставки подтвердим в WhatsApp. Доставка бесплатно.
 </footer>
 <div class="cartbar" id="cartbar"><button id="openCart"><span id="cbCount">Корзина</span><span id="cbSum"></span></button></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Корзина">
@@ -130,7 +130,7 @@ footer a{color:var(--rose2)}
     <a class="send" id="send" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>
   </div>
 </div>
-<script id="pdata">window.PDATA=[{"id":1,"cat":"Фрукты","name":"Мандарин «медовка»","sub":"Свежий, сочный · ящик","img":"img/mandarin.svg","price":4500,"u":"ящ"},{"id":2,"cat":"Фрукты","name":"Гранат свежий","sub":"Упаковка 5 кг","img":"img/granat.svg","price":4500,"u":"уп"},{"id":3,"cat":"Фрукты","name":"Яблоко «Американка»","sub":"Сочное · коробка 8,5–9 кг","img":"img/yabloko.svg","price":3500,"u":"кор"},{"id":4,"cat":"Фрукты","name":"Груша «талгарка»","sub":"Сочная · упаковка 5 кг","img":"img/grusha.svg","price":3500,"u":"уп"},{"id":5,"cat":"Фрукты","name":"Хурма «шоколад»","sub":"Ящик","img":"img/hurma.svg","price":3800,"u":"ящ"},{"id":6,"cat":"Сухофрукты","name":"Чернослив","sub":"Цена за 1 кг","img":"img/chernosliv.svg","price":2500,"u":"кг"},{"id":7,"cat":"Варенье","name":"Варенье домашнее","sub":"Банка 3 л · выберите вкус","img":"img/varenye.svg","u":"бан","var":[{"n":"Клубника","price":5000},{"n":"Малина","price":5000},{"n":"Ежемалина","price":5000}]}]</script>
+<script id="pdata">window.PDATA=[{"id":1,"cat":"Фрукты","name":"Мандарин «медовка»","sub":"Свежий, сочный · ящик","img":"img/mandarin.jpg","price":4500,"u":"ящ"},{"id":2,"cat":"Фрукты","name":"Гранат свежий","sub":"Упаковка 5 кг","img":"img/granat.jpg","price":4500,"u":"уп"},{"id":3,"cat":"Фрукты","name":"Яблоко «Американка»","sub":"Сочное · коробка 8,5–9 кг","img":"img/yabloko.jpg","price":3500,"u":"кор"},{"id":4,"cat":"Фрукты","name":"Груша «талгарка»","sub":"Сочная · упаковка 5 кг","img":"img/grusha.jpg","price":3500,"u":"уп"},{"id":5,"cat":"Фрукты","name":"Хурма «шоколад»","sub":"Ящик","img":"img/hurma.jpg","price":3800,"u":"ящ"},{"id":6,"cat":"Сухофрукты","name":"Чернослив","sub":"Цена за 1 кг","img":"img/chernosliv.jpg","price":2500,"u":"кг"},{"id":7,"cat":"Варенье","name":"Варенье домашнее","sub":"Банка 3 л · выберите вкус","img":"img/varenye.jpg","u":"бан","var":[{"n":"Клубника","price":5000},{"n":"Малина","price":5000},{"n":"Ежемалина","price":5000}]}]</script>
 <script>
 const PHONE="77773666265";
 const ORDER=["Фрукты","Сухофрукты","Варенье"];

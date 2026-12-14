@@ -4,7 +4,7 @@
   "cat": "Фрукты",
   "name": "Мандарин «медовка»",
   "sub": "Свежий, сочный · ящик",
-  "img": "img/mandarin.svg",
+  "img": "img/mandarin.jpg",
   "price": 4500,
   "u": "ящ"
  },
@@ -13,7 +13,7 @@
   "cat": "Фрукты",
   "name": "Гранат свежий",
   "sub": "Упаковка 5 кг",
-  "img": "img/granat.svg",
+  "img": "img/granat.jpg",
   "price": 4500,
   "u": "уп"
  },
@@ -22,7 +22,7 @@
   "cat": "Фрукты",
   "name": "Яблоко «Американка»",
   "sub": "Сочное · коробка 8,5–9 кг",
-  "img": "img/yabloko.svg",
+  "img": "img/yabloko.jpg",
   "price": 3500,
   "u": "кор"
  },
@@ -31,7 +31,7 @@
   "cat": "Фрукты",
   "name": "Груша «талгарка»",
   "sub": "Сочная · упаковка 5 кг",
-  "img": "img/grusha.svg",
+  "img": "img/grusha.jpg",
   "price": 3500,
   "u": "уп"
  },
@@ -40,7 +40,7 @@
   "cat": "Фрукты",
   "name": "Хурма «шоколад»",
   "sub": "Ящик",
-  "img": "img/hurma.svg",
+  "img": "img/hurma.jpg",
   "price": 3800,
   "u": "ящ"
  },
@@ -49,7 +49,7 @@
   "cat": "Сухофрукты",
   "name": "Чернослив",
   "sub": "Цена за 1 кг",
-  "img": "img/chernosliv.svg",
+  "img": "img/chernosliv.jpg",
   "price": 2500,
   "u": "кг"
  },
@@ -58,7 +58,7 @@
   "cat": "Варенье",
   "name": "Варенье домашнее",
   "sub": "Банка 3 л · выберите вкус",
-  "img": "img/varenye.svg",
+  "img": "img/varenye.jpg",
   "u": "бан",
   "var": [
    {
