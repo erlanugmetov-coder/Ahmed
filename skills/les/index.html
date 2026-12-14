@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Лес умножения</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Лес умножения: умножение = одинаковые группы. Сначала действие (перетащить, посадить, раздать), потом счёт групп, потом запись. */
+:root{
+  --font-display:'Unbounded','Onest',system-ui,sans-serif;
+  --font-body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#eef8e6; --panel:#ffffff; --ink:#1f2a17; --muted:#5f6f52; --line:#d3e6c3;
+  --accent:#2f9e44; --on-accent:#ffffff; --good:#1d8a55; --bad:#c23a3a; --chip:#e4f3d8; --gold:#e09a10;
+  --teal:#157f86; --field:#fbfff7; --soil:#c9a27a; --soil2:#b88f66; --hl:#fff0b8;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141b10; --panel:#1f2918; --ink:#eaf5df; --muted:#a8bb98; --line:#33452a;
+  --accent:#5ccf72; --on-accent:#0b1f0f; --good:#4cc38a; --bad:#f08080; --chip:#2a3822; --gold:#f0b53a;
+  --teal:#4fc3c9; --field:#18210f; --soil:#6e5238; --soil2:#5f452e; --hl:#4a4320; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.45;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit}
+main{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-block:14px 32px}
+main.wide{max-width:980px}
+h1{font-family:var(--font-display);font-weight:700;font-size:1.3rem;margin:0}
+.top{display:flex;align-items:center;gap:12px}
+.bot{font-size:2.6rem;line-height:1}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:500;flex:1;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.bar{display:flex;align-items:center;gap:10px}
+.back{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.prog{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.step{margin:0;color:var(--muted);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.q{font-family:var(--font-display);font-weight:500;font-size:1.15rem;line-height:1.45;margin:0;text-wrap:balance}
+.q b{font-weight:700;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:50px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-family:var(--font-display);font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{margin:0;font-weight:600;min-height:1.3em}
+.fb.good{color:var(--good)} .fb.bad{color:var(--bad)} .fb.try{color:var(--teal)}
+.tip{margin:0;padding:10px 12px;border-radius:10px;background:var(--chip);line-height:1.6}
+.tip b{color:var(--accent)}
+.playgrid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media (min-width:480px){.box{width:96px}}
+@media (min-width:760px){.playgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}}
+.memo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.memo b{font-family:var(--font-display);font-size:.95rem}
+.mrow{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;line-height:1.4}
+.mrow .ic{font-size:1.3rem}
+.start{display:flex;flex-direction:column;gap:12px}
+.plan{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.plan li.done{color:var(--good)}
+.big-btn{min-height:60px;border:none;border-radius:16px;background:var(--accent);color:var(--on-accent);font-family:var(--font-display);font-weight:700;font-size:1.05rem;cursor:pointer;padding:0 16px;width:100%}
+.end h2{font-family:var(--font-display);margin:0;font-size:1.3rem}
+.stars{font-size:2.2rem;color:var(--gold);letter-spacing:.15em}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ---- игровое поле: группы ---- */
+.scene{background:var(--field);border:2px dashed var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.boxes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end}
+.box{position:relative;flex:0 0 auto;width:80px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 4px;border-radius:14px;cursor:pointer;transition:background .2s,transform .2s}
+.box.over{background:var(--hl)}
+.box.pulse{animation:pulse 1.1s ease-in-out infinite}
+.box.counted{background:var(--hl)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.itms{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;gap:2px;min-height:60px;width:100%}
+.it{font-size:1.75rem;line-height:1;width:34px;height:34px;display:inline-grid;place-items:center;touch-action:none;cursor:grab}
+.it.cube{width:30px;height:30px;border-radius:6px;border:2px solid rgba(0,0,0,.25);box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+.bk{width:100%;height:34px;border-radius:4px 4px 18px 18px;background:repeating-linear-gradient(90deg,#c0813f 0 9px,#a86b30 9px 18px);border-top:5px solid #8a5524}
+.look-tower .itms{flex-direction:column-reverse;flex-wrap:nowrap;align-items:center;min-height:120px;gap:0}
+.look-tower .it.cube{margin-top:-2px}
+.base{width:70px;height:10px;border-radius:4px;background:var(--soil2)}
+.face{font-size:2.4rem;line-height:1}
+.plate{width:100%;min-height:58px;border-radius:50%/40%;background:var(--chip);border:3px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0;padding:6px}
+.look-box .itms{border:3px solid #c98b3c;border-top-style:dashed;border-radius:6px 6px 12px 12px;background:rgba(201,139,60,.12);padding:4px;min-height:70px}
+.nm{font-weight:700;font-size:.9rem;color:var(--muted)}
+.cnt{position:absolute;top:-8px;right:-4px;min-width:30px;height:30px;padding:0 7px;border-radius:99px;background:var(--gold);color:#fff;font-family:var(--font-display);font-weight:700;font-size:.95rem;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.pool{border-top:2px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.pool .itms{max-width:100%;min-height:40px}
+.pool .lab{font-weight:700;color:var(--muted);font-size:.92rem}
+.ghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%) scale(1.25);filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.it.lift{opacity:.25}
+.sum{font-family:var(--font-display);font-weight:700;font-size:1.25rem;text-align:center;min-height:1.6em;color:var(--ink);word-break:break-word}
+.sum .big{color:var(--accent)}
+.boxctl{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+/* сад */
+.garden{display:grid;gap:4px;justify-content:center;touch-action:none}
+.cell{width:clamp(30px,9.2vw,44px);height:clamp(30px,9.2vw,44px);border-radius:8px;background:var(--soil);display:grid;place-items:center;font-size:clamp(1.2rem,6vw,1.8rem);cursor:pointer;transition:background .2s}
+.cell.rowhl{background:var(--hl)}
+.cell.colhl{background:#bde4ff}
+.cell.tap{outline:3px dashed var(--gold);outline-offset:-3px}
+/* запись */
+.eq{font-family:var(--font-display);font-size:1.35rem;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.eq input{font:inherit;font-family:var(--font-display);font-size:1.4rem;width:3.6rem;min-height:52px;text-align:center;border-radius:10px;border:2px solid var(--line);background:var(--field);color:var(--ink)}
+.eq input:focus{border-color:var(--accent);outline:none}
+.rec{font-family:var(--font-display);font-size:1.5rem;font-weight:700;text-align:center;margin:0}
+.rec .m{color:var(--accent)}
+.found{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.found span{background:var(--chip);border-radius:99px;padding:6px 12px;font-weight:700}
+.found span.no{opacity:.45}
+.cele{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}
+.cele .word{font-family:var(--font-display);font-weight:700;font-size:clamp(2.2rem,10vw,4rem);color:var(--accent);text-shadow:0 4px 0 var(--ink);text-align:center;line-height:1.05;padding:0 16px;animation:celeIn 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
+.cele .word small{display:block;font-size:.42em;color:var(--gold);text-shadow:0 2px 0 var(--ink);margin-top:6px}
+@keyframes celeIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}25%{transform:scale(1.12) rotate(3deg);opacity:1}45%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.05) translateY(-30px);opacity:0}}
+.cele i{position:absolute;left:50%;top:50%;width:10px;height:14px;border-radius:2px;animation:conf 1.2s ease-out forwards}
+@keyframes conf{0%{transform:translate(-50%,-50%);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion: reduce){.cele i{display:none}.cele .word{animation:none}.prog i{transition:none}.box.pulse{animation:none;outline:3px dashed var(--gold)}}
+</style>
+<script>/* статистика Umami: без cookies и личных данных; ?me — не считать мои визиты */try{if(/[?&]me\b/.test(location.search))localStorage.setItem("umami.disabled","1")}catch(e){}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="6d2b6a17-7912-4605-9b28-60060411b79f" data-domains="dflowkz.com"></script>
+</head><body>
+<main id="app"></main>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app');
+var KK=(function(){try{var q=(location.search.match(/[?&]lang=(kk|ru)\b/)||[])[1];return (q||localStorage.getItem('skills-lang'))==='kk'}catch(e){return false}})();
+function L(ru,kk){return KK?kk:ru}
+if(KK){document.documentElement.lang='kk';document.title='Көбейту орманы'}
+var rnd=function(a,b){return a+Math.floor(Math.random()*(b-a+1))};
+var pick=function(a){return a[rnd(0,a.length-1)]};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),x=a[i];a[i]=a[j];a[j]=x}return a}
+/* «по 4» по-казахски: 4-тен */
+var DAN={1:'ден',2:'ден',3:'тен',4:'тен',5:'тен',6:'дан',7:'ден',8:'ден',9:'дан',10:'нан'};
+function po(n){return KK?n+'-'+DAN[n]:'по '+n}
+/* 1 яблоко, 2 яблока, 5 яблок */
+function pl(n,a,b,c){var m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c)}
+
+/* темы для дневника родителя (переводы — в kk.js) */
+var T_MUL='Умножение — одинаковые группы', T_COM='Переставили числа — ответ тот же', T_DIV='Деление поровну';
+var CUBE=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#4dabf7','#9775fa','#f783ac'];
+var FR=[['🧒','Асан'],['👧','Дана'],['👦','Тимур'],['👩','Алия'],['🧑','Ерасыл']];
+
+/* ---------- задания урока ---------- */
+var TITLES=[L('Корзины с яблоками','Алма салған себеттер'),L('Башни из кубиков','Текшеден мұнаралар'),L('Сад: ряды деревьев','Бақ: ағаш қатарлары'),
+  L('Печенье друзьям поровну','Печеньені достарға тең бөлу'),L('Конфеты: найди разные способы','Кәмпиттер: әр түрлі тәсіл тап'),L('Итог без подсказок','Көмексіз қорытынды')];
+function lesson(){return [
+ {st:0,kind:'group',look:'basket',item:'🍎',groups:3,size:4,teach:true,topic:T_MUL,
+  q:L('Положи <b>по 4 яблока</b> в каждую из <b>3 корзин</b>. Перетащи яблоко пальцем — или нажми на корзину.','<b>3 себеттің</b> әрқайсысына <b>4 алмадан</b> сал. Алманы саусақпен сүйре — немесе себетті бас.'),
+  hint:L('Посмотри на каждую корзину: в ней должно быть ровно 4 яблока.','Әр себетке қара: ішінде дәл 4 алма болуы керек.')},
+ {st:1,kind:'group',look:'tower',groups:5,size:3,topic:T_MUL,
+  q:L('Построй <b>5 башен</b>, в каждой <b>по 3 кубика</b>.','<b>5 мұнара</b> құр, әрқайсысында <b>3 текшеден</b>.'),
+  hint:L('В каждой башне — 3 кубика. Не больше и не меньше.','Әр мұнарада — 3 текше. Артық та, кем де емес.')},
+ {st:2,kind:'garden',rows:4,size:6,twist:true,topic:T_COM,
+  q:L('Посади <b>4 ряда</b> деревьев, в каждом ряду <b>по 6 деревьев</b>. Нажимай на клетки или веди пальцем.','<b>4 қатар</b> ағаш отырғыз, әр қатарда <b>6 ағаштан</b>. Шаршыларды бас немесе саусағыңды жүргіз.'),
+  hint:L('Ряд — это строчка слева направо. Нужно 4 таких строчки, в каждой 6 деревьев.','Қатар — солдан оңға қарай бір жол. Осындай 4 жол керек, әрқайсысында 6 ағаш.')},
+ {st:3,kind:'share',look:'friend',item:'🍪',groups:3,size:4,topic:T_DIV,
+  q:L('Раздай <b>12 печений</b> трём друзьям <b>поровну</b>. Всё печенье — друзьям!','<b>12 печеньені</b> үш досқа <b>тең бөліп</b> бер. Барлық печенье — достарға!'),
+  hint:L('Давай по одному печенью каждому по очереди: Асану, Дане, Тимуру — и снова по кругу.','Әрқайсысына кезекпен бір-бірден бер: Асанға, Данаға, Тимурға — тағы да шеңбер бойынша.')},
+ {st:4,kind:'free',item:'🍬',total:12,need:2,topic:T_MUL,
+  q:L('Разложи <b>12 конфет</b> по коробкам <b>поровну</b>. Сколько коробок — решай сам!','<b>12 кәмпитті</b> қораптарға <b>тең етіп</b> сал. Неше қорап болатынын өзің шеш!'),
+  hint:L('Попробуй 2 коробки: по сколько конфет в каждой? А если 3 коробки?','2 қорап байқап көр: әрқайсысына нешеден? Ал 3 қорап болса ше?')}
+]}
+/* ---------- итог: 5 новых заданий, без подсказок ---------- */
+function finalTasks(){
+  var a=rnd(2,5),b=rnd(3,5);if(a===b)b=a===5?4:a+1;
+  var s1=rnd(2,4),g1=rnd(3,5);
+  var shG=rnd(2,4),shS=rnd(2,5);
+  var gr=rnd(2,4),gs=rnd(3,7);
+  var rs=rnd(2,5),rg=rnd(3,5);
+  var look=pick(['basket','tower','box']);
+  return shuffle([
+   {kind:'free',fin:true,item:pick(['🍬','🍓','🥕']),total:a*b,need:1,goal:[a,b],topic:T_MUL,
+    q:L('Собери <b>'+a+' × '+b+'</b>: разложи по коробкам поровну, как в записи.','<b>'+a+' × '+b+'</b> жина: жазудағыдай қораптарға тең етіп сал.')},
+   {kind:'share',fin:true,look:'friend',item:pick(['🍪','🍎','🍬']),groups:shG,size:shS,topic:T_DIV,
+    q:L('Раздай '+pl(shG*shS,'угощение','угощения','угощений')+' <b>поровну: '+shG+' друзьям</b>.',(shG*shS)+' тәттіні <b>'+shG+' досқа тең бөліп</b> бер.')},
+   {kind:'garden',fin:true,rows:gr,size:gs,topic:T_MUL,
+    q:L('Посади <b>'+pl(gr,'ряд','ряда','рядов')+'</b>, в каждом <b>по '+pl(gs,'дерево','дерева','деревьев')+'</b>.','<b>'+gr+' қатар</b> ағаш отырғыз, әр қатарда <b>'+po(gs)+'</b>.')},
+   {kind:'record',fin:true,look:look,item:'🍎',groups:rg,size:rs,topic:T_MUL,
+    q:L('Запиши умножением: сколько здесь всего?','Көбейтумен жаз: мұнда барлығы қанша?')},
+   {kind:'group',fin:true,look:look==='tower'?'basket':'tower',item:'🍎',groups:g1,size:s1,topic:T_MUL,
+    q:look==='tower'?L('Положи <b>по '+pl(s1,'яблоку','яблока','яблок')+'</b> в <b>'+pl(g1,'корзину','корзины','корзин')+'</b>.','<b>'+g1+' себетке</b> <b>'+po(s1)+'</b> алма сал.'):
+      L('Построй <b>'+pl(g1,'башню','башни','башен')+'</b>, в каждой <b>по '+pl(s1,'кубику','кубика','кубиков')+'</b>.','<b>'+g1+' мұнара</b> құр, әрқайсысында <b>'+po(s1)+'</b> текше.')}
+  ]);
+}
+
+var KEY='les-umnozh-v1',saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+var S=null,LESSON_N=5;
+var GOOD=KK?['Дұрыс!','Тамаша!','Дәл!','Жарайсың!']:['Верно!','Чётко!','Точно!','Так держать!'];
+var WOW=KK?['Керемет! 😎','Жарайсың! 💪','Отт! 🔥','Дәл көздеп! 🎯']:['Красавчик! 😎','Молодец! 💪','Огонь! 🔥','Точно в цель! 🎯','Чётко! 👌'];
+var FIX=KK?['Түзеттің! 🔥','Қатені өзің таптың! 🔍','Берілмедің! 💪']:['Исправил! 🔥','Сам нашёл ошибку! 🔍','Не сдался! 💪'];
+
+var MEMO='<div class="memo"><b>📌 '+L('Памятка','Жадынама')+'</b>'+
+ '<div class="mrow"><span class="ic">🧺</span><span>'+L('Умножение — это <b>одинаковые группы</b>.','Көбейту — бұл <b>бірдей топтар</b>.')+'</span></div>'+
+ '<div class="mrow"><span class="ic">➕</span><span>4 × 3 = 4 + 4 + 4<br>'+L('4 — сколько в группе, 3 — сколько групп.','4 — топта нешеу, 3 — неше топ.')+'</span></div>'+
+ '<div class="mrow"><span class="ic">🔄</span><span>'+L('Поменяй числа местами — ответ тот же: 4 × 3 = 3 × 4.','Сандардың орнын ауыстыр — жауап сол: 4 × 3 = 3 × 4.')+'</span></div>'+
+ '<div class="mrow"><span class="ic">🍪</span><span>'+L('Деление — разложить <b>поровну</b>: 12 : 3 = 4.','Бөлу — <b>тең</b> бөліп салу: 12 : 3 = 4.')+'</span></div></div>';
+
+/* ---------- меню ---------- */
+function home(){
+  S=null;app.className='';var at=saved.i||0,h='';
+  h+='<header class="top"><div class="bot" aria-hidden="true">🐿️</div><div class="bubble">'+
+    L('Привет! Я белка Тиін. В моём лесу умножение можно потрогать руками: раскладываем, строим, сажаем — и видим, как оно работает.',
+      'Сәлем! Мен — Тиін тиінмін. Менің орманымда көбейтуді қолмен ұстап көруге болады: саламыз, құрамыз, отырғызамыз — және оның қалай істейтінін көреміз.')+'</div></header>';
+  h+='<section class="card start"><h1>'+L('Лес умножения','Көбейту орманы')+'</h1><ol class="plan">'+TITLES.map(function(t,k){var d=k<Math.min(at,LESSON_N)||at>=LESSON_N&&k<LESSON_N;return '<li class="'+(d?'done':'')+'">'+t+(d?' ✓':'')+'</li>'}).join('')+'</ol>';
+  if(at>0&&at<LESSON_N)h+='<button class="big-btn" data-a="go">'+L('Продолжить: задание ','Жалғастыру: тапсырма ')+(at+1)+'</button><button class="btn" data-a="restart">'+L('Начать сначала','Басынан бастау')+'</button>';
+  else if(at>=LESSON_N)h+='<button class="big-btn" data-a="final">'+L('Итог: 5 новых заданий','Қорытынды: 5 жаңа тапсырма')+'</button><button class="btn" data-a="restart">'+L('Пройти урок сначала','Сабақты басынан өту')+'</button>';
+  else h+='<button class="big-btn" data-a="go">'+L('Начать','Бастау')+'</button>';
+  h+='</section>';app.innerHTML=h;window.scrollTo(0,0);
+}
+function start(list,fin,from){S={list:list,i:from||0,fin:!!fin,first:0,combo:0};setup();show()}
+function setup(){
+  var t=S.list[S.i];
+  S.phase=t.kind==='record'?'write':'do';S.tries=0;S.wtries=0;S.logged=false;S.msg='';S.mcls='';S.tip='';S.counted=[];S.sumTxt='';S.colStep=-1;
+  if(t.kind==='group'||t.kind==='share'){S.boxes=[];for(var k=0;k<t.groups;k++)S.boxes.push(0);S.pool=t.groups*t.size}
+  else if(t.kind==='record'){S.boxes=[];for(k=0;k<t.groups;k++)S.boxes.push(t.size);S.pool=0}
+  else if(t.kind==='free'){S.nbox=2;S.boxes=[0,0];S.pool=t.total;S.found=S.found&&S.keepFound?S.found:[];S.keepFound=false}
+  else if(t.kind==='garden'){S.R=t.rows+1;S.C=t.size+2;S.trees={}}
+}
+
+/* ---------- отрисовка ---------- */
+function itemHTML(t,from,k){
+  if(t.look==='tower'){var c=CUBE[(k||0)%CUBE.length];return '<span class="it cube" data-from="'+from+'" style="background:'+c+'"></span>'}
+  return '<span class="it" data-from="'+from+'">'+(t.item||'🍎')+'</span>'}
+function boxHTML(t,k,n){
+  var cls='box look-'+(t.kind==='free'?'box':t.look),items='';
+  for(var j=0;j<n;j++)items+=itemHTML(t,k,t.look==='tower'?k:j);
+  if(S.phase==='count'&&S.counted.indexOf(k)<0)cls+=' pulse';
+  if(S.counted.indexOf(k)>=0)cls+=' counted';
+  var badge=S.counted.indexOf(k)>=0?'<span class="cnt">'+(S.counted.indexOf(k)+1)*n+'</span>':(S.phase==='do'&&n?'<span class="cnt" style="background:var(--muted)">'+n+'</span>':'');
+  var h='<div class="'+cls+'" data-box="'+k+'">'+badge;
+  if(t.look==='friend'){h+='<div class="face">'+FR[k][0]+'</div><div class="plate itms">'+items+'</div><div class="nm">'+FR[k][1]+'</div>'}
+  else if(t.look==='tower'&&t.kind!=='free'){h+='<div class="itms">'+items+'</div><div class="base"></div>'}
+  else if(t.look==='basket'&&t.kind!=='free'){h+='<div class="itms">'+items+'</div><div class="bk"></div>'}
+  else h+='<div class="itms">'+items+'</div>';
+  return h+'</div>';
+}
+function sceneHTML(t){
+  var h='<div class="scene" id="scene">';
+  if(t.kind==='garden'){
+    h+='<div class="garden" id="garden" style="grid-template-columns:repeat('+S.C+',auto)">';
+    for(var r=0;r<S.R;r++)for(var c=0;c<S.C;c++){var cl='cell';
+      if(S.phase==='count'&&rowCount(r)&&S.counted.indexOf(r)<0)cl+=' tap';
+      if(S.counted.indexOf(r)>=0)cl+=' rowhl';
+      if(S.colStep>=0&&c<=S.colStep&&S.trees[r+','+c])cl+=' colhl';
+      h+='<div class="'+cl+'" data-cell="'+r+','+c+'">'+(S.trees[r+','+c]?'🌳':'')+'</div>'}
+    h+='</div>';
+  }else{
+    h+='<div class="boxes">';S.boxes.forEach(function(n,k){h+=boxHTML(t,k,n)});h+='</div>';
+    if(t.kind==='free'&&S.phase==='do')h+='<div class="boxctl"><button class="btn" data-a="boxm"'+(S.nbox<=2?' disabled':'')+'>− '+L('коробка','қорап')+'</button><span class="nm" style="align-self:center">'+L('Коробок: ','Қорап: ')+S.nbox+'</span><button class="btn" data-a="boxp"'+(S.nbox>=6?' disabled':'')+'>+ '+L('коробка','қорап')+'</button></div>';
+    if(S.phase==='do'||S.pool){var it='';for(var j=0;j<S.pool;j++)it+=itemHTML(t,'pool',j);
+      h+='<div class="pool" data-pool="1"><div class="itms">'+it+'</div><div class="lab">'+(S.pool?L('Осталось: ','Қалды: ')+S.pool:L('Всё разложено ✓','Бәрі салынды ✓'))+'</div></div>'}
+  }
+  if(S.sumTxt)h+='<div class="sum" id="sum">'+S.sumTxt+'</div>';
+  return h+'</div>';
+}
+function show(){
+  var t=S.list[S.i],h='',n=S.list.length,pct=Math.round(S.i/n*100),keep={};
+  document.querySelectorAll('#app .eq input').forEach(function(e){keep[e.id]=e.value});
+  app.className='wide';
+  h+='<div class="bar"><button class="back" data-a="home">← '+L('Меню','Мәзір')+'</button><div class="prog"><i style="width:'+pct+'%"></i></div><span class="step">'+(S.i+1)+'/'+n+'</span></div>';
+  h+='<div class="playgrid"><section class="card"><p class="step">'+(S.fin?'🏁 '+L('Итог · задание ','Қорытынды · тапсырма ')+(S.i+1)+L(' из ',' / ')+n:L('Задание ','Тапсырма ')+(S.i+1)+L(' из ',' / ')+n+' · '+TITLES[t.st])+'</p>';
+  h+='<p class="q">'+qText(t)+'</p>';
+  h+=sceneHTML(t);
+  if(S.phase==='do')h+='<div class="row">'+(t.kind==='garden'?'<button class="btn primary" data-a="check">'+L('Проверить','Тексеру')+'</button><button class="btn" data-a="clear">'+L('Очистить','Тазалау')+'</button>':'<button class="btn primary" data-a="check">'+L('Проверить','Тексеру')+'</button><button class="btn" data-a="clear">'+L('Всё обратно','Бәрін қайтару')+'</button>')+'</div>';
+  if(S.phase==='write')h+=writeHTML(t);
+  h+='<p class="fb '+S.mcls+'" aria-live="polite">'+S.msg+'</p>';
+  if(S.tip)h+='<p class="tip">'+S.tip+'</p>';
+  if(S.phase==='twist')h+='<div class="row"><button class="btn primary" data-a="twist">'+L('🔄 А если считать по столбикам?','🔄 Ал бағандап санасақ ше?')+'</button></div>';
+  if(S.phase==='teach')h+='<div class="row"><button class="btn primary" data-a="next">'+L('Понятно! Дальше →','Түсінікті! Әрі қарай →')+'</button></div>';
+  if(S.phase==='again')h+='<div class="row"><button class="btn primary" data-a="again">'+L('Найти другой способ →','Басқа тәсіл табу →')+'</button></div>';
+  if(S.phase==='done')h+='<div class="row"><button class="btn primary" data-a="next">'+(S.i===n-1?L('Закончить','Аяқтау'):L('Дальше →','Әрі қарай →'))+'</button></div>';
+  h+='</section><aside>'+(S.fin?'':MEMO)+'</aside></div>';
+  app.innerHTML=h;
+  Object.keys(keep).forEach(function(k){var e=document.getElementById(k);if(e)e.value=keep[k]});
+  var f=document.querySelector('.eq input');if(f&&!f.value&&S.phase==='write')f.focus({preventScroll:true});
+}
+function qText(t){
+  if(S.phase==='count')return t.kind==='garden'?L('Посчитаем! Нажми на каждый ряд по очереди.','Санайық! Әр қатарды кезекпен бас.'):L('Посчитаем! Нажми на каждую группу по очереди.','Санайық! Әр топты кезекпен бас.');
+  if(S.phase==='write'&&t.kind!=='record'&&t.kind!=='share')return L('Теперь запиши это умножением.','Енді мұны көбейтумен жаз.');
+  if(S.phase==='write'&&t.kind==='share')return L('Сколько досталось каждому? Запиши делением.','Әрқайсысына нешеу тиді? Бөлумен жаз.');
+  return t.q;
+}
+function writeHTML(t){
+  if(t.kind==='share')return '<div class="eq"><span>'+(t.groups*t.size)+' : '+t.groups+' =</span><input id="wc" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="'+L('ответ','жауап')+'"><button class="btn primary" data-a="wcheck">'+L('Проверить','Тексеру')+'</button></div>';
+  return '<div class="eq"><input id="wa" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="'+L('первое число','бірінші сан')+'"><span>×</span><input id="wb" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="'+L('второе число','екінші сан')+'"><span>=</span><input id="wc" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="'+L('ответ','жауап')+'"><button class="btn primary" data-a="wcheck">'+L('Проверить','Тексеру')+'</button></div>';
+}
+
+/* ---------- сад ---------- */
+function rowCount(r){var n=0;for(var c=0;c<S.C;c++)if(S.trees[r+','+c])n++;return n}
+function plantedRows(){var a=[];for(var r=0;r<S.R;r++){var n=rowCount(r);if(n)a.push(n)}return a}
+function tidyGarden(t){S.trees={};for(var r=0;r<t.rows;r++)for(var c=0;c<t.size;c++)S.trees[r+','+c]=1}
+
+/* ---------- проверка действия ---------- */
+function group(t){return {g:t.kind==='garden'?t.rows:t.kind==='free'?S.nbox:t.groups,s:t.kind==='garden'?t.size:t.kind==='free'?S.boxes[0]:t.size}}
+function checkDo(){
+  var t=S.list[S.i],err=null;
+  if(t.kind==='garden'){
+    var rows=plantedRows();
+    if(!rows.length)err=L('Пока не посажено ни одного дерева.','Әзірге бірде-бір ағаш отырғызылмады.');
+    else if(rows.length!==t.rows)err=L('Рядов с деревьями: '+rows.length+', а нужно '+t.rows+'.','Ағашы бар қатар: '+rows.length+', ал керегі '+t.rows+'.');
+    else{for(var r=0;r<S.R;r++){var n=rowCount(r);if(n&&n!==t.size){err=L('В одном ряду '+n+' '+(n>t.size?'— это больше':'— это меньше')+', чем '+t.size+'.','Бір қатарда '+n+' — бұл '+t.size+(n>t.size?'-ден көп.':'-ден аз.'));break}}}
+  }else if(t.kind==='free'){
+    if(S.pool)err=L('Ещё '+S.pool+' не в коробках.','Тағы '+S.pool+' қорапқа салынбады.');
+    else{var a=S.boxes[0];if(S.boxes.some(function(x){return x!==a}))err=L('Не поровну: '+S.boxes.join(', ')+'. В каждой коробке должно быть одинаково.','Тең емес: '+S.boxes.join(', ')+'. Әр қорапта бірдей болуы керек.');
+      else if(t.goal&&!((a===t.goal[0]&&S.nbox===t.goal[1])||(a===t.goal[1]&&S.nbox===t.goal[0])))err=L('Поровну, но это '+a+' × '+S.nbox+'. А нужно '+t.goal[0]+' × '+t.goal[1]+': '+t.goal[1]+' коробок по '+t.goal[0]+'.','Тең, бірақ бұл '+a+' × '+S.nbox+'. Ал керегі '+t.goal[0]+' × '+t.goal[1]+': '+t.goal[1]+' қорап, әрқайсысында '+po(t.goal[0])+'.');
+      else if(!t.goal&&S.found.some(function(f){return f[0]===a&&f[1]===S.nbox})){S.msg=L('🔍 Такой способ уже есть. Поменяй число коробок!','🔍 Бұл тәсіл бар. Қорап санын өзгерт!');S.mcls='try';show();return}}
+  }else{
+    var bad=-1;S.boxes.forEach(function(n,k){if(bad<0&&n!==t.size)bad=k});
+    if(t.kind==='share'){
+      if(S.pool)err=L('Ещё '+S.pool+' не роздано. Всё — друзьям!','Тағы '+S.pool+' берілмеді. Бәрі — достарға!');
+      else if(bad>=0)err=L('Пока не поровну: '+S.boxes.map(function(n,k){return FR[k][1]+' — '+n}).join(', ')+'.','Әзірге тең емес: '+S.boxes.map(function(n,k){return FR[k][1]+' — '+n}).join(', ')+'.');
+    }else if(bad>=0)err=(t.look==='tower'?L('В башне '+(bad+1),(bad+1)+'-мұнарада'):L('В корзине '+(bad+1),(bad+1)+'-себетте'))+' — '+S.boxes[bad]+L(', а нужно '+t.size+'.',', ал керегі '+t.size+'.');
+    else if(S.pool)err=L('Ещё '+S.pool+' осталось внизу.','Тағы '+S.pool+' төменде қалды.');
+  }
+  if(err){
+    S.tries++;S.combo=0;logOnce(false,t.hint||'');
+    S.msg='🔍 '+err;S.mcls='try';S.tip=!S.fin&&S.tries>=2&&t.hint?'<b>'+L('Подсказка.','Кеңес.')+'</b> '+t.hint:'';show();return}
+  logOnce(true);
+  var gs=group(t);
+  if(t.kind==='garden'&&!S.fin){tidyGarden(t)}
+  if(S.fin){
+    if(t.kind==='free'){finishTask('✓ '+pick(GOOD),'<b>'+gs.s+' × '+gs.g+' = '+t.total+'</b> — '+L(pl(gs.g,'коробка','коробки','коробок')+' по '+gs.s+'.',gs.g+' қорап, әрқайсысында '+po(gs.s)+'.'));return}
+    S.phase='write';S.msg='✓ '+pick(GOOD)+' '+L('Теперь запись.','Енді жазу.');S.mcls='good';show();celebrate(S.tries>0);return}
+  S.phase='count';S.counted=[];S.sumTxt='';
+  S.msg='✓ '+pick(GOOD)+(t.kind==='garden'?' '+L('Белка выровняла сад, чтобы было удобно считать 🐿️','Тиін бақты түзетіп қойды, санауға ыңғайлы болсын деп 🐿️'):'');S.mcls='good';S.tip='';show();celebrate(S.tries>0);
+}
+function logOnce(ok,hint){if(S.logged)return;S.logged=true;var t=S.list[S.i];
+  if(ok&&S.tries===0){S.first++;S.combo++}
+  try{window.DF_LOG&&DF_LOG(t.topic,ok,ok?null:hint);if(!ok)window.DF_ERR&&DF_ERR(t.topic,t.q)}catch(_){}}
+
+/* ---------- счёт групп ---------- */
+function countTap(k){
+  var t=S.list[S.i];if(S.counted.indexOf(k)>=0)return;
+  var gs=group(t);
+  if(t.kind==='garden'&&!rowCount(k))return;
+  S.counted.push(k);
+  var parts=S.counted.map(function(){return gs.s});
+  S.sumTxt=parts.join(' + ')+' = <span class="big">'+gs.s*S.counted.length+'</span>';
+  if(S.counted.length===gs.g){
+    S.msg=L('Всего '+gs.s*gs.g+'! Мы сложили '+gs.s+' ровно '+pl(gs.g,'раз','раза','раз')+'.','Барлығы '+gs.s*gs.g+'! Біз '+gs.s+' санын дәл '+gs.g+' рет қостық.');S.mcls='good';
+    if(t.kind==='share'){S.phase='write';S.msg=L('Каждому досталось по '+t.size+'. Проверим умножением: '+t.size+' × '+t.groups+' = '+t.size*t.groups+' — всё сходится!','Әрқайсысына '+po(t.size)+' тиді. Көбейтумен тексерейік: '+t.size+' × '+t.groups+' = '+t.size*t.groups+' — бәрі дұрыс!');S.sumTxt=''}
+    else if(t.teach){S.phase='teach';
+      S.tip=L('Одно и то же число складывать долго. Поэтому придумали <b>умножение</b>:','Бір санды қайта-қайта қосу ұзақ. Сондықтан <b>көбейту</b> ойлап табылды:')+
+        '<br><span class="rec" style="display:block;margin:6px 0">'+gs.s+' + '+gs.s+' + '+gs.s+' = <span class="m">'+gs.s+' × '+gs.g+'</span> = '+gs.s*gs.g+'</span>'+
+        L('<b>'+gs.s+'</b> — сколько яблок в одной корзине. <b>'+gs.g+'</b> — сколько корзин. Читаем: «'+gs.s+' умножить на '+gs.g+'» — «по '+gs.s+' взяли '+gs.g+' раза».',
+          '<b>'+gs.s+'</b> — бір себетте неше алма. <b>'+gs.g+'</b> — неше себет. Оқимыз: «'+gs.s+' көбейту '+gs.g+'» — «'+gs.s+'-ті '+gs.g+' рет алдық».');}
+    else S.phase='write';
+  }
+  show();
+}
+/* ---------- запись ---------- */
+function checkWrite(){
+  var t=S.list[S.i],gs=t.kind==='record'?{g:t.groups,s:t.size}:group(t);
+  var v=function(id){var e=document.getElementById(id);return e?parseInt(e.value,10):NaN};
+  var total=gs.g*gs.s,ok,hint,reveal;
+  if(t.kind==='share'){var c=v('wc');if(isNaN(c)){S.msg=L('Впиши число.','Сан жаз.');S.mcls='try';show();return}
+    ok=c===t.size;hint=L('Посмотри на тарелку любого друга: сколько там?','Кез келген достың табақшасына қара: онда нешеу?');reveal=total+' : '+t.groups+' = <b>'+t.size+'</b>'}
+  else{var a=v('wa'),b=v('wb'),c2=v('wc');
+    if(isNaN(a)||isNaN(b)||isNaN(c2)){S.msg=L('Заполни все три окошка.','Үш терезенің бәрін толтыр.');S.mcls='try';show();return}
+    ok=c2===total&&a*b===total&&((a===gs.s&&b===gs.g)||(a===gs.g&&b===gs.s));
+    hint=(a*b!==c2&&(a===gs.s||a===gs.g))?L('Проверь ответ: сложи '+gs.s+' столько раз, сколько групп.','Жауапты тексер: '+gs.s+' санын топ санынша қос.'):
+      L('Первое число — сколько в одной группе, второе — сколько групп.','Бірінші сан — бір топта нешеу, екіншісі — неше топ.');
+    reveal='<b>'+gs.s+' × '+gs.g+' = '+total+'</b> — '+L(pl(gs.g,'группа','группы','групп')+' по '+gs.s+'.',gs.g+' топ, әрқайсысында '+po(gs.s)+'.')}
+  if(!ok){S.wtries++;S.combo=0;if(t.kind==='record')logOnce(false,hint);
+    if(S.wtries===1){S.msg=S.fin?L('🔍 Не то. Попробуй ещё раз.','🔍 Дұрыс емес. Тағы байқап көр.'):'🔍 '+L('Почти. Подумай ещё.','Аз қалды. Тағы ойлан.');S.mcls='try';S.tip=S.fin?'':'<b>'+L('Подсказка.','Кеңес.')+'</b> '+hint;show();return}
+    S.phase='done';S.msg=L('Разберём 👇','Талдайық 👇');S.mcls='bad';S.tip=reveal;show();return}
+  if(t.kind==='record')logOnce(true);
+  var extra='';
+  if(t.kind==='share')extra=L('Деление — это обратное умножению: <b>'+t.size+' × '+t.groups+' = '+total+'</b>, значит <b>'+total+' : '+t.groups+' = '+t.size+'</b>.','Бөлу — көбейтуге кері амал: <b>'+t.size+' × '+t.groups+' = '+total+'</b>, демек <b>'+total+' : '+t.groups+' = '+t.size+'</b>.');
+  else if(t.kind==='free'&&!t.goal){S.found.push([gs.s,gs.g]);
+    if(S.found.length<t.need){S.phase='again';S.msg='✓ '+pick(GOOD);S.mcls='good';S.tip=L('Ты нашёл: <b>'+gs.s+' × '+gs.g+' = 12</b>. А можно разложить 12 конфет по-другому?','Сен таптың: <b>'+gs.s+' × '+gs.g+' = 12</b>. Ал 12 кәмпитті басқаша салуға бола ма?');show();celebrate(false);return}
+    var all=[[6,2],[4,3],[3,4],[2,6]];
+    extra=L('Все способы разложить 12 поровну (до 6 коробок):','12-ні тең салудың барлық тәсілі (6 қорапқа дейін):')+'<div class="found" style="margin-top:6px">'+all.map(function(p){var f=S.found.some(function(x){return x[0]===p[0]&&x[1]===p[1]});return '<span class="'+(f?'':'no')+'">'+(f?'✓ ':'')+p[0]+' × '+p[1]+'</span>'}).join('')+'</div>'+
+      L('Одно число 12 — а групп можно сделать по-разному!','Бір ғана 12 саны — ал топтарды әр түрлі жасауға болады!')}
+  else if(t.kind==='garden'&&t.twist){S.phase='twist';S.msg='✓ '+pick(GOOD);S.mcls='good';S.tip=L('<b>'+gs.s+' × '+gs.g+' = '+total+'</b>: '+pl(gs.g,'ряд','ряда','рядов')+' по '+pl(gs.s,'дереву','дерева','деревьев')+'.','<b>'+gs.s+' × '+gs.g+' = '+total+'</b>: '+gs.g+' қатар, әрқайсысында '+po(gs.s)+' ағаш.');show();celebrate(S.wtries>0);return}
+  else extra=S.fin?'':L('<b>'+gs.s+' × '+gs.g+' = '+total+'</b> — это '+Array(gs.g).fill(gs.s).join(' + ')+'.','<b>'+gs.s+' × '+gs.g+' = '+total+'</b> — бұл '+Array(gs.g).fill(gs.s).join(' + ')+'.');
+  finishTask('✓ '+pick(GOOD),extra);
+}
+function finishTask(msg,tip){S.phase='done';S.msg=msg;S.mcls='good';S.tip=tip||'';show();celebrate(S.tries+S.wtries>0)}
+/* ---------- сад: считаем по столбикам ---------- */
+function twist(){
+  var t=S.list[S.i];S.phase='twisting';S.counted=[];S.colStep=-1;S.tip='';S.msg='';S.sumTxt='';show();
+  var k=0,parts=[];
+  (function step(){if(!S||S.phase!=='twisting')return;
+    S.colStep=k;parts.push(t.rows);S.sumTxt=parts.join(' + ')+' = <span class="big">'+t.rows*parts.length+'</span>';show();k++;
+    if(k<t.size)setTimeout(step,reduce?150:650);
+    else setTimeout(function(){if(!S||S.phase!=='twisting')return;
+      finishTask('✓ '+L('Столько же!','Дәл сонша!'),L('По столбикам: '+pl(t.size,'столбик','столбика','столбиков')+' по '+t.rows+' — это <b>'+t.rows+' × '+t.size+' = '+t.rows*t.size+'</b>.<br>По рядам было <b>'+t.size+' × '+t.rows+' = '+t.rows*t.size+'</b>.<br>Те же деревья — ответ тот же! <b>Числа можно менять местами.</b>',
+        'Бағандап: '+t.size+' баған, әрқайсысында '+po(t.rows)+' — бұл <b>'+t.rows+' × '+t.size+' = '+t.rows*t.size+'</b>.<br>Қатарлап <b>'+t.size+' × '+t.rows+' = '+t.rows*t.size+'</b> болған.<br>Ағаштар сол — жауап та сол! <b>Сандардың орнын ауыстыруға болады.</b>'))},reduce?200:700)})();
+}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- перетаскивание и нажатия ---------- */
+function move(from,to){
+  if(from===to)return false;
+  if(from==='pool'){if(!S.pool)return false;S.pool--}else{if(!S.boxes[from])return false;S.boxes[from]--}
+  if(to==='pool')S.pool++;else S.boxes[to]++;
+  S.msg='';S.mcls='';return true}
+var drag=null,paint=null;
+document.addEventListener('pointerdown',function(e){
+  if(!S)return;var t=S.list[S.i];
+  var cell=e.target.closest('[data-cell]');
+  if(cell){if(S.phase==='do'){var key=cell.dataset.cell;paint={on:!S.trees[key],last:key};setTree(key,paint.on);e.preventDefault()}
+    else if(S.phase==='count'){countTap(+cell.dataset.cell.split(',')[0])}return}
+  var box=e.target.closest('[data-box]');
+  if(S.phase==='count'&&box){countTap(+box.dataset.box);return}
+  if(S.phase!=='do')return;
+  var it=e.target.closest('.it');
+  if(it){drag={from:it.dataset.from==='pool'?'pool':+it.dataset.from,el:it,x:e.clientX,y:e.clientY,on:false,id:e.pointerId};try{it.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return}
+  if(box){drag={tapBox:+box.dataset.box}}
+},{passive:false});
+document.addEventListener('pointermove',function(e){
+  if(paint){var el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest&&el.closest('[data-cell]');
+    if(c&&c.dataset.cell!==paint.last){paint.last=c.dataset.cell;setTree(c.dataset.cell,paint.on)}e.preventDefault();return}
+  if(!drag||drag.tapBox!=null)return;
+  var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.on&&dx*dx+dy*dy>49){drag.on=true;var g=drag.el.cloneNode(true);g.classList.add('ghost');document.body.appendChild(g);drag.g=g;drag.el.classList.add('lift')}
+  if(drag.on){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+    var el2=document.elementFromPoint(e.clientX,e.clientY),b=el2&&el2.closest&&el2.closest('[data-box]');
+    document.querySelectorAll('.box.over').forEach(function(x){if(x!==b)x.classList.remove('over')});if(b)b.classList.add('over')}
+  e.preventDefault();
+},{passive:false});
+function endDrag(e,cancel){
+  if(paint){paint=null;return}
+  if(!drag)return;var d=drag;drag=null;
+  if(d.tapBox!=null){if(!cancel){var el0=document.elementFromPoint(e.clientX,e.clientY),b0=el0&&el0.closest&&el0.closest('[data-box]');
+    if(b0&&+b0.dataset.box===d.tapBox){if(move('pool',d.tapBox))show();else{S.msg=L('Внизу уже ничего не осталось.','Төменде ештеңе қалмады.');S.mcls='try';show()}}}return}
+  if(d.g)d.g.remove();document.querySelectorAll('.box.over').forEach(function(x){x.classList.remove('over')});
+  if(cancel){d.el.classList.remove('lift');return}
+  if(d.on){var el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest&&el.closest('[data-box]'),p=el&&el.closest&&el.closest('[data-pool]');
+    var to=b?+b.dataset.box:(p?'pool':(d.from==='pool'?null:'pool'));
+    if(to!=null&&move(d.from,to))show();else d.el.classList.remove('lift')}
+  else{ /* короткое нажатие: из группы — обратно вниз; снизу — подсказка */
+    if(d.from!=='pool'){move(d.from,'pool');show()}
+    else{S.msg=L('Перетащи пальцем в группу — или нажми на саму группу.','Саусақпен топқа сүйре — немесе топтың өзін бас.');S.mcls='try';show()}}
+}
+document.addEventListener('pointerup',function(e){endDrag(e,false)});
+document.addEventListener('pointercancel',function(e){endDrag(e,true)});
+function setTree(key,on){var cur=!!S.trees[key];if(cur===on)return;if(on)S.trees[key]=1;else delete S.trees[key];S.msg='';
+  var c=document.querySelector('[data-cell="'+key+'"]');if(c)c.textContent=on?'🌳':'';var f=document.querySelector('.fb');if(f){f.textContent='';f.className='fb'}}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(a==='home'){home();return}
+  if(a==='go'){var at=saved.i||0;start(lesson(),false,at<LESSON_N?at:0);return}
+  if(a==='restart'){saved.i=0;save();start(lesson(),false,0);return}
+  if(a==='final'){start(finalTasks(),true,0);return}
+  if(!S)return;var t=S.list[S.i];
+  if(a==='check'&&S.phase==='do'){checkDo();return}
+  if(a==='wcheck'&&S.phase==='write'){checkWrite();return}
+  if(a==='twist'&&S.phase==='twist'){twist();return}
+  if(a==='clear'&&S.phase==='do'){if(t.kind==='garden')S.trees={};else{S.pool+=S.boxes.reduce(function(x,y){return x+y},0);S.boxes=S.boxes.map(function(){return 0})}S.msg='';S.tip='';show();return}
+  if((a==='boxp'||a==='boxm')&&S.phase==='do'){
+    if(a==='boxp'&&S.nbox<6){S.nbox++;S.boxes.push(0)}
+    if(a==='boxm'&&S.nbox>2){S.nbox--;S.pool+=S.boxes.pop()}
+    S.msg='';show();return}
+  if(a==='again'){S.keepFound=true;setup();S.msg=L('Новый способ! Поменяй число коробок.','Жаңа тәсіл! Қорап санын өзгерт.');S.mcls='try';show();return}
+  if(a==='next'){
+    if(S.i<S.list.length-1){S.i++;if(!S.fin){saved.i=S.i;save()}setup();show();window.scrollTo(0,0)}
+    else{if(!S.fin){saved.i=LESSON_N;save();lessonDone()}else end()}return}
+});
+document.addEventListener('keydown',function(e){
+  if(!S||e.key!=='Enter')return;
+  var cb=document.querySelector('[data-a="wcheck"]')||document.querySelector('[data-a="next"]');if(cb)cb.click();
+});
+
+function lessonDone(){
+  S=null;app.className='';
+  app.innerHTML='<section class="card end"><h2>'+L('Урок пройден! 🎉','Сабақ аяқталды! 🎉')+'</h2><p style="margin:0">'+L('Ты разложил яблоки, построил башни, посадил сад, поделил печенье и нашёл разные способы.','Сен алма салдың, мұнара құрдың, бақ отырғыздың, печенье бөлдің және әр түрлі тәсіл таптың.')+'</p>'+
+    '<p class="bubble" style="margin:0">🐿️ '+L('Последнее испытание — <b>итог: 5 заданий без подсказок</b>.','Соңғы сынақ — <b>қорытынды: көмексіз 5 тапсырма</b>.')+'</p>'+
+    '<div class="row"><button class="btn primary" data-a="final">'+L('Начать итог','Қорытындыны бастау')+'</button><button class="btn" data-a="home">'+L('В меню','Мәзірге')+'</button></div></section>';
+  window.scrollTo(0,0);celebrate(false);
+}
+function end(){
+  var n=S.list.length,ok=S.first,st=ok>=5?3:ok>=4?2:ok>=3?1:0;
+  var h='<section class="card end"><h2>'+L('Итог пройден! 🏁','Қорытынды өтті! 🏁')+'</h2><div class="stars" aria-label="'+st+' / 3">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</div>'+
+    '<p style="margin:0">'+L('С первого раза: ','Бірінші реттен: ')+'<b>'+ok+L(' из ',' / ')+n+'</b></p>'+
+    '<p class="bubble" style="margin:0">🐿️ '+(ok===n?L('Ты видишь умножение в группах — это главное!','Сен көбейтуді топтардан көресің — ең бастысы осы!'):L('Хорошая работа. Помни: умножение — это одинаковые группы.','Жақсы жұмыс. Есіңде болсын: көбейту — бұл бірдей топтар.'))+'</p>'+
+    '<p style="margin:0;color:var(--muted)">'+L('Не забудь нажать «Позанимался» в кабинете.','Кабинетте «Жаттықтым» батырмасын басуды ұмытпа.')+'</p>'+
+    '<div class="row"><button class="btn primary" data-a="final">'+L('Ещё итог','Тағы қорытынды')+'</button><button class="btn" data-a="home">'+L('В меню','Мәзірге')+'</button></div></section>';
+  S=null;app.className='';app.innerHTML=h;window.scrollTo(0,0);
+}
+var lastW=-1;
+function celebrate(fix){
+  var old=document.querySelector('.cele');if(old)old.remove();
+  var list=fix?FIX:WOW,k;do{k=rnd(0,list.length-1)}while(!fix&&k===lastW&&list.length>1);if(!fix)lastW=k;
+  var c=S&&S.combo||0,sub=fix?'<small>'+L('Вот так и учатся!','Осылай үйренеді!')+'</small>':c>=3?'<small>'+L('Комбо','Комбо')+' ×'+c+'!</small>':'';
+  var el=document.createElement('div');el.className='cele';el.setAttribute('aria-hidden','true');
+  var cols=['#2f9e44','#e09a10','#ff6b6b','#157f86','#4dabf7','#f08a24'],h='';
+  for(var j=0;j<(fix?40:24);j++){var an=Math.random()*Math.PI*2,r=120+Math.random()*170;
+    h+='<i style="background:'+cols[j%cols.length]+';--x:'+Math.round(Math.cos(an)*r)+'px;--y:'+Math.round(Math.sin(an)*r)+'px;--r:'+rnd(-540,540)+'deg"></i>'}
+  el.innerHTML=h+'<div class="word">'+list[k]+sub+'</div>';document.body.appendChild(el);
+  setTimeout(function(){el.remove()},1400);
+}
+window.DF_LES=function(){return S};
+home();
+})();
+</script>
+<script>/* единая кнопка «← В начало» — вверху слева, одинаковая во всех играх */
+(function(){var root=document.querySelector("#app");if(!root||document.querySelector(".df-home"))return;
+var w=document.createElement("div");w.style.cssText="box-sizing:border-box;padding:12px 0 6px";var a=document.createElement("a");a.className="df-home";a.href="../";a.textContent="← В начало";a.setAttribute("aria-label","В начало — все игры");a.style.cssText="display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;background:#fff;color:#1f2937;border:2px solid rgba(0,0,0,.14);border-radius:999px;padding:7px 14px;font:800 14px/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent;pointer-events:auto";w.appendChild(a);
+function fit(){var r=root.getBoundingClientRect(),rs=getComputedStyle(root);w.style.marginLeft=(r.left+window.scrollX+parseFloat(rs.paddingLeft||0))+"px"}
+root.parentNode.insertBefore(w,root);fit();addEventListener("resize",fit)})();</script>
+<script>/* df-active: честное время — секунды идут, только когда игра на экране и ребёнок что-то нажимал за последнюю минуту */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');window.__dfLastAct=Date.now();
+function bump(){window.__dfLastAct=Date.now()}['pointerdown','keydown','touchstart','wheel'].forEach(function(e){document.addEventListener(e,bump,{capture:true,passive:true})});
+function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+setInterval(function(){if(document.hidden||Date.now()-window.__dfLastAct>=60000)return;try{var a=JSON.parse(localStorage.getItem('skills-active')||'{}')||{},k=key(new Date());a[k]=a[k]||{};a[k][id]=(a[k][id]||0)+1;
+  for(var x in a){if(x<key(new Date(Date.now()-30*864e5)))delete a[x]}localStorage.setItem('skills-active',JSON.stringify(a))}catch(e){}},1000)})();</script>
+<script>/* df-home-timer: честный отсчёт 5 минут в кнопке «← В начало» (по активному времени) */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');var NEED=300,SHORT=false;
+function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function paint(a,bg,c,bc){a.style.background=bg;a.style.color=c;a.style.borderColor=bc}
+function tick(){var a=document.querySelector('.df-home');if(!a)return;if(SHORT||window.DF_SHORT)a.style.padding='7px 10px';var log={},act={},k=key(new Date());
+  try{log=JSON.parse(localStorage.getItem('skills-log')||'{}')||{};act=JSON.parse(localStorage.getItem('skills-active')||'{}')||{}}catch(e){}
+  if((log[k]||{})[id]){a.textContent='← В начало';paint(a,'#fff','#1f2937','rgba(0,0,0,.14)');return}
+  var s=((act[k]||{})[id])||0,left=NEED-s;
+  if(left<=0){a.textContent=(SHORT||window.DF_SHORT)?'✓ В начало':'✓ 5 минут! В начало';paint(a,'#2fa35a','#fff','#1e7340');return}
+  var idle=Date.now()-(window.__dfLastAct||0)>=60000,t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  a.textContent=((SHORT||window.DF_SHORT)?'← ':'← В начало · ')+(idle?'⏸ пауза':'⏳ '+t);paint(a,'#fff','#1f2937','rgba(0,0,0,.14)')}
+tick();setInterval(tick,1000)})();</script>
+<script src="kk.js"></script><script src="../i18n.js"></script><script src="../bug.js"></script>
+</body></html>
