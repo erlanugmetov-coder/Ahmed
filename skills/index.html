@@ -185,6 +185,7 @@ input:focus{outline:none;border-color:var(--gold)}
 .sc{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text);position:relative;overflow:hidden}
 .sc::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c)}
 .sc .ico{width:44px;height:44px}
+.sc{padding:8px 8px 12px}.scimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px}.sc b,.sc span,.sc em{margin-inline:4px}
 .sc b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.15}
 .sc span{font-size:13px;color:var(--muted);line-height:1.35}
 .sc em{font-style:normal;align-self:flex-start;font-size:12px;font-weight:900;color:var(--c);border:2px solid var(--c);border-radius:99px;padding:2px 8px}
@@ -199,7 +200,7 @@ input:focus{outline:none;border-color:var(--gold)}
 .story p{margin:0}
 .story .sig{color:var(--gold);font-weight:900}
 .about{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px}
-@media (max-width:380px){.show{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .lang{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);flex:none}
 .lang button{border:0;background:none;color:var(--muted);font:inherit;font-weight:800;font-size:14px;padding:8px 12px;cursor:pointer;min-height:40px}
@@ -352,7 +353,6 @@ html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color
   <section class="isec">
     <h2 data-kk="Ішінде не бар">Что внутри</h2>
     <div class="show" id="show"></div>
-    <p class="more" data-kk="Кабинетте тағы бар: соробан (ойша санау), сан түзуі, өлшем бірліктері, бағанмен көбейту және бөлу, су астындағы Diver ойыны.">А ещё в кабинете: соробан (счёт в уме), числовая прямая, единицы измерения, умножение и деление столбиком, подводная игра Diver.</p>
   </section>
 
   <section class="isec">
@@ -796,10 +796,24 @@ function waTopic(cls){const msg=L(`Здравствуйте, Ерлан! Уви�
 function hit(k){try{if(window.umami&&umami.track)umami.track(k)}catch(e){}}
 
 /* вступление для родителей: показываем новому человеку, ребёнок с прогрессом сразу в кабинете */
-const SHOW=[["tilashar","1–6 класс","Учимся строить правильные фразы на казахском, с озвучкой. Для родителей — отчёт: что знает, что путает, сколько минут занимается","1–6-сынып","Қазақша дұрыс сөйлем құрауды үйренеміз, дыбыстауымен. Ата-аналарға — есеп: не біледі, нені шатастырады, қанша минут жаттығады"],["drobi","4–6 класс","Разбираемся с дробями вместе с роботом","4–6-сынып","Бөлшектерді робот екеуміз бірге түсінеміз"],["area","3–5 класс","Чем периметр отличается от площади","3–5-сынып","Периметр мен ауданның айырмашылығы неде"],["gorod","5–8 класс","Учимся считать на примере строительства","5–8-сынып","Құрылыс мысалында санауды үйренеміз"]];
-function renderShow(){document.getElementById("show").innerHTML=SHOW.map(([id,cl,tx,kcl,ktx])=>{const k=SKILLS.find(x=>x.id===id);
-  return `<div class="sc" style="--c:${k.c}"><div class="ico" style="color:${k.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${k.icon}</svg></div><b>${skName(k)}</b><span>${L(tx,ktx)}</span><em>${L(cl,kcl)}</em></div>`}).join("");
+/* «Что внутри» — все игры плитками: обложка, название, одна строка; нажатие открывает игру. Класс — только где он уже был написан */
+const SHOW={
+ tilashar:["Правильные фразы на казахском, с озвучкой. Родителям — отчёт","Қазақша дұрыс сөйлемдер, дыбыстауымен. Ата-анаға — есеп","1–6 класс","1–6-сынып"],
+ drobi:["Разбираемся с дробями вместе с роботом","Бөлшектерді робот екеуміз бірге түсінеміз","4–6 класс","4–6-сынып"],
+ les:["Умножение и вся таблица: корзины, башни, сад","Көбейту және бүкіл кесте: себет, мұнара, бақ"],
+ area:["Чем периметр отличается от площади","Периметр мен ауданның айырмашылығы неде","3–5 класс","3–5-сынып"],
+ gorod:["Учимся считать на примере стройки","Құрылыс мысалында санауды үйренеміз","5–8 класс","5–8-сынып"],
+ line:["Дроби на числовой прямой","Сан түзуіндегі бөлшектер"],
+ units:["Длина, площадь, объём: переводим единицы","Ұзындық, аудан, көлем: бірліктерді ауыстыру"],
+ stolbik:["Умножение и деление столбиком","Бағанмен көбейту және бөлу"],
+ soroban:["Счёт в уме на японских счётах","Жапон есепшотында ойша санау"],
+ zhol:["Жизнь от клетки до века бронзы","Жасушадан қола дәуіріне дейінгі тіршілік"],
+ diver:["Подводная игра-приключение","Су астындағы шытырман ойын"]};
+function renderShow(){const ids=Object.keys(SHOW).concat(SKILLS.map(x=>x.id).filter(id=>!SHOW[id]));
+  document.getElementById("show").innerHTML=ids.map(id=>{const k=SKILLS.find(x=>x.id===id);if(!k)return "";const d=SHOW[id]||[k.sub,k.ksub];
+  return `<a class="sc" href="${k.url}" data-show="${id}" style="--c:${k.c}"><img class="scimg" src="${GIMG(id)}" width="480" height="270" alt="" loading="lazy"><b>${skName(k)}</b><span>${L(d[0],d[1])}</span>${d[2]?`<em>${L(d[2],d[3])}</em>`:""}</a>`}).join("");
   document.getElementById("waIntro").href=waTopic("");}
+document.getElementById("show").addEventListener("click",e=>{const a=e.target.closest("[data-show]");if(a)hit("show-"+a.dataset.show)});
 renderShow();
 document.getElementById("zakazLink").addEventListener("click",()=>hit("zakaz"));
 const introEl=document.getElementById("intro"), cabEl=document.getElementById("cab");
