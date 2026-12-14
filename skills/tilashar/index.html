@@ -215,6 +215,21 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .splash h1{font-size:40px;color:var(--sky)}
 .splash p{color:var(--muted);margin-bottom:18px}
 .splash .btn{max-width:320px}
+.chat{background:var(--card);border-radius:20px;border:2px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--line);background:var(--card)}
+.chat-av{width:48px;height:48px;border-radius:50%;background:#e6f4fa;overflow:hidden;flex:none;display:flex;justify-content:center;align-items:flex-start}
+.chat-av svg{width:60px;height:auto;margin-top:1px}
+.chat-n{display:flex;flex-direction:column;line-height:1.2}.chat-n b{font-family:var(--display);font-size:18px}
+.chat-n small{color:#2a9d5c;font-size:13px}.chat-n small:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2a9d5c;margin-right:5px}
+.chat-b{display:flex;flex-direction:column;gap:8px;padding:14px 12px 6px;min-height:46vh}
+.msg{align-self:flex-start;max-width:88%;background:#eef3f6;border-radius:18px 18px 18px 6px;padding:10px 14px;font-size:17px;line-height:1.42;animation:msgin .28s ease both}
+.msg p{margin:0}.msg.rich{max-width:100%;align-self:stretch;background:#fff;border:2px solid var(--line);border-radius:18px}
+.msg.typing{display:flex;gap:5px;padding:14px 16px}.msg.typing i{width:8px;height:8px;border-radius:50%;background:#9aa9b2;animation:tdot 1s infinite}
+.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes msgin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes tdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.msg .newpart svg{max-height:110px;width:auto;display:block;margin:0 auto}
+.chat-f{padding:8px 14px 16px}.chat-f .btn{animation:msgin .3s ease both}.chat-skip{text-align:center;color:var(--muted);font-size:13px;padding:2px 0 10px}
 .sign{text-align:right;font-family:var(--display);font-weight:700;font-size:19px;color:var(--sky)}
 .how{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
 .how-i{width:44px;height:44px;border-radius:12px;background:var(--sky-soft);display:grid;place-items:center;font-size:22px}
@@ -3241,7 +3256,7 @@ const topBar=()=>`<div class="top"><div class="brand">Тілашар</div>
 
 function letter(bi){
   const bl=BLOCKS[bi];
-  app.innerHTML=`<div class="letter"><h1>Сәлем, ${(function(){try{return JSON.parse(localStorage.getItem('skills-profile')||'{}').name||'досым'}catch(e){return 'досым'}})()}!</h1>${bl.letter()}
+  app.innerHTML=`<div class="letter"><h1>Сәлем, ${uName()}!</h1>${bl.letter()}
    <div class="newpart">${robotNow()}</div>
    <button class="btn wide" id="go" type="button">Бастадық! — Начали!</button></div>`;
   window.scrollTo(0,0);
@@ -4567,8 +4582,7 @@ function intro(step){
   const go=(label,next)=>`<button class="btn sun wide" id="go" type="button">${label}</button>`;
   const pages=[
     ()=>`<div class="splash"><div class="splash-robot">${ROB.draw(12,ROB.ARKA,false,'happy')}</div><h1>Тілашар</h1><p>Казахский — как конструктор</p>${go('Ашу — открыть')}</div>`,
-    ()=>`<div class="letter"><h1>Сәлем, ${(function(){try{return JSON.parse(localStorage.getItem('skills-profile')||'{}').name||'досым'}catch(e){return 'досым'}})()}!</h1>
-      <p>Это твой тренажёр казахского языка. Как Duolingo, только всё по школьным учебникам.</p> <p>Казахский ты уже знаешь. Здесь мы доведём его до автоматизма.</p> <p><b>За правильные ответы — монеты.</b> Копи их и покупай своим роботам новые эмоции в Гараже!</p> <p>Занимайся каждый день понемногу — 5 минут. У тебя получится!</p> <p class="sign">Тілашар</p>${go('Дальше')}</div>`,
+    'chat',
     ()=>`<div class="card"><h2>Как тут всё устроено</h2>
       <div class="how"><div class="how-i">🛣️</div><div><b>Уроки</b><p>Проходишь уроки по порядку. Каждый — 2–3 минуты.</p></div></div>
       <div class="how"><div class="how-i">🤖</div><div><b>Роботы</b><p>Каждый урок — новая деталь робота. Собранные роботы уходят в твой гараж.</p></div></div>
@@ -4577,8 +4591,14 @@ function intro(step){
       <div class="how"><div class="how-i">🔥</div><div><b>7 дней подряд</b><p>Бонус ${WEEK_BONUS} монет. Пропустишь день — серия начнётся заново.</p></div></div>
       ${go('Бастадық! — Начали!')}</div>`
   ];
+  const next=()=>{if(step<pages.length-1)intro(step+1);else{P.intro=true;save();isDone(0)?home():openNode(0)}};
+  if(pages[step]==='chat') return chatView({who:'ARKA',av:robAv(ROB.ARKA),btn:'Дальше',onGo:next,msgs:[
+    {h:`Сәлем, ${esc(uName())}! 👋`},{h:'Это твой тренажёр казахского языка.'},
+    {h:'Ты уже учишь казахский в школе.'},{h:'Здесь мы доведём его до автоматизма — шаг за шагом.'},
+    {h:'<b>За правильные ответы — монеты.</b>'},{h:'Копи их и покупай своим роботам новые эмоции в Гараже!'},
+    {h:'Занимайся каждый день понемногу — 5 минут.'},{h:'У тебя получится! 💪'}]});
   app.innerHTML=pages[step](); window.scrollTo(0,0);
-  document.getElementById('go').onclick=()=>{if(step<pages.length-1)intro(step+1);else{P.intro=true;save();isDone(0)?home():openNode(0)}};
+  document.getElementById('go').onclick=next;
 }
 
 /* ---------- reading circles ---------- */
@@ -4596,12 +4616,52 @@ const LETTERS={
    <p><b>Собери меня — и я встану в гараж рядом с ARKA и Жүйрік.</b></p>`
 };
 function letterNode(i){
-  const m=node(i).mod;
-  app.innerHTML=`<div class="letter"><h1>Сәлем, ${(function(){try{return JSON.parse(localStorage.getItem('skills-profile')||'{}').name||'досым'}catch(e){return 'досым'}})()}!</h1>${LETTERS[m.key]()}<p class="sign">${esc(m.name)}</p>
-   <div class="newpart">${ROB.draw(1,m.sc)}</div><button class="btn wide" id="go" type="button">Бастадық! — Начали!</button></div>`;
-  window.scrollTo(0,0);
-  document.getElementById('go').onclick=()=>finishRead(i);
+  const m=node(i);const mod=m.mod;
+  chatView({who:mod.name,av:robAv(mod.sc),btn:'Бастадық! — Начали!',onGo:()=>finishRead(i),
+    msgs:[{h:`Сәлем, ${esc(uName())}!`},...chatSplit(LETTERS[mod.key]()),{h:`<div class="newpart">${ROB.draw(1,mod.sc)}</div>`,rich:1}]});
 }
+
+/* ---------- письма как чат (14.12): короткие сообщения по одному ---------- */
+function uName(){if(PREV)return 'досым';try{return JSON.parse(localStorage.getItem('skills-profile')||'{}').name||'досым'}catch(e){return 'досым'}}
+function chatSplit(html){
+  const box=document.createElement('div');box.innerHTML=html;const out=[];
+  box.childNodes.forEach(el=>{
+    if(el.nodeType===3){const t=el.textContent.trim();if(t)out.push({h:esc(t)});return}
+    if(el.nodeType!==1||el.classList.contains('sign'))return;
+    const plain=el.tagName==='P'&&!el.getAttribute('style')&&!el.querySelector('svg,.lego,.demo,div,br');
+    if(!plain){out.push({h:el.outerHTML,rich:1});return}
+    let cur='',len=0;const flush=()=>{if(cur.trim())out.push({h:cur.trim()});cur='';len=0};
+    el.childNodes.forEach(c=>{
+      if(c.nodeType===3){
+        const parts=c.textContent.split(/(?<=[.!?…])\s+(?=[«"(A-ZА-ЯЁӘҒҚҢӨҰҮҺІ])/);
+        parts.forEach((pt,k)=>{if(k>0&&len>=28)flush();cur+=(k>0&&cur?' ':'')+esc(pt);len+=pt.length});
+      }else{cur+=c.outerHTML||'';len+=(c.textContent||'').length}
+    });
+    flush();
+  });
+  return out;
+}
+let CHATN=0;
+function chatView({who,av,msgs,btn,onGo}){
+  const my=++CHATN;
+  app.innerHTML=`<div class="chat"><div class="chat-h"><div class="chat-av">${av}</div><div class="chat-n"><b>${esc(who)}</b><small>онлайн</small></div></div>
+   <div class="chat-b" id="cb"></div><div class="chat-skip" id="cskip">нажми, чтобы показать всё сразу</div><div class="chat-f" id="cf"></div></div>`;
+  window.scrollTo(0,0);
+  const cb=document.getElementById('cb'),cf=document.getElementById('cf');let i=0,timer=null,done=false;
+  const add=m=>{cb.insertAdjacentHTML('beforeend',`<div class="msg${m.rich?' rich':''}">${m.h}</div>`)};
+  const finish=()=>{if(done)return;done=true;clearTimeout(timer);const t=cb.querySelector('.typing');if(t)t.remove();
+    while(i<msgs.length)add(msgs[i++]);const sk=document.getElementById('cskip');if(sk)sk.remove();
+    cf.innerHTML=`<button class="btn sun wide" id="go" type="button">${btn}</button>`;document.getElementById('go').onclick=e=>{e.stopPropagation();onGo()};
+    const g=document.getElementById('go');const y=g.getBoundingClientRect().bottom+window.scrollY-window.innerHeight+20;if(y>window.scrollY)window.scrollTo({top:y,behavior:'smooth'})};
+  const step=()=>{if(my!==CHATN||done)return;if(i>=msgs.length)return finish();
+    cb.insertAdjacentHTML('beforeend','<div class="msg typing"><i></i><i></i><i></i></div>');
+    timer=setTimeout(()=>{if(my!==CHATN||done)return;cb.querySelector('.typing').remove();const m=msgs[i++];add(m);tone(988,.07,0,'sine',.035);
+      const last=cb.lastElementChild,y=last.getBoundingClientRect().bottom+window.scrollY-window.innerHeight+90;if(y>window.scrollY)window.scrollTo({top:y,behavior:'smooth'});
+      const L=m.rich?60:(m.h.replace(/<[^>]+>/g,'').length);timer=setTimeout(step,Math.min(2100,Math.max(900,600+L*20)))},650)};
+  app.querySelector('.chat').onclick=()=>{if(!done)finish()};
+  timer=setTimeout(step,350);
+}
+function robAv(sc){try{return ROB.draw(12,sc,false,'happy')}catch(e){return ROB.draw(12,sc)}}
 // Russian translation for Kazakh secret titles
 const SEC_TR={'Барлығы бірге':'всё вместе','Барлығы':'все','Сөйлемде':'в предложении','Мен, сен, ол':'я, ты, он','Менің, сенің, оның':'мой, твой, его','Кеше · Қазір · Ертең':'вчера · сейчас · завтра'};
 function secretNode(i,reread){
