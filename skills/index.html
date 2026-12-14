@@ -233,6 +233,9 @@ html[lang=kk] :is(h1,h2,h3,.num,.logo,.motto b,.badge b,.slide .big,.name b,.sc 
 .twhy{margin-top:10px;font-size:13px;font-weight:700;opacity:.85}
 .tcard.alldone{background:linear-gradient(135deg,#7be0a4,#3fae6e)}
 .other{display:block;text-align:center;margin:12px 0 2px;color:var(--muted);font-weight:700;font-size:14px;text-decoration:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tabs button{font:inherit;font-weight:800;font-size:15px;border:2px solid rgba(0,0,0,.12);background:#fff;color:inherit;border-radius:999px;padding:8px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#2b2b2b;color:#fff;border-color:#2b2b2b}
 #games .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
 .tile.done{border-color:color-mix(in srgb,var(--c) 70%,transparent)}
@@ -435,6 +438,7 @@ html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color
   </section>
   <section class="sec" id="games">
     <h3 data-kk="Барлық ойындар">Все игры</h3>
+    <div class="tabs" id="tabs" role="tablist"></div>
     <div class="skills" id="skills"></div>
   </section>
   <section class="sec">
@@ -499,6 +503,8 @@ html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color
 const SKILLS=[
   {id:"tilashar",name:"Тілашар",sub:"Казахский язык",kk:"Тілашар",ksub:"Қазақ тілі",c:"#2ec4d6",url:"tilashar/",
    icon:'<path fill="currentColor" d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3V5Zm2 2v9a1 1 0 0 0 1 1h9V8a1 1 0 0 0-1-1H6Zm2 2h6v2H8V9Zm0 4h4v2H8v-2Zm12-6h1v13a1 1 0 0 1-1 1H8v-1h11V7h1Z"/>'},
+  {id:"drob1",name:"Что такое дробь",sub:"Дроби с нуля · тема 1",kk:"Бөлшек деген не",ksub:"Бөлшектер нөлден · 1-тақырып",c:"#ff9f43",url:"drob1/",
+   icon:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path fill="currentColor" d="M12 12V3a9 9 0 0 1 9 9Z"/>'},
   {id:"drobi",name:"Дроби-квест",sub:"Математика",kk:"Бөлшектер-квест",ksub:"Математика",c:"#ff7a8a",url:"drobi/",
    icon:'<path fill="currentColor" d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8V2Zm2 0v8h8A8 8 0 0 0 14 2Zm2 2.5A6 6 0 0 1 19.5 8H16V4.5Z"/>'},
   {id:"line",name:"Числовая прямая",sub:"Дроби на прямой",kk:"Сан түзуі",ksub:"Түзудегі бөлшектер",c:"#58a6ff",url:"line/",
@@ -626,7 +632,12 @@ function render(){
   }
 
   const t=todayKey(), box=document.getElementById("skills"); box.innerHTML="";
-  const list=shown();
+  const CAT={tilashar:"kz",drob1:"math",drobi:"math",line:"math",units:"math",area:"math",stolbik:"math",soroban:"math",gorod:"math",les:"math"};
+  let TAB="all";try{TAB=localStorage.getItem("skills-tab")||"all"}catch(e){}
+  const tb=document.getElementById("tabs");
+  tb.innerHTML=[["all","Все","Барлығы"],["kz","Казахский","Қазақ тілі"],["math","Математика","Математика"]].map(x=>`<button type="button" role="tab" data-tab="${x[0]}" aria-selected="${TAB===x[0]}">${L(x[1],x[2])}</button>`).join("");
+  tb.onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;try{localStorage.setItem("skills-tab",b.dataset.tab)}catch(_){}hit("tab-"+b.dataset.tab);render()};
+  const list=shown().filter(k=>TAB==="all"||CAT[k.id]===TAB);
   if(!list.length){box.innerHTML=`<div class="empty">${L("Игры скрыты. Включите нужные в ⚙️ Настройках.","Ойындар жасырылған. Керектерін ⚙️ Баптауларда қосыңыз.")}</div>`}
   list.forEach(sk=>{
     const done=!!(log[t]&&log[t][sk.id]), cnt=s.per[sk.id];
@@ -801,6 +812,7 @@ function hit(k){try{if(window.umami&&umami.track)umami.track(k)}catch(e){}}
 /* «Что внутри» — все игры плитками: обложка, название, одна строка; нажатие открывает игру. Класс — только где он уже был написан */
 const SHOW={
  tilashar:["Правильные фразы на казахском, с озвучкой. Родителям — отчёт","Қазақша дұрыс сөйлемдер, дыбыстауымен. Ата-анаға — есеп","1–6 класс","1–6-сынып"],
+ drob1:["Дроби с нуля: что такое дробь, на пицце","Бөлшектер нөлден: бөлшек деген не, пиццамен"],
  drobi:["Разбираемся с дробями вместе с роботом","Бөлшектерді робот екеуміз бірге түсінеміз","4–6 класс","4–6-сынып"],
  les:["Умножение и вся таблица: корзины, башни, сад","Көбейту және бүкіл кесте: себет, мұнара, бақ"],
  area:["Чем периметр отличается от площади","Периметр мен ауданның айырмашылығы неде","3–5 класс","3–5-сынып"],

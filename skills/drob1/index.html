@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Что такое дробь</title>
+<meta name="description" content="Дроби с нуля, тема 1: что такое дробь. Пицца и шоколадка, запись 3/8, числитель и знаменатель, равные части, дробь как деление.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap">
+<style>
+/* «Что такое дробь» — тема 1 из «Дроби с нуля». Основа — тренажёр Ерлана (artifact «Что такое дробь»), перенесён в стиль сайта, RU/KZ. */
+:root{--bg:#fff3dc;--panel:#fff;--ink:#26231f;--muted:#6f685d;--line:#f0d9b0;--accent:#ff6b35;--accent-ink:#fff;--good:#2e8b57;--bad:#c4492d;--hl:#ffd166;--hl-ink:#3b2a00;--chip:#f6ecdc;--key:#efe7d8;--cell:#f6b93b;--cell-off:#fdeccb;--pep:#d9381e;--crust:#c9792f;--crust2:#e6a65a;
+  --display:'Unbounded','Onest',system-ui,sans-serif;--body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--body);padding:0 max(14px,env(safe-area-inset-right,0px)) 24px max(14px,env(safe-area-inset-left,0px))}
+#app{max-width:560px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.bar h1{font:700 17px/1.2 var(--display);margin:0;flex:none;color:var(--accent)}
+.prog{flex:1;height:14px;background:var(--chip);border-radius:7px;overflow:hidden;min-width:0;border:2px solid var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.sec{display:inline-block;font-size:13px;font-weight:700;background:var(--chip);color:var(--muted);border-radius:8px;padding:3px 10px;margin:0 0 8px}
+.card{background:var(--panel);border:3px solid var(--line);border-radius:24px;padding:16px 14px 14px;box-shadow:0 5px 0 var(--line)}
+.q{font-size:21px;line-height:1.3;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.q b{font-weight:800}
+.vis{margin:0 0 8px}
+.vis svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.cap{text-align:center;font-size:14px;color:var(--muted);margin-top:2px}
+.info p{margin:0 0 10px;font-size:18px}
+.ans{min-height:56px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 0 8px;letter-spacing:.04em}
+.ans.empty{color:var(--muted);font-size:16px;font-weight:500;letter-spacing:0}
+.ans.ok{border-color:var(--good)}.ans.no{border-color:var(--bad)}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.k{font:inherit;font-size:24px;font-weight:700;min-height:50px;border:0;border-radius:12px;background:var(--key);color:var(--ink);cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.k:active{transform:translateY(2px);box-shadow:none}
+.k.go{background:var(--accent);color:var(--accent-ink);grid-column:span 3;font-size:19px}
+.opts{display:grid;grid-template-columns:1fr;gap:8px}
+.o{font:inherit;font-size:18px;font-weight:600;text-align:left;min-height:52px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.o.ok{border-color:var(--good);background:#e2f3e9}
+.o.no{border-color:var(--bad);background:#f9e3dd}
+.msg{border-radius:12px;padding:9px 12px;margin:8px 0 0;font-size:17px}
+.msg.hint{background:#fff1c9}.msg.good{background:#e2f3e9}.msg.bad{background:#f9e3dd}
+.btn{font:inherit;font-size:20px;font-weight:800;min-height:56px;width:100%;border:0;border-radius:16px;box-shadow:0 5px 0 #c4501f;background:var(--accent);color:var(--accent-ink);margin-top:10px;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c4501f}
+.btn.alt{background:var(--chip);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.end{text-align:center}
+.end .big{font-size:56px;line-height:1.1}
+.end h2{margin:4px 0 6px;font:700 22px/1.25 var(--display)}
+.end .row{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:17px;text-align:left}
+.end .row b{font-weight:800;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px}.fr i{font-style:normal;padding:0 6px}.fr u{display:block;height:3px;width:100%;background:currentColor;text-decoration:none;margin:2px 0;border-radius:2px}
+.big .fr{font-size:46px;font-weight:800}
+.lab{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.lab span{background:var(--chip);border-radius:10px;padding:6px 10px;font-size:16px;font-weight:600}.lab b{color:var(--accent)}
+.hello{text-align:center}.hello .em{font-size:64px;line-height:1}.hello h2{font:700 22px/1.25 var(--display);margin:8px 0 6px}.hello p{margin:0 0 6px;color:var(--muted)}
+.path{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:14px;margin:10px 0 0}.path span{background:var(--chip);border-radius:999px;padding:4px 10px}.path .on{background:var(--accent);color:#fff;font-weight:700}
+@media (max-height:640px){.q{font-size:19px}.k{min-height:44px;font-size:22px}.ans{min-height:48px;font-size:26px}}
+@media (min-width:700px) and (min-aspect-ratio:23/20){#app{max-width:900px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bar"><h1 id="ttl">🍕 Что такое дробь</h1><div class="prog"><i id="pb"></i></div></div>
+  <div id="sec" class="sec"></div>
+  <div class="card" id="card"></div>
+</div>
+<script>/* статистика Umami: без cookies и личных данных; ?me — не считать мои визиты */try{if(/[?&]me\b/.test(location.search))localStorage.setItem("umami.disabled","1")}catch(e){}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="6d2b6a17-7912-4605-9b28-60060411b79f" data-domains="dflowkz.com"></script>
+<script>
+(function(){
+/* язык — как во всех играх: ?lang=kk|ru или выбор на главной */
+var KK=false;try{var lq=(location.search.match(/[?&]lang=(kk|ru)\b/)||[])[1];KK=(lq||localStorage.getItem("skills-lang"))==="kk"}catch(e){}
+function L(ru,kk){return KK?kk:ru}
+document.title=L("Что такое дробь","Бөлшек деген не");
+document.getElementById("ttl").textContent=L("🍕 Что такое дробь","🍕 Бөлшек деген не");
+
+function pol(cx,cy,r,a){return (cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function pizza(parts,k,cap){
+  var cx=100,cy=100,R=80,a0=-Math.PI/2,s='<svg viewBox="0 0 200 200" role="img" aria-label="'+esc(cap)+'" style="max-width:230px">';
+  s+='<circle cx="100" cy="100" r="94" fill="var(--crust)"/><circle cx="100" cy="100" r="86" fill="var(--crust2)"/>';
+  function pep(x,y,r,on){return on?'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="var(--pep)"/><circle cx="'+(x-r*.3).toFixed(1)+'" cy="'+(y-r*.3).toFixed(1)+'" r="'+(r*.28).toFixed(1)+'" fill="#fff" fill-opacity=".35"/>':'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="none" stroke="var(--pep)" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 3"/>'}
+  var cur=a0,n=parts.length,pr=n>6?6:n>4?8:10;
+  parts.forEach(function(p,ix){
+    var a1=cur+p*2*Math.PI,on=ix<k,large=(p>0.5)?1:0;
+    s+='<path d="M100 100 L'+pol(cx,cy,R,cur)+' A'+R+' '+R+' 0 '+large+' 1 '+pol(cx,cy,R,a1)+' Z" fill="'+(on?'var(--cell)':'var(--cell-off)')+'"/>';
+    var m=(cur+a1)/2,w=p*2*Math.PI;
+    s+=pep(100+(R*.62)*Math.cos(m),100+(R*.62)*Math.sin(m),pr,on);
+    if(p>0.2)s+=pep(100+(R*.3)*Math.cos(m+w*.12),100+(R*.3)*Math.sin(m+w*.12),pr*.7,on);
+    cur=a1;
+  });
+  cur=a0;
+  parts.forEach(function(p){s+='<line x1="100" y1="100" x2="'+(100+R*Math.cos(cur)).toFixed(1)+'" y2="'+(100+R*Math.sin(cur)).toFixed(1)+'" stroke="var(--crust)" stroke-width="3.5" stroke-linecap="round"/>';cur+=p*2*Math.PI});
+  return s+'</svg>';
+}
+function eq(n){var a=[];for(var j=0;j<n;j++)a.push(1/n);return a}
+function cells(n,k,cap){
+  var W=420,H=52,gap=5,cw=(W-gap*(n-1))/n,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(cap)+'">';
+  for(var j=0;j<n;j++){s+='<rect x="'+(j*(cw+gap))+'" y="0" width="'+cw+'" height="'+H+'" rx="8" fill="'+(j<k?'var(--cell)':'var(--cell-off)')+'" stroke="var(--line)" stroke-width="3"/>'}
+  return s+'</svg>';
+}
+function fr(a,b){return '<span class="fr"><i>'+a+'</i><u></u><i>'+b+'</i></span>'}
+
+/* темы: sec — русское название (для дневника), секция на экране переводится */
+var SEC={"Знакомство":"Танысу","Как записывать":"Қалай жазады","Запись":"Жазылуы","По рисунку":"Сурет бойынша","Ловушка":"Тұзақ","Целое и ноль":"Бүтін және нөл","Дробь — это деление":"Бөлшек — бұл бөлу","Деление":"Бөлу","Итог":"Қорытынды"};
+var S=[];
+function info(sec,html,vis){S.push({t:'i',sec:sec,html:html,vis:vis})}
+/* в вопросах с вариантами правильный — всегда первый (на экране перемешиваются) */
+function q(sec,o){o.t='q';o.sec=sec;S.push(o)}
+function V(k,parts,n,ru,kk){return {k:k,parts:parts,n:n,cap:L(ru,kk)}}
+function C(n,s,ru,kk){return {k:'cells',n:n,s:s,cap:L(ru,kk)}}
+var UQ='<br><span style="font-size:16px;font-weight:500">';
+
+info('Знакомство',L(
+ '<p>Дробь — это <b>часть целого</b>. Например, часть пиццы. 🍕</p><p>Ещё дробь — это <b>деление</b>: одну пиццу поделили на 4 части. Одна часть — это <b>1/4</b>.</p>',
+ '<p>Бөлшек — бұл <b>бүтіннің бөлігі</b>. Мысалы, пиццаның бір бөлігі. 🍕</p><p>Сондай-ақ бөлшек — бұл <b>бөлу</b>: бір пиццаны 4 бөлікке бөлді. Бір бөлігі — <b>1/4</b>.</p>'),
+ V('pizza',eq(4),1,'Пицца из 4 частей, взяли 1','4 бөлікті пицца, 1 бөлігін алды'));
+info('Как записывать',
+ '<div class="big" style="text-align:center">'+fr(1,4)+'</div>'+L(
+ '<div class="lab"><span><b>Снизу</b>: на сколько <b>равных</b> частей разрезали</span><span><b>Сверху</b>: сколько частей взяли</span></div><p>Верхнее число называют <b>числитель</b>, нижнее — <b>знаменатель</b>.</p><p>В строчку пишем через косую черту: <b>1/4</b>.</p>',
+ '<div class="lab"><span><b>Астында</b>: неше <b>тең</b> бөлікке кесті</span><span><b>Үстінде</b>: неше бөлік алды</span></div><p>Жоғарғы санды <b>алым</b>, төменгісін <b>бөлім</b> деп атайды.</p><p>Бір жолға көлбеу сызықпен жазамыз: <b>1/4</b>.</p>'));
+q('Запись',{kind:'num',vis:V('pizza',eq(2),1,'Пицца из 2 частей','2 бөлікті пицца'),
+ text:L('Пиццу разрезали на <b>2 равные части</b> и взяли <b>1</b>. Запиши дробь.','Пиццаны <b>2 тең бөлікке</b> кесіп, <b>1</b> бөлігін алды. Бөлшекті жаз.'),ans:'1/2',
+ hint:L('Снизу 2, потому что 2 части. Сверху 1, потому что взяли 1.','Астында 2, өйткені 2 бөлік. Үстінде 1, өйткені 1 бөлік алды.')});
+q('Запись',{kind:'choice',text:L('Что показывает число <b>снизу</b> в дроби?','Бөлшектің <b>астындағы</b> сан нені көрсетеді?'),
+ opts:[['на сколько равных частей разрезали целое','бүтінді неше тең бөлікке кескенін'],['сколько частей взяли','неше бөлік алғанын'],['сколько целых пицц','неше бүтін пицца барын'],['сколько частей осталось','неше бөлік қалғанын']],
+ hint:L('Снизу всегда то, на сколько частей разрезали.','Астында әрқашан — неше бөлікке кескені.')});
+q('Запись',{kind:'choice',text:L('Что показывает число <b>сверху</b> в дроби?','Бөлшектің <b>үстіндегі</b> сан нені көрсетеді?'),
+ opts:[['сколько частей взяли','неше бөлік алғанын'],['на сколько частей разрезали','неше бөлікке кескенін'],['сколько целых пицц','неше бүтін пицца барын'],['сколько детей','неше бала барын']],
+ hint:L('Сверху то, что взяли.','Үстінде — алғаны.')});
+q('Запись',{kind:'num',vis:V('pizza',eq(8),3,'Пицца из 8 частей, взяли 3','8 бөлікті пицца, 3 бөлігін алды'),
+ text:L('Пиццу разрезали на <b>8 равных частей</b>. Взяли <b>3</b>. Запиши дробь.','Пиццаны <b>8 тең бөлікке</b> кесті. <b>3</b> бөлігін алды. Бөлшекті жаз.'),ans:'3/8',
+ hint:L('Снизу всего частей: 8. Сверху сколько взяли: 3.','Астында барлық бөлік: 8. Үстінде алғаны: 3.')});
+q('Запись',{kind:'num',vis:V('pizza',eq(5),2,'Пицца из 5 частей, взяли 2','5 бөлікті пицца, 2 бөлігін алды'),
+ text:L('Пиццу разрезали на <b>5 равных частей</b>. Взяли <b>2</b>. Запиши дробь.','Пиццаны <b>5 тең бөлікке</b> кесті. <b>2</b> бөлігін алды. Бөлшекті жаз.'),ans:'2/5',
+ hint:L('Снизу 5, сверху 2.','Астында 5, үстінде 2.')});
+info('По рисунку',L('<p>Закрашенные клетки — это то, что взяли. Все клетки — это целое.</p>','<p>Боялған шаршылар — алғанымыз. Барлық шаршылар — бүтін.</p>'));
+q('По рисунку',{kind:'choice',vis:C(4,3,'4 клетки, 3 закрашены','4 шаршы, 3-уі боялған'),text:L('Какая дробь закрашена?','Қай бөлшек боялған?'),
+ opts:[['3/4','3/4'],['4/3','4/3'],['1/4','1/4'],['3/3','3/3']],hint:L('Всего клеток 4, закрашено 3. Всего пишем снизу.','Барлығы 4 шаршы, 3-уі боялған. Барлығын астына жазамыз.')});
+q('По рисунку',{kind:'choice',vis:C(5,2,'5 клеток, 2 закрашены','5 шаршы, 2-уі боялған'),text:L('Какая дробь закрашена?','Қай бөлшек боялған?'),
+ opts:[['2/5','2/5'],['5/2','5/2'],['3/5','3/5'],['2/3','2/3']],hint:L('Всего 5 клеток. Закрашено 2.','Барлығы 5 шаршы. 2-уі боялған.')});
+info('Ловушка',L('<p>Части обязательно должны быть <b>равными</b>. Смотри на рисунок: куски разного размера. 👀</p>','<p>Бөліктер міндетті түрде <b>тең</b> болуы керек. Суретке қара: кесектер әртүрлі. 👀</p>'));
+q('Ловушка',{kind:'choice',vis:V('pizza',[0.5,0.3,0.2],1,'Пицца разрезана на 3 неравные части','Пицца 3 тең емес бөлікке кесілген'),
+ text:L('Пиццу разрезали на 3 части, взяли большой кусок. Можно сказать, что взяли <b>1/3</b>?','Пиццаны 3 бөлікке кесіп, үлкен кесегін алды. <b>1/3</b> алды деуге бола ма?'),
+ opts:[['нет, части должны быть равными','жоқ, бөліктер тең болуы керек'],['да, частей 3, взяли 1','иә, 3 бөлік, 1-ін алды'],['да, кусок большой','иә, кесек үлкен'],['нет, надо взять 2 куска','жоқ, 2 кесек алу керек']],
+ hint:L('Одна треть — это одна из ТРЁХ РАВНЫХ частей.','Үштен бір — ҮШ ТЕҢ бөліктің бірі.')});
+info('Целое и ноль',L('<p>Если взяли <b>все</b> части, получилась вся пицца. Если не взяли <b>ни одной</b>, ничего нет.</p>','<p>Егер <b>барлық</b> бөлікті алсаң — бүтін пицца. Егер <b>бірде-біреуін</b> алмасаң — ештеңе жоқ.</p>'));
+q('Целое и ноль',{kind:'choice',vis:V('pizza',eq(4),4,'Все 4 части взяты','4 бөліктің бәрі алынды'),
+ text:L('Пиццу разрезали на 4 части и взяли <b>все 4</b>. Какая это дробь и сколько это пицц?','Пиццаны 4 бөлікке кесіп, <b>4-еуін де</b> алды. Бұл қай бөлшек және неше пицца?'),
+ opts:[['4/4, это одна целая пицца','4/4, бұл бір бүтін пицца'],['4/4, это ничего','4/4, бұл ештеңе емес'],['1/4, это одна часть','1/4, бұл бір бөлік'],['4/1, это 4 пиццы','4/1, бұл 4 пицца']],
+ hint:L('Взяли всё, что было.','Барын түгел алды.')});
+q('Целое и ноль',{kind:'choice',vis:V('pizza',eq(4),0,'Ни одной части не взяли','Бірде-бір бөлік алынбады'),
+ text:L('Пиццу разрезали на 4 части. Не взяли <b>ни одной</b>. Какая дробь?','Пиццаны 4 бөлікке кесті. <b>Бірде-біреуін</b> алмады. Қай бөлшек?'),
+ opts:[['0/4','0/4'],['4/0','4/0'],['1/4','1/4'],['4/4','4/4']],hint:L('Сверху пишем, сколько взяли. Взяли ноль.','Үстіне неше алғанын жазамыз. Нөл алды.')});
+info('Дробь — это деление',L('<p>Одну шоколадку поделили поровну на 5 детей. 🍫 Каждому достаётся <b>одна из пяти частей</b>, то есть <b>1/5</b>.</p><p>Значит, <b>1 ÷ 5 = 1/5</b>. Делимое сверху, делитель снизу.</p>',
+ '<p>Бір шоколадты 5 балаға тең бөлді. 🍫 Әрқайсысына <b>бес бөліктің біреуі</b> тиеді, яғни <b>1/5</b>.</p><p>Демек, <b>1 ÷ 5 = 1/5</b>. Бөлінгіш үстінде, бөлгіш астында.</p>'));
+q('Деление',{kind:'num',text:L('Одну шоколадку поделили поровну на <b>5</b> детей. Какую часть получит каждый?','Бір шоколадты <b>5</b> балаға тең бөлді. Әрқайсысы қандай бөлігін алады?'),ans:'1/5',
+ hint:L('Шоколадка одна, детей 5. Одна из пяти частей.','Шоколад біреу, бала 5. Бес бөліктің біреуі.')});
+q('Деление',{kind:'num',text:'<b>1 ÷ 3</b> = ?'+UQ+L('Запиши дробью.','Бөлшекпен жаз.')+'</span>',ans:'1/3',hint:L('Делимое сверху, делитель снизу.','Бөлінгіш үстінде, бөлгіш астында.')});
+q('Деление',{kind:'num',text:'<b>2 ÷ 7</b> = ?'+UQ+L('Запиши дробью.','Бөлшекпен жаз.')+'</span>',ans:'2/7',hint:L('2 сверху, 7 снизу.','2 үстінде, 7 астында.')});
+info('Итог',L('<p>Теперь <b>6 заданий без подсказок</b>. 💪 Отвечай сам, я скажу только верно или нет.</p>','<p>Енді <b>көмексіз 6 тапсырма</b>. 💪 Өзің жауап бер, мен тек дұрыс па, жоқ па — соны айтамын.</p>'));
+q('Итог',{final:1,kind:'num',vis:V('pizza',eq(8),3,'Пицца из 8 частей, взяли 3','8 бөлікті пицца, 3 бөлігін алды'),
+ text:L('Пиццу разрезали на <b>8 равных частей</b>, взяли <b>3</b>. Запиши дробь.','Пиццаны <b>8 тең бөлікке</b> кесіп, <b>3</b> бөлігін алды. Бөлшекті жаз.'),ans:'3/8'});
+q('Итог',{final:1,kind:'choice',text:L('Что показывает число <b>снизу</b> в дроби <b>2/5</b>?','<b>2/5</b> бөлшегінің <b>астындағы</b> сан нені көрсетеді?'),
+ opts:[['на сколько равных частей разрезали целое','бүтінді неше тең бөлікке кескенін'],['сколько частей взяли','неше бөлік алғанын'],['сколько целых пицц','неше бүтін пицца барын'],['сколько частей осталось','неше бөлік қалғанын']]});
+q('Итог',{final:1,kind:'choice',vis:C(6,4,'6 клеток, 4 закрашены','6 шаршы, 4-еуі боялған'),text:L('Какая дробь закрашена?','Қай бөлшек боялған?'),
+ opts:[['4/6','4/6'],['6/4','6/4'],['2/6','2/6'],['4/2','4/2']]});
+q('Итог',{final:1,kind:'num',text:'<b>2 ÷ 7</b> = ?'+UQ+L('Запиши дробью.','Бөлшекпен жаз.')+'</span>',ans:'2/7'});
+q('Итог',{final:1,kind:'choice',vis:V('pizza',[0.5,0.3,0.2],1,'Неравные части','Тең емес бөліктер'),text:L('Можно ли назвать закрашенный кусок дробью <b>1/3</b>?','Боялған кесекті <b>1/3</b> бөлшегі деуге бола ма?'),
+ opts:[['нет, части не равные','жоқ, бөліктер тең емес'],['да, частей 3','иә, 3 бөлік бар'],['да, взяли 1 кусок','иә, 1 кесек алды'],['нет, надо 2 куска','жоқ, 2 кесек керек']]});
+q('Итог',{final:1,kind:'choice',text:L('Что такое <b>3/8</b>?','<b>3/8</b> деген не?'),
+ opts:[['целое разрезали на 8 равных частей и взяли 3','бүтінді 8 тең бөлікке кесіп, 3-еуін алды'],['3 целых и 8 частей','3 бүтін және 8 бөлік'],['восемь частей из трёх','үш бөліктің сегізі'],['три целых пиццы','үш бүтін пицца']]});
+
+var total=S.filter(function(s){return s.t==='q'}).length,qi=0,i=-1,typed='',tries=0,locked=false;
+var stats={fin:[0,0],all:[0,0]};
+var card=document.getElementById('card'),secEl=document.getElementById('sec'),pb=document.getElementById('pb');
+function shuf(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),t=a[j];a[j]=a[k];a[k]=t}return a}
+function norm(s){return String(s).replace(/\./g,',').replace(/\s+/g,'').toLowerCase()}
+function visHTML(v){if(!v)return '';var g=v.k==='cells'?cells(v.n,v.s,v.cap):pizza(v.parts,v.n,v.cap);return '<div class="vis">'+g+'<div class="cap">'+v.cap+'</div></div>'}
+function setProg(){pb.style.width=(100*qi/total)+'%'}
+function hit(k){try{if(window.umami&&umami.track)umami.track(k)}catch(e){}}
+function top(){window.scrollTo(0,0)}
+
+/* первый экран: о чём тема и где она в пути */
+function hello(){
+  secEl.textContent=L('Дроби с нуля · тема 1','Бөлшектер нөлден · 1-тақырып');
+  card.innerHTML='<div class="hello"><div class="em">🍕</div><h2>'+L('Не понимаешь дроби? Начни отсюда','Бөлшекті түсінбейсің бе? Осыдан баста')+'</h2>'+
+   '<p>'+L('Пицца, шоколадка и 19 коротких заданий. Около 5 минут.','Пицца, шоколад және 19 қысқа тапсырма. Шамамен 5 минут.')+'</p>'+
+   '<div class="path"><span class="on">1 · '+L('Что такое дробь','Бөлшек деген не')+'</span><span>→</span><span>'+L('Дроби-квест','Бөлшектер-квест')+'</span></div>'+
+   '<button class="btn" id="nx">'+L('Начать ▶','Бастау ▶')+'</button></div>';
+  document.getElementById('nx').onclick=function(){i=0;hit('drob1-start');show()};
+}
+function show(){
+  var s=S[i];setProg();top();
+  if(!s){return end()}
+  secEl.textContent=KK?(SEC[s.sec]||s.sec):s.sec;
+  if(s.t==='i'){
+    card.innerHTML='<div class="info">'+(s.vis?visHTML(s.vis):'')+s.html+'</div><button class="btn" id="nx">'+L('Дальше','Әрі қарай')+'</button>';
+    document.getElementById('nx').onclick=function(){i++;show()};
+    return;
+  }
+  typed='';tries=0;locked=false;
+  var h='<div class="two"><div>'+visHTML(s.vis)+'<p class="q">'+s.text+'</p><div id="hn"></div></div><div>';
+  if(s.kind==='num')h+='<div class="ans empty" id="ans"></div><div class="pad" id="pad"></div>';
+  else h+='<div class="opts" id="opts"></div>';
+  h+='<div id="fb"></div></div></div>';
+  card.innerHTML=h;
+  if(s.kind==='num'){
+    showAns();
+    var keys=['1','2','3','⌫','4','5','6','/','7','8','9','0','ok'],pad=document.getElementById('pad');
+    keys.forEach(function(k){
+      var b=document.createElement('button');b.className='k'+(k==='ok'?' go':'');b.type='button';b.textContent=k==='ok'?L('Проверить','Тексеру'):k;
+      if(k==='0')b.style.gridColumn='span 1';
+      b.onclick=function(){press(k)};pad.appendChild(b);
+    });
+  }else{
+    var box=document.getElementById('opts');
+    shuf(s.opts.map(function(o,ix){return {t:L(o[0],o[1]),ok:ix===0}})).forEach(function(o){
+      var b=document.createElement('button');b.className='o';b.type='button';b.textContent=o.t;b.dataset.ok=o.ok?'1':'';
+      b.onclick=function(){pickOpt(b,o.ok)};box.appendChild(b);
+    });
+  }
+}
+function showAns(){
+  var a=document.getElementById('ans');if(!a)return;
+  if(!typed){a.className='ans empty';a.textContent=L('Запиши дробь, например 1/5','Бөлшекті жаз, мысалы 1/5');return}
+  a.className='ans';a.textContent=typed;
+}
+function press(k){
+  if(locked)return;
+  if(k==='⌫'){typed=typed.slice(0,-1);showAns();return}
+  if(k==='ok')return check();
+  if(typed.length>=7)return;
+  if(k==='/'&&(typed.indexOf('/')>=0||!typed))return;
+  typed+=k;showAns();
+}
+function rightText(s){return s.kind==='num'?s.ans:L(s.opts[0][0],s.opts[0][1])}
+function done(ok){
+  var s=S[i];locked=true;
+  stats.all[1]++;if(ok)stats.all[0]++;
+  if(s.final){stats.fin[1]++;if(ok)stats.fin[0]++}
+  var fb=document.getElementById('fb'),pd=document.getElementById('pad'),hn=document.getElementById('hn');
+  if(pd)pd.style.display='none';if(hn)hn.innerHTML='';
+  fb.innerHTML=ok?'<div class="msg good"><b>'+L('Верно!','Дұрыс!')+'</b> 🎉</div>':'<div class="msg bad">'+L('Правильно так:','Дұрысы:')+' <b>'+esc(rightText(s))+'</b></div>';
+  qi++;setProg();
+  var nx=document.createElement('button');nx.className='btn';nx.type='button';nx.textContent=(qi>=total)?L('Результат','Нәтиже'):L('Дальше','Әрі қарай');
+  nx.onclick=function(){i++;show()};fb.appendChild(nx);
+  var a=document.getElementById('ans');if(a)a.className+=ok?' ok':' no';
+}
+/* дневник для родителей: ответ с первой попытки — в счёт темы; ошибка — в «последние ошибки» (по-русски, казахский берётся из kk.js) */
+function logFirst(ok){var s=S[i];try{window.DF_LOG&&DF_LOG(s.sec,ok,s.hint?L(s.hint,s.hint):'');if(!ok&&window.DF_ERR)DF_ERR(s.sec,s.text.replace(/<[^>]+>/g,' '))}catch(e){}}
+function check(){
+  var s=S[i];if(!typed)return;
+  var ok=norm(s.ans)===norm(typed);
+  if(tries===0)logFirst(ok);
+  if(ok)return done(true);
+  tries++;
+  if(s.final||tries>=2)return done(false);
+  document.getElementById('hn').innerHTML='<div class="msg hint"><b>'+L('Подсказка:','Көмек:')+'</b> '+s.hint+'<br>'+L('Попробуй ещё раз.','Тағы байқап көр.')+'</div>';
+  typed='';showAns();
+}
+function pickOpt(b,ok){
+  if(locked)return;
+  if(tries===0)logFirst(ok);
+  if(ok){b.className='o ok';return done(true)}
+  b.className='o no';b.disabled=true;tries++;
+  var s=S[i];
+  if(s.final||tries>=2){
+    document.querySelectorAll('.o').forEach(function(x){if(x.dataset.ok)x.className='o ok'});
+    return done(false);
+  }
+  document.getElementById('hn').innerHTML='<div class="msg hint"><b>'+L('Подсказка:','Көмек:')+'</b> '+s.hint+'<br>'+L('Выбери ещё раз.','Тағы таңда.')+'</div>';
+}
+function end(){
+  top();secEl.textContent=L('Готово','Дайын');hit('drob1-done');
+  var f=stats.fin,t=stats.all,stars=f[0]>=6?'⭐⭐⭐':f[0]>=4?'⭐⭐':'⭐';
+  var msg=f[0]===f[1]?L('Без единой ошибки в итоговых!','Қорытындыда бірде-бір қате жоқ!'):f[0]>=4?L('Хороший результат. Ошибки повтори и попробуй ещё раз.','Жақсы нәтиже. Қателерді қайтала да, тағы байқап көр.'):L('Тема непростая. Пройди ещё раз — станет легче.','Тақырып оңай емес. Тағы бір рет өт — жеңілдейді.');
+  card.innerHTML='<div class="end"><div class="big">'+stars+'</div><h2>'+L('Что такое дробь: пройдено','Бөлшек деген не: өтілді')+'</h2><p style="margin:0 0 8px;color:var(--muted)">'+msg+'</p>'+
+   '<div class="row"><span>'+L('Итоговые задания','Қорытынды тапсырмалар')+'</span><b>'+f[0]+' '+L('из','/')+' '+f[1]+'</b></div>'+
+   '<div class="row"><span>'+L('Всего верно','Барлығы дұрыс')+'</span><b>'+t[0]+' '+L('из','/')+' '+t[1]+'</b></div>'+
+   (f[0]>=4?'<a class="btn" href="../drobi/">'+L('Дальше: Дроби-квест ▶','Әрі қарай: Бөлшектер-квест ▶')+'</a>':'')+
+   '<button class="btn alt" id="rs">'+L('Пройти ещё раз','Тағы бір рет өту')+'</button></div>';
+  document.getElementById('rs').onclick=function(){qi=0;i=0;stats={fin:[0,0],all:[0,0]};show()};
+  pb.style.width='100%';
+}
+document.addEventListener('keydown',function(e){
+  var s=S[i];if(!s||s.t!=='q'||s.kind!=='num'||locked)return;
+  if(/^[0-9]$/.test(e.key))press(e.key);
+  else if(e.key==='/')press('/');
+  else if(e.key==='Backspace')press('⌫');
+  else if(e.key==='Enter')press('ok');
+});
+window.DF_DROB1=function(){return {i:i,total:total,qi:qi,stats:stats,cur:S[i]}};
+hello();
+})();
+</script>
+<script>/* единая кнопка «← В начало» — вверху слева, одинаковая во всех играх */
+(function(){var root=document.querySelector("#app");if(!root||document.querySelector(".df-home"))return;
+var w=document.createElement("div");w.style.cssText="box-sizing:border-box;padding:12px 0 6px";var a=document.createElement("a");a.className="df-home";a.href="../";a.textContent="← В начало";a.setAttribute("aria-label","В начало — все игры");a.style.cssText="display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;background:#fff;color:#1f2937;border:2px solid rgba(0,0,0,.14);border-radius:999px;padding:7px 14px;font:800 14px/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent;pointer-events:auto";w.appendChild(a);
+function fit(){var r=root.getBoundingClientRect(),rs=getComputedStyle(root);w.style.marginLeft=(r.left+window.scrollX+parseFloat(rs.paddingLeft||0))+"px"}
+root.parentNode.insertBefore(w,root);fit();addEventListener("resize",fit)})();</script>
+<script>/* df-active: честное время — секунды идут, только когда игра на экране и ребёнок что-то нажимал за последнюю минуту */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');window.__dfLastAct=Date.now();
+function bump(){window.__dfLastAct=Date.now()}['pointerdown','keydown','touchstart','wheel'].forEach(function(e){document.addEventListener(e,bump,{capture:true,passive:true})});
+function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+setInterval(function(){if(/[?&]new\b/.test(location.search)||document.hidden||Date.now()-window.__dfLastAct>=60000)return;try{var a=JSON.parse(localStorage.getItem('skills-active')||'{}')||{},k=key(new Date());a[k]=a[k]||{};a[k][id]=(a[k][id]||0)+1;
+  for(var x in a){if(x<key(new Date(Date.now()-30*864e5)))delete a[x]}localStorage.setItem('skills-active',JSON.stringify(a))}catch(e){}},1000)})();</script>
+<script>/* df-home-timer: честный отсчёт 5 минут в кнопке «← В начало» (по активному времени) */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');var NEED=300,SHORT=false;
+function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function paint(a,bg,c,bc){a.style.background=bg;a.style.color=c;a.style.borderColor=bc}
+function tick(){var a=document.querySelector('.df-home');if(!a)return;if(SHORT||window.DF_SHORT)a.style.padding='7px 10px';var log={},act={},k=key(new Date());
+  try{log=JSON.parse(localStorage.getItem('skills-log')||'{}')||{};act=JSON.parse(localStorage.getItem('skills-active')||'{}')||{}}catch(e){}
+  if((log[k]||{})[id]){a.textContent='← В начало';paint(a,'#fff','#1f2937','rgba(0,0,0,.14)');return}
+  var s=((act[k]||{})[id])||0,left=NEED-s;
+  if(left<=0){a.textContent=(SHORT||window.DF_SHORT)?'✓ В начало':'✓ 5 минут! В начало';paint(a,'#2fa35a','#fff','#1e7340');return}
+  var idle=Date.now()-(window.__dfLastAct||0)>=60000,t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  a.textContent=((SHORT||window.DF_SHORT)?'← ':'← В начало · ')+(idle?'⏸ пауза':'⏳ '+t);paint(a,'#fff','#1f2937','rgba(0,0,0,.14)')}
+tick();setInterval(tick,1000)})();</script>
+<script src="kk.js"></script><script src="../i18n.js"></script><script src="../bug.js"></script>
+</body></html>
