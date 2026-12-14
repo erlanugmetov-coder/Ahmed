@@ -80,7 +80,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120p
 <script type="module">
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
-import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+import {setupLook,brick,gravel,grass,paving,metal,isMobile} from "../lib/look.js";
 const PHONE="77773666265";
 const $=id=>document.getElementById(id);
 const TY=[{k:"rancho",name:"Ранчо"},{k:"shtak",name:"Евроштакетник"},{k:"jal",name:"Еврожалюзи"}];
@@ -94,22 +94,24 @@ const SEC=2.5;
 const fm=v=>(Math.round(v*100)/100).toLocaleString("ru-RU",{maximumFractionDigits:2});
 const nm=(A,k)=>A.find(x=>x.k===k).name;
 const cv=$("cv"),stage=$("stage");
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xeef2f5,35,90);
-const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
-const cam=new THREE.PerspectiveCamera(38,1,.1,200);
-const ctr=new OrbitControls(cam,cv);ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*.49;ctr.minDistance=2;ctr.maxDistance=70;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,isMobile?2:2));
+const scene=new THREE.Scene();
+setupLook(R,scene,{span:24,sunDir:[-.7,.6,-.35],exposure:.66,ambient:.3});scene.environmentIntensity=.5;scene.fog.near=70;scene.fog.far=260;
+const cam=new THREE.PerspectiveCamera(36,1,.1,3000);
+const ctr=new OrbitControls(cam,cv);ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*.48;ctr.minDistance=2;ctr.maxDistance=60;
 ctr.addEventListener("start",()=>$("hint").style.opacity=0);
-scene.add(new THREE.HemisphereLight(0xffffff,0xbfb6a8,.8));
-const sun=new THREE.DirectionalLight(0xffffff,1.7);sun.position.set(-8,14,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-Object.assign(sun.shadow.camera,{left:-25,right:25,top:12,bottom:-12,near:1,far:60});sun.shadow.bias=-.0005;scene.add(sun);
-function tex(draw){const c=document.createElement("canvas");c.width=c.height=256;draw(c.getContext("2d"),256);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
-const tGrass=tex((x,S)=>{x.fillStyle="#7d8f55";x.fillRect(0,0,S,S);for(let i=0;i<1500;i++){const g=100+Math.random()*60|0;x.fillStyle=`rgba(${g-30},${g},${g-50},.5)`;x.fillRect(Math.random()*S,Math.random()*S,2,3)}});
-const tBrick=tex((x,S)=>{x.fillStyle="#d9b98d";x.fillRect(0,0,S,S);const h=S/8;for(let r=0;r<8;r++){const off=r%2?S/4:0;for(let c=-1;c<3;c++){const v=200+((r*3+c*7)%4)*8;x.fillStyle=`rgb(${v+10},${v-25},${v-70})`;x.fillRect(c*S/2+off+3,r*h+3,S/2-6,h-6)}}});
-const gr=new THREE.Mesh(new THREE.PlaneGeometry(160,160),new THREE.MeshStandardMaterial({map:tGrass,roughness:1}));tGrass.repeat.set(50,50);gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;scene.add(gr);
-const house=new THREE.Mesh(new THREE.BoxGeometry(10,3.2,8),new THREE.MeshStandardMaterial({color:0xe8ddc8,roughness:.95}));house.position.set(0,1.6,-9);house.castShadow=house.receiveShadow=true;scene.add(house);
-const roof=new THREE.Mesh(new THREE.ConeGeometry(7.4,2.2,4),new THREE.MeshStandardMaterial({color:0x6b3a2a,roughness:.7}));roof.position.set(0,4.3,-9);roof.rotation.y=Math.PI/4;roof.scale.set(1,1,.8);roof.castShadow=true;scene.add(roof);
+const BR=brick({base:[214,170,120]}), BRc=brick({base:[196,150,110],rows:6});
+function mat(o,rep){const m=new THREE.MeshStandardMaterial({...o});for(const k of ["map","bumpMap"])if(m[k]){m[k]=m[k].clone();m[k].needsUpdate=true;m[k].repeat.set(...rep)}return m}
+const G=grass(),GV=gravel(),PV=paving();
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat(G,[160,160]));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;scene.add(gr);
+const strip=new THREE.Mesh(new THREE.PlaneGeometry(60,2.2),mat(GV,[40,1.5]));strip.rotation.x=-Math.PI/2;strip.position.set(0,.005,3.1);strip.receiveShadow=true;scene.add(strip);
+const yard=new THREE.Mesh(new THREE.PlaneGeometry(60,10),mat(PV,[30,5]));yard.rotation.x=-Math.PI/2;yard.position.set(0,.004,-3.2);yard.receiveShadow=true;scene.add(yard);
+const hb=mat(brick({base:[226,196,150],rows:8}),[20,6.4]);
+const house=new THREE.Mesh(new THREE.BoxGeometry(11,3.4,8),hb);house.position.set(-1,1.7,-11);house.castShadow=house.receiveShadow=true;scene.add(house);
+const roofM=new THREE.MeshStandardMaterial({color:0x5b3426,roughness:.55,metalness:.3});
+const roof=new THREE.Mesh(new THREE.ConeGeometry(8.1,2.4,4,1),roofM);roof.position.set(-1,4.6,-11);roof.rotation.y=Math.PI/4;roof.scale.set(1,1,.74);roof.castShadow=true;scene.add(roof);
+const winM=new THREE.MeshStandardMaterial({color:0x22313d,metalness:.6,roughness:.08}),frM=new THREE.MeshStandardMaterial({color:0xf4f4f2,roughness:.4});
+for(const x of [-4.5,-1.5,2.5]){const f=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.5,.08),frM);f.position.set(x,1.9,-6.98);scene.add(f);const w=new THREE.Mesh(new THREE.BoxGeometry(1.24,1.34,.1),winM);w.position.set(x,1.9,-6.97);scene.add(w)}
 let F=new THREE.Group();scene.add(F);
 function box(w,h,d,m,x,y,z,g,rx=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.rotation.x=rx;o.castShadow=o.receiveShadow=true;g.add(o);return o}
 function infill(g,x0,x1,H,m,mF,y0=0){const w=x1-x0,cx=(x0+x1)/2,b=y0+.06;
@@ -122,11 +124,11 @@ function infill(g,x0,x1,H,m,mF,y0=0){const w=x1-x0,cx=(x0+x1)/2,b=y0+.06;
 function build(){
   scene.remove(F);F.traverse(o=>o.geometry&&o.geometry.dispose());F=new THREE.Group();
   const L=st.L,H=st.H,col=COL.find(x=>x.k===st.c).c;
-  const m=new THREE.MeshStandardMaterial({color:col,metalness:.45,roughness:.38,side:THREE.DoubleSide});
-  const mF=new THREE.MeshStandardMaterial({color:col,metalness:.5,roughness:.4});
-  const mB=new THREE.MeshStandardMaterial({map:tBrick,roughness:.9});tBrick.repeat.set(1,2);
-  const mCap=new THREE.MeshStandardMaterial({color:0x5a5650,roughness:.6,metalness:.3});
-  const mB2=new THREE.MeshStandardMaterial({map:tBrick,roughness:.9});
+  const m=metal(col,{rough:st.c==="wood"?.6:.36,metal:st.c==="wood"?.2:.55});m.side=THREE.DoubleSide;
+  const mF=metal(col,{rough:.45,metal:.6});
+  const mB=mat(BRc,[.8,(H+.25)*2]);
+  const mCap=new THREE.MeshStandardMaterial({color:0x4c4740,roughness:.45,metalness:.35});
+  const mB2=mat(BR,[SEC*2,1]);
   const brick=st.p==="brick", pw=brick?.38:.08, B=st.b==="brick"?.45:0;
   // проём под ворота/калитку по центру
   const gw=st.g==="none"?0:st.g==="wick"?1:st.g==="swing"?4.6:5.6;
@@ -149,9 +151,9 @@ function build(){
 }
 let view="iso";
 function fit(){const L=st.L,H=st.H;const t=new THREE.Vector3(0,H*.55,2);
-  const rs={iso:.5*Math.hypot(L+3,H+2),front:.5*Math.hypot(L+1,H+1),close:.5*Math.hypot(6,H+1)};
+  const rs={iso:.42*Math.hypot(L+2,H+2),front:.5*Math.hypot(L+1,H+1),close:.5*Math.hypot(6,H+1)};
   const fv=cam.fov*Math.PI/180,fh=2*Math.atan(Math.tan(fv/2)*cam.aspect);const d=rs[view]/Math.sin(Math.min(fv,fh)/2);
-  const dir={iso:[.35,.3,1],front:[0,.1,1],close:[.35,.15,1]}[view];cam.position.copy(t).add(new THREE.Vector3(...dir).normalize().multiplyScalar(d));ctr.target.copy(t);ctr.update()}
+  const dir={iso:[.42,.26,1],front:[0,.06,1],close:[.45,.08,1]}[view];cam.position.copy(t).add(new THREE.Vector3(...dir).normalize().multiplyScalar(d));ctr.target.copy(t);ctr.update()}
 document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x===b));view=b.dataset.v;fit()});
 function resize(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
 new ResizeObserver(()=>{resize();fit()}).observe(stage);
