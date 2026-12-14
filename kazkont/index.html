@@ -63,7 +63,8 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120p
     <h2>Соберите здание из блок-контейнеров</h2>
     <div class="sec">Блоки</div>
     <div class="row"><div class="lbl">Длина блока <b id="vL"></b></div><div class="opts" id="oL"></div></div>
-    <div class="row"><div class="lbl">Блоков в ряд <b id="vN"></b></div><div class="opts" id="oN"></div></div>
+    <div class="row"><div class="lbl">Блоков в основном ряду <b id="vN"></b></div><div class="opts" id="oN"></div></div>
+    <div class="row"><div class="lbl">Форма здания <b id="vS"></b></div><div class="opts" id="oS"></div></div>
     <div class="row"><div class="lbl">Этажей <b id="vF"></b></div><div class="opts" id="oF"></div></div>
     <div class="sec">Назначение и фасад</div>
     <div class="row"><div class="lbl">Назначение <b id="vU"></b></div><div class="opts" id="oU"></div></div>
@@ -90,12 +91,16 @@ const USE=[{k:"office",name:"Офис"},{k:"dorm",name:"Общежитие"},{k:
 const WS=[1,2];
 const FIN=[{k:"sand",name:"Сэндвич"},{k:"ldsp",name:"ЛДСП"},{k:"dvp",name:"ДВП"}];
 const COL=[{k:"blue",name:"Синий",c:0x1f6fb5},{k:"brown",name:"Коричневый",c:0x4a2e1e},{k:"graph",name:"Графит",c:0x33393f},{k:"white",name:"Белый",c:0xe9ecee}];
-const st={L:6,N:3,F:1,u:"office",w:1,o:"sand",c:"blue"};
+const SH=[{k:"row",name:"В ряд",min:1},{k:"g",name:"Буквой Г",min:2},{k:"t",name:"Буквой Т",min:3},{k:"p",name:"Буквой П",min:3}];
+const st={L:6,N:3,F:1,u:"office",w:1,o:"sand",c:"blue",s:"row"};
+const wingK=()=>st.s==="row"?0:(st.N>=6?2:1);
+const wings=()=>st.s==="row"?[]:st.s==="p"?["l","r"]:st.s==="g"?["l"]:["m"];
+const perFloor=()=>st.N+wingK()*wings().length;
 const BW=2.4,BH=2.6;
 const fm=v=>(Math.round(v*100)/100).toLocaleString("ru-RU",{maximumFractionDigits:2});
 const fmt=v=>Math.round(v).toLocaleString("ru-RU");
 const nm=(A,k)=>A.find(x=>x.k===k).name;
-const blocks=()=>st.N*st.F, area=()=>blocks()*st.L*BW, price=()=>blocks()*LEN.find(x=>x.k===st.L).p;
+const blocks=()=>perFloor()*st.F, area=()=>blocks()*st.L*BW, price=()=>blocks()*LEN.find(x=>x.k===st.L).p;
 
 const cv=$("cv"),stage=$("stage");
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -122,9 +127,12 @@ function build(){
   const mGl=new THREE.MeshStandardMaterial({color:0x2c4657,metalness:.5,roughness:.12});
   const mWf=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.4});
   const mD=new THREE.MeshStandardMaterial({color:0x4b2e24,roughness:.5,metalness:.3});
-  const t=.12, W=N*BW, x0=-W/2;
-  for(let f=0;f<F;f++)for(let i=0;i<N;i++){
-    const cx=x0+BW*(i+.5), y0=.12+f*BH, g=new THREE.Group();
+  const t=.12, W=N*BW, x0=-W/2, K=wingK();
+  const P=[];for(let i=0;i<N;i++)P.push({x:x0+BW*(i+.5),z:0,r:0,main:true,i});
+  for(const w of wings()){const wx=w==="l"?x0+BW/2:w==="r"?W/2-BW/2:x0+BW*(Math.floor((N-1)/2)+.5);
+    for(let j=0;j<K;j++)P.push({x:wx,z:-L*(j+1),r:j===K-1?Math.PI:0,main:false});}
+  for(let f=0;f<F;f++)for(const q of P){const i=q.i??-1;
+    const y0=.12+f*BH, g=new THREE.Group();
     box(BW-.04,BH-.24,L-.04,mW,0,y0+BH/2,0,g);
     // каркас: нижняя и верхняя рама + стойки
     for(const yy of [y0+.08,y0+BH-.08]){box(BW,.16,t,mF,0,yy,L/2-t/2,g);box(BW,.16,t,mF,0,yy,-L/2+t/2,g);box(t,.16,L,mF,BW/2-t/2,yy,0,g);box(t,.16,L,mF,-BW/2+t/2,yy,0,g)}
@@ -133,11 +141,11 @@ function build(){
     const fz=L/2+.005;
     const isPost=st.u==="post", nW=st.w;
     // торец: окно(а) и дверь только у крайних/первого этажа
-    const door=(f===0&&(i===Math.floor((N-1)/2)||isPost));
+    const door=(f===0&&q.main&&(i===Math.floor((N-1)/2)||isPost));
     if(door){box(.9,2.0,.04,mD,BW/2-.65,y0+1.05,fz,g);
       if(nW>=1){box(.9,.9,.03,mWf,-BW/2+.75,y0+1.45,fz,g);box(.8,.8,.04,mGl,-BW/2+.75,y0+1.45,fz+.005,g)}}
     else{const ws=nW===1?[0]:[-.55,.55];for(const wx of ws){box(nW===1?1.1:.85,.95,.03,mWf,wx,y0+1.45,fz,g);box(nW===1?1:.75,.85,.04,mGl,wx,y0+1.45,fz+.005,g)}}
-    g.position.set(cx,0,0);bld.add(g);
+    g.position.set(q.x,0,q.z);g.rotation.y=q.r;bld.add(g);
   }
   if(F===2){// лестница сбоку
     const mS=new THREE.MeshStandardMaterial({color:0x5b6168,metalness:.6,roughness:.4});const sx=W/2+.7;
@@ -148,7 +156,7 @@ function build(){
   scene.add(bld);ui();
 }
 let view="iso";
-function fit(){const W=st.N*BW+(st.F===2?2:0),L=st.L,H=st.F*BH;const t=new THREE.Vector3(st.F===2?.7:0,H*.45,0);
+function fit(){const D=wingK()*st.L,W=st.N*BW+(st.F===2?2:0),L=st.L+D,H=st.F*BH;const t=new THREE.Vector3(st.F===2?.7:0,H*.45,-D/2);
   const rs={iso:.5*Math.hypot(W+2,H+1,L+2),front:.5*Math.hypot(W+2,H+1),top:.5*Math.hypot(W+2,L+2)};
   const fv=cam.fov*Math.PI/180,fh=2*Math.atan(Math.tan(fv/2)*cam.aspect);const d=rs[view]/Math.sin(Math.min(fv,fh)/2);
   const dir={iso:[.9,.6,1],front:[0,.12,1],top:[0,1,.08]}[view];cam.position.copy(t).add(new THREE.Vector3(...dir).normalize().multiplyScalar(d));ctr.target.copy(t);ctr.update()}
@@ -156,21 +164,23 @@ document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{document.qu
 function resize(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
 new ResizeObserver(()=>{resize();fit()}).observe(stage);
 R.setAnimationLoop(()=>{ctr.update();R.render(scene,cam)});
-function opts(el,arr,key,lab,refit){const E=$(el);if(!E.children.length)arr.forEach(v=>{const b=document.createElement("button");b.innerHTML=lab(v);b.onclick=()=>{st[key]=v;build();if(refit)fit()};E.appendChild(b)});
+function opts(el,arr,key,lab,refit){const E=$(el);if(!E.children.length)arr.forEach(v=>{const b=document.createElement("button");b.innerHTML=lab(v);b.onclick=()=>{st[key]=v;const m=SH.find(x=>x.k===st.s).min;if(st.N<m)st.N=NS.find(n=>n>=m);build();if(refit)fit()};E.appendChild(b)});
   [...E.children].forEach((b,i)=>b.className=st[key]===arr[i]?"on":"")}
 function ui(){
   opts("oL",LEN.map(x=>x.k),"L",v=>fm(v)+" м",1);
   opts("oN",NS,"N",v=>String(v),1);
   opts("oF",FS,"F",v=>v+(v===1?" этаж":" этажа"),1);
+  opts("oS",SH.map(x=>x.k),"s",k=>nm(SH,k),1);
+  $("vS").textContent=nm(SH,st.s)+(wingK()?` · крыло ${wingK()} бл.`:"");
   opts("oU",USE.map(x=>x.k),"u",k=>nm(USE,k));
   opts("oW",WS,"w",v=>String(v));
   opts("oO",FIN.map(x=>x.k),"o",k=>nm(FIN,k));
   opts("oC",COL.map(x=>x.k),"c",k=>`<span class="sw"><i style="background:#${COL.find(c=>c.k===k).c.toString(16).padStart(6,"0")}"></i>${nm(COL,k)}</span>`);
   $("vL").textContent=fm(st.L)+" × 2,4 × 2,6 м";$("vN").textContent=st.N;$("vF").textContent=st.F;$("vU").textContent=nm(USE,st.u);$("vW").textContent=st.w;$("vO").textContent=nm(FIN,st.o);$("vC").textContent=nm(COL,st.c);
-  $("dims").innerHTML=`${nm(USE,st.u)}: ${blocks()} ${blocks()===1?"блок":blocks()<5?"блока":"блоков"}<small>${fm(area())} м² · ${fm(st.N*BW)} × ${fm(st.L)} м · ${st.F} эт.</small>`;
+  $("dims").innerHTML=`${nm(USE,st.u)}: ${blocks()} ${blocks()===1?"блок":blocks()<5?"блока":"блоков"}<small>${fm(area())} м² · ${nm(SH,st.s).toLowerCase()} · ${st.F} эт.</small>`;
   const p=LEN.find(x=>x.k===st.L).p;
   $("sum").innerHTML=`Примерно от <b>${fmt(price())} ₸</b><small>${blocks()} × ${fmt(p)} ₸ (блок ${fm(st.L)} м, «от» с сайта)${st.F===2?" + лестница и монтаж второго этажа — по расчёту":""}. Площадь ${fm(area())} м². Точная цена — у менеджера.</small>`;
-  const msg=`Здравствуйте! Хочу модульное здание:\n— назначение: ${nm(USE,st.u).toLowerCase()}\n— блоки: ${blocks()} шт по ${fm(st.L)}×2,4×2,6 м (${st.N} в ряд, ${st.F} эт.)\n— площадь: ${fm(area())} м²\n— окон на блок: ${st.w}, отделка: ${nm(FIN,st.o)}, каркас: ${nm(COL,st.c).toLowerCase()}\n— на сайте примерно от ${fmt(price())} ₸\nПодскажите точную цену и сроки?`;
+  const msg=`Здравствуйте! Хочу модульное здание:\n— назначение: ${nm(USE,st.u).toLowerCase()}\n— блоки: ${blocks()} шт по ${fm(st.L)}×2,4×2,6 м (${nm(SH,st.s).toLowerCase()}: ${st.N} в ряду${wingK()?` + крыло ${wingK()}×${wings().length}`:""}, ${st.F} эт.)\n— площадь: ${fm(area())} м²\n— окон на блок: ${st.w}, отделка: ${nm(FIN,st.o)}, каркас: ${nm(COL,st.c).toLowerCase()}\n— на сайте примерно от ${fmt(price())} ₸\nПодскажите точную цену и сроки?`;
   $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
 }
 build();resize();fit();
