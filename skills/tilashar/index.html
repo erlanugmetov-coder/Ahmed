@@ -4593,10 +4593,10 @@ function intro(step){
   ];
   const next=()=>{if(step<pages.length-1)intro(step+1);else{P.intro=true;save();isDone(0)?home():openNode(0)}};
   if(pages[step]==='chat') return chatView({who:'ARKA',av:robAv(ROB.ARKA),btn:'Дальше',onGo:next,msgs:[
-    {h:`Сәлем, ${esc(uName())}! 👋`},{h:'Это твой тренажёр казахского языка.'},
-    {h:'Ты уже учишь казахский в школе.'},{h:'Здесь мы доведём его до автоматизма — шаг за шагом.'},
-    {h:'<b>За правильные ответы — монеты.</b>'},{h:'Копи их и покупай своим роботам новые эмоции в Гараже!'},
-    {h:'Занимайся каждый день понемногу — 5 минут.'},{h:'У тебя получится! 💪'}]});
+    {h:`Сәлем, ${esc(uName())}! 👋`},{h:'Это твой тренажёр казахского языка 📚'},
+    {h:'Ты уже учишь казахский в школе 🏫'},{h:'Здесь мы доведём его до автоматизма — шаг за шагом 🧩'},
+    {h:'<b>За правильные ответы — монеты</b> 🪙'},{h:'Копи их и покупай своим роботам новые эмоции в Гараже! 🤖'},
+    {h:'Занимайся каждый день понемногу — 5 минут ⏱️'},{h:'У тебя получится! 💪'}]});
   app.innerHTML=pages[step](); window.scrollTo(0,0);
   document.getElementById('go').onclick=next;
 }
@@ -4618,7 +4618,7 @@ const LETTERS={
 function letterNode(i){
   const m=node(i);const mod=m.mod;
   chatView({who:mod.name,av:robAv(mod.sc),btn:'Бастадық! — Начали!',onGo:()=>finishRead(i),
-    msgs:[{h:`Сәлем, ${esc(uName())}!`},...chatSplit(LETTERS[mod.key]()),{h:`<div class="newpart">${ROB.draw(1,mod.sc)}</div>`,rich:1}]});
+    msgs:[...(/^Сәлем/.test(chatSplit(LETTERS[mod.key]())[0].h)?[]:[{h:`Сәлем, ${esc(uName())}!`}]),...withEmo(mod.key,chatSplit(LETTERS[mod.key]())),{h:`<div class="newpart">${ROB.draw(1,mod.sc)}</div>`,rich:1}]});
 }
 
 /* ---------- письма как чат (14.12): короткие сообщения по одному ---------- */
@@ -4661,6 +4661,8 @@ function chatView({who,av,msgs,btn,onGo}){
   app.querySelector('.chat').onclick=()=>{if(!done)finish()};
   timer=setTimeout(step,350);
 }
+const LEMO={"aina": {"1": "👀", "3": "🙄", "5": "👇", "7": "🧩"}, "boyau": {"1": "🖌️", "3": "🧱", "4": "👇", "6": "❓", "7": "😄"}, "arka": {"1": "➕", "3": "👦", "4": "🤷"}, "sanaq": {"2": "🍬"}, "juyrik": {"0": "👋", "2": "👇", "4": "💡", "5": "🤔", "7": "🤖"}, "suraq": {"1": "💪", "2": "❗", "4": "👍", "6": "❓"}, "saqshy": {"1": "👦", "2": "👇", "4": "🔔"}, "uaqyt": {"2": "🕐", "3": "👩", "5": "⏳"}, "bagdar": {"1": "📍", "2": "😌", "3": "📱", "5": "👀", "7": "🚀"}, "daneker": {"1": "🗺️", "2": "🔓", "4": "🎓", "6": "💥"}, "kilt": {"1": "🙏", "2": "👇", "4": "🤝", "6": "🚪"}, "arman": {"1": "🗝️", "2": "🙌", "4": "🧩"}, "kun": {"1": "⏰", "2": "🎉", "3": "🌅", "4": "👇"}, "sheber": {"2": "🎮", "3": "😎", "5": "🧩"}, "kezekshi": {"2": "🧩"}, "sardar": {"1": "📢"}, "tarazy": {"3": "🧩"}, "eger": {"1": "🤔", "3": "🏁", "5": "🌟"}};
+function withEmo(key,ms){const e=LEMO[key]||{};return ms.map((m,j)=>{if(!e[j]||m.rich)return m;const t=m.h.replace(/<[^>]+>/g,'').trim();if(/\p{Extended_Pictographic}\uFE0F?$/u.test(t))return m;return {...m,h:m.h+' '+e[j]}})}
 function robAv(sc){try{return ROB.draw(12,sc,false,'happy')}catch(e){return ROB.draw(12,sc)}}
 // Russian translation for Kazakh secret titles
 const SEC_TR={'Барлығы бірге':'всё вместе','Барлығы':'все','Сөйлемде':'в предложении','Мен, сен, ол':'я, ты, он','Менің, сенің, оның':'мой, твой, его','Кеше · Қазір · Ертең':'вчера · сейчас · завтра'};
