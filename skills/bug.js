@@ -11,7 +11,7 @@
   /* ---- общий дневник: каждая игра пишет сюда ответы с первой попытки и ошибки ----
      skills-diary = { игра: { t:{тема:{r:'1011…'(последние 20), h:совет}}, e:[{d:время, tp:тема, x:что не так}] (последние 20) } } */
   function dload(){try{return JSON.parse(localStorage.getItem("skills-diary")||"{}")||{}}catch(e){return {}}}
-  function dsave(D){try{localStorage.setItem("skills-diary",JSON.stringify(D))}catch(e){}}
+  function dsave(D){try{if(/[?&]new\b/.test(location.search))return;localStorage.setItem("skills-diary",JSON.stringify(D))}catch(e){}}
   function clean(x){return String(x==null?"":x).replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().slice(0,160)}
   function KZ(x){try{if(!window.DF_TR||!x)return "";var r=clean(DF_TR(x));return r&&r!==x?r:""}catch(e){return ""}}
   window.DF_LOG=function(topic,ok,hint){try{topic=clean(topic)||NAMES[G][0];var D=dload(),g=D[G]=D[G]||{t:{},e:[]},t=g.t[topic]=g.t[topic]||{r:""};
