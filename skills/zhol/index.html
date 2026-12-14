@@ -67,7 +67,12 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100d
   <p id="qText"></p>
   <div class="opts" id="qOpts"></div>
   <div class="hintx" id="qHint"></div>
+  <button class="pbtn gold" id="qLook" style="display:none">🔍 Рассмотреть поближе</button>
   <button class="pbtn" id="qNext" style="display:none">Дальше</button>
+</div></div>
+<div class="modal" id="mLook" style="padding:0;z-index:6"><div style="position:relative;width:100%;height:100%;background:#f3efe6">
+  <iframe id="lookF" title="3D" style="border:0;width:100%;height:100%;display:block"></iframe>
+  <button class="pbtn" id="lookBack" style="position:absolute;top:10px;right:10px;width:auto;margin:0;padding:6px 16px">← В игру</button>
 </div></div>
 
 <div class="modal" id="mFish"><div class="card">
@@ -1080,7 +1085,7 @@ const B4=[
  {em:'🔢',title:'Задача',fact:'Учёные считают птиц живыми динозаврами: птицы произошли от маленьких хищных динозавров.',
   q:'На дереве 9 птиц. Прилетели ещё 6. Сколько стало?',opts:['15','14','3'],ok:0,topic:'Сложение: птицы',hint:'Подсказка: 9 + 1 = 10, и ещё 5.'},
  {em:'🇰🇿',fact:'Аралозавр — динозавр, найденный в Казахстане, в Кызылординской области, в 1957 году. Его назвали в честь Аральского моря. Он был длиной около 8 метров и ел растения.',
-  q:'В честь чего назвали аралозавра?',opts:['Аральского моря','Озера Балхаш','Горы Хан-Тенгри'],ok:0,topic:'Аралозавр — динозавр Казахстана',hint:'Подсказка: послушай само название — арал…'},
+  q:'В честь чего назвали аралозавра?',opts:['Аральского моря','Озера Балхаш','Горы Хан-Тенгри'],ok:0,topic:'Аралозавр — динозавр Казахстана',hint:'Подсказка: послушай само название — арал…',look:'aralozavr.html'},
  {em:'🔢',title:'Задача',fact:'Голова трицератопса была огромной — около 2,4 метра, почти треть всего тела!',
   q:'Голова — 2 метра. Всё тело в 3 раза длиннее. Сколько метров тело?',opts:['6','5','9'],ok:0,topic:'Умножение: трицератопс',hint:'Подсказка: 2 × 3.'},
  {em:'☄️',fact:'66 миллионов лет назад в Землю врезался огромный астероид — размером с гору. Эпоха динозавров закончилась — из динозавров выжили только птицы.',
@@ -1125,19 +1130,22 @@ function nextQ(){
   if(!queue.length){m.classList.remove('on');qDone&&qDone();return}
   const q=queue.shift();let first=true;
   $('qEm').textContent=q.em;$('qTitle').textContent=q.title||'Знаешь ли ты?';$('qFact').textContent=q.fact;$('qText').textContent=q.q;
-  $('qHint').textContent='';$('qNext').style.display='none';$('qNext').textContent='Дальше';
+  $('qHint').textContent='';$('qNext').style.display='none';$('qLook').style.display='none';$('qLook').dataset.u=q.look||'';$('qNext').textContent='Дальше';
   const box=$('qOpts');box.innerHTML='';
   if(!q.q){$('qText').textContent='';$('qNext').style.display='block';m.classList.add('on');return}
   q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
     b.onclick=()=>{
       if($('qNext').style.display!=='none')return;
-      if(i===q.ok){b.classList.add('ok');if(first)window.DF_LOG&&DF_LOG(q.topic,true);$('qHint').textContent='';$('qNext').style.display='block';$('qNext').textContent=qBonus?'Верно! +3% роста':'Верно! Дальше';if(qBonus)bonus();sfx('ok')}
+      if(i===q.ok){b.classList.add('ok');if(first)window.DF_LOG&&DF_LOG(q.topic,true);$('qHint').textContent='';if(q.look)$('qLook').style.display='block';$('qNext').style.display='block';$('qNext').textContent=qBonus?'Верно! +3% роста':'Верно! Дальше';if(qBonus)bonus();sfx('ok')}
       else{b.classList.add('no');sfx('no');if(first){window.DF_LOG&&DF_LOG(q.topic,false,q.hint);window.DF_ERR&&DF_ERR(q.topic,q.q+' — ответ: '+o)}$('qHint').textContent=q.hint}
       first=false};
     box.appendChild(b)});
   m.classList.add('on');
 }
 $('qNext').onclick=nextQ;
+$('qLook').onclick=()=>{$('lookF').src=$('qLook').dataset.u+'?embed&lang='+(window.DF_LANG||'ru');$('mLook').classList.add('on');sfx('open')};
+window.DF_ZHOL_LOOK=()=>ask([B4[6]],()=>{},true);
+$('lookBack').onclick=()=>{$('mLook').classList.remove('on');$('lookF').src='about:blank'};
 function bonus(){const g=goal();P.r=Math.min(g.r1,P.r+(g.r1-g.r0)*.03);for(let k=0;k<20;k++)fx.push({x:P.x,y:P.y,vx:R(-4,4),vy:R(-4,4),l:30,c:'#ffe066'})}
 function openBubble(){
   const q=[B1,B2,B3,B4,B5,B6][stage-1][bubN];bubN++;bub=null;bubWait=240;
