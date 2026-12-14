@@ -572,6 +572,10 @@ const todayKey=()=>key(new Date());
 const shift=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const active=k=>log[k]&&SKILLS.some(s=>log[k][s.id]);
 try{if(!localStorage.getItem("skills-joy")){localStorage.setItem("skills-joy","1");if(prof.theme==="night"){prof.theme="joy";store(PK,prof)}}}catch(e){}
+/* новые игры сами появляются у тех, кто уже сохранял настройки: prof.known — какие игры были на сайте при прошлом сохранении */
+(function(){const OLD=["tilashar","drobi","line","units","area","stolbik","soroban","gorod","diver"],known=Array.isArray(prof.known)?prof.known:OLD;
+  const add=SKILLS.map(s=>s.id).filter(id=>!known.includes(id)&&!prof.skills.includes(id));
+  if(add.length||!Array.isArray(prof.known)){prof.skills=prof.skills.concat(add);prof.known=SKILLS.map(s=>s.id);store(PK,prof)}})();
 const shown=()=>SKILLS.filter(s=>prof.skills.includes(s.id));
 
 function stats(){
@@ -774,6 +778,7 @@ document.getElementById("setForm").addEventListener("submit",e=>{
   prof.theme=pickTheme;
   prof.skills=[...document.querySelectorAll("#sSkills input:checked")].map(i=>i.value);
   prof.fame=[...document.querySelectorAll("#sFame .frow")].map(r=>{const v=[...r.querySelectorAll("input")].map(i=>i.value.trim());return {em:v[0]||"⭐",big:v[1],what:v[2],tag:v[3]}}).filter(f=>f.big||f.what);
+  prof.known=SKILLS.map(s=>s.id);
   store(PK,prof); closeSet(); render(); toast(L("Сохранено ✓","Сақталды ✓"));
 });
 let resetArm=0;
