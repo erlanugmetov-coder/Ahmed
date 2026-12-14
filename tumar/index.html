@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Забор в 3D — пример для Tumar</title>
+<meta name="description" content="Выберите вид забора, длину, высоту и цвет — посмотрите в 3D и отправьте заявку в WhatsApp.">
+<meta name="theme-color" content="#1d1b18">
+<style>
+:root{--ink:#14212d;--mute:#5f6d7a;--line:#dfe6ec;--bg:#f2f6f9;--acc:#b8862e;--acc2:#8a6220;--wa:#25b264}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:hidden}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.bn{background:#0b2233;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 16px}
+header{background:var(--acc);color:#fff;padding:12px 16px}
+.top{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.06em}.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;opacity:.85;text-transform:uppercase;margin-top:2px}
+.wa{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--wa)}.wa svg{width:22px;height:22px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr)}
+.wrap>*{min-width:0}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:20px 16px}.stage,.panel{border-radius:18px}}
+.stage{position:relative;height:54vh;min-height:320px;background:linear-gradient(180deg,#d9e8f3 0%,#f3f6f8 100%);overflow:hidden;touch-action:none}
+@media(min-width:900px){.stage{height:640px}}
+#cv{width:100%;height:100%;display:block}
+.dims{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.93);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.dims small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.views{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.views button{background:rgba(255,255,255,.94);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.views button.on{background:var(--acc);color:#fff}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12.5px;color:var(--mute);pointer-events:none;transition:opacity .4s}
+.panel{background:#fff;padding:16px 16px 110px}
+h2{font-size:17px;margin:4px 0 6px}
+.sec{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);margin:18px 0 2px}
+.row{margin-top:12px}
+.lbl{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--mute);font-weight:600;margin-bottom:7px}.lbl b{color:var(--ink);text-align:right}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{min-width:52px;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
+.opts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.opts button small{font-weight:600;opacity:.75;margin-left:4px}
+.sw{display:flex;align-items:center;gap:8px}.sw i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.sum{margin-top:16px;background:#f8f1e4;border-radius:14px;padding:12px 14px;font-weight:700}
+.sum b{font-size:22px;color:var(--acc2)}.sum small{display:block;color:var(--mute);font-weight:500;font-size:12.5px;margin-top:4px;line-height:1.45}
+.note{font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:12px}
+.send{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.send a{display:flex;align-items:center;justify-content:center;max-width:640px;margin:0 auto;height:52px;border-radius:14px;background:var(--wa);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:14px 16px 120px}
+</style>
+</head>
+<body>
+<div class="bn">Пример для Tumar от DIGITAL FLOW · виды забора из вашего каталога, цены — по запросу</div>
+<header style="background:#1d1b18"><div class="top">
+  <div class="logo">TUMAR<small>Центр кровли и ограждений · пример</small></div>
+  <a class="wa" href="https://wa.me/77773666265" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.7c1.56.67 2.17.73 2.95.62a2.5 2.5 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.1-.23-.16-.48-.28z"/></svg></a>
+</div></header>
+<div class="wrap">
+  <div><div class="stage" id="stage"><canvas id="cv"></canvas>
+    <div class="dims" id="dims"></div>
+    <div class="views"><button data-v="iso" class="on">3D</button><button data-v="front">Спереди</button><button data-v="close">Ближе</button></div>
+    <div class="hint" id="hint">Крутите пальцем · сведите пальцы, чтобы приблизить</div>
+  </div></div>
+  <div class="panel">
+    <h2>Соберите забор и посмотрите в 3D</h2>
+    <div class="sec">Забор</div>
+    <div class="row"><div class="lbl">Вид <b id="vT"></b></div><div class="opts" id="oT"></div></div>
+    <div class="row"><div class="lbl">Длина забора <b id="vL"></b></div><div class="opts" id="oL"></div></div>
+    <div class="row"><div class="lbl">Высота <b id="vH"></b></div><div class="opts" id="oH"></div></div>
+    <div class="row"><div class="lbl">Цвет <b id="vC"></b></div><div class="opts" id="oC"></div></div>
+    <div class="sec">Столбы, цоколь и вход</div>
+    <div class="row"><div class="lbl">Столбы <b id="vP"></b></div><div class="opts" id="oP"></div></div>
+    <div class="row"><div class="lbl">Цоколь <b id="vB"></b></div><div class="opts" id="oB"></div></div>
+    <div class="row"><div class="lbl">Ворота и калитка <b id="vG"></b></div><div class="opts" id="oG"></div></div>
+    <div class="sum" id="sum"></div>
+    <p class="note">Это пример: виды забора — из вашего каталога, цвета и размеры для показа. В рабочей версии — ваши модели, цены за метр и расчёт. Точная цена — после замера.</p>
+  </div>
+</div>
+<footer>Пример сделан DIGITAL FLOW · Ерлан, +7 777 366 62 65</footer>
+<div class="send"><a id="send" href="#" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+const PHONE="77773666265";
+const $=id=>document.getElementById(id);
+const TY=[{k:"rancho",name:"Ранчо"},{k:"shtak",name:"Евроштакетник"},{k:"jal",name:"Еврожалюзи"}];
+const LS=[10,15,20,30,40];const HS=[1.5,1.8,2];
+const COL=[{k:"7024",name:"Графит",c:0x3f4447},{k:"8017",name:"Шоколад",c:0x4a3328},{k:"3011",name:"Терракот",c:0x8e3a26},{k:"6005",name:"Зелёный",c:0x1f5a45},{k:"9005",name:"Чёрный",c:0x1b1c1e},{k:"wood",name:"Под дерево",c:0x8a5a34}];
+const BS=[{k:"brick",name:"Кирпичный цоколь"},{k:"none",name:"Без цоколя"}];
+const PO=[{k:"metal",name:"Металл"},{k:"brick",name:"Кирпич"}];
+const GT=[{k:"none",name:"Без ворот"},{k:"wick",name:"Калитка"},{k:"swing",name:"Ворота + калитка"},{k:"slide",name:"Откатные + калитка"}];
+const st={t:"jal",L:15,H:1.8,c:"7024",p:"brick",g:"slide",b:"brick"};
+const SEC=2.5;
+const fm=v=>(Math.round(v*100)/100).toLocaleString("ru-RU",{maximumFractionDigits:2});
+const nm=(A,k)=>A.find(x=>x.k===k).name;
+const cv=$("cv"),stage=$("stage");
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xeef2f5,35,90);
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(38,1,.1,200);
+const ctr=new OrbitControls(cam,cv);ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*.49;ctr.minDistance=2;ctr.maxDistance=70;
+ctr.addEventListener("start",()=>$("hint").style.opacity=0);
+scene.add(new THREE.HemisphereLight(0xffffff,0xbfb6a8,.8));
+const sun=new THREE.DirectionalLight(0xffffff,1.7);sun.position.set(-8,14,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-25,right:25,top:12,bottom:-12,near:1,far:60});sun.shadow.bias=-.0005;scene.add(sun);
+function tex(draw){const c=document.createElement("canvas");c.width=c.height=256;draw(c.getContext("2d"),256);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const tGrass=tex((x,S)=>{x.fillStyle="#7d8f55";x.fillRect(0,0,S,S);for(let i=0;i<1500;i++){const g=100+Math.random()*60|0;x.fillStyle=`rgba(${g-30},${g},${g-50},.5)`;x.fillRect(Math.random()*S,Math.random()*S,2,3)}});
+const tBrick=tex((x,S)=>{x.fillStyle="#d9b98d";x.fillRect(0,0,S,S);const h=S/8;for(let r=0;r<8;r++){const off=r%2?S/4:0;for(let c=-1;c<3;c++){const v=200+((r*3+c*7)%4)*8;x.fillStyle=`rgb(${v+10},${v-25},${v-70})`;x.fillRect(c*S/2+off+3,r*h+3,S/2-6,h-6)}}});
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(160,160),new THREE.MeshStandardMaterial({map:tGrass,roughness:1}));tGrass.repeat.set(50,50);gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;scene.add(gr);
+const house=new THREE.Mesh(new THREE.BoxGeometry(10,3.2,8),new THREE.MeshStandardMaterial({color:0xe8ddc8,roughness:.95}));house.position.set(0,1.6,-9);house.castShadow=house.receiveShadow=true;scene.add(house);
+const roof=new THREE.Mesh(new THREE.ConeGeometry(7.4,2.2,4),new THREE.MeshStandardMaterial({color:0x6b3a2a,roughness:.7}));roof.position.set(0,4.3,-9);roof.rotation.y=Math.PI/4;roof.scale.set(1,1,.8);roof.castShadow=true;scene.add(roof);
+let F=new THREE.Group();scene.add(F);
+function box(w,h,d,m,x,y,z,g,rx=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.rotation.x=rx;o.castShadow=o.receiveShadow=true;g.add(o);return o}
+function infill(g,x0,x1,H,m,mF,y0=0){const w=x1-x0,cx=(x0+x1)/2,b=y0+.06;
+  box(w,.04,.04,mF,cx,b+.05,0,g);box(w,.04,.04,mF,cx,H-.08,0,g);
+  if(st.t==="shtak"){const pw=.118,gap=.035,n=Math.floor(w/(pw+gap)),s0=cx-(n-1)*(pw+gap)/2,h=H-b-.08;
+    for(let i=0;i<n;i++){const x=s0+i*(pw+gap);box(pw,h,.012,m,x,b+h/2,.03,g);
+      const c=new THREE.Mesh(new THREE.CylinderGeometry(pw/2,pw/2,.012,14,1,false,-Math.PI/2,Math.PI),m);c.rotation.x=Math.PI/2;c.position.set(x,b+h,.03);c.castShadow=true;g.add(c)}}
+  else if(st.t==="rancho"){const bh=.15,gap=.06,n=Math.floor((H-b)/(bh+gap));for(let i=0;i<n;i++)box(w,bh,.025,m,cx,b+.03+bh/2+i*(bh+gap),.03,g)}
+  else{const step=.085,n=Math.floor((H-b-.04)/step);for(let i=0;i<n;i++)box(w,.1,.012,m,cx,b+.07+i*step,.03,g,-.6)}}
+function build(){
+  scene.remove(F);F.traverse(o=>o.geometry&&o.geometry.dispose());F=new THREE.Group();
+  const L=st.L,H=st.H,col=COL.find(x=>x.k===st.c).c;
+  const m=new THREE.MeshStandardMaterial({color:col,metalness:.45,roughness:.38,side:THREE.DoubleSide});
+  const mF=new THREE.MeshStandardMaterial({color:col,metalness:.5,roughness:.4});
+  const mB=new THREE.MeshStandardMaterial({map:tBrick,roughness:.9});tBrick.repeat.set(1,2);
+  const mCap=new THREE.MeshStandardMaterial({color:0x5a5650,roughness:.6,metalness:.3});
+  const mB2=new THREE.MeshStandardMaterial({map:tBrick,roughness:.9});
+  const brick=st.p==="brick", pw=brick?.38:.08, B=st.b==="brick"?.45:0;
+  // проём под ворота/калитку по центру
+  const gw=st.g==="none"?0:st.g==="wick"?1:st.g==="swing"?4.6:5.6;
+  const gx0=-gw/2, gx1=gw/2, x0=-L/2, x1=L/2;
+  const seg=[];if(gw){seg.push([x0,gx0-(brick?.2:0)],[gx1+(brick?.2:0),x1])}else seg.push([x0,x1]);
+  const posts=new Set();
+  for(const [a,b] of seg){const n=Math.max(1,Math.round((b-a)/SEC));for(let i=0;i<=n;i++)posts.add(+(a+(b-a)*i/n).toFixed(3));
+    for(let i=0;i<n;i++){const s0=a+(b-a)*i/n+pw/2,s1=a+(b-a)*(i+1)/n-pw/2;infill(F,s0,s1,H,m,mF,B);if(B){box(s1-s0,B,.3,mB2,(s0+s1)/2,B/2,0,F);box(s1-s0+.02,.05,.36,mCap,(s0+s1)/2,B+.025,0,F)}}}
+  for(const px of posts){if(brick){box(pw,H+.25,pw,mB,px,(H+.25)/2,0,F);box(pw+.06,.08,pw+.06,mCap,px,H+.29,0,F)}else box(pw,H+.15,pw,mF,px,(H+.15)/2,0,F)}
+  if(gw){
+    if(st.g==="wick"){infill(F,gx0+.02,gx1-.02,H-.05,m,mF);box(.03,.12,.05,mCap,gx1-.12,1,.06,F)}
+    else{const ww=1,gate0=gx0,gate1=gx1-ww-(brick?.4:.1);
+      if(brick){box(pw,H+.25,pw,mB,gate1+pw/2+.05,(H+.25)/2,0,F);box(pw+.06,.08,pw+.06,mCap,gate1+pw/2+.05,H+.29,0,F)}
+      else box(pw,H+.15,pw,mF,gate1+.05,(H+.15)/2,0,F);
+      if(st.g==="swing"){const mid=(gate0+gate1)/2;infill(F,gate0+.02,mid-.01,H-.05,m,mF);infill(F,mid+.01,gate1-.02,H-.05,m,mF)}
+      else{infill(F,gate0+.02,gate1-.02,H-.05,m,mF);box(gate1-gate0,.06,.08,mF,(gate0+gate1)/2-(gate1-gate0)*.5,.04,.05,F)}
+      infill(F,gate1+(brick?.45:.12),gx1-.02,H-.05,m,mF);}
+  }
+  F.position.z=2;scene.add(F);ui(posts.size,gw);
+}
+let view="iso";
+function fit(){const L=st.L,H=st.H;const t=new THREE.Vector3(0,H*.55,2);
+  const rs={iso:.5*Math.hypot(L+3,H+2),front:.5*Math.hypot(L+1,H+1),close:.5*Math.hypot(6,H+1)};
+  const fv=cam.fov*Math.PI/180,fh=2*Math.atan(Math.tan(fv/2)*cam.aspect);const d=rs[view]/Math.sin(Math.min(fv,fh)/2);
+  const dir={iso:[.35,.3,1],front:[0,.1,1],close:[.35,.15,1]}[view];cam.position.copy(t).add(new THREE.Vector3(...dir).normalize().multiplyScalar(d));ctr.target.copy(t);ctr.update()}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x===b));view=b.dataset.v;fit()});
+function resize(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
+new ResizeObserver(()=>{resize();fit()}).observe(stage);
+R.setAnimationLoop(()=>{ctr.update();R.render(scene,cam)});
+function opts(el,arr,key,lab,refit){const E=$(el);if(!E.children.length)arr.forEach(v=>{const b=document.createElement("button");b.innerHTML=lab(v);b.onclick=()=>{st[key]=v;build();if(refit)fit()};E.appendChild(b)});
+  [...E.children].forEach((b,i)=>b.className=st[key]===arr[i]?"on":"")}
+function ui(np,gw){
+  opts("oT",TY.map(x=>x.k),"t",k=>nm(TY,k));
+  opts("oL",LS,"L",v=>v+" м",1);
+  opts("oH",HS,"H",v=>fm(v)+" м",1);
+  opts("oC",COL.map(x=>x.k),"c",k=>`<span class="sw"><i style="background:#${COL.find(c=>c.k===k).c.toString(16).padStart(6,"0")}"></i>${nm(COL,k)}</span>`);
+  opts("oP",PO.map(x=>x.k),"p",k=>nm(PO,k));
+  opts("oG",GT.map(x=>x.k),"g",k=>nm(GT,k));
+  opts("oB",BS.map(x=>x.k),"b",k=>nm(BS,k));$("vB").textContent=nm(BS,st.b);
+  $("vT").textContent=nm(TY,st.t);$("vL").textContent=st.L+" м";$("vH").textContent=fm(st.H)+" м";$("vC").textContent=nm(COL,st.c)+(st.c!=="wood"?" · RAL "+st.c:"");$("vP").textContent=nm(PO,st.p);$("vG").textContent=nm(GT,st.g);
+  const fl=st.L-gw;
+  $("dims").innerHTML=`${nm(TY,st.t)} · ${st.L} м<small>высота ${fm(st.H)} м · столбов ${np} · ${nm(GT,st.g).toLowerCase()}</small>`;
+  $("sum").innerHTML=`Забор <b>${fm(fl)} м</b><small>${nm(TY,st.t)}, высота ${fm(st.H)} м, ${nm(COL,st.c).toLowerCase()}, столбы: ${nm(PO,st.p).toLowerCase()} (${np} шт)${gw?`, проём ${fm(gw)} м — ${nm(GT,st.g).toLowerCase()}`:""}. Цена за метр — в вашей версии; сейчас расчёт пришлёт менеджер.</small>`;
+  const msg=`Здравствуйте! Хочу забор:\n— вид: ${nm(TY,st.t)}\n— длина: ${st.L} м (забор ${fm(fl)} м), высота ${fm(st.H)} м\n— цвет: ${nm(COL,st.c)}${st.c!=="wood"?" (RAL "+st.c+")":""}\n— столбы: ${nm(PO,st.p).toLowerCase()}, ${np} шт\n— ${nm(BS,st.b).toLowerCase()}\n— ${nm(GT,st.g).toLowerCase()}\nПосчитайте, пожалуйста, стоимость и когда можно на замер?`;
+  $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+}
+build();resize();fit();
+</script>
+</body>
+</html>
