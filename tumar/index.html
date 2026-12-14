@@ -7,6 +7,7 @@
 <meta name="description" content="Соберите забор в 3D и сразу узнайте цену: еврожалюзи, ранчо, евроштакетник, металлопланкен. Ворота с монтажом.">
 <meta name="theme-color" content="#3b3f42">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/hero.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE  everyday business: a fence maker's sample stand, calm and exact
@@ -111,6 +112,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .tvother{display:flex;gap:8px;flex-wrap:wrap}
 .tvother button{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:6px 12px 6px 6px;font-weight:600;font-size:14.5px}
 .tvother img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+.hero{position:relative;display:flex;align-items:flex-end;height:calc(100svh - 96px);min-height:460px;max-height:900px;background:#2c2f31 url(img/hero.jpg) 60% 55%/cover no-repeat;color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,22,24,.78) 0%,rgba(20,22,24,.35) 38%,rgba(20,22,24,0) 62%)}
+.hin{position:relative;width:100%;padding:0 max(5vw,16px) clamp(28px,6vh,64px)}
+.hero h1{font-size:clamp(36px,7vw,64px);max-width:720px}
+.hero p{font-size:clamp(16px,2vw,19px);max-width:560px;margin-top:12px;color:#e8eaeb}
+.hbtn{display:inline-flex;align-items:center;height:52px;padding:0 22px;margin-top:22px;border-radius:12px;background:#fff;color:var(--gr);font-weight:600;text-decoration:none}
+.hbtn:active{transform:translateY(1px)}
 /* работы */
 .dark{background:var(--gr);color:#fff}
 .dark .mute{color:#c9cdcf}
@@ -168,14 +176,20 @@ footer .cr a{color:#fff}
 <body>
 <div class="demo">Демо-сайт для Tumar от DIGITAL FLOW</div>
 <header class="top band"><div class="wrap">
-  <a class="brand" href="#types"><b>TUMAR</b><span>заборы, ворота, кровля</span></a>
+  <a class="brand" href="#"><b>TUMAR</b><span>заборы, ворота, кровля</span></a>
   <div class="acts"><a class="tel" href="tel:+77055368289">8 705 536 82 89</a>
   <a class="pill" id="waTop" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.7c1.56.67 2.17.73 2.95.62a2.5 2.5 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.1-.23-.16-.48-.28z"/></svg>WhatsApp</a></div>
 </div></header>
 
 <main>
-<section class="band" id="types" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">
-  <div class="intro"><h1>Заборы и ворота Tumar</h1><p>Выберите вид и посмотрите наши работы. Когда определитесь, соберите свой забор в 3D и узнайте цену.</p></div>
+<section class="hero" aria-label="Забор Tumar"><div class="hin"><div class="wrap">
+  <h1>Заборы и ворота Tumar</h1>
+  <p>Еврожалюзи, ранчо, евроштакетник и металлопланкен. Ставим заборы, ворота и калитки с монтажом.</p>
+  <a class="hbtn" href="#types">Смотреть виды заборов</a>
+</div></div></section>
+
+<section class="band" id="types"><div class="wrap">
+  <div class="intro"><h2>Выберите вид забора</h2><p>Нажмите на вид и посмотрите наши работы. Когда определитесь, соберите свой забор в 3D внизу страницы.</p></div>
   <div class="types" id="tyCards"></div>
 </div></section>
 
