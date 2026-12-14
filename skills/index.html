@@ -654,10 +654,12 @@ function render(){
 }
 
 
-/* ---- «Сегодня»: одна игра дня. Слабая тема из дневника → иначе по очереди ---- */
+/* ---- «Сегодня»: одна игра дня. Сначала Тілашар → слабая тема из дневника → начатая → по очереди ---- */
 function pickToday(){
   const t=todayKey(), d=log[t]||{}, list=shown().filter(x=>!d[x.id]);
   if(!list.length) return null;
+  /* казахский (Тілашар) — каждый день первым, пока сегодня не отмечен «Позанимался» (Ерлан, 14.12) */
+  const kz=list.find(x=>x.id==="tilashar");if(kz) return {sk:kz,why:"kz"};
   let D={};try{D=JSON.parse(localStorage.getItem("skills-diary")||"{}")||{}}catch(e){}
   let best=null;
   list.forEach(sk=>{const g=D[sk.id];if(!g||!g.t)return;Object.keys(g.t).forEach(tp=>{const r=g.t[tp].r||"";if(r.length<3)return;
@@ -673,7 +675,7 @@ function renderToday(s){
   const box=document.getElementById("tcard"),pk=pickToday();
   if(!pk){box.className="tcard alldone";box.innerHTML=`<small>${L("СЕГОДНЯ","БҮГІН")}</small><h2>${L("Всё на сегодня сделано! 🎉","Бүгінгі жоспар орындалды! 🎉")}</h2><p>${L("Можно поиграть ещё — выбери любую игру ниже.","Тағы ойнауға болады — төменнен кез келген ойынды таңда.")}</p>`;return}
   const sk=pk.sk,st=!!(log[todayKey()]||{})["start_"+sk.id];
-  const why=pk.why==="weak"?L("💡 Тут были ошибки — повторим: ","💡 Мұнда қателер болды — қайталайық: ")+esc(LANG==="kk"&&pk.tk?pk.tk:pk.tp):pk.why==="cont"?L("💡 Начали сегодня — доиграем 5 минут","💡 Бүгін бастадық — 5 минутқа дейін ойнайық"):L("💡 Игра дня","💡 Күннің ойыны");
+  const why=pk.why==="weak"?L("💡 Тут были ошибки — повторим: ","💡 Мұнда қателер болды — қайталайық: ")+esc(LANG==="kk"&&pk.tk?pk.tk:pk.tp):pk.why==="kz"?L("💡 Казахский — каждый день первым","💡 Қазақ тілі — күн сайын бірінші"):pk.why==="cont"?L("💡 Начали сегодня — доиграем 5 минут","💡 Бүгін бастадық — 5 минутқа дейін ойнайық"):L("💡 Игра дня","💡 Күннің ойыны");
   box.className="tcard";box.style.setProperty("--c",sk.c);
   box.innerHTML=`<small>${L("СЕГОДНЯ","БҮГІН")}</small>
     <div class="trow"><img class="timg big" src="${GIMG(sk.id)}" width="480" height="270" alt=""><div><h2>${skName(sk)}</h2><p>${skSub(sk)} · ${L("5 минут","5 минут")}</p></div></div>
