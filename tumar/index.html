@@ -239,8 +239,8 @@ footer .cr a{color:#fff}
     </div>
     <div class="panel">
       <div class="row"><div class="lbl">Ширина участка (по улице) <b id="vW"></b></div><input type="range" id="iW" min="8" max="60" step="1" aria-label="Ширина участка"></div>
-      <div class="row"><div class="lbl">Длина участка (вглубь) <b id="vD"></b></div><input type="range" id="iD" min="8" max="80" step="1" aria-label="Длина участка"></div>
-      <div class="row"><div class="lbl">Где ставим забор <b id="vS"></b></div><div class="opts" id="oS"></div></div>
+      <div class="row"><div class="lbl">Длина участка (вглубь, 0 — только спереди) <b id="vD"></b></div><input type="range" id="iD" min="0" max="80" step="1" aria-label="Длина участка"></div>
+      <div class="row" id="rS"><div class="lbl">Где ставим забор <b id="vS"></b></div><div class="opts" id="oS"></div></div>
       <div class="group" style="gap:0;padding-top:0"></div>
       <div class="row"><div class="lbl">Вид забора <b id="vT"></b></div><div class="opts" id="oT"></div></div>
       <div class="row" id="rX"><div class="lbl"><span id="lX"></span> <b id="vX"></b></div><div class="opts" id="oX"></div></div>
@@ -311,6 +311,7 @@ const GT=[{k:"none",name:"Без ворот"},{k:"wick",name:"Калитка"},{
 const st={t:"jal",x:"mat",W:20,D:30,S:["f","l","r","b"],H:1.8,c:"7024",p:"yb",g:"slide",b:"gran"};
 const SIDES=[{k:"f",name:"Улица"},{k:"l",name:"Слева"},{k:"r",name:"Справа"},{k:"b",name:"Сзади"}];
 const SEC=2.5;
+const ES=()=>st.D===0?["f"]:st.S;
 
 /* ---------- цена ---------- */
 function perMeter(Hf){ // заполнение за погонный метр забора
@@ -346,7 +347,7 @@ function plane(w,d,m,x,z,y,rep){const g=new THREE.PlaneGeometry(w,d);const mm=m.
 function envBuild(){scene.remove(ENV);ENV.traverse(o=>{o.geometry&&o.geometry.dispose()});ENV=new THREE.Group();
   const W=st.W,D=st.D;
   plane(W+14,2.4,gvM,0,D/2+1.7,.006,[(W+14)/1.5,1.6]);
-  const hw=Math.min(11,W-4),hd=Math.min(8,Math.max(5,D*.35)),hz=-D/2+Math.max(2,Math.min(6,D*.12))+hd/2;
+  const hw=Math.min(11,W-4),hd=D?Math.min(8,Math.max(5,D*.35)):8,hz=D?-D/2+Math.max(2,Math.min(6,D*.12))+hd/2:-(4+hd/2);
   plane(Math.min(5,W-2),Math.max(1,D/2-(hz+hd/2)),pvM,0,(D/2+hz+hd/2)/2,.005,[2.5,Math.max(1,D/2-(hz+hd/2))/2]);
   const hm=hb.clone();hm.map=hb.map.clone();hm.map.needsUpdate=true;hm.map.repeat.set(hw*1.8,6.4);if(hb.bumpMap){hm.bumpMap=hb.bumpMap.clone();hm.bumpMap.needsUpdate=true;hm.bumpMap.repeat.set(hw*1.8,6.4)}
   const house=new THREE.Mesh(new THREE.BoxGeometry(hw,3.4,hd),hm);house.position.set(0,1.7,hz);house.castShadow=house.receiveShadow=true;ENV.add(house);
@@ -408,7 +409,7 @@ function build(){
       infill(null,gate1+(ston?.45:.12),gx1-.02,H-.05,m,mV,mF);}
   }
   return posts.size};
-  const W=st.W,D=st.D,S=new Set(st.S),front=S.has("f");
+  const W=st.W,D=st.D,S=new Set(ES()),front=S.has("f");
   const gw=(!front||st.g==="none")?0:st.g==="wick"?1:st.g==="swing"?4.6:5.6;
   BINS=new Map();let np=0;
   const place={f:[0,D/2,0,W],b:[0,-D/2,Math.PI,W],l:[-W/2,0,Math.PI/2,D],r:[W/2,0,-Math.PI/2,D]};
@@ -421,8 +422,8 @@ function build(){
 }
 let view="iso";
 function fit(){const W=st.W,D=st.D,H=st.H;let t,r,dir;
-  if(view==="iso"){t=new THREE.Vector3(0,1,D*.04);r=.46*Math.hypot(W,D)+1.5;dir=[.5,.75,1]}
-  else if(view==="top"){t=new THREE.Vector3(0,0,0);r=.55*Math.max(W,D)+1;dir=[0,1,.02]}
+  if(view==="iso"){t=new THREE.Vector3(0,1,D?D*.04:-3);r=.46*Math.hypot(W,D||16)+1.5;dir=[.5,.75,1]}
+  else if(view==="top"){t=new THREE.Vector3(0,0,D?0:-4);r=.55*Math.max(W,D||14)+1;dir=[0,1,.02]}
   else if(view==="front"){t=new THREE.Vector3(0,H*.55,D/2);r=.5*Math.hypot(Math.min(W,30)+1,H+1);dir=[0,.08,1]}
   else{t=new THREE.Vector3(Math.min(W/2-3,3),H*.55,D/2);r=.5*Math.hypot(6,H+1);dir=[.45,.08,1]}
   const fv=cam.fov*Math.PI/180,fh=2*Math.atan(Math.tan(fv/2)*cam.aspect);const d=r/Math.sin(Math.min(fv,fh)/2);
@@ -441,7 +442,7 @@ function set(key,v,refit){st[key]=v;if(key==="t"&&XO[v])st.x=XO[v].o[1].k;build(
 const iW=$("iW"),iD=$("iD"),iH=$("iH");iW.value=st.W;iD.value=st.D;iH.value=st.H;
 let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(()=>{build();fit()},120)};
 iW.oninput=()=>{st.W=+iW.value;$("vW").textContent=st.W+" м";later()};
-iD.oninput=()=>{st.D=+iD.value;$("vD").textContent=st.D+" м";later()};
+iD.oninput=()=>{const v=+iD.value;st.D=v<6?0:v;$("vD").textContent=st.D?st.D+" м":"0 — только по улице";$("rS").style.display=st.D?"":"none";later()};
 iH.oninput=()=>{st.H=+(+iH.value).toFixed(1);$("vH").textContent=fm(st.H)+" м";later()};
 const hex=c=>"#"+c.toString(16).padStart(6,"0");
 function ui(np,gw,B){
@@ -456,12 +457,12 @@ function ui(np,gw,B){
   const SE=$("oS");if(!SE.children.length)SIDES.forEach(x=>{const b=document.createElement("button");b.textContent=x.name;b.onclick=()=>{const S=new Set(st.S);S.has(x.k)?S.delete(x.k):S.add(x.k);if(!S.size)return;st.S=SIDES.map(y=>y.k).filter(k=>S.has(k));if(!S.has("f"))st.g="none";build()};SE.appendChild(b)});
   [...SE.children].forEach((b,i)=>b.className=st.S.includes(SIDES[i].k)?"on":"");
   $("vS").textContent=st.S.length===4?"по всему периметру":SIDES.filter(x=>st.S.includes(x.k)).map(x=>x.name.toLowerCase()).join(", ");
-  $("vT").textContent=nm(TY,st.t);$("vW").textContent=st.W+" м";$("vD").textContent=st.D+" м";$("vH").textContent=fm(st.H)+" м";
+  $("vT").textContent=nm(TY,st.t);$("vW").textContent=st.W+" м";$("vD").textContent=st.D?st.D+" м":"0 — только по улице";$("rS").style.display=st.D?"":"none";$("vH").textContent=fm(st.H)+" м";
   $("vC").textContent=nm(COL,st.c)+(st.c!=="wood"?" · RAL "+st.c:"");$("vP").textContent=nm(PO,st.p);$("vB").textContent=nm(BS,st.b);$("vG").textContent=nm(GT,st.g);
   const LEN={f:st.W,l:st.D,r:st.D,b:st.W},NM={f:"улица",l:"слева",r:"справа",b:"сзади"};
-  const fl=Math.max(0,st.S.reduce((a,k)=>a+LEN[k],0)-gw), Hf=Math.round((st.H-B-.06)*100)/100;
-  const parts=st.S.map(k=>`${NM[k]} ${fm(LEN[k])}${k==="f"&&gw?" − ворота "+fm(gw):""}`).join(" · ");
-  $("dims").innerHTML=`Участок ${st.W} × ${st.D} м<small>${nm(TY,st.t).toLowerCase()} · забор ${fm(fl)} м · высота ${fm(st.H)} м</small>`;
+  const fl=Math.max(0,ES().reduce((a,k)=>a+LEN[k],0)-gw), Hf=Math.round((st.H-B-.06)*100)/100;
+  const parts=ES().map(k=>`${NM[k]} ${fm(LEN[k])}${k==="f"&&gw?" − ворота "+fm(gw):""}`).join(" · ");
+  $("dims").innerHTML=`${st.D?`Участок ${st.W} × ${st.D} м`:`Забор по улице ${st.W} м`}<small>${nm(TY,st.t).toLowerCase()} · забор ${fm(fl)} м · высота ${fm(st.H)} м</small>`;
   const pm=perMeter(Hf), gt=GT.find(g=>g.k===st.g);
   const gFill=gw?Math.max(0,gw-.3):0;
   let lines=[],total=0,ok=!!pm;
@@ -471,7 +472,7 @@ function ui(np,gw,B){
     if(pm){const gf=pm.v*gFill;total+=gf;lines.push([`Заполнение ворот/калитки ${fm(gFill)} м`,tg(gf)])}}
   lines.push([`Столбы (${np} шт), ${st.b!=="none"?"цоколь, ":""}монтаж забора`,"по замеру"]);
   $("sum").innerHTML=`<div class="t">Примерная стоимость${ok?"":" (без металлопланкена)"}</div><div class="p">${total?"≈ "+tg(total):"по запросу"}</div><ul>${lines.map(l=>`<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join("")}</ul><p class="note">Расчёт по прайсу Tumar. Точную цену назовём после замера.</p>`;
-  const msg=`Здравствуйте! Собрал забор на сайте:\n— вид: ${nm(TY,st.t)}${xs?", "+xs:""}\n— участок ${st.W} × ${st.D} м, забор: ${parts} = ${fm(fl)} м, высота ${fm(st.H)} м\n— цвет: ${nm(COL,st.c)}${st.c!=="wood"?" (RAL "+st.c+")":""}\n— столбы: ${nm(PO,st.p).toLowerCase()}, ${np} шт\n— цоколь: ${nm(BS,st.b).toLowerCase()}\n— ${nm(GT,st.g).toLowerCase()}\n${total?"Сайт посчитал примерно "+tg(total)+" (без столбов и монтажа забора).\n":""}Посчитайте точно, пожалуйста. Когда можно на замер?`;
+  const msg=`Здравствуйте! Собрал забор на сайте:\n— вид: ${nm(TY,st.t)}${xs?", "+xs:""}\n— ${st.D?`участок ${st.W} × ${st.D} м, забор: `:"забор только по улице: "}${parts} = ${fm(fl)} м, высота ${fm(st.H)} м\n— цвет: ${nm(COL,st.c)}${st.c!=="wood"?" (RAL "+st.c+")":""}\n— столбы: ${nm(PO,st.p).toLowerCase()}, ${np} шт\n— цоколь: ${nm(BS,st.b).toLowerCase()}\n— ${nm(GT,st.g).toLowerCase()}\n${total?"Сайт посчитал примерно "+tg(total)+" (без столбов и монтажа забора).\n":""}Посчитайте точно, пожалуйста. Когда можно на замер?`;
   $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
   $("dims").insertAdjacentHTML("beforeend",`<strong>${total?"≈ "+tg(total):"цена по запросу"}</strong>`);$("barP").textContent=total?"≈ "+tg(total):"по запросу";$("barGo").href=$("send").href;
 }
