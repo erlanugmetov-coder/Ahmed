@@ -53,7 +53,7 @@ def key(p):
   return float(m.group(1).replace(",",".")) if m else 0
 CATS=["Канальные ВКП","Канальные EC (VKPN)","Радиальные низкого давления","Радиальные среднего давления","Дымоудаление низкого давления","Дымоудаление среднего давления","Калориферы водяные","Электрокалориферы прямоугольные","Электрокалориферы круглые","Охладители водяные","Охладители фреоновые","Рекуператоры","Дефлекторы"]
 assert set(CATS)=={p["cat"] for p in P}
-P.sort(key=lambda p:(CATS.index(p["cat"]),p["g"].split(" №")[0],key(p),p["price"]))
+P.sort(key=lambda p:(CATS.index(p["cat"]),p["g"].split(" №")[0] if "№" in p["g"] else "",key(p),p["g"],p["price"]))
 OUT={"cats":CATS,"items":[[p["id"],CATS.index(p["cat"]),p["g"],p["t"],(p["sub"] if p["sub"] else p["name"]),p["price"],p["name"]] for p in P]}
 json.dump(OUT,open(os.path.join(d,"products.json"),"w"),ensure_ascii=False,separators=(",",":"))
 print(len(P),"bad:",bad[:5])

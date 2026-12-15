@@ -112,6 +112,7 @@ footer a{color:var(--rose2)}
 .it .step{margin:0;width:112px;height:36px}.it .step button{width:36px;height:36px;font-size:19px}
 .more{display:block;width:100%;height:46px;margin-top:10px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-weight:800;color:var(--rose2)}
 .note{font-size:13px;color:var(--mute);margin-top:8px}
+.tic{width:46px;height:46px;color:var(--rose);margin-bottom:4px}.hic{width:30px;height:30px;color:var(--rose);flex:none}.ric{width:38px;height:38px;flex:none;color:var(--rose);background:var(--sky);border-radius:10px;padding:4px}
 </style>
 </head>
 <body>
@@ -158,6 +159,27 @@ footer a{color:var(--rose2)}
 <script id="pdata"></script>
 <script>
 const PHONE="77773666265";
+
+const FAN=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}"/><path d="M${cx} ${cy}c0-${r*.75} ${r*.55}-${r*.8} ${r*.7}-${r*.35}M${cx} ${cy}c${r*.65} ${r*.37} ${r*.4} ${r*.95}-${r*.05} ${r*.85}M${cx} ${cy}c-${r*.65} ${r*.37}-${r*.95}-${r*.2}-${r*.65}-${r*.55}"/><circle cx="${cx}" cy="${cy}" r="${r*.12}" fill="currentColor"/>`;
+const SNAIL=`<path d="M14 50V28a18 18 0 1 1 18 18h-6v4z"/><path d="M38 12h14v8H44"/>${FAN(32,28,10)}<path d="M10 50h26"/>`;
+const FINS=(x,y,w,hh)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="2"/>`;for(let i=x+5;i<x+w-2;i+=5)s+=`<path d="M${i} ${y+3}v${hh-6}"/>`;return s};
+const BOLT=`<path d="M36 20l-8 14h8l-4 12 10-16h-8l4-10z" fill="currentColor" stroke="none"/>`;
+const FLAKE=`<path d="M48 8v16M41 12l14 8M41 20l14-8" />`;
+const DROP=`<path d="M50 30c-4 6-4 9 0 10 4-1 4-4 0-10z" fill="currentColor" stroke="none"/>`;
+const SMOKE=`<path d="M46 10c-4-3 2-6-1-9M52 11c-4-3 2-6-1-9" />`;
+const ICO=[
+ `<rect x="6" y="16" width="52" height="32" rx="3"/><path d="M6 22h52M6 42h52"/>${FAN(32,32,9)}`,
+ `<rect x="6" y="16" width="52" height="32" rx="3"/><path d="M6 22h52M6 42h52"/>${FAN(26,32,9)}<text x="44" y="36" font-size="10" font-weight="800" fill="currentColor" stroke="none" font-family="sans-serif">EC</text>`,
+ SNAIL, SNAIL+`<rect x="44" y="34" width="12" height="12" rx="2"/>`,
+ SNAIL+SMOKE, SNAIL+`<rect x="44" y="34" width="12" height="12" rx="2"/>`+SMOKE,
+ FINS(8,14,40,36)+`<path d="M52 20h6M52 44h6"/>`+`<path d="M58 28c-3 5-3 7 0 8 3-1 3-3 0-8z" fill="currentColor" stroke="none"/>`,
+ FINS(6,14,44,36)+`<g transform="translate(14 0)">${BOLT}</g>`,
+ `<path d="M6 24h34v16H6zM40 20h8v24h-8z"/>`+`<g transform="translate(-8 0) scale(1)">${BOLT}</g>`,
+ FINS(8,20,36,30)+FLAKE+`<path d="M50 34c-3 5-3 7 0 8 3-1 3-3 0-8z" fill="currentColor" stroke="none"/>`,
+ FINS(8,20,36,30)+FLAKE+`<path d="M46 32h12M46 38h12"/>`,
+ `<rect x="10" y="10" width="44" height="44" rx="3"/><path d="M10 10l44 44M54 10L10 54"/><path d="M4 22h6M54 42h6M22 4v6M42 54v6"/>`,
+ `<path d="M28 58V36h8v22"/><path d="M18 36h28M14 26c6-10 30-10 36 0z"/><path d="M22 18c4-6 16-6 20 0"/>`];
+const ic=(i,cls)=>`<svg class="${cls||"ico"}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[i]||""}</svg>`;
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -167,16 +189,16 @@ const save=()=>{try{localStorage.setItem("vk-cart2",JSON.stringify(cart))}catch(
 const norm=s=>s.toLowerCase().replace(/ё/g,"е").replace(/[×*x]/g,"x").replace(/[\s\-\/·,.№øØ]+/g,"");
 function load(D){C=D.cats;P=D.items.map(a=>({id:a[0],c:a[1],g:a[2],t:a[3],s:a[4],p:a[5],n:a[6]||a[3],k:norm(a[3]+a[4]+a[2]+D.cats[a[1]])}));BY={};P.forEach(p=>BY[p.id]=p);for(const k in cart)if(!BY[k])delete cart[k]}
 function chips(){$("chips").innerHTML=`<button data-c="-1" class="${cat<0?"on":""}">Все разделы</button>`+C.map((c,i)=>`<button data-c="${i}" class="${cat===i?"on":""}">${esc(c)}</button>`).join("")}
-function row(p){const n=cart[p.id];return `<div class="it"><div class="t"><b>${esc(p.t)}</b><span>${esc(p.s)}</span></div><div class="r"><em>${fmt(p.p)}</em>${n?`<div class="step"><button data-a="-" data-k="${p.id}">−</button><b>${n}</b><button data-a="+" data-k="${p.id}">+</button></div>`:`<button class="add" data-add="${p.id}">+ В заказ</button>`}</div></div>`}
+function row(p){const n=cart[p.id];return `<div class="it">${ic(p.c,"ric")}<div class="t"><b>${esc(p.t)}</b><span>${esc(p.s)}</span></div><div class="r"><em>${fmt(p.p)}</em>${n?`<div class="step"><button data-a="-" data-k="${p.id}">−</button><b>${n}</b><button data-a="+" data-k="${p.id}">+</button></div>`:`<button class="add" data-add="${p.id}">+ В заказ</button>`}</div></div>`}
 function list(arr){const sh=arr.slice(0,lim);return `<div class="list">${sh.map(row).join("")}</div>`+(arr.length>lim?`<button class="more" id="more">Показать ещё (${arr.length-lim})</button>`:"")}
 function render(){const M=$("main");
   if(q){const w=q.split(/\s+/).map(norm).filter(Boolean);const r=P.filter(p=>w.every(x=>p.k.includes(x)));
     M.innerHTML=`<h2>Найдено <small>${r.length}</small></h2>`+(r.length?list(r):`<div class="empty">Ничего не нашли. Напишите модель в WhatsApp — подберём.</div>`);return}
-  if(cat<0){M.innerHTML=`<div class="tiles">`+C.map((c,i)=>{const it=P.filter(p=>p.c===i);const mn=Math.min(...it.map(p=>p.p));return `<button class="tile" data-c="${i}"><b>${esc(c)}</b><span>${it.length} поз.</span><i>от ${fmt(mn)}</i></button>`}).join("")+`</div>`;return}
+  if(cat<0){M.innerHTML=`<div class="tiles">`+C.map((c,i)=>{const it=P.filter(p=>p.c===i);const mn=Math.min(...it.map(p=>p.p));return `<button class="tile" data-c="${i}">${ic(i,"tic")}<b>${esc(c)}</b><span>${it.length} поз.</span><i>от ${fmt(mn)}</i></button>`}).join("")+`</div>`;return}
   const it=P.filter(p=>p.c===cat);const G=[...new Set(it.map(p=>p.g))].filter(Boolean);
   if(G.length&&!G.includes(grp))grp=G[0];
   const sh=G.length?it.filter(p=>p.g===grp):it;
-  M.innerHTML=`<h2>${esc(C[cat])} <small>${it.length}</small></h2>`+(G.length?`<div class="groups">${G.map(g=>`<button data-g="${esc(g)}" class="${g===grp?"on":""}">${esc(g)}</button>`).join("")}</div>`:"")+list(sh)}
+  M.innerHTML=`<h2>${ic(cat,"hic")}${esc(C[cat])} <small>${it.length}</small></h2>`+(G.length?`<div class="groups">${G.map(g=>`<button data-g="${esc(g)}" class="${g===grp?"on":""}">${esc(g)}</button>`).join("")}</div>`:"")+list(sh)}
 function totals(){let n=0,s=0;for(const k in cart){const p=BY[k];if(!p)continue;n+=cart[k];s+=p.p*cart[k]}return{n,s}}
 function bar(){const t=totals();$("cartbar").classList.toggle("show",t.n>0);$("cbCount").textContent=`🛒 Заказ · ${t.n} шт`;$("cbSum").textContent=fmt(t.s)}
 function msg(){let L=["🛒 *Заказ с сайта*",""],i=0,t=totals();
