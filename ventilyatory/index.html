@@ -112,7 +112,7 @@ footer a{color:var(--rose2)}
 .it .step{margin:0;width:112px;height:36px}.it .step button{width:36px;height:36px;font-size:19px}
 .more{display:block;width:100%;height:46px;margin-top:10px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-weight:800;color:var(--rose2)}
 .note{font-size:13px;color:var(--mute);margin-top:8px}
-.tic{width:46px;height:46px;color:var(--rose);margin-bottom:4px}.hic{width:30px;height:30px;color:var(--rose);flex:none}.ric{width:38px;height:38px;flex:none;color:var(--rose);background:var(--sky);border-radius:10px;padding:4px}
+.ph{object-fit:contain;background:#fff;border-radius:10px;padding:2px}.tic.ph{width:64px;height:64px}.hic.ph{width:40px;height:40px}.tic{width:46px;height:46px;color:var(--rose);margin-bottom:4px}.hic{width:30px;height:30px;color:var(--rose);flex:none}.ric{width:38px;height:38px;flex:none;color:var(--rose);background:var(--sky);border-radius:10px;padding:4px}
 </style>
 </head>
 <body>
@@ -179,7 +179,8 @@ const ICO=[
  FINS(8,20,36,30)+FLAKE+`<path d="M46 32h12M46 38h12"/>`,
  `<rect x="10" y="10" width="44" height="44" rx="3"/><path d="M10 10l44 44M54 10L10 54"/><path d="M4 22h6M54 42h6M22 4v6M42 54v6"/>`,
  `<path d="M28 58V36h8v22"/><path d="M18 36h28M14 26c6-10 30-10 36 0z"/><path d="M22 18c4-6 16-6 20 0"/>`];
-const ic=(i,cls)=>`<svg class="${cls||"ico"}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[i]||""}</svg>`;
+const PH={0:"vkp.jpg",2:"vr-86-77.jpg",3:"vr-280-46.jpg",4:"vr-86-77.jpg",5:"vr-280-46.jpg"};
+const ic=(i,cls)=>PH[i]?`<img class="${cls||"ico"} ph" src="img/${PH[i]}" alt="" loading="lazy">`:`<svg class="${cls||"ico"}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[i]||""}</svg>`;
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
