@@ -85,6 +85,8 @@ footer a{color:var(--rose2)}
 .form textarea{min-height:58px;resize:vertical}
 .tot{display:flex;justify-content:space-between;font-size:16px;font-weight:800;padding:4px 18px 0}
 .hint{font-size:12.5px;color:var(--mute);padding:4px 18px 0}
+.pdfb{display:flex;align-items:center;justify-content:center;width:calc(100% - 36px);margin:0 18px 8px;height:50px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font:800 16px/1 inherit;font-family:inherit;color:var(--rose2);text-decoration:none;cursor:pointer}
+.pdfb.on{background:var(--rose);border-color:var(--rose);color:#fff}.pdfr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 18px 8px}.pdfr .pdfb{width:100%;margin:0}.pdfr[hidden],.pdfb[hidden]{display:none}
 .send{display:flex;align-items:center;justify-content:center;margin:12px 18px calc(14px + env(safe-area-inset-bottom));height:56px;border-radius:18px;background:var(--wa);color:#fff;font-size:17px;font-weight:800;text-decoration:none}
 .empty{text-align:center;color:var(--mute);padding:30px 0}
 .search{max-width:1100px;margin:0 auto 8px;padding:0 16px;position:relative}
@@ -154,6 +156,8 @@ footer a{color:var(--rose2)}
       <textarea id="fNote" placeholder="Комментарий (когда удобно получить)"></textarea>
     </div>
     <a class="send" id="send" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>
+    <button class="pdfb" id="pdfB" type="button">Получить расчёт в PDF</button>
+    <div class="pdfr" id="pdfR" hidden><button class="pdfb on" id="pdfShare" type="button">Отправить PDF</button><a class="pdfb" id="pdfDl" href="#">Скачать PDF</a></div>
   </div>
 </div>
 <script id="pdata"></script>
@@ -210,7 +214,7 @@ function msg(){let L=["🛒 *Заказ с сайта*",""],i=0,t=totals();
 function upd(){$("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg())}
 function drawCart(){const ks=Object.keys(cart);
   $("items").innerHTML=ks.length?ks.map(k=>{const p=BY[k];if(!p)return"";return `<div class="row"><div class="t"><b>${esc(C[p.c])}: ${esc(p.t)}</b><span>${fmt(p.p)} · ${esc(p.n)}</span></div><div class="step"><button data-a="-" data-k="${k}">−</button><b>${cart[k]}</b><button data-a="+" data-k="${k}">+</button></div></div>`}).join(""):`<div class="empty">Заказ пуст</div>`;
-  $("tot").textContent=fmt(totals().s);$("hint").textContent="Наличие и сроки подтвердим в ответ.";upd()}
+  if(typeof pdfReset==="function")pdfReset();$("tot").textContent=fmt(totals().s);$("hint").textContent="Наличие и сроки подтвердим в ответ.";upd()}
 function refresh(){const y=scrollY;render();bar();if($("sheet").classList.contains("open"))drawCart();scrollTo(0,y)}
 const top_=()=>window.scrollTo({top:document.querySelector(".bar").offsetTop,behavior:"smooth"});
 document.addEventListener("click",e=>{
@@ -225,8 +229,80 @@ $("qc").addEventListener("click",()=>{$("q").value="";q="";$("qc").hidden=true;r
 $("openCart").addEventListener("click",()=>{drawCart();$("sheet").classList.add("open")});
 $("close").addEventListener("click",()=>$("sheet").classList.remove("open"));
 $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").classList.remove("open")});
-["fName","fAddr","fNote"].forEach(id=>$(id).addEventListener("input",upd));
+["fName","fAddr","fNote"].forEach(id=>$(id).addEventListener("input",()=>{upd();pdfReset()}));
 $("send").addEventListener("click",e=>{if(!Object.keys(cart).length){e.preventDefault();return}upd()});
+
+/* ---------- расчёт заказа в PDF (как у Tumar) ---------- */
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function wrapL(c,t,mw){const w=String(t).split(" "),L=[];let l="";for(const s of w){const tt=l?l+" "+s:s;if(c.measureText(tt).width>mw&&l){L.push(l);l=s}else l=tt}if(l)L.push(l);return L}
+function pdfPages(pages){ // pages: [{jpg,W,H,links:[{x,y,w,h,u}]}]
+  const enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const add=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length};
+  const obj=(n,body)=>{off[n]=len;add(n+" 0 obj\n");body();add("\nendobj\n")};
+  const pw=595.28,ph=841.89,cs=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`,N=pages.length,total=3+3*N;
+  add("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1,()=>add("<< /Type /Catalog /Pages 2 0 R >>"));
+  obj(2,()=>add(`<< /Type /Pages /Kids [${pages.map((_,i)=>(3+3*i)+" 0 R").join(" ")}] /Count ${N} >>`));
+  pages.forEach((p,i)=>{const n=3+3*i,{W,H}=p;
+    const L=(p.links||[]).map(a=>`<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [${(a.x/W*pw).toFixed(1)} ${(ph-(a.y+a.h)/H*ph).toFixed(1)} ${((a.x+a.w)/W*pw).toFixed(1)} ${(ph-a.y/H*ph).toFixed(1)}] /A << /S /URI /URI (${a.u.replace(/[()\\]/g,m=>"\\"+m)}) >> >>`).join(" ");
+    obj(n,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${n+1} 0 R >> >> /Contents ${n+2} 0 R /Annots [${L}] >>`));
+    obj(n+1,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpg.length} >>\nstream\n`);add(p.jpg);add("\nendstream")});
+    obj(n+2,()=>add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`))});
+  const x=len;add(`xref\n0 ${total}\n0000000000 65535 f \n${off.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")}trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(parts,{type:"application/pdf"})}
+let pdfFile=null,pdfUrl=null;
+async function makePdf(){
+  const ks=Object.keys(cart).filter(k=>BY[k]);if(!ks.length)return false;
+  try{await Promise.all(["800 40px Nunito","700 22px Nunito","500 22px Nunito"].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1240,H=1754,P=64,INK="#16212e",MUTE="#5f6b78",BLUE="#1e4e82",LINE="#dbe3ec",F=(w,px)=>`${w} ${px}px Nunito,-apple-system,"Segoe UI",Roboto,Arial,sans-serif`;
+  const imgs={};for(const k of ks){const c=BY[k].c;if(PH[c]&&!(c in imgs))imgs[c]=await loadImg("img/"+PH[c])}
+  const date=new Date(),ds=date.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
+  const no=String(date.getFullYear()).slice(2)+String(date.getMonth()+1).padStart(2,"0")+String(date.getDate()).padStart(2,"0")+"-"+String(date.getHours()).padStart(2,"0")+String(date.getMinutes()).padStart(2,"0");
+  const n=$("fName").value.trim(),a=$("fAddr").value.trim(),cm=$("fNote").value.trim();
+  const wa="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Здравствуйте! Получил расчёт заказа № "+no+" с сайта, хочу подтвердить.\n\n"+msg());
+  const pages=[];let c,g,y,pg=0;
+  const X={n:P,img:P+40,name:P+128,q:W-P-390,pr:W-P-200,sum:W-P};
+  const head=()=>{g.font=F(700,19);g.fillStyle=MUTE;g.fillText("№",X.n,y);g.fillText("Наименование",X.name,y);g.textAlign="right";g.fillText("Кол-во",X.q+50,y);g.fillText("Цена",X.pr+30,y);g.fillText("Сумма",X.sum,y);g.textAlign="left";y+=16;g.fillStyle=LINE;g.fillRect(P,y,W-2*P,2);y+=20};
+  const newPage=()=>{c=document.createElement("canvas");c.width=W;c.height=H;g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);pg++;
+    g.fillStyle="#17283d";g.fillRect(0,0,W,150);
+    g.fillStyle="#fff";g.font=F(800,40);g.fillText("ТОО «AGROVENT»",P,66);
+    g.font=F(500,21);g.fillStyle="#c9d6e6";g.fillText("Астана, ул. Серкебаева 13, БЦ «Дияр», офис 319",P,100);g.fillText("+7 702 767-08-98 · WhatsApp",P,128);
+    g.textAlign="right";g.fillStyle="#fff";g.font=F(800,32);g.fillText(pg===1?"Расчёт заказа":"Расчёт заказа · стр. "+pg,W-P,66);
+    g.font=F(500,21);g.fillStyle="#c9d6e6";g.fillText("№ "+no+" · "+ds,W-P,100);g.fillText("dflowkz.com/ventilyatory",W-P,128);g.textAlign="left";
+    y=196;
+    if(pg===1){const who=[["Клиент",n],["Компания / объект",a],["Комментарий",cm]].filter(r=>r[1]);
+      for(const[k,v]of who){g.font=F(500,22);g.fillStyle=MUTE;g.fillText(k,P,y);g.font=F(700,22);g.fillStyle=INK;for(const l of wrapL(g,v,W-2*P-260)){g.fillText(l,P+260,y);y+=30}y+=4}
+      if(who.length)y+=14}
+    head()};
+  const flush=links=>new Promise(r=>c.toBlob(async b=>{pages.push({jpg:new Uint8Array(await b.arrayBuffer()),W,H,links});r()},"image/jpeg",.9));
+  newPage();let i=0,cnt=0,sum=0;
+  for(const k of ks){const p=BY[k],q=cart[k],s=p.p*q;i++;cnt+=q;sum+=s;
+    g.font=F(700,22);const nl=wrapL(g,p.n,X.q-X.name-90);g.font=F(500,18);let cl=wrapL(g,C[p.c]+(p.s?" · "+p.s:""),X.q-X.name-90);if(cl.length>2){cl=cl.slice(0,2);cl[1]=cl[1].replace(/[\s·,]+$/,"")+"…"}
+    const rh=Math.max(84,nl.length*29+cl.length*24+18);
+    if(y+rh>H-60){await flush([]);newPage()}
+    const im=imgs[p.c];if(im){g.drawImage(im,X.img,y-6,72,72)}
+    g.font=F(700,20);g.fillStyle=MUTE;g.fillText(i,X.n,y+22);
+    let yy=y+22;g.font=F(700,22);g.fillStyle=INK;for(const l of nl){g.fillText(l,X.name,yy);yy+=29}
+    g.font=F(500,18);g.fillStyle=MUTE;for(const l of cl){g.fillText(l,X.name,yy);yy+=24}
+    g.textAlign="right";g.font=F(700,22);g.fillStyle=INK;g.fillText(q+" шт",X.q+50,y+22);g.font=F(500,21);g.fillText(fmt(p.p),X.pr+30,y+22);g.font=F(800,22);g.fillText(fmt(s),X.sum,y+22);g.textAlign="left";
+    y+=rh;g.fillStyle=LINE;g.fillRect(P,y-10,W-2*P,1);y+=8}
+  if(y+330>H-40){await flush([]);newPage();y-=40}
+  y+=24;g.font=F(500,24);g.fillStyle=MUTE;g.fillText(`Итого: ${ks.length} поз., ${cnt} шт`,P,y+10);
+  g.textAlign="right";g.font=F(800,58);g.fillStyle=BLUE;g.fillText(fmt(sum),W-P,y+18);g.textAlign="left";y+=60;
+  g.font=F(500,20);g.fillStyle=MUTE;for(const l of wrapL(g,"Предварительный расчёт по прайсу AGROVENT от 20.10 — не счёт и не договор. Наличие, сроки поставки и окончательную цену подтвердим в WhatsApp.",W-2*P)){g.fillText(l,P,y);y+=28}
+  y+=24;const by=y,bh=88;g.fillStyle="#25b264";g.beginPath();g.roundRect(P,by,W-2*P,bh,20);g.fill();
+  g.fillStyle="#fff";g.font=F(800,30);g.textAlign="center";g.fillText("Подтвердить заказ · WhatsApp +7 702 767-08-98",W/2,by+56);g.textAlign="left";
+  await flush([{x:P,y:by,w:W-2*P,h:bh,u:wa}]);
+  const pdf=pdfPages(pages);pdfFile=new File([pdf],"Расчёт заказа AGROVENT "+no+".pdf",{type:"application/pdf"});
+  if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(pdf);return true}
+$("pdfB").onclick=async()=>{const b=$("pdfB");b.textContent="Готовим PDF…";b.disabled=true;
+  try{if(!(await makePdf())){b.textContent="Добавьте товары в заказ";b.disabled=false;return}
+    const dl=$("pdfDl");dl.href=pdfUrl;dl.download=pdfFile.name;
+    const canShare=navigator.canShare&&navigator.canShare({files:[pdfFile]});
+    if(canShare){b.hidden=true;$("pdfR").hidden=false}else{b.textContent="PDF скачан — получить ещё раз";dl.click()}}
+  catch(e){console.error(e);b.textContent="Не получилось — попробуйте ещё раз"}b.disabled=false};
+$("pdfShare").onclick=()=>{if(pdfFile)navigator.share({files:[pdfFile],title:"Расчёт заказа AGROVENT"}).catch(()=>{})};
+const pdfReset=()=>{$("pdfR").hidden=true;$("pdfB").hidden=false;$("pdfB").textContent="Получить расчёт в PDF"};
 function start(D){load(D);chips();render();bar()}
 if(window.PDATA)start(window.PDATA);
 else fetch("products.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(start).catch(()=>{$("main").innerHTML='<div class="empty">Не удалось загрузить каталог. Обновите страницу.</div>'});
