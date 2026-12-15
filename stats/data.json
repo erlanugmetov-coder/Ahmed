@@ -1,10 +1,14 @@
 {
- "updated": "2026-12-14 19:02 (Алматы)",
+ "updated": "2026-12-15 17:00 (Алматы)",
  "catalogs": {
   "daniyar": {
    "open_total": null,
    "order_total": null,
    "by_day": {
+    "20261215": {
+     "open": null,
+     "order": null
+    },
     "20261214": {
      "open": null,
      "order": null
@@ -54,10 +58,6 @@
      "order": null
     },
     "20261202": {
-     "open": null,
-     "order": null
-    },
-    "20261201": {
      "open": null,
      "order": null
     }
@@ -67,6 +67,10 @@
    "open_total": null,
    "order_total": null,
    "by_day": {
+    "20261215": {
+     "open": null,
+     "order": null
+    },
     "20261214": {
      "open": null,
      "order": null
@@ -116,10 +120,6 @@
      "order": null
     },
     "20261202": {
-     "open": null,
-     "order": null
-    },
-    "20261201": {
      "open": null,
      "order": null
     }
@@ -129,6 +129,10 @@
    "open_total": null,
    "order_total": null,
    "by_day": {
+    "20261215": {
+     "open": null,
+     "order": null
+    },
     "20261214": {
      "open": null,
      "order": null
@@ -178,10 +182,6 @@
      "order": null
     },
     "20261202": {
-     "open": null,
-     "order": null
-    },
-    "20261201": {
      "open": null,
      "order": null
     }
@@ -191,6 +191,10 @@
    "open_total": null,
    "order_total": null,
    "by_day": {
+    "20261215": {
+     "open": null,
+     "order": null
+    },
     "20261214": {
      "open": null,
      "order": null
@@ -240,10 +244,6 @@
      "order": null
     },
     "20261202": {
-     "open": null,
-     "order": null
-    },
-    "20261201": {
      "open": null,
      "order": null
     }
@@ -253,6 +253,10 @@
    "open_total": null,
    "order_total": null,
    "by_day": {
+    "20261215": {
+     "open": null,
+     "order": null
+    },
     "20261214": {
      "open": null,
      "order": null
@@ -302,10 +306,6 @@
      "order": null
     },
     "20261202": {
-     "open": null,
-     "order": null
-    },
-    "20261201": {
      "open": null,
      "order": null
     }
