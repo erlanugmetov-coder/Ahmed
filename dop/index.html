@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DIGITAL FLOW — что можно добавить к сайту</title>
+<meta name="description" content="Дополнения к вашему каталогу: расчёт в PDF, ролик, свой домен, 2ГИС, фото, казахская версия, QR-код, 3D-конструктор.">
+<meta property="og:title" content="Что можно добавить к вашему сайту — DIGITAL FLOW">
+<meta property="og:description" content="Расчёт в PDF, ролик, свой домен, 2ГИС, фото, казахская версия, QR-код, 3D-конструктор.">
+<meta property="og:image" content="https://dflowkz.com/shkaf/og.jpg">
+<meta name="theme-color" content="#1f2328">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4f0;--ink:#1f2328;--mute:#666b70;--line:#e3dfd8;--card:#fff;--acc:#b5732f;--wa:#1faa59;--dark:#1f2328}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Inter Tight","Golos Text",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:5;background:rgba(246,244,240,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font:700 19px "Inter Tight",sans-serif;letter-spacing:.02em;text-decoration:none}
+.logo span{color:var(--acc)}
+.top a.w{font-weight:600;font-size:15px;color:var(--wa);text-decoration:none}
+.hero{padding:36px 0 8px}
+.kick{font-size:13px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+h1{font-size:clamp(32px,7vw,52px)}
+.lead{color:#3c4146;font-size:17px;margin-top:12px;max-width:46ch}
+.list{display:grid;gap:12px;margin:26px 0 8px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:start}
+.ic{grid-row:span 3;width:44px;height:44px;border-radius:12px;background:#f3ebe1;display:flex;align-items:center;justify-content:center;font-size:22px}
+.it h3{font-size:19px}
+.it p{color:var(--mute);font-size:15px;line-height:1.45}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
+.pr{font:700 19px "Inter Tight",sans-serif;color:var(--acc)}
+.pr small{font:500 13px "Golos Text",sans-serif;color:var(--mute);margin-left:4px}
+.want{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:12px;border:1.5px solid var(--wa);color:var(--wa);font-weight:600;font-size:15px;text-decoration:none}
+.inc{background:var(--dark);color:#fff;border-radius:16px;padding:18px;margin:14px 0}
+.inc h3{font-size:19px;margin-bottom:6px}
+.inc p{color:#c9cdd1;font-size:15px}
+.note{color:var(--mute);font-size:14px;margin:14px 0 28px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:14px;background:var(--wa);color:#fff;font-weight:600;font-size:17px;text-decoration:none;max-width:460px}
+footer{color:var(--mute);font-size:13px;padding:28px 0 40px}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="/studio/">DIGITAL <span>FLOW</span></a><a class="w" id="topWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div></div>
+<main class="wrap">
+  <div class="hero">
+    <div class="kick">К вашему сайту</div>
+    <h1>Что можно добавить</h1>
+    <p class="lead">Каталог уже работает. Если нужно больше — выберите, что добавить. Каждое дополнение — отдельно и по желанию.</p>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="inc">
+    <h3>Уже входит в обслуживание 5 000 ₸/мес</h3>
+    <p>Новые цены и товары, правки текста, проверка, что сайт открывается.</p>
+  </div>
+  <p class="note">Цены разовые, за работу. Домен и платные сервисы оплачивает владелец сайта — они остаются вашими.</p>
+  <a class="cta" id="mainWa" href="#" target="_blank" rel="noopener">Обсудить в WhatsApp</a>
+  <footer>DIGITAL FLOW · Ерлан · <a href="/studio/">наши работы</a></footer>
+</main>
+<script>
+const PHONE="77773666265";
+const A=[
+ ["📄","Расчёт заказа в PDF","Клиент собирает заказ и получает PDF с вашим названием, адресом, итогом и кнопкой «Подтвердить заказ» в WhatsApp. Удобно согласовать с начальством или бухгалтерией.","10 000 ₸",""],
+ ["🎬","Вертикальный ролик","15–25 секунд про ваш каталог или товары — для Instagram, статусов WhatsApp и рассылки клиентам. Из ваших фото и экранов сайта.","15 000 ₸","за ролик"],
+ ["🌐","Свой адрес сайта","Например, вашафирма.kz вместо dflowkz.com/… Выглядит солиднее, легко запомнить. Домен оформляем на вас.","10 000 ₸","+ домен"],
+ ["📍","2ГИС и Google Карты","Карточка фирмы со ссылкой на каталог, фото, адресом и часами работы — клиенты находят вас на карте и сразу видят цены.","10 000 ₸",""],
+ ["🖼","Обработка фото товаров","Белый или светлый фон, свет, обрезка — по вашим настоящим фото. Товар не подменяем.","5 000 ₸","до 10 фото"],
+ ["🇰🇿","Казахская версия","Второй язык сайта: переключатель «Қаз / Рус», названия разделов и кнопок на казахском.","10 000 ₸",""],
+ ["🔳","QR-код на каталог","QR для визитки, двери офиса, накладной или коробки — наводят камеру и сразу видят каталог. Макет наклейки готов к печати.","3 000 ₸",""],
+ ["🧊","3D-конструктор","Если товар делают под размер (шкафы, навесы, ворота, стеллажи): клиент сам собирает изделие в 3D и видит цену.","от 15 000 ₸",""]
+];
+const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+document.getElementById("list").innerHTML=A.map(([i,h,p,pr,sm])=>`<div class="it"><div class="ic">${i}</div><h3>${h}</h3><p>${p}</p><div class="row"><span class="pr">${pr}${sm?`<small>${sm}</small>`:""}</span><a class="want" href="${wa("Здравствуйте! Хочу добавить к сайту: "+h+".")}" target="_blank" rel="noopener">Хочу это</a></div></div>`).join("");
+document.getElementById("mainWa").href=document.getElementById("topWa").href=wa("Здравствуйте! Посмотрел, что можно добавить к сайту. Хочу обсудить.");
+</script>
+<script>{/* счётчик DIGITAL FLOW: открытия (без личных данных) */
+const NS="dflow-kz",SL="dop",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+if(!me){try{fetch("https://api.counterapi.dev/v1/"+NS+"/"+SL+"-open/up",{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(e){}}
+}</script>
+</body>
+</html>
