@@ -204,11 +204,11 @@ footer .cr a{color:#fff}
       <tr><td>Под дерево</td><td>26 000 ₸</td></tr>
       <tr><td>V-образные «реснички»</td><td>26 000 ₸</td></tr>
       <tr><th colspan="2">Ранчо</th></tr>
-      <tr><td>Ламель, за погонный метр<small>Сколько ламелей — зависит от зазора</small></td><td>3 200 ₸</td></tr>
+      <tr><td>Ламель 10 см, за погонный метр<small>Сколько ламелей — зависит от зазора</small></td><td>3 200 ₸</td></tr>
       <tr><th colspan="2">Евроштакетник</th></tr>
       <tr><td>Планка, за погонный метр<small>Зависит от укладки и зазора</small></td><td>от 650 ₸</td></tr>
       <tr><th colspan="2">Металлопланкен</th></tr>
-      <tr><td>Цена по запросу</td><td></td></tr>
+      <tr><td>Панели, за м²</td><td>32 000 ₸</td></tr>
       <tr><th colspan="2">Ворота с монтажом</th></tr>
       <tr><td>Распашные ворота с калиткой<small>Каркас и монтаж, заполнение на выбор</small></td><td>350 000 ₸</td></tr>
       <tr><td>Откатные ворота и калитка<small>Каркас и монтаж, заполнение на выбор</small></td><td>450 000 ₸</td></tr>
@@ -291,14 +291,14 @@ const nm=(A,k)=>A.find(x=>x.k===k).name;
 /* ---------- данные ---------- */
 const TV={
  jal:{about:"Наклонные ламели: двор не просматривается, но забор продувается. Покрытие на выбор: глянец, матовое двустороннее, под дерево, V‑образные «реснички».",price:"22 000–26 000 ₸ за м²",ph:["w02","w03","w00","w01","w04","w05","w07","w09","w13","w15"]},
- rancho:{about:"Горизонтальные ламели с зазором. Цена зависит от зазора: чем он меньше, тем больше ламелей на метр забора.",price:"3 200 ₸ за погонный метр ламели",ph:["w12","w08","w10","w16"]},
+ rancho:{about:"Горизонтальные ламели шириной 10 см с зазором. Цена зависит от зазора: чем он меньше, тем больше ламелей на метр забора.",price:"3 200 ₸ за погонный метр ламели",ph:["w12","w08","w10","w16"]},
  shtak:{about:"Вертикальные планки в один ряд или шахматкой. Много цветов, есть под дерево и белый.",price:"от 650 ₸ за погонный метр планки",ph:["w20","w21","w23","w26","w27","w28","w29","w19","w22","w24","w25"]},
- planken:{about:"Сплошные горизонтальные панели: двор закрыт полностью, забор выглядит как облицовка дома.",price:"цена по запросу",ph:["w18","w06"]}};
+ planken:{about:"Сплошные горизонтальные панели: двор закрыт полностью, забор выглядит как облицовка дома.",price:"32 000 ₸ за м²",ph:["w18","w06"]}};
 const TY=[
  {k:"jal",name:"Еврожалюзи",price:"22 000–26 000 ₸/м²",about:"Наклонные ламели: продувается, но не просматривается",img:"w02.jpg"},
  {k:"rancho",name:"Ранчо",price:"3 200 ₸/п.м. ламели",about:"Горизонтальные ламели с зазором",img:"w12.jpg"},
  {k:"shtak",name:"Евроштакетник",price:"от 650 ₸/п.м. планки",about:"В один ряд или шахматкой, много цветов",img:"w20.jpg"},
- {k:"planken",name:"Металлопланкен",price:"цена по запросу",about:"Сплошные горизонтальные панели",img:"w18.jpg"}];
+ {k:"planken",name:"Металлопланкен",price:"32 000 ₸/м²",about:"Сплошные горизонтальные панели",img:"w18.jpg"}];
 const XO={
  jal:{lab:"Покрытие",o:[{k:"gl",name:"Глянец",p:22000},{k:"mat",name:"Матовые двусторонние",p:24000},{k:"v",name:"V-образные «реснички»",p:26000}]},
  rancho:{lab:"Зазор между ламелями",o:[{k:"2",name:"2 см",g:.02},{k:"4",name:"4 см",g:.04},{k:"6",name:"6 см",g:.06}]},
@@ -316,8 +316,9 @@ const SEC=2.5;
 function perMeter(Hf){ // заполнение за погонный метр забора
   const x=XO[st.t]&&XO[st.t].o.find(o=>o.k===st.x);
   if(st.t==="jal"){const p=st.c==="wood"?26000:x.p;return {v:Hf*p,how:`${fm(Hf)} м² × ${p.toLocaleString("ru-RU")} ₸`}}
-  if(st.t==="rancho"){const n=Math.floor(Hf/(.15+x.g));return {v:n*3200,how:`${n} ламелей × 3 200 ₸`}}
+  if(st.t==="rancho"){const n=Math.floor(Hf/(.10+x.g));return {v:n*3200,how:`${n} ламелей × 3 200 ₸`}}
   if(st.t==="shtak"){const per=st.x==="ch"?2/(.118*2):1/(.118+x.g);const n=Math.round(per*10)/10;return {v:n*Hf*650,how:`≈${fm(n)} планки × ${fm(Hf)} м × 650 ₸`}}
+  if(st.t==="planken")return {v:Hf*32000,how:`${fm(Hf)} м² × 32 000 ₸`};
   return null}
 
 /* ---------- 3D ---------- */
@@ -374,7 +375,7 @@ function infill(g,x0,x1,H,m,mV,mF,y0=0){const w=x1-x0,cx=(x0+x1)/2,b=y0+.06;
     const put=(xx,z)=>{box(pw,h,.012,mV,xx,b+h/2,z,g);addGeo(new THREE.CylinderGeometry(pw/2,pw/2,.012,10,1,false,-Math.PI/2,Math.PI),mV,xx,b+h,z,Math.PI/2)};
     for(let i=0;i<n;i++)put(s0+i*step,.035);
     if(ch)for(let i=0;i<n-1;i++)put(s0+i*step+step/2,-.035)}
-  else if(st.t==="rancho"){const bh=.15,n=Math.floor((H-b)/(bh+x.g));for(let i=0;i<n;i++)box(w,bh,.025,m,cx,b+.03+bh/2+i*(bh+x.g),.03,g)}
+  else if(st.t==="rancho"){const bh=.10,n=Math.floor((H-b)/(bh+x.g));for(let i=0;i<n;i++)box(w,bh,.025,m,cx,b+.03+bh/2+i*(bh+x.g),.03,g)}
   else if(st.t==="planken"){const bh=.2,n=Math.floor((H-b-.02)/bh);for(let i=0;i<n;i++){box(w,bh-.008,.022,m,cx,b+.02+bh/2+i*bh,.03,g)}}
   else{const v=st.x==="v",step=.085,n=Math.floor((H-b-.04)/step);for(let i=0;i<n;i++){box(w,.1,.012,m,cx,b+.07+i*step,.03,g,v?(i%2?.5:-.5):-.6)}}}
 function build(){
