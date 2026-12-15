@@ -39,7 +39,7 @@ p{text-wrap:pretty}
 .tel{font-weight:600;text-decoration:none;white-space:nowrap;display:none}
 @media(min-width:720px){.tel{display:inline}}
 .pill{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;background:var(--wa);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
-.pill svg{width:18px;height:18px;flex:none}.pill,.acts{flex:none}
+.pill svg{width:18px;height:18px;flex:none}.wai{flex:none;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);color:var(--wa)}.wai svg{width:20px;height:20px;fill:var(--wa)}.pill,.acts{flex:none}
 @media(max-width:420px){.brand span{display:none}.pill{height:40px;padding:0 14px;font-size:14.5px}}
 .acts{display:flex;align-items:center;gap:16px}
 /* конструктор */
@@ -179,7 +179,7 @@ footer .cr a{color:#fff}
 <header class="top band"><div class="wrap">
   <a class="brand" href="#"><b>TUMAR</b><span>заборы, ворота, кровля</span></a>
   <div class="acts"><a class="tel" href="tel:+77055368289">8 705 536 82 89</a>
-  <a class="pill" id="waTop" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.7c1.56.67 2.17.73 2.95.62a2.5 2.5 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.1-.23-.16-.48-.28z"/></svg>WhatsApp</a></div>
+  <a class="wai" id="waTop" href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.7c1.56.67 2.17.73 2.95.62a2.5 2.5 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.1-.23-.16-.48-.28z"/></svg></a></div>
 </div></header>
 
 <main>
@@ -259,8 +259,8 @@ footer .cr a{color:#fff}
 </main>
 
 <footer class="band dark"><div class="wrap">
-  <div><h2>Пришлите расчёт, и мы назовём точную цену</h2><p class="mute">Ответим в WhatsApp и договоримся о замере.</p></div>
-  <div><a class="ph" href="tel:+77055368289">8 705 536 82 89</a><div style="margin-top:14px"><a class="pill" id="waBot" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+  <div><h2>Tumar — заборы и ворота</h2><p class="mute">Звоните, договоримся о замере. Кровлю и фасады тоже делаем.</p></div>
+  <div><a class="ph" href="tel:+77055368289">8 705 536 82 89</a>
   <p class="cr">TUMAR, центр кровли и ограждений. Сайт сделан в <a href="https://wa.me/77773666265" target="_blank" rel="noopener">DIGITAL FLOW</a></p></div>
 </div></footer>
 
@@ -474,7 +474,7 @@ function ui(np,gw,B){
   $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
   $("dims").insertAdjacentHTML("beforeend",`<strong>${total?"≈ "+tg(total):"цена по запросу"}</strong>`);$("barP").textContent=total?"≈ "+tg(total):"по запросу";$("barGo").href=$("send").href;
 }
-for(const id of ["waTop","waBot"])$(id).href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Здравствуйте! Пишу с сайта Tumar.");
+for(const id of ["waTop"])$(id).href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Здравствуйте! Пишу с сайта Tumar.");
 let sumVis=false;new IntersectionObserver(e=>{sumVis=e[0].isIntersecting;barUpd()}).observe($("sumBox"));
 function barUpd(){const t=$("cfg").getBoundingClientRect().top;$("bar").classList.toggle("on",!sumVis&&t<innerHeight*.3&&$("cfg").getBoundingClientRect().bottom>innerHeight)}
 addEventListener("scroll",()=>requestAnimationFrame(barUpd),{passive:true});
