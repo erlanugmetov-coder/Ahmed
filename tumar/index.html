@@ -81,6 +81,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .sum li span{flex:1}.sum li b{white-space:nowrap;font-weight:600;flex:none}
 .sum li small{display:block;color:var(--mute);font-size:13px}
 .sum .note{font-size:13px;color:var(--mute);margin-top:8px}
+.pdfb{display:flex;width:100%;align-items:center;justify-content:center;height:48px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none}
+.pdfb.on{background:var(--gr);color:#fff;border-color:transparent}.pdfr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pdfr .pdfb{margin-top:8px}.pdfr[hidden],.pdfb[hidden]{display:none}
 .sum .go{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:12px;background:var(--wa);color:#fff;font-weight:600;font-size:16px;text-decoration:none;margin-top:14px}
 /* виды */
 .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
@@ -252,7 +254,7 @@ footer .cr a{color:#fff}
         <div class="row"><div class="lbl">Столбы <b id="vP"></b></div><div class="opts" id="oP"></div></div>
         <div class="row"><div class="lbl">Цоколь <b id="vB"></b></div><div class="opts" id="oB"></div></div>
       </div>
-      <div class="sum" id="sumBox"><div id="sum"></div><a class="go" id="send" href="#" target="_blank" rel="noopener">Отправить расчёт в WhatsApp</a></div>
+      <div class="sum" id="sumBox"><div id="sum"></div><a class="go" id="send" href="#" target="_blank" rel="noopener">Отправить расчёт в WhatsApp</a><button class="pdfb" id="pdfB" type="button">Получить расчёт в PDF</button><div class="pdfr" id="pdfR" hidden><button class="pdfb on" id="pdfShare" type="button">Отправить PDF</button><a class="pdfb" id="pdfDl" href="#">Скачать PDF</a></div></div>
     </div>
   </div>
 </div></section>
@@ -308,6 +310,7 @@ const COL=[{k:"7024",name:"Графит",c:0x3f4447},{k:"8017",name:"Шокол�
 const PO=[{k:"metal",name:"Металл"},{k:"yb",name:"Кирпич жёлтый"},{k:"rb",name:"Кирпич красный"},{k:"white",name:"Белые (штукатурка)"},{k:"gran",name:"Гранит"}];
 const BS=[{k:"brick",name:"Кирпичный"},{k:"white",name:"Белый"},{k:"gran",name:"Гранит"},{k:"none",name:"Без цоколя"}];
 const GT=[{k:"none",name:"Без ворот"},{k:"wick",name:"Калитка"},{k:"swing",name:"Распашные + калитка",p:350000},{k:"slide",name:"Откатные + калитка",p:450000}];
+let LAST=null;
 const st={t:"jal",x:"mat",W:20,D:30,S:["f","l","r","b"],H:1.8,c:"7024",p:"yb",g:"slide",b:"gran"};
 const SIDES=[{k:"f",name:"Улица"},{k:"l",name:"Слева"},{k:"r",name:"Справа"},{k:"b",name:"Сзади"}];
 const SEC=2.5;
@@ -471,6 +474,7 @@ function ui(np,gw,B){
   if(gw){if(gt.p){total+=gt.p;lines.push([`${gt.name}: каркас и монтаж`,tg(gt.p)])}else lines.push(["Каркас калитки","по запросу"]);
     if(pm){const gf=pm.v*gFill;total+=gf;lines.push([`Заполнение ворот/калитки ${fm(gFill)} м`,tg(gf)])}}
   lines.push([`Столбы (${np} шт), ${st.b!=="none"?"цоколь, ":""}монтаж забора`,"по замеру"]);
+  LAST={lines,total,ok,parts,fl,xs,np};$("pdfR").hidden=true;$("pdfB").hidden=false;$("pdfB").textContent="Получить расчёт в PDF";
   $("sum").innerHTML=`<div class="t">Примерная стоимость${ok?"":" (без металлопланкена)"}</div><div class="p">${total?"≈ "+tg(total):"по запросу"}</div><ul>${lines.map(l=>`<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join("")}</ul><p class="note">Расчёт по прайсу Tumar. Точную цену назовём после замера.</p>`;
   const msg=`Здравствуйте! Собрал забор на сайте:\n— вид: ${nm(TY,st.t)}${xs?", "+xs:""}\n— ${st.D?`участок ${st.W} × ${st.D} м, забор: `:"забор только по улице: "}${parts} = ${fm(fl)} м, высота ${fm(st.H)} м\n— цвет: ${nm(COL,st.c)}${st.c!=="wood"?" (RAL "+st.c+")":""}\n— столбы: ${nm(PO,st.p).toLowerCase()}, ${np} шт\n— цоколь: ${nm(BS,st.b).toLowerCase()}\n— ${nm(GT,st.g).toLowerCase()}\n${total?"Сайт посчитал примерно "+tg(total)+" (без столбов и монтажа забора).\n":""}Посчитайте точно, пожалуйста. Когда можно на замер?`;
   $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
@@ -480,6 +484,71 @@ for(const id of ["waTop"])$(id).href="https://wa.me/"+PHONE+"?text="+encodeURICo
 let sumVis=false;new IntersectionObserver(e=>{sumVis=e[0].isIntersecting;barUpd()}).observe($("sumBox"));
 function barUpd(){const t=$("cfg").getBoundingClientRect().top;$("bar").classList.toggle("on",!sumVis&&t<innerHeight*.3&&$("cfg").getBoundingClientRect().bottom>innerHeight)}
 addEventListener("scroll",()=>requestAnimationFrame(barUpd),{passive:true});
+
+
+/* ---------- расчёт в PDF (рисуем лист на canvas, кладём JPEG в PDF) ---------- */
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function wrap(c,t,x,y,mw,lh){const w=t.split(" ");let l="";for(const s of w){const tt=l?l+" "+s:s;if(c.measureText(tt).width>mw&&l){c.fillText(l,x,y);y+=lh;l=s}else l=tt}if(l){c.fillText(l,x,y);y+=lh}return y}
+function cover(c,img,x,y,w,h,r){c.save();c.beginPath();c.roundRect(x,y,w,h,r);c.clip();const s=Math.max(w/img.width,h/img.height);c.drawImage(img,x+(w-img.width*s)/2,y+(h-img.height*s)/2,img.width*s,img.height*s);c.restore()}
+function pdfFrom(jpg,W,H,link){ // один лист A4 с картинкой и ссылкой на WhatsApp
+  const enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const add=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length};
+  const obj=(n,body)=>{off[n]=len;add(n+" 0 obj\n");body();add("\nendobj\n")};
+  const pw=595.28,ph=841.89,cs=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+  add("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1,()=>add("<< /Type /Catalog /Pages 2 0 R >>"));
+  obj(2,()=>add("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
+  const L=link.map(a=>`<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [${(a.x/W*pw).toFixed(1)} ${(ph-(a.y+a.h)/H*ph).toFixed(1)} ${((a.x+a.w)/W*pw).toFixed(1)} ${(ph-a.y/H*ph).toFixed(1)}] /A << /S /URI /URI (${a.u}) >> >>`).join(" ");
+  obj(3,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R /Annots [${L}] >>`));
+  obj(4,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);add(jpg);add("\nendstream")});
+  obj(5,()=>add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  const x=len;add(`xref\n0 6\n0000000000 65535 f \n${off.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(parts,{type:"application/pdf"})}
+let pdfFile=null,pdfUrl=null;
+async function makePdf(){
+  const d=LAST;if(!d)return;
+  R.render(scene,cam);const shot=await loadImg(cv.toDataURL("image/jpeg",.92));
+  try{await Promise.all(['700 40px "Inter Tight"','400 20px "Golos Text"','600 20px "Golos Text"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1240,H=1754,P=72,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  const F=(w,px,fam)=>`${w} ${px}px ${fam==="h"?'"Inter Tight"':'"Golos Text"'},-apple-system,"Segoe UI",sans-serif`;
+  const INK="#25282b",MUTE="#6d7276",WOOD="#a5672f",LINE="#e4e1dc";
+  g.fillStyle="#fff";g.fillRect(0,0,W,H);
+  g.fillStyle="#3b3f42";g.fillRect(0,0,W,150);
+  const logo=await loadImg("img/logo.jpg");if(logo){const lh=110,lw=logo.width*lh/logo.height;cover(g,logo,P,20,lw,lh,14)}
+  g.fillStyle="#fff";g.textAlign="right";g.font=F(700,34,"h");g.fillText("Расчёт забора",W-P,68);
+  g.font=F(400,22);g.fillStyle="#d9dcde";g.fillText(new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+" · сайт dflowkz.com/tumar",W-P,104);g.textAlign="left";
+  let y=184;
+  if(shot){const iw=W-2*P,ih=Math.min(440,iw*shot.height/shot.width);cover(g,shot,P,y,iw,ih,18);y+=ih+40}
+  const t=TY.find(x=>x.k===st.t),X=XO[st.t];
+  g.fillStyle=INK;g.font=F(700,44,"h");g.fillText(t.name+(d.xs?", "+d.xs:""),P,y+34);y+=92;
+  const rows=[["Участок",st.D?`${st.W} × ${st.D} м · ${d.parts}`:`забор только по улице ${st.W} м`],["Длина забора",fm(d.fl)+" м, высота "+fm(st.H)+" м"],["Цвет",nm(COL,st.c)+(st.c!=="wood"?" · RAL "+st.c:"")],["Столбы и цоколь",nm(PO,st.p)+" · "+nm(BS,st.b).toLowerCase()],["Ворота",nm(GT,st.g)]];
+  for(const[k,v]of rows){g.font=F(400,24);g.fillStyle=MUTE;g.fillText(k,P,y);g.fillStyle=INK;g.font=F(600,24);y=wrap(g,v,P+300,y,W-2*P-300,32)+8}
+  y+=8;g.fillStyle=LINE;g.fillRect(P,y,W-2*P,2);y+=44;
+  const strip=h=>h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+  for(const[l,v]of d.lines){const main=strip(l.split("<small>")[0]),sm=[...l.matchAll(/<small>(.*?)<\/small>/g)].map(m=>strip(m[1]));
+    g.font=F(600,25);g.fillStyle=INK;g.textAlign="right";g.fillText(v,W-P,y);g.textAlign="left";
+    const y0=y;y=wrap(g,main,P,y,W-2*P-300,32);g.font=F(400,21);g.fillStyle=MUTE;for(const s of sm)y=wrap(g,s,P,y,W-2*P-300,28);y=Math.max(y,y0+32)+14}
+  g.fillStyle=LINE;g.fillRect(P,y-8,W-2*P,2);y+=40;
+  g.font=F(400,24);g.fillStyle=MUTE;g.fillText("Примерная стоимость"+(d.ok?"":" (без металлопланкена)"),P,y);
+  g.font=F(700,64,"h");g.fillStyle=WOOD;g.textAlign="right";g.fillText(d.total?"≈ "+tg(d.total):"по запросу",W-P,y+12);g.textAlign="left";y+=52;
+  g.font=F(400,21);g.fillStyle=MUTE;y=wrap(g,"Предварительный расчёт по прайсу Tumar на дату выше — не договор и не счёт. Столбы, цоколь и монтаж в сумму не входят. Точную цену назовём после бесплатного замера.",P,y,W-2*P,28)+16;
+  const ph=TV[st.t].ph.slice(0,3),imgs=(await Promise.all(ph.map(p=>loadImg("img/"+p+".jpg")))).filter(Boolean);
+  const fh=H-150-y-30;
+  if(imgs.length&&fh>160){g.font=F(600,22);g.fillStyle=INK;g.fillText("Наши работы — "+t.name.toLowerCase(),P,y+8);y+=26;const gap=16,w=(W-2*P-gap*(imgs.length-1))/imgs.length,h=Math.min(fh-26,w*.75);imgs.forEach((im,i)=>cover(g,im,P+i*(w+gap),y,w,h,14));y+=h}
+  const by=H-130;g.fillStyle="#22a85a";g.beginPath();g.roundRect(P,by,W-2*P,84,18);g.fill();
+  g.fillStyle="#fff";g.font=F(700,30,"h");g.textAlign="center";g.fillText("Записаться на бесплатный замер · WhatsApp 8 705 536 82 89",W/2,by+53);g.textAlign="left";
+  const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.88));const jpg=new Uint8Array(await blob.arrayBuffer());
+  const wa="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Здравствуйте! Сделал расчёт забора на сайте, хочу записаться на замер.");
+  const pdf=pdfFrom(jpg,W,H,[{x:P,y:by,w:W-2*P,h:84,u:wa.replace(/[()\\]/g,m=>"\\"+m)}]);
+  pdfFile=new File([pdf],"Расчёт забора Tumar.pdf",{type:"application/pdf"});
+  if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(pdf);
+}
+$("pdfB").onclick=async()=>{const b=$("pdfB");b.textContent="Готовим PDF…";b.disabled=true;
+  try{await makePdf();const dl=$("pdfDl");dl.href=pdfUrl;dl.download=pdfFile.name;
+    const canShare=navigator.canShare&&navigator.canShare({files:[pdfFile]});
+    if(canShare){b.hidden=true;$("pdfR").hidden=false}else{b.textContent="PDF скачан — получить ещё раз";dl.click()}}
+  catch(e){b.textContent="Не получилось — попробуйте ещё раз"}b.disabled=false};
+$("pdfShare").onclick=()=>{if(pdfFile)navigator.share({files:[pdfFile],title:"Расчёт забора Tumar"}).catch(()=>{})};
 
 /* ---------- карточки видов ---------- */
 $("tyCards").innerHTML=TY.map(t=>`<button class="ty" data-k="${t.k}"><img src="img/${t.img}" alt="${t.name}"><b>${t.name}</b><span>${t.price}</span><small>${t.about}</small><u>Смотреть работы · ${TV[t.k].ph.length} фото →</u></button>`).join("");
