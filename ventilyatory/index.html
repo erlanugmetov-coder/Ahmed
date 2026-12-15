@@ -187,12 +187,12 @@ let C=[],P=[],BY={},cart={},cat=-1,grp="",q="",lim=40;
 try{cart=JSON.parse(localStorage.getItem("vk-cart2")||"{}")}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem("vk-cart2",JSON.stringify(cart))}catch(e){}};
 const norm=s=>s.toLowerCase().replace(/ё/g,"е").replace(/[×*x]/g,"x").replace(/[\s\-\/·,.№øØ]+/g,"");
-function load(D){C=D.cats;P=D.items.map(a=>({id:a[0],c:a[1],g:a[2],t:a[3],s:a[4],p:a[5],n:a[6]||a[3],k:norm(a[3]+a[4]+a[2]+D.cats[a[1]])}));BY={};P.forEach(p=>BY[p.id]=p);for(const k in cart)if(!BY[k])delete cart[k]}
+function load(D){C=D.cats;P=D.items.map(a=>({id:a[0],c:a[1],g:a[2],t:a[3],s:a[4],p:a[5],n:a[6]||a[3],k:norm(a[3]+a[4]+a[2]+D.cats[a[1]]+(a[7]||""))}));BY={};P.forEach(p=>BY[p.id]=p);for(const k in cart)if(!BY[k])delete cart[k]}
 function chips(){$("chips").innerHTML=`<button data-c="-1" class="${cat<0?"on":""}">Все разделы</button>`+C.map((c,i)=>`<button data-c="${i}" class="${cat===i?"on":""}">${esc(c)}</button>`).join("")}
 function row(p){const n=cart[p.id];return `<div class="it">${ic(p.c,"ric")}<div class="t"><b>${esc(p.t)}</b><span>${esc(p.s)}</span></div><div class="r"><em>${fmt(p.p)}</em>${n?`<div class="step"><button data-a="-" data-k="${p.id}">−</button><b>${n}</b><button data-a="+" data-k="${p.id}">+</button></div>`:`<button class="add" data-add="${p.id}">+ В заказ</button>`}</div></div>`}
 function list(arr){const sh=arr.slice(0,lim);return `<div class="list">${sh.map(row).join("")}</div>`+(arr.length>lim?`<button class="more" id="more">Показать ещё (${arr.length-lim})</button>`:"")}
 function render(){const M=$("main");
-  if(q){const w=q.split(/\s+/).map(norm).filter(Boolean);const r=P.filter(p=>w.every(x=>p.k.includes(x)));
+  if(q){const raw=q.split(/\s+/).filter(Boolean),sz=raw.filter(x=>/^\d+[,.]\d+$/.test(x)).map(x=>"№"+x.replace(".",",")),w=raw.filter(x=>!/^\d+[,.]\d+$/.test(x)).map(norm).filter(Boolean);const r=P.filter(p=>w.every(x=>p.k.includes(x))&&sz.every(s=>p.t.startsWith(s+" ")||p.g.endsWith(s)));
     M.innerHTML=`<h2>Найдено <small>${r.length}</small></h2>`+(r.length?list(r):`<div class="empty">Ничего не нашли. Напишите модель в WhatsApp — подберём.</div>`);return}
   if(cat<0){M.innerHTML=`<div class="tiles">`+C.map((c,i)=>{const it=P.filter(p=>p.c===i);const mn=Math.min(...it.map(p=>p.p));return `<button class="tile" data-c="${i}">${ic(i,"tic")}<b>${esc(c)}</b><span>${it.length} поз.</span><i>от ${fmt(mn)}</i></button>`}).join("")+`</div>`;return}
   const it=P.filter(p=>p.c===cat);const G=[...new Set(it.map(p=>p.g))].filter(Boolean);
