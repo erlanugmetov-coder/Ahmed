@@ -176,6 +176,10 @@ footer .cr a{color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .cimg{float:left;width:58px;height:38px;object-fit:contain;margin:0 10px 0 0;background:#fff;border-radius:6px}.pt td small{clear:none}
 #oK button img{height:26px;width:40px;object-fit:contain;vertical-align:middle;margin:-4px 6px -4px -4px;background:#fff;border-radius:4px}
+.band.alt{background:var(--soft)}.band.alt .aside{background:#fff}
+.card{background:#fff;border-radius:16px;padding:20px clamp(16px,3vw,28px);border:1px solid var(--line)}
+#caps .lead{color:var(--mute);margin:-4px 0 18px;max-width:640px}
+#cfg .sum{background:var(--soft)}
 </style>
 </head>
 <body>
@@ -198,10 +202,10 @@ footer .cr a{color:#fff}
   <div class="types" id="tyCards"></div>
 </div></section>
 
-<section class="band" id="price"><div class="wrap">
+<section class="band alt" id="price"><div class="wrap">
   <h2>Прайс</h2>
   <div class="pgrid">
-    <div style="overflow-x:auto"><table class="pt">
+    <div class="card" style="overflow-x:auto"><table class="pt">
       <tr><th colspan="2">Еврожалюзи, за м²</th></tr>
       <tr><td>Глянец</td><td>22 000 ₸</td></tr>
       <tr><td>Матовые двусторонние</td><td>24 000 ₸</td></tr>
@@ -213,7 +217,19 @@ footer .cr a{color:#fff}
       <tr><td>Планка, за погонный метр<small>Зависит от укладки и зазора</small></td><td>от 650 ₸</td></tr>
       <tr><th colspan="2">Металлопланкен</th></tr>
       <tr><td>Панели, за м²</td><td>32 000 ₸</td></tr>
-      <tr><th colspan="2">Парапеты на цоколь и забор, за погонный метр</th></tr>
+      <tr><th colspan="2">Ворота с монтажом</th></tr>
+      <tr><td>Распашные ворота с калиткой<small>Каркас и монтаж, заполнение на выбор</small></td><td>350 000 ₸</td></tr>
+      <tr><td>Откатные ворота и калитка<small>Каркас и монтаж, заполнение на выбор</small></td><td>450 000 ₸</td></tr>
+    </table></div>
+    <div class="aside"><h3>Что считаем после замера</h3><ul><li>Столбы и цоколь</li><li>Монтаж забора</li><li>Точный зазор и укладку</li></ul><p style="margin-top:12px;color:var(--mute)">Самые ходовые высоты — от 1,5 до 2 метров.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt2" id="caps"><div class="wrap">
+  <h2>Колпаки и парапеты</h2>
+  <p class="lead">Колпаки ZKING на кирпичные столбы и парапеты на цоколь — с монтажом. В 3D-конструкторе видно, как они смотрятся на вашем заборе.</p>
+  <div class="card" style="overflow-x:auto"><table class="pt">
+      <tr><th colspan="2">Парапеты на цоколь, за погонный метр</th></tr>
       <tr><td>Посадочный размер 35–40 см<small>Глянец · матовый · под дерево</small></td><td>6 000 · 6 500 · 7 000 ₸</td></tr>
       <tr><td>Ширина 25–35 см<small>Глянец · матовый · под дерево</small></td><td>5 000 · 5 500 · 6 000 ₸</td></tr>
       <tr><td>Ширина 13–25 см<small>Глянец · матовый · под дерево</small></td><td>4 000 · 4 500 · 5 000 ₸</td></tr>
@@ -225,15 +241,10 @@ footer .cr a{color:#fff}
       <tr><td><img class="cimg" src="img/cap-bo.jpg" alt="" loading="lazy">Бона<small>385 × 385 · 510 × 385</small></td><td>15 000 · 21 000 ₸</td></tr>
       <tr><td>Монтаж колпака<small>за 1 колпак</small></td><td>1 500 ₸</td></tr>
       <tr><td>Монтаж парапета<small>за 1 штуку — один пролёт между столбами</small></td><td>1 500 ₸</td></tr>
-      <tr><th colspan="2">Ворота с монтажом</th></tr>
-      <tr><td>Распашные ворота с калиткой<small>Каркас и монтаж, заполнение на выбор</small></td><td>350 000 ₸</td></tr>
-      <tr><td>Откатные ворота и калитка<small>Каркас и монтаж, заполнение на выбор</small></td><td>450 000 ₸</td></tr>
     </table></div>
-    <div class="aside"><h3>Что считаем после замера</h3><ul><li>Столбы и цоколь</li><li>Монтаж забора</li><li>Точный зазор и укладку</li></ul><p style="margin-top:12px;color:var(--mute)">Самые ходовые высоты — от 1,5 до 2 метров.</p></div>
-  </div>
 </div></section>
 
-<section class="band" id="faq" style="padding-top:0"><div class="wrap">
+<section class="band alt" id="faq"><div class="wrap">
   <h2>Вопросы</h2>
   <div class="faq">
     <details><summary>Почему цена на сайте примерная?</summary><p>Сайт считает заполнение забора и ворота по нашему прайсу. Столбы, цоколь и монтаж забора зависят от участка, их считаем после замера.</p></details>
@@ -245,7 +256,7 @@ footer .cr a{color:#fff}
   </div>
 </div></section>
 
-<section class="band" id="cfg" style="background:var(--soft)"><div class="wrap">
+<section class="band" id="cfg"><div class="wrap">
   <div class="intro"><h2>Посчитайте забор на свой участок</h2><p>Введите размер участка, отметьте, где нужен забор, выберите вид и ворота. Цена считается сразу по прайсу Tumar.</p></div>
   <div class="work">
     <div class="stage" id="stage"><canvas id="cv"></canvas>
