@@ -287,9 +287,9 @@ function fill(){
   if(stage===5){springs=[];spears=[];for(let i=0;i<16;i++){const x=i*265+150;trees.push({x,y:R(150,H-80),r:R(32,42)})}for(let i=0;i<10;i++)springs.push({x:i*420+300,y:R(170,H-70)})}
   if(stage===3){for(let i=0;i<16;i++){const x=i*270+120;trees.push({x,y:R(150,shoreY(x)-70),r:R(34,46)})}
     for(let i=0;i<9;i++){const x=i*470+380;nests.push({x,y:R(160,shoreY(x)-50),egg:0})}}
-  reefs=[];trial=null;if(stage===1){for(let i=0;i<8;i++)reefs.push({x:i*520+420,y:R(220,H-170),r:R(58,72),ph:R(0,6)})}
+  reefs=[];trial=null;if(stage===1){for(let i=0;i<8;i++)reefs.push({x:i*520+420,y:R(240,H-190),r:R(84,98),ph:R(0,6),g:R(0,6.283)})}
   for(let i=0;i<(stage===1?90:60);i++)food.push(spawnFood());
-  if(stage===1)for(const rf of reefs)for(let k=0;k<4;k++){const a=R(0,6.3),dd=R(0,rf.r*.3);food.push({x:rf.x+Math.cos(a)*dd,y:rf.y+Math.sin(a)*dd,r:R(4,6),k:'crumb',c:'#fff0a0',gold:1,ph:R(0,6)})}
+  if(stage===1)for(const rf of reefs)for(let k=0;k<4;k++){const a=R(0,6.3),dd=R(0,rf.r*.18);food.push({x:rf.x+Math.cos(a)*dd,y:rf.y+Math.sin(a)*dd,r:R(4,6),k:'crumb',c:'#fff0a0',gold:1,ph:R(0,6)})}
   for(let i=0;i<(stage===1?20:20);i++){const m=spawnMob();if(m.x-P.x<450&&m.x-P.x>-200)m.x+=600;mobs.push(m)}
   bubbles=[];for(let i=0;i<40;i++)bubbles.push({x:R(0,WORLD),y:R(0,H),r:R(1,3.5),v:R(.2,.7)});
 }
@@ -502,11 +502,18 @@ function step(){
     for(const m of mobs){if(m.warn>0)m.warn--;const rf=inReef(m.x,m.y,m.r*.5);if(rf){const dx=m.x-rf.x,dy=m.y-rf.y,d=Math.hypot(dx,dy)||1,k=rf.r+m.r*.5;m.x=rf.x+dx/d*k;m.y=rf.y+dy/d*k;m.vx=dx/d*1.5;m.vy=dy/d*1.5}}
     for(const f of food)if(f.glow>0)f.glow--;
     /* 16.12: скалы — пещеры-укрытия для всех; глубокая щель с золотой едой — только червячку */
-    if(sub<9)for(const rf of reefs){let dx=P.x-rf.x,dy=P.y-rf.y;if(Math.hypot(dx,dy)<1){dx=-1;dy=0}const d=Math.hypot(dx,dy),k=rf.r*.42+P.r*.5;if(d<k){P.x=rf.x+dx/d*k;P.y=rf.y+dy/d*k;if(t-coreT>500){coreT=t;say('Дальше узкая щель — пролезет только червячок 🪱',1800)}}}
-    heroCave=!!inReef(P.x,P.y);
+    /* 16.12: пещера — кольцо скал с ОДНИМ входом (rf.g); внутри укрытие; в центре щель с золотой едой — только червячку */
+    heroCave=false;
+    for(const rf of reefs){let dx=P.x-rf.x,dy=P.y-rf.y;if(Math.hypot(dx,dy)<1){dx=-1;dy=0}const d=Math.hypot(dx,dy);if(d>rf.r+P.r+12)continue;
+      const rIn=rf.r*.7,mid=(rIn+rf.r)/2,a=Math.atan2(dy,dx),df=Math.atan2(Math.sin(a-rf.g),Math.cos(a-rf.g)),gap=Math.cos(df)>0&&Math.abs(Math.sin(df))*d<P.r+10;
+      const core=rf.r*.24+P.r*.4,inn=Math.max(rIn-P.r*.6,core+4);let k=0;
+      if(!gap){if(d>=mid&&d<rf.r+P.r*.6)k=rf.r+P.r*.6;else if(d<mid&&d>inn)k=inn}
+      if(sub<9&&d<core){k=core;if(t-coreT>500){coreT=t;say('Дальше узкая щель — пролезет только червячок 🪱',1800)}}
+      if(k){P.x=rf.x+dx/d*k;P.y=rf.y+dy/d*k;if(!gap&&d>=mid&&!caveSeen&&t-coreT>500){coreT=t;say('Здесь стена — ищи вход в пещеру ✨',1600)}}
+      if(Math.hypot(P.x-rf.x,P.y-rf.y)<rIn)heroCave=true}
     if(heroCave){if(!caveSeen){caveSeen=true;say('Пещера! Здесь хищники тебя не найдут — отдохни 🪨',2400)}
       if(P.dcd>0)P.dcd=Math.max(0,P.dcd-2);if(sub>=6&&!shRdy)shT-=2;if(t%14===0)fx.push({x:P.x+R(-P.r,P.r),y:P.y+R(-P.r,P.r),vx:0,vy:-.5,l:24,c:'#8fe8ff'})}
-    if(sub>=9&&reefs.some(rf=>Math.hypot(rf.x-P.x,rf.y-P.y)<rf.r*.42)&&reefSeen>=0){reefSeen=-1;say('Червячок пролез в глубокую щель — тут золотая еда! ✨',2200)}
+    if(sub>=9&&reefs.some(rf=>Math.hypot(rf.x-P.x,rf.y-P.y)<rf.r*.24)&&reefSeen>=0){reefSeen=-1;say('Червячок пролез в глубокую щель — тут золотая еда! ✨',2200)}
     /* испытание древнего океана в конце главы */
     if(sub===9&&!trial&&progress()>=.95){trial={n:0,sp:[],portal:null,done:false};for(let i=0;i<5;i++)trial.sp.push({x:cam+W*.7+i*R(150,220),y:R(170,H-90),ph:R(0,6)});sfx('appear');
       setTimeout(()=>say('Испытание древнего океана! Собери 5 светящихся спор 🌟',2800),300)}
@@ -1110,12 +1117,16 @@ function draw(){
       ctx.fillStyle='#2f7a35';ctx.beginPath();ctx.arc(tr.x,tr.y,tr.r,0,7);ctx.fill();ctx.fillStyle='#3f9a45';for(const [ox,oy,rr] of [[-.35,-.3,.55],[.35,-.2,.5],[0,.25,.55]]){ctx.beginPath();ctx.arc(tr.x+ox*tr.r,tr.y+oy*tr.r,rr*tr.r,0,7);ctx.fill()}}
   }
   if(stage===1){
-    for(const rf of reefs){if(rf.x<cam-120||rf.x>cam+W+120)continue;
-      ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(rf.x+6,rf.y+rf.r*.75,rf.r*1.05,rf.r*.3,0,0,7);ctx.fill();
-      for(let k=0;k<7;k++){const a=k/7*Math.PI*2+rf.ph,rr=rf.r*.62,cx=rf.x+Math.cos(a)*rr,cy=rf.y+Math.sin(a)*rr,s2=rf.r*(.42+(k%3)*.06);
+    for(const rf of reefs){if(rf.x<cam-140||rf.x>cam+W+140)continue;const rIn=rf.r*.7,mr=rf.r*.85,ga=(Math.max(P.r,14)+12)/mr;
+      ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(rf.x+6,rf.y+rf.r*.85,rf.r*1.05,rf.r*.28,0,0,7);ctx.fill();
+      {const g=ctx.createRadialGradient(rf.x,rf.y,rf.r*.1,rf.x,rf.y,rIn);g.addColorStop(0,'rgba(40,120,140,.55)');g.addColorStop(1,'rgba(20,70,95,.45)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(rf.x,rf.y,rIn+2,0,7);ctx.fill()}
+      const n=12,span=Math.PI*2-ga*2;for(let k=0;k<n;k++){const a=rf.g+ga+span*(k+.5)/n,cx=rf.x+Math.cos(a)*mr,cy=rf.y+Math.sin(a)*mr,s2=rf.r*(.2+(k%3)*.025);
         const g=ctx.createRadialGradient(cx-s2*.3,cy-s2*.3,2,cx,cy,s2);g.addColorStop(0,'#3d5a70');g.addColorStop(1,'#152a3a');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,s2,0,7);ctx.fill();
-        ctx.fillStyle='rgba(120,255,200,'+(.4+.3*Math.sin(t*.06+k))+')';ctx.beginPath();ctx.arc(cx+s2*.3,cy-s2*.2,2,0,7);ctx.arc(cx-s2*.2,cy+s2*.3,1.5,0,7);ctx.fill()}
-      ctx.fillStyle='rgba(3,15,28,.6)';ctx.beginPath();ctx.arc(rf.x,rf.y,rf.r*.42,0,7);ctx.fill()}
+        if(k%2){ctx.fillStyle='rgba(120,255,200,'+(.35+.3*Math.sin(t*.06+k))+')';ctx.beginPath();ctx.arc(cx+s2*.3,cy-s2*.2,1.8,0,7);ctx.fill()}}
+      /* вход: светящиеся «фонарики» по краям и мягкий луч наружу */
+      const pl=.55+.45*Math.sin(t*.12);for(const sg of [-1,1]){const a=rf.g+sg*ga,cx=rf.x+Math.cos(a)*mr,cy=rf.y+Math.sin(a)*mr,gg=ctx.createRadialGradient(cx,cy,0,cx,cy,12);gg.addColorStop(0,'rgba(140,255,220,'+pl+')');gg.addColorStop(1,'rgba(140,255,220,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(cx,cy,12,0,7);ctx.fill()}
+      {const ex=rf.x+Math.cos(rf.g)*rf.r*1.25,ey=rf.y+Math.sin(rf.g)*rf.r*1.25,gg=ctx.createRadialGradient(ex,ey,0,ex,ey,26);gg.addColorStop(0,'rgba(140,255,220,'+(.18*pl)+')');gg.addColorStop(1,'rgba(140,255,220,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(ex,ey,26,0,7);ctx.fill()}
+      ctx.fillStyle='rgba(3,15,28,.65)';ctx.beginPath();ctx.arc(rf.x,rf.y,rf.r*.24,0,7);ctx.fill()}
     if(scan){ctx.strokeStyle='rgba(95,242,255,'+Math.max(0,.7-scan.r/430)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(scan.x,scan.y,scan.r,0,7);ctx.stroke()}
     if(trial&&!trial.done){for(const o of trial.sp){const s2=9+Math.sin(o.ph)*2;const g=ctx.createRadialGradient(o.x,o.y,1,o.x,o.y,s2*2.6);g.addColorStop(0,'rgba(255,250,200,.95)');g.addColorStop(.35,'rgba(120,240,255,.6)');g.addColorStop(1,'rgba(120,240,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,s2*2.6,0,7);ctx.fill();
         ctx.fillStyle='#fffbe0';ctx.beginPath();for(let k=0;k<8;k++){const a=k/8*Math.PI*2+o.ph*.3,rr=k%2?s2*.4:s2;ctx.lineTo(o.x+Math.cos(a)*rr,o.y+Math.sin(a)*rr)}ctx.fill()}
