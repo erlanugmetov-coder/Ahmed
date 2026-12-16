@@ -174,6 +174,8 @@ footer .cr a{color:#fff}
 .lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:16px}
 .lb.on{display:flex}.lb img{max-height:88vh;border-radius:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.cimg{float:left;width:58px;height:38px;object-fit:contain;margin:0 10px 0 0;background:#fff;border-radius:6px}.pt td small{clear:none}
+#oK button img{height:26px;width:40px;object-fit:contain;vertical-align:middle;margin:-4px 6px -4px -4px;background:#fff;border-radius:4px}
 </style>
 </head>
 <body>
@@ -215,12 +217,14 @@ footer .cr a{color:#fff}
       <tr><td>Посадочный размер 35–40 см<small>Глянец · матовый · под дерево</small></td><td>6 000 · 6 500 · 7 000 ₸</td></tr>
       <tr><td>Ширина 25–35 см<small>Глянец · матовый · под дерево</small></td><td>5 000 · 5 500 · 6 000 ₸</td></tr>
       <tr><td>Ширина 13–25 см<small>Глянец · матовый · под дерево</small></td><td>4 000 · 4 500 · 5 000 ₸</td></tr>
-      <tr><th colspan="2">Колпаки на столбы · коричневый, серый</th></tr>
-      <tr><td>Бона моно<small>385 × 385</small></td><td>6 000 ₸</td></tr>
-      <tr><td>Эверест<small>385 × 385 · 510 × 385</small></td><td>7 000 · 13 000 ₸</td></tr>
-      <tr><td>Эльбрус<small>385 × 385 · 510 × 385</small></td><td>8 000 · 14 000 ₸</td></tr>
-      <tr><td>Монблан<small>385 × 385 · 510 × 385</small></td><td>10 000 · 16 000 ₸</td></tr>
-      <tr><td>Бона<small>385 × 385 · 510 × 385</small></td><td>15 000 · 21 000 ₸</td></tr>
+      <tr><th colspan="2">Колпаки на столбы ZKING · коричневый, серый</th></tr>
+      <tr><td><img class="cimg" src="img/cap-bm.jpg" alt="" loading="lazy">Бона моно<small>385 × 385</small></td><td>6 000 ₸</td></tr>
+      <tr><td><img class="cimg" src="img/cap-ev.jpg" alt="" loading="lazy">Эверест<small>385 × 385 · 510 × 385</small></td><td>7 000 · 13 000 ₸</td></tr>
+      <tr><td><img class="cimg" src="img/cap-el.jpg" alt="" loading="lazy">Эльбрус<small>385 × 385 · 510 × 385</small></td><td>8 000 · 14 000 ₸</td></tr>
+      <tr><td><img class="cimg" src="img/cap-mb.jpg" alt="" loading="lazy">Монблан<small>385 × 385 · 510 × 385</small></td><td>10 000 · 16 000 ₸</td></tr>
+      <tr><td><img class="cimg" src="img/cap-bo.jpg" alt="" loading="lazy">Бона<small>385 × 385 · 510 × 385</small></td><td>15 000 · 21 000 ₸</td></tr>
+      <tr><td>Монтаж колпака<small>за 1 колпак</small></td><td>1 500 ₸</td></tr>
+      <tr><td>Монтаж парапета<small>за погонный метр</small></td><td>1 500 ₸</td></tr>
       <tr><th colspan="2">Ворота с монтажом</th></tr>
       <tr><td>Распашные ворота с калиткой<small>Каркас и монтаж, заполнение на выбор</small></td><td>350 000 ₸</td></tr>
       <tr><td>Откатные ворота и калитка<small>Каркас и монтаж, заполнение на выбор</small></td><td>450 000 ₸</td></tr>
@@ -489,7 +493,7 @@ function ui(np,gw,B){
   opts("oG",GT.map(x=>x.k),"g",k=>nm(GT,k));
   const ston=st.p!=="metal";$("rK").style.display=ston?"":"none";$("rR").style.display=B?"":"none";
   if(st.k==="bm")st.ks=385;
-  opts("oK",CAPS.map(x=>x.k),"k",k=>nm(CAPS,k));
+  opts("oK",CAPS.map(x=>x.k),"k",k=>(k==="none"?"":`<img src="img/cap-${k}.jpg" alt="">`)+nm(CAPS,k));
   const cp=CAPS.find(c=>c.k===st.k);$("oKs").style.display=$("oKc").style.display=st.k==="none"?"none":"";
   opts("oKs",CSZ.map(x=>x.k).filter(z=>!cp.p||cp.p[z]),"ks",k=>CSZ.find(c=>c.k===k).name);
   opts("oKc",CCOL.map(x=>x.k),"kc",k=>{const c=CCOL.find(c=>c.k===k);return `<span class="sw"><i style="background:${hex(c.c)}"></i>${c.name}</span>`});
@@ -515,10 +519,10 @@ function ui(np,gw,B){
   if(gw){if(gt.p){total+=gt.p;lines.push([`${gt.name}: каркас и монтаж`,tg(gt.p)])}else lines.push(["Каркас калитки","по запросу"]);
     if(pm){const gf=pm.v*gFill;total+=gf;lines.push([`Заполнение ворот/калитки ${fm(gFill)} м`,tg(gf)])}}
   let capTxt="",parTxt="";
-  if(st.p!=="metal"&&st.k!=="none"&&np>0){const cp=CAPS.find(c=>c.k===st.k),pr=cp.p[st.ks],f=pr*np;total+=f;capTxt=`${cp.name} ${CSZ.find(c=>c.k===st.ks).name}, ${nm(CCOL,st.kc).toLowerCase()}, ${np} шт`;
-    lines.push([`Колпаки на столбы ${cp.name} ${CSZ.find(c=>c.k===st.ks).name}<small>${np} шт × ${pr.toLocaleString("ru-RU")} ₸ · ${nm(CCOL,st.kc).toLowerCase()}</small>`,tg(f)])}
-  if(B&&st.r!=="none"&&fl>0){const pa=PAR.find(x=>x.k===st.r),pr=pa.p[st.rf],f=pr*fl;total+=f;parTxt=`ширина ${pa.name}, ${nm(PF,st.rf).toLowerCase()}, ${fm(fl)} м`;
-    lines.push([`Парапет на цоколь ${fm(fl)} м<small>ширина ${pa.name} · ${nm(PF,st.rf).toLowerCase()} · ${pr.toLocaleString("ru-RU")} ₸ за метр</small>`,tg(f)])}
+  if(st.p!=="metal"&&st.k!=="none"&&np>0){const cp=CAPS.find(c=>c.k===st.k),pr=cp.p[st.ks]+1500,f=pr*np;total+=f;capTxt=`${cp.name} ${CSZ.find(c=>c.k===st.ks).name}, ${nm(CCOL,st.kc).toLowerCase()}, ${np} шт`;
+    lines.push([`Колпаки на столбы ${cp.name} ${CSZ.find(c=>c.k===st.ks).name}<small>${np} шт × (${cp.p[st.ks].toLocaleString("ru-RU")} ₸ + монтаж 1 500 ₸) · ${nm(CCOL,st.kc).toLowerCase()}</small>`,tg(f)])}
+  if(B&&st.r!=="none"&&fl>0){const pa=PAR.find(x=>x.k===st.r),pr=pa.p[st.rf]+1500,f=pr*fl;total+=f;parTxt=`ширина ${pa.name}, ${nm(PF,st.rf).toLowerCase()}, ${fm(fl)} м`;
+    lines.push([`Парапет на цоколь ${fm(fl)} м<small>ширина ${pa.name} · ${nm(PF,st.rf).toLowerCase()} · ${pa.p[st.rf].toLocaleString("ru-RU")} ₸ + монтаж 1 500 ₸ за метр</small>`,tg(f)])}
   lines.push([`Столбы (${np} шт), ${st.b!=="none"?"цоколь, ":""}монтаж забора`,"по замеру"]);
   LAST={lines,total,ok,parts,fl,xs,np};$("pdfR").hidden=true;$("pdfB").hidden=false;$("pdfB").textContent="Получить расчёт в PDF";
   $("sum").innerHTML=`<div class="t">Примерная стоимость${ok?"":" (без металлопланкена)"}</div><div class="p">${total?"≈ "+tg(total):"по запросу"}</div><ul>${lines.map(l=>`<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join("")}</ul><p class="note">Расчёт по прайсу Tumar. Точную цену назовём после замера.</p>`;
@@ -577,7 +581,7 @@ async function makePdf(){
   g.fillStyle=LINE;g.fillRect(P,y-8,W-2*P,2);y+=40;
   g.font=F(400,24);g.fillStyle=MUTE;g.fillText("Примерная стоимость"+(d.ok?"":" (без металлопланкена)"),P,y);
   g.font=F(700,64,"h");g.fillStyle=WOOD;g.textAlign="right";g.fillText(d.total?"≈ "+tg(d.total):"по запросу",W-P,y+12);g.textAlign="left";y+=52;
-  g.font=F(400,21);g.fillStyle=MUTE;y=wrap(g,"Предварительный расчёт по прайсу Tumar на дату выше — не договор и не счёт. Столбы, цоколь и монтаж в сумму не входят. Точную цену назовём после бесплатного замера.",P,y,W-2*P,28)+16;
+  g.font=F(400,21);g.fillStyle=MUTE;y=wrap(g,"Предварительный расчёт по прайсу Tumar на дату выше — не договор и не счёт. Столбы, цоколь и монтаж забора в сумму не входят; монтаж колпаков и парапета — включён. Точную цену назовём после бесплатного замера.",P,y,W-2*P,28)+16;
   const ph=TV[st.t].ph.slice(0,3),imgs=(await Promise.all(ph.map(p=>loadImg("img/"+p+".jpg")))).filter(Boolean);
   const fh=H-150-y-30;
   if(imgs.length&&fh>160){g.font=F(600,22);g.fillStyle=INK;g.fillText("Наши работы — "+t.name.toLowerCase(),P,y+8);y+=26;const gap=16,w=(W-2*P-gap*(imgs.length-1))/imgs.length,h=Math.min(fh-26,w*.75);imgs.forEach((im,i)=>cover(g,im,P+i*(w+gap),y,w,h,14));y+=h}
