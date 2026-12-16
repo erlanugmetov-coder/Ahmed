@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ролики для Kaspi · DIGITAL FLOW</title>
+<style>
+:root{--bg:#f4f5f2;--card:#fff;--ink:#14191f;--mute:#5d6873;--acc:#e0611c;--ok:#1f9d55;--line:#e2e5e1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,Roboto,Arial,sans-serif}
+header{background:#14191f;color:#fff;padding:22px max(5vw,16px) 20px}
+h1{margin:0 0 6px;font-size:26px;line-height:1.15}
+header p{margin:0;color:#c8d0d8;font-size:15px}
+main{padding:16px max(5vw,16px) 40px;max-width:1100px;margin:0 auto}
+.how{background:#fff7ef;border:1px solid #f3d6bd;border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:15px}
+.how ol{margin:6px 0 0;padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+video{width:100%;aspect-ratio:9/16;max-height:50vh;background:#000;display:block;object-fit:contain}
+.b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+h2{margin:0;font-size:19px}
+.who{margin:0;color:var(--mute);font-size:14px}
+.btns{display:flex;gap:8px}
+.btns a,.btns button{flex:1;min-height:46px;border-radius:12px;font:700 15px/1 inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.sh{background:var(--ok);color:#fff;border:0}
+.dl{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.txt{background:#f6f7f5;border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-wrap}
+.cp{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.cp.ok{border-color:var(--ok);color:var(--ok)}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
+</style></head><body>
+<header><h1>Ролики для Kaspi</h1><p>9 примеров DIGITAL FLOW — отправлять продавцам в чат Kaspi</p></header>
+<main>
+<div class="how"><b>Как отправить в Kaspi:</b>
+<ol><li>Нажми «Отправить» под нужным роликом → выбери Kaspi (или «Скачать» → он появится в загрузках).</li>
+<li>В чате продавца — ролик через скрепку, потом текст (кнопка «Скопировать текст»).</li>
+<li>С перерывами, не всем подряд.</li></ol></div>
+<div class="grid" id="g"></div>
+</main>
+<footer>Ерлан · DIGITAL FLOW · +7 777 366 62 65</footer>
+<script>
+{
+const V=[
+["shkaf","Шкаф под размер","Мебельщикам: шкафы-купе, кухни, прихожие, корпусная мебель","шкафы и мебель на заказ","клиент сам вводит размер стены, видит шкаф в 3D — помещается ли — и присылает вам заявку уже с размерами"],
+["naves","Навес под размер","Навесы, козырьки, заборы, ворота","навесы","клиент сам задаёт размер двора, видит навес в 3D — помещаются ли машины — и присылает заявку уже с размерами"],
+["teplica","Теплица под участок","Теплицы","теплицы","клиент сам вводит место на участке, видит теплицу в 3D — помещается ли — и присылает заявку уже с размерами"],
+["uchastok","Баня и беседка на участке","Бани, беседки, бытовки, модульные дома","бани и беседки","клиент сам ставит баню или беседку на план своего участка, видит отступы — и присылает заявку уже с размерами"],
+["bruschatka","Брусчатка во дворе","Брусчатка, тротуарная плитка, бордюры","брусчатку и плитку","клиент сам вводит размер двора, выбирает плитку и раскладку — сайт считает м², штуки и поддоны, а заявка приходит вам готовой"],
+["shtory","Шторы на окно","Рулонные шторы, жалюзи, «день-ночь»","шторы и жалюзи","клиент сам вводит размер окна, выбирает ткань и цвет, видит штору на окне — и присылает заявку уже с размерами"],
+["vyveska","Вывеска на фасаде","Вывески, световые буквы, лайтбоксы","вывески","клиент сам вписывает текст, выбирает размер букв и видит вывеску на фасаде днём и ночью — заявка приходит вам уже с размерами"],
+["stellazhi","Стеллаж под размер","Стеллажи, металлические шкафы, торговое и складское оборудование","стеллажи","клиент сам собирает стеллаж под свой размер, видит его в 3D и отправляет заказ вам в WhatsApp с размерами"],
+["katalog","Каталог с заказом в WhatsApp","Всем оптовикам и продавцам товаров: продукты, стройматериалы, химия, упаковка и т. д.","товары","клиент сам выбирает товары с фото и ценами и одной кнопкой отправляет заказ вам в WhatsApp готовым списком"]];
+const t=v=>`Здравствуйте! Нашёл на Kaspi ваши ${v[3]}. Вот 30 секунд, как это может работать у вас: ${v[4]}.\n\nСделать такой пример на ваших ${v[0]==="katalog"?"товарах":"моделях"}? Бесплатно. Удобнее — напишите мне в WhatsApp +7 777 366 62 65.\nЕрлан`;
+const g=document.getElementById("g");
+g.innerHTML=V.map((v,i)=>`<div class="c"><video controls playsinline preload="none" poster="${v[0]}.jpg" src="${v[0]}.mp4"></video><div class="b"><h2>${v[1]}</h2><p class="who">${v[2]}</p><div class="btns"><button class="sh" data-i="${i}">Отправить</button><a class="dl" href="${v[0]}.mp4" download="${v[1]} - DIGITAL FLOW.mp4">Скачать</a></div><div class="txt" id="t${i}"></div><button class="cp" data-c="${i}">Скопировать текст</button></div></div>`).join("");
+V.forEach((v,i)=>document.getElementById("t"+i).textContent=t(v));
+g.addEventListener("click",async e=>{
+  const s=e.target.closest(".sh"),c=e.target.closest(".cp");
+  if(s){const v=V[+s.dataset.i];s.textContent="Готовлю…";
+    try{const b=await (await fetch(v[0]+".mp4")).blob();const f=new File([b],v[1]+" - DIGITAL FLOW.mp4",{type:"video/mp4"});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});
+      else{const a=document.createElement("a");a.href=v[0]+".mp4";a.download=f.name;document.body.appendChild(a);a.click();a.remove()}}
+    catch(err){}
+    s.textContent="Отправить"}
+  if(c){try{await navigator.clipboard.writeText(t(V[+c.dataset.c]));c.textContent="Скопировано ✓";c.classList.add("ok");setTimeout(()=>{c.textContent="Скопировать текст";c.classList.remove("ok")},1800)}catch(err){c.textContent="Выдели текст и скопируй"}}
+});
+}
+</script>
+</body></html>
