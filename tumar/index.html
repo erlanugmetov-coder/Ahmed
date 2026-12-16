@@ -224,7 +224,7 @@ footer .cr a{color:#fff}
       <tr><td><img class="cimg" src="img/cap-mb.jpg" alt="" loading="lazy">Монблан<small>385 × 385 · 510 × 385</small></td><td>10 000 · 16 000 ₸</td></tr>
       <tr><td><img class="cimg" src="img/cap-bo.jpg" alt="" loading="lazy">Бона<small>385 × 385 · 510 × 385</small></td><td>15 000 · 21 000 ₸</td></tr>
       <tr><td>Монтаж колпака<small>за 1 колпак</small></td><td>1 500 ₸</td></tr>
-      <tr><td>Монтаж парапета<small>за 1 штуку</small></td><td>1 500 ₸</td></tr>
+      <tr><td>Монтаж парапета<small>за 1 штуку — один пролёт между столбами</small></td><td>1 500 ₸</td></tr>
       <tr><th colspan="2">Ворота с монтажом</th></tr>
       <tr><td>Распашные ворота с калиткой<small>Каркас и монтаж, заполнение на выбор</small></td><td>350 000 ₸</td></tr>
       <tr><td>Откатные ворота и калитка<small>Каркас и монтаж, заполнение на выбор</small></td><td>450 000 ₸</td></tr>
@@ -331,7 +331,7 @@ const CSZ=[{k:385,name:"385 × 385"},{k:510,name:"510 × 385"}];
 const CCOL=[{k:"br",name:"Коричневый",c:0x4a2e24},{k:"gr",name:"Серый",c:0x8b8d8f}];
 const PAR=[{k:"none",name:"Без парапета"},{k:"s",name:"13–25 см",p:[4000,4500,5000]},{k:"m",name:"25–35 см",p:[5000,5500,6000]},{k:"l",name:"35–40 см",p:[6000,6500,7000]}];
 const PF=[{k:0,name:"Глянец"},{k:1,name:"Матовый"},{k:2,name:"Под дерево"}];
-let LAST=null;
+let LAST=null,SPANS=0;
 const st={t:"jal",x:"mat",W:20,D:30,S:["f","l","r","b"],H:1.8,c:"7024",p:"yb",g:"slide",b:"gran",k:"ev",ks:385,kc:"br",r:"m",rf:1};
 const SIDES=[{k:"f",name:"Улица"},{k:"l",name:"Слева"},{k:"r",name:"Справа"},{k:"b",name:"Сзади"}];
 const SEC=2.5;
@@ -433,7 +433,7 @@ function build(){
       if(st.k!=="none")capOn(px,H+.25,pw,mK);
       else{box(pw+.06,.07,pw+.06,mCap,px,H+.285,0,null);if(st.p==="white")box(pw-.08,.06,pw-.08,mCap,px,H+.35,0,null)}}
     else box(pw,H+.15,pw,mF,px,(H+.15)/2,0,null)};
-  for(const [a,b] of seg){const n=Math.max(1,Math.round((b-a)/SEC));for(let i=0;i<=n;i++)posts.add(+(a+(b-a)*i/n).toFixed(3));
+  for(const [a,b] of seg){const n=Math.max(1,Math.round((b-a)/SEC));SPANS+=n;for(let i=0;i<=n;i++)posts.add(+(a+(b-a)*i/n).toFixed(3));
     for(let i=0;i<n;i++){const s0=a+(b-a)*i/n+pw/2,s1=a+(b-a)*(i+1)/n-pw/2;infill(null,s0,s1,H,m,mV,mF,B);if(B){box(s1-s0,B,.3,mBase,(s0+s1)/2,B/2,0,null);
       if(parOn){box(s1-s0+.02,.03,.38,mR,(s0+s1)/2,B+.015,0,null);box(s1-s0+.02,.03,.24,mR,(s0+s1)/2,B+.045,0,null);box(s1-s0+.02,.02,.1,mR,(s0+s1)/2,B+.07,0,null)}
       else box(s1-s0+.02,.05,.36,mBcap,(s0+s1)/2,B+.025,0,null)}}}
@@ -449,7 +449,7 @@ function build(){
   return posts.size};
   const W=st.W,D=st.D,S=new Set(ES()),front=S.has("f");
   const gw=(!front||st.g==="none")?0:st.g==="wick"?1:st.g==="swing"?4.6:5.6;
-  BINS=new Map();let np=0;
+  BINS=new Map();let np=0;SPANS=0;
   const place={f:[0,D/2,0,W],b:[0,-D/2,Math.PI,W],l:[-W/2,0,Math.PI/2,D],r:[W/2,0,-Math.PI/2,D]};
   for(const k of ["f","l","r","b"]){if(!S.has(k))continue;const [x,z,ry,L]=place[k];XF.makeRotationY(ry).setPosition(x,0,z);np+=run(L,k==="f"?gw:0)}
   const corners=[["f","l"],["f","r"],["b","l"],["b","r"]].filter(([a,b])=>S.has(a)&&S.has(b)).length;np-=corners;XF.identity();
@@ -521,8 +521,8 @@ function ui(np,gw,B){
   let capTxt="",parTxt="";
   if(st.p!=="metal"&&st.k!=="none"&&np>0){const cp=CAPS.find(c=>c.k===st.k),pr=cp.p[st.ks]+1500,f=pr*np;total+=f;capTxt=`${cp.name} ${CSZ.find(c=>c.k===st.ks).name}, ${nm(CCOL,st.kc).toLowerCase()}, ${np} шт`;
     lines.push([`Колпаки на столбы ${cp.name} ${CSZ.find(c=>c.k===st.ks).name}<small>${np} шт × (${cp.p[st.ks].toLocaleString("ru-RU")} ₸ + монтаж 1 500 ₸) · ${nm(CCOL,st.kc).toLowerCase()}</small>`,tg(f)])}
-  if(B&&st.r!=="none"&&fl>0){const pa=PAR.find(x=>x.k===st.r),pr=pa.p[st.rf],f=pr*fl;total+=f;parTxt=`ширина ${pa.name}, ${nm(PF,st.rf).toLowerCase()}, ${fm(fl)} м`;
-    lines.push([`Парапет на цоколь ${fm(fl)} м<small>ширина ${pa.name} · ${nm(PF,st.rf).toLowerCase()} · ${pa.p[st.rf].toLocaleString("ru-RU")} ₸ за метр</small><small>монтаж — 1 500 ₸ за штуку, по замеру</small>`,tg(f)])}
+  if(B&&st.r!=="none"&&fl>0){const pa=PAR.find(x=>x.k===st.r),pr=pa.p[st.rf],f=pr*fl+SPANS*1500;total+=f;parTxt=`ширина ${pa.name}, ${nm(PF,st.rf).toLowerCase()}, ${fm(fl)} м, ${SPANS} шт`;
+    lines.push([`Парапет на цоколь ${fm(fl)} м<small>ширина ${pa.name} · ${nm(PF,st.rf).toLowerCase()} · ${pa.p[st.rf].toLocaleString("ru-RU")} ₸ за метр</small><small>монтаж: ${SPANS} шт (пролёты между столбами) × 1 500 ₸</small>`,tg(f)])}
   lines.push([`Столбы (${np} шт), ${st.b!=="none"?"цоколь, ":""}монтаж забора`,"по замеру"]);
   LAST={lines,total,ok,parts,fl,xs,np};$("pdfR").hidden=true;$("pdfB").hidden=false;$("pdfB").textContent="Получить расчёт в PDF";
   $("sum").innerHTML=`<div class="t">Примерная стоимость${ok?"":" (без металлопланкена)"}</div><div class="p">${total?"≈ "+tg(total):"по запросу"}</div><ul>${lines.map(l=>`<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join("")}</ul><p class="note">Расчёт по прайсу Tumar. Точную цену назовём после замера.</p>`;
@@ -581,7 +581,7 @@ async function makePdf(){
   g.fillStyle=LINE;g.fillRect(P,y-8,W-2*P,2);y+=40;
   g.font=F(400,24);g.fillStyle=MUTE;g.fillText("Примерная стоимость"+(d.ok?"":" (без металлопланкена)"),P,y);
   g.font=F(700,64,"h");g.fillStyle=WOOD;g.textAlign="right";g.fillText(d.total?"≈ "+tg(d.total):"по запросу",W-P,y+12);g.textAlign="left";y+=52;
-  g.font=F(400,21);g.fillStyle=MUTE;y=wrap(g,"Предварительный расчёт по прайсу Tumar на дату выше — не договор и не счёт. Столбы, цоколь и монтаж забора в сумму не входят; монтаж колпаков — включён, монтаж парапета — 1 500 ₸ за штуку. Точную цену назовём после бесплатного замера.",P,y,W-2*P,28)+16;
+  g.font=F(400,21);g.fillStyle=MUTE;y=wrap(g,"Предварительный расчёт по прайсу Tumar на дату выше — не договор и не счёт. Столбы, цоколь и монтаж забора в сумму не входят; монтаж колпаков и парапета — включён. Точную цену назовём после бесплатного замера.",P,y,W-2*P,28)+16;
   const ph=TV[st.t].ph.slice(0,3),imgs=(await Promise.all(ph.map(p=>loadImg("img/"+p+".jpg")))).filter(Boolean);
   const fh=H-150-y-30;
   if(imgs.length&&fh>160){g.font=F(600,22);g.fillStyle=INK;g.fillText("Наши работы — "+t.name.toLowerCase(),P,y+8);y+=26;const gap=16,w=(W-2*P-gap*(imgs.length-1))/imgs.length,h=Math.min(fh-26,w*.75);imgs.forEach((im,i)=>cover(g,im,P+i*(w+gap),y,w,h,14));y+=h}
