@@ -303,7 +303,7 @@ function startStage(n){
 }
 
 /* ---------- управление ---------- */
-cv.addEventListener('pointerdown',e=>{ptr.on=true;ptr.sx=e.clientX;ptr.sy=e.clientY});
+cv.addEventListener('pointerdown',e=>{ptr.on=true;ptr.id=e.pointerId;ptr.sx=e.clientX;ptr.sy=e.clientY});
 /* 16.12: умение — отдельной кнопкой справа внизу (движение пальцем и умение не мешают друг другу) */
 $('bAct').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tryDash()});
 function actInfo(){
@@ -327,9 +327,10 @@ function knife(){if(!(running&&stage===6&&sub>=3&&knifeT<=0))return false;knifeT
   if(n)say('Бронзовый нож! Волк убежал ⚒️',1200);
   if(sub>=4&&P.dcd<=0){P.dash=24;P.dcd=120;P.inv=Math.max(P.inv,24);for(let k=0;k<12;k++)fx.push({x:P.x,y:P.y,vx:-P.dir*R(1,4),vy:R(-1.5,1.5),l:24,c:'#e8d6a0'})}
   return true}
-function tryDash(){if(throwSpear())return;if(knife())return;if(running&&(stage===1&&sub>=1||stage===4&&sub>=4&&sub<9)&&P.dcd<=0){P.dash=22;P.dcd=150;if(stage===4)P.inv=Math.max(P.inv,26);sfx('dash');for(let k=0;k<12;k++)fx.push({x:P.x,y:P.y,vx:-P.dir*R(1,4),vy:R(-1.5,1.5),l:24,c:'#bff7ff'})}}
-addEventListener('pointermove',e=>{if(ptr.on){ptr.sx=e.clientX;ptr.sy=e.clientY}});
-addEventListener('pointerup',()=>ptr.on=false);addEventListener('pointercancel',()=>ptr.on=false);
+function tryDash(){if(throwSpear())return;if(knife())return;if(running&&(stage===1&&sub>=1||stage===4&&sub>=4&&sub<9)&&P.dcd<=0){P.dash=22;P.dcd=150;{const v=Math.hypot(P.vx,P.vy);if(v>.5){P.ddx=P.vx/v;P.ddy=P.vy/v}else{P.ddx=P.dir;P.ddy=0}const s0=speed();P.vx=P.ddx*s0*1.6;P.vy=P.ddy*s0*1.6}if(stage===4)P.inv=Math.max(P.inv,26);sfx('dash');for(let k=0;k<12;k++)fx.push({x:P.x,y:P.y,vx:-P.dir*R(1,4),vy:R(-1.5,1.5),l:24,c:'#bff7ff'})}}
+addEventListener('pointermove',e=>{if(ptr.on&&e.pointerId===ptr.id){ptr.sx=e.clientX;ptr.sy=e.clientY}});
+/* 16.12: отпускание пальца на кнопке не останавливает движение другим пальцем */
+addEventListener('pointerup',e=>{if(e.pointerId===ptr.id)ptr.on=false});addEventListener('pointercancel',e=>{if(e.pointerId===ptr.id)ptr.on=false});
 addEventListener('keydown',e=>{keys[e.key]=true});addEventListener('keyup',e=>{keys[e.key]=false});
 
 /* ---------- шаг игры ---------- */
@@ -398,6 +399,8 @@ function step(){
   let ax=0,ay=0;
   if(ptr.on){const tx=ptr.sx+cam,ty=ptr.sy,dx=tx-P.x,dy=ty-P.y,d=Math.hypot(dx,dy);if(d>6){ax=dx/d;ay=dy/d;const k=Math.min(1,d/60);ax*=k;ay*=k}}
   if(window.__zhAuto){const a=autoDir();ax=a[0];ay=a[1];if((stage===1&&sub>=1||stage===4&&sub>=4||stage===5&&sub>=4||stage===6&&sub>=3||stage===7&&sub>=1||stage===8&&sub>=3)&&Math.random()<.04)tryDash()}
+  /* рывок работает и без пальца на экране: летим туда, куда плыли */
+  if(P.dash>0&&Math.hypot(ax,ay)<.3){ax=P.ddx||P.dir;ay=P.ddy||0}
   if(keys.ArrowLeft||keys.a)ax-=1;if(keys.ArrowRight||keys.d)ax+=1;if(keys.ArrowUp||keys.w)ay-=1;if(keys.ArrowDown||keys.s)ay+=1;
   const sp=speed();
   const acc=stage===2&&sub>=3?.2:.12;P.vx+=(ax*sp-P.vx)*acc;P.vy+=(ay*sp-P.vy)*acc;
