@@ -337,17 +337,21 @@ addEventListener('keydown',e=>{keys[e.key]=true});addEventListener('keyup',e=>{k
 function speed(){let s=stage===1?2.6:3.0;if(perk==='fins')s*=1.25;if(stage===1&&sub>=1)s*=1.08;if(stage===1&&sub>=9)s*=1.1;if(stage===2&&sub>=3)s*=1.06;
   if(stage===4)s*=sub===0?1.1:sub===9?1.15:1;
   if(stage>=6)s*=1.35; /* на коне */
+  if(stage===1&&pw>0)s*=1.3; /* сила знания */
   if(stage===3){const w=wet(P.x,P.y);if(w)s*=sub>=7?.8:1;else s*=[.35,.6,.9,.9,.9,.9,.9,1.1,1.1,1.1][sub]}if(P.dash>0)s*=2.2;return s*(1-Math.min(.3,(P.r-goal().r0)*.006))}
 /* 16.12 глава 1 «как в фантастике»: эмоции телом, сканер, щит, подстройка, рифы, испытание */
-let heroCave=false,caveSeen=false,coreT=0,emo={sq:0,pulse:0,fear:0},scan=null,scanT=0,shRdy=true,shT=0,ease=1,hitLog=[],easeSeen=false,reefs=[],trial=null,reefSeen=0,colSeen=false;
+/* 16.12 «Сила знания»: после пузыря в пещере — волна, 8 с превосходства (хищники убегают, их можно съесть); ошибся — щит 4 с */
+let pw=0,pwSh=0,pwave=null,qFirstOk=false,pwSeen=0,
+    heroCave=false,caveSeen=false,coreT=0,emo={sq:0,pulse:0,fear:0},scan=null,scanT=0,shRdy=true,shT=0,ease=1,hitLog=[],easeSeen=false,reefs=[],trial=null,reefSeen=0,colSeen=false;
 const ABIL1=[null,['🌀','Жгутик','Рывок — жёлтая кнопка справа'],['👁️','Глазок-сканер','Волна находит еду и врагов'],['☀️','Фотосинтез','В лучах света растёшь сам'],['🦠','Колония','Вместе удары слабее'],['🦠','Большая колония','Осторожно: колючие клетки'],['🛡️','Многоклеточный','Щит держит один удар'],['🧽','Губка','Крошки сами плывут к тебе'],['🪼','Медуза','Щупальца усыпляют колючих'],['🪱','Червячок','Пролезает в глубокую щель — к золотой еде']];
 let ulT=0;function unlockShow(a){if(!a)return;$('ulE').textContent=a[0];$('ulS').textContent='НОВОЕ УМЕНИЕ';$('ulN').textContent=a[1];$('ulD').textContent=a[2];$('unlock').classList.add('on');clearTimeout(ulT);ulT=setTimeout(()=>$('unlock').classList.remove('on'),3200)}
 /* 16.12: споры, портал и пузырь знаний никогда не прячутся в скалах */
+function bubCave(){let best=null;for(const rf of reefs)if(rf.x>P.x+120&&rf.x<cam+W*2.2&&(!best||rf.x<best.x))best=rf;if(!best)for(const rf of reefs)if(rf.x>cam+W*.6&&(!best||rf.x<best.x))best=rf;if(bub)bub.cave=best||null}
 function outReef(o,pad){for(const rf of reefs){let dx=o.x-rf.x,dy=o.y-rf.y,d=Math.hypot(dx,dy);if(d<rf.r+pad){if(d<1){dx=0;dy=-1;d=1}o.x=rf.x+dx/d*(rf.r+pad);o.y=Math.max(150,Math.min(H-60,rf.y+dy/d*(rf.r+pad)))}}}
 function inReef(x,y,pad){for(const rf of reefs)if(Math.hypot(rf.x-x,rf.y-y)<rf.r+(pad||0))return rf;return null}
 let hits=0,hurtBy='',jawSeen=false,hideSeen=false,shadeSeen=false;
 function hurt(){
-  if(P.inv>0)return;
+  if(P.inv>0)return;if(stage===1&&(pw>0||pwSh>0))return;
   if(stage===1&&sub>=6&&shRdy){shRdy=false;shT=420;P.inv=60;emo.sq=8;sfx('clank');for(let i=0;i<16;i++)fx.push({x:P.x+R(-P.r,P.r)*1.3,y:P.y+R(-P.r,P.r)*1.3,vx:R(-3,3),vy:R(-3,3),l:24,c:'#7ff6ff'});say('Щит выдержал удар! 🛡️',1300);return}
   hits++;emo.sq=14;hitLog.push(t);hitLog=hitLog.filter(x=>t-x<1800);
   if(hitLog.length>=3&&ease>.75){ease=.72;if(!easeSeen){easeSeen=true;setTimeout(()=>say('Враги стали медленнее — у тебя получится! 🐢',2200),1500)}}
@@ -392,6 +396,8 @@ function autoDir(){let ax=0,ay=0;for(const m of mobs)if(m.pred){const dx=P.x-m.x
   if(best){ax+=(best.x-P.x)/bd;ay+=(best.y-P.y)/bd}else ax+=1;
   /* автопилот: стены пещер обходим по касательной */
   if(stage===1&&!heroCave)for(const rf of reefs){const dx=P.x-rf.x,dy=P.y-rf.y,d=Math.hypot(dx,dy)||1;if(d<rf.r+P.r+35){const tg=(ax*-dy+ay*dx)>=0?1:-1;ax+=dx/d*1.2+(-dy/d)*tg*1.5;ay+=dy/d*1.2+(dx/d)*tg*1.5}}
+  if(stage===1&&best&&best.cave&&!heroCave){const rf=best.cave,ex=rf.x+Math.cos(rf.g)*(rf.r+22),ey=rf.y+Math.sin(rf.g)*(rf.r+22),de=Math.hypot(ex-P.x,ey-P.y);
+    const tx=de>16?ex:rf.x+Math.cos(rf.g)*rf.r*.4,ty=de>16?ey:rf.y+Math.sin(rf.g)*rf.r*.4,dd=Math.hypot(tx-P.x,ty-P.y)||1;ax=(tx-P.x)/dd;ay=(ty-P.y)/dd}
   /* автопилот: из пещеры — только через вход */
   if(stage===1&&heroCave)for(const rf of reefs){const d=Math.hypot(P.x-rf.x,P.y-rf.y);if(d<rf.r*.7&&!(best&&Math.hypot(best.x-rf.x,best.y-rf.y)<rf.r*.7)){const ex=rf.x+Math.cos(rf.g)*(rf.r+30),ey=rf.y+Math.sin(rf.g)*(rf.r+30),mx=rf.x+Math.cos(rf.g)*rf.r*.5,my=rf.y+Math.sin(rf.g)*rf.r*.5;
     const tx=Math.hypot(P.x-mx,P.y-my)>14&&d<rf.r*.55?mx:ex,ty=tx===mx?my:ey,dd=Math.hypot(tx-P.x,ty-P.y)||1;ax=(tx-P.x)/dd;ay=(ty-P.y)/dd}}
@@ -498,9 +504,14 @@ function step(){
   }
   if(stage!==1)heroCave=false;
   if(stage===1){
+    if(pw>0){pw--;if(pw===90)say('Сила знания заканчивается…',1200)}if(pwSh>0)pwSh--;
+    if(pwave){pwave.r+=9;if(pwave.r>300)pwave=null}
+    for(const m of mobs){if(m.k!=='spiky'&&m.stun>0)m.stun--;
+      if(pw>0&&m.pred&&Math.hypot(m.x-P.x,m.y-P.y)<P.r+m.r*.8){const g=goal();P.r=Math.min(g.r1,P.r+(g.r1-g.r0)*.05);sfx('eat');emo.pulse=16;
+        for(let k=0;k<16;k++)fx.push({x:m.x,y:m.y,vx:R(-4,4),vy:R(-4,4),l:26,c:'#ffd27a'});say('Ням! Сила знания ⚡',900);Object.assign(m,spawnMob(cam+W+R(200,600)))}}
     if(emo.sq>0)emo.sq--;if(emo.pulse>0)emo.pulse--;
     let fear=0;for(const m of mobs)if(m.pred&&!(m.stun>0)){const d=Math.hypot(m.x-P.x,m.y-P.y)-m.r-P.r;if(d<140)fear=Math.max(fear,1-d/140)}
-    if(inReef(P.x,P.y))fear=0;emo.fear+=(fear-emo.fear)*.08;
+    if(inReef(P.x,P.y)||pw>0||pwSh>0)fear=0;emo.fear+=(fear-emo.fear)*.08;
     if(!hitLog.length||t-hitLog[hitLog.length-1]>2700)ease=Math.min(1,ease+.0005);
     if(sub>=6&&!shRdy&&--shT<=0)shRdy=true;
     if(sub>=2){if(--scanT<=0){scanT=200;scan={r:P.r,x:P.x,y:P.y}}
@@ -554,7 +565,7 @@ function step(){
     const scare=stage===5&&m.k==='cat'&&(sub>=2&&d<150||sub<=1&&inTree());
     if(scare&&d<240){m.vx+=(-dx/d*1.8-m.vx)*.1;m.vy+=(-dy/d*1.2-m.vy)*.1;m.lost=30;
       if(sub>=2&&!fireSeen){fireSeen=true;say('Огонь! Хищник боится факела 🔥',2200)}else if(sub<=1&&!treeSeen){treeSeen=true;say('Ты на дереве — хищник не достанет! 🌳',2200)}}
-    const hide=stage===1&&heroCave||scare||stage===4&&sub>=8&&inHole()||stage===2&&sub>=8&&P.y>H-P.r-50||stage===3&&m.env&&(m.env==='w')!==wet(P.x,P.y);
+    const hide=stage===1&&(heroCave||pw>0)||scare||stage===4&&sub>=8&&inHole()||stage===2&&sub>=8&&P.y>H-P.r-50||stage===3&&m.env&&(m.env==='w')!==wet(P.x,P.y);
     if(hide&&stage===1&&m.pred&&d<260){m.vx+=(-dx/d*1.4-m.vx)*.08;m.vy+=(-dy/d*1-m.vy)*.08;m.lost=30}
     if(hide&&stage===2&&m.pred&&d<220){m.vx+=(-dx/d*1.6-m.vx)*.08;m.vy+=(-dy/d*1.2-m.vy)*.08;m.lost=30;if(!hideSeen){hideSeen=true;say('Ты спрятался у дна — хищник тебя потерял!',2200)}}
     if(m.lost>0)m.lost--;
@@ -599,8 +610,12 @@ function step(){
     for(let k=0;k<24;k++)fx.push({x:P.x,y:P.y,vx:R(-4,4),vy:R(-4,4),l:30,c:'#fff3a0'})}
   /* пузырь знаний: появляется впереди, светится; подплыл — пауза и один вопрос */
   const th=bubSteps();
-  if(!bub&&bubN<th.length&&p>=th[bubN]){if(bubWait>0)bubWait--;else{bub={x:cam+W*.85,y:R(160,H-80),ph:0};sfx('appear');if(!bubSeen){bubSeen=true;say('Золотой пузырь знаний! Подплыви к нему ✨',2400)}}}
-  if(bub){if(stage===1)outReef(bub,26);bub.ph+=.05;bub.y=Math.max(150,Math.min(H-60,bub.y+Math.sin(bub.ph)*.5));bub.x-=.2;if(bub.x<cam-40)bub.x=cam+W*.85;
+  if(!bub&&bubN<th.length&&p>=th[bubN]){if(bubWait>0)bubWait--;else{bub={x:cam+W*.85,y:R(160,H-80),ph:0};if(stage===1)bubCave();sfx('appear');
+    if(stage===1)say(bubN===0?'Золотой пузырь знаний ждёт в пещере! Найди вход по огонькам ✨':'Пузырь знаний — в светящейся пещере ✨',2600);else if(!bubSeen){bubSeen=true;say('Золотой пузырь знаний! Подплыви к нему ✨',2400)}}}
+  if(bub&&bub.cave&&bub.cave.x<cam-160)bubCave();
+  if(bub&&bub.cave){const rf=bub.cave;bub.ph+=.05;bub.x=rf.x-Math.cos(rf.g)*rf.r*.47;bub.y=rf.y-Math.sin(rf.g)*rf.r*.47+Math.sin(bub.ph)*2;
+    if(Math.hypot(bub.x-P.x,bub.y-P.y)<P.r+20){openBubble();return}}
+  else if(bub){if(stage===1)outReef(bub,26);bub.ph+=.05;bub.y=Math.max(150,Math.min(H-60,bub.y+Math.sin(bub.ph)*.5));bub.x-=.2;if(bub.x<cam-40)bub.x=cam+W*.85;
     if(Math.hypot(bub.x-P.x,bub.y-P.y)<P.r+20){openBubble();return}}
   const nx=STEPS[sub+1]??1,stp=Math.max(0,Math.min(99,Math.floor((p-STEPS[sub])/(nx-STEPS[sub])*100)));
   const lab='Рост · '+(sub+1)+'/'+STEPS.length+' → '+NEXT[stage][sub].split(' ')[0]+' '+stp+'%';if(lab!==lastLab){lastLab=lab;$('grow').lastElementChild.textContent=lab}
@@ -1024,6 +1039,9 @@ function drawHero1(){
   if(emo.pulse>0){ctx.strokeStyle='rgba(255,250,190,'+(emo.pulse/16*.8)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(P.x,P.y,P.r*(1.05+(16-emo.pulse)*.05),0,7);ctx.stroke()}
   if(sub>=6){const on=shRdy;ctx.save();ctx.translate(P.x,P.y);ctx.rotate(t*.01);ctx.strokeStyle=on?'rgba(110,240,255,.85)':'rgba(110,240,255,'+(.15+.25*(1-shT/420))+')';ctx.lineWidth=on?2.5:1.5;
     ctx.beginPath();for(let k=0;k<=6;k++){const a=k/6*Math.PI*2,rr=P.r*1.32;k?ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.stroke();ctx.restore()}
+  if(pw>0){const g=ctx.createRadialGradient(P.x,P.y,P.r*.8,P.x,P.y,P.r*2.4);g.addColorStop(0,'rgba(255,215,90,.55)');g.addColorStop(1,'rgba(255,215,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(P.x,P.y,P.r*2.4,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(255,230,120,.95)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(P.x,P.y,P.r*1.6,-Math.PI/2,-Math.PI/2+Math.PI*2*pw/480);ctx.stroke()}
+  if(pwSh>0){ctx.strokeStyle='rgba(120,230,255,'+(.5+.4*Math.sin(t*.3))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(P.x,P.y,P.r*1.5,-Math.PI/2,-Math.PI/2+Math.PI*2*pwSh/240);ctx.stroke()}
   ctx.save();ctx.translate(P.x+jx,P.y+jy);ctx.scale(1+sq,1-sq);ctx.translate(-P.x,-P.y);drawHero1b();ctx.restore();
   if(sub===9&&trial&&!trial.done&&!trial.portal){const lab='🌟 '+trial.n+'/5';ctx.font='700 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(lab).width+12;ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.roundRect?ctx.roundRect(P.x-w/2,P.y-P.r*2.4-10,w,20,10):ctx.rect(P.x-w/2,P.y-P.r*2.4-10,w,20);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(lab,P.x,P.y-P.r*2.4)}
 }
@@ -1134,7 +1152,9 @@ function draw(){
       /* вход: светящиеся «фонарики» по краям и мягкий луч наружу */
       const pl=.55+.45*Math.sin(t*.12);for(const sg of [-1,1]){const a=rf.g+sg*ga,cx=rf.x+Math.cos(a)*mr,cy=rf.y+Math.sin(a)*mr,gg=ctx.createRadialGradient(cx,cy,0,cx,cy,12);gg.addColorStop(0,'rgba(140,255,220,'+pl+')');gg.addColorStop(1,'rgba(140,255,220,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(cx,cy,12,0,7);ctx.fill()}
       {const ex=rf.x+Math.cos(rf.g)*rf.r*1.25,ey=rf.y+Math.sin(rf.g)*rf.r*1.25,gg=ctx.createRadialGradient(ex,ey,0,ex,ey,26);gg.addColorStop(0,'rgba(140,255,220,'+(.18*pl)+')');gg.addColorStop(1,'rgba(140,255,220,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(ex,ey,26,0,7);ctx.fill()}
-      ctx.fillStyle='rgba(3,15,28,.65)';ctx.beginPath();ctx.arc(rf.x,rf.y,rf.r*.24,0,7);ctx.fill()}
+      ctx.fillStyle='rgba(3,15,28,.65)';ctx.beginPath();ctx.arc(rf.x,rf.y,rf.r*.24,0,7);ctx.fill();
+      if(bub&&bub.cave===rf){const pg=.5+.5*Math.sin(t*.08);ctx.strokeStyle='rgba(255,215,90,'+(.35+.35*pg)+')';ctx.lineWidth=5;ctx.beginPath();ctx.arc(rf.x,rf.y,rf.r*1.08+pg*6,0,7);ctx.stroke()}}
+    if(pwave){ctx.strokeStyle='rgba(255,220,90,'+Math.max(0,.9-pwave.r/330)+')';ctx.lineWidth=6;ctx.beginPath();ctx.arc(P.x,P.y,pwave.r,0,7);ctx.stroke()}
     if(scan){ctx.strokeStyle='rgba(95,242,255,'+Math.max(0,.7-scan.r/430)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(scan.x,scan.y,scan.r,0,7);ctx.stroke()}
     if(trial&&!trial.done){for(const o of trial.sp){const s2=9+Math.sin(o.ph)*2;const g=ctx.createRadialGradient(o.x,o.y,1,o.x,o.y,s2*2.6);g.addColorStop(0,'rgba(255,250,200,.95)');g.addColorStop(.35,'rgba(120,240,255,.6)');g.addColorStop(1,'rgba(120,240,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,s2*2.6,0,7);ctx.fill();
         ctx.fillStyle='#fffbe0';ctx.beginPath();for(let k=0;k<8;k++){const a=k/8*Math.PI*2+o.ph*.3,rr=k%2?s2*.4:s2;ctx.lineTo(o.x+Math.cos(a)*rr,o.y+Math.sin(a)*rr)}ctx.fill()}
@@ -1444,10 +1464,10 @@ function nextQ(){
   $('qHint').textContent='';$('qNext').style.display='none';$('qLook').style.display='none';$('qLook').dataset.u=q.look||'';$('qNext').textContent='Дальше';
   const box=$('qOpts');box.innerHTML='';
   if(!q.q){$('qText').textContent='';$('qNext').style.display='block';m.classList.add('on');return}
-  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+  qFirstOk=false;q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
     b.onclick=()=>{
       if($('qNext').style.display!=='none')return;
-      if(i===q.ok){b.classList.add('ok');if(first)window.DF_LOG&&DF_LOG(q.topic,true);$('qHint').textContent='';if(q.look)$('qLook').style.display='block';$('qNext').style.display='block';$('qNext').textContent=qBonus?'Верно! +3% роста':'Верно! Дальше';if(qBonus)bonus();sfx('ok')}
+      if(i===q.ok){b.classList.add('ok');if(first){qFirstOk=true;window.DF_LOG&&DF_LOG(q.topic,true)}$('qHint').textContent='';if(q.look)$('qLook').style.display='block';$('qNext').style.display='block';$('qNext').textContent=qBonus?'Верно! +3% роста':'Верно! Дальше';if(qBonus)bonus();sfx('ok')}
       else{b.classList.add('no');sfx('no');if(first){window.DF_LOG&&DF_LOG(q.topic,false,q.hint);window.DF_ERR&&DF_ERR(q.topic,q.q+' — ответ: '+o)}$('qHint').textContent=q.hint}
       first=false};
     box.appendChild(b)});
@@ -1461,8 +1481,14 @@ function bonus(){const g=goal();P.r=Math.min(g.r1,P.r+(g.r1-g.r0)*.03);for(let k
 function openBubble(){
   const q=[B1,B2,B3,B4,B5,B6,B7,B8][stage-1][bubN];markCard(stage+'-'+bubN);bubN++;bub=null;bubWait=240;
   running=false;ptr.on=false;sfx('open');
-  ask([q],()=>{running=true;P.inv=40},true);
+  ask([q],()=>{running=true;P.inv=40;if(stage===1)powerUp(qFirstOk)},true);
 }
+function powerUp(full){
+  if(full){pw=480;pwave={r:P.r};sfx('win');emo.pulse=24;
+    for(const m of mobs)if(m.pred&&Math.hypot(m.x-P.x,m.y-P.y)<280){m.stun=200;m.vx*=.2;m.vy*=.2}
+    for(let k=0;k<30;k++)fx.push({x:P.x,y:P.y,vx:R(-6,6),vy:R(-6,6),l:32,c:k%2?'#ffe066':'#fff6c0'});
+    say(pwSeen++<2?'Сила знания! ⚡ Хищники боятся тебя — догони и съешь!':'Сила знания! ⚡',2600)}
+  else{pwSh=240;sfx('appear');say('Щит знания на 4 секунды 🛡️ В следующий раз получится!',2400)}}
 
 /* ---------- переходы ---------- */
 function finishStage(){markCard(stage+'-F');
@@ -1534,7 +1560,7 @@ function showEnd(){const c=cards().filter(k=>/^\d-/.test(k)).length;$('dStat').t
 $('bAgain').onclick=()=>{clearSave();audioInit();$('mEnd').classList.remove('on');perk='';startStage(1)};
 /* для проверок */
 window.DF_ZHOL=()=>({stage,P,running,perk,cam,hits,t,progress:progress()});window.DF_ZHOL_W=()=>({food:food.map(o=>[o.x,o.y,o.r]),mobs:mobs.map(o=>[o.x,o.y,o.r,o.pred?1:0])});
-window.DF_ZHOL_B=()=>bub;window.DF_ZHOL_MAM=()=>mam;window.DF_ZHOL_F=()=>food;window.DF_ZHOL_RF=()=>reefs;window.DF_ZHOL_TR=()=>({trial,heroCave,sub});window.DF_ZHOL_BAG=()=>bag;window.DF_ZHOL_78=()=>({flw,runeN,haveSilk,flags,finDone,pk:pk.length});window.DF_ZHOL_M=()=>moist;window.DF_ZHOL_SND=()=>SND;window.DF_ZHOL_GROW=v=>{P.r=goal().r0+(goal().r1-goal().r0)*v};
+window.DF_ZHOL_B=()=>bub;window.DF_ZHOL_PW=()=>({pw,pwSh,cave:!!(bub&&bub.cave),mobs:mobs.filter(m=>m.pred).map(m=>[m.x,m.y,m.stun|0])});window.DF_ZHOL_MAM=()=>mam;window.DF_ZHOL_F=()=>food;window.DF_ZHOL_RF=()=>reefs;window.DF_ZHOL_TR=()=>({trial,heroCave,sub});window.DF_ZHOL_BAG=()=>bag;window.DF_ZHOL_78=()=>({flw,runeN,haveSilk,flags,finDone,pk:pk.length});window.DF_ZHOL_M=()=>moist;window.DF_ZHOL_SND=()=>SND;window.DF_ZHOL_GROW=v=>{P.r=goal().r0+(goal().r1-goal().r0)*v};
 }
 </script>
 <script>/* единая кнопка «← В начало» — слева в верхней панели */
