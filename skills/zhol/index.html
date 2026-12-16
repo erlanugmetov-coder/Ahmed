@@ -40,12 +40,30 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100d
 .choose button b{display:block;font-size:19px;overflow-wrap:anywhere;line-height:1.15}
 .choose button span{display:block;font-size:14px;opacity:.75;line-height:1.25}
 .choose button .e{font-size:40px;line-height:1.2}
+.act{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 8px);width:84px;height:84px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 35% 30%,#ffe27a,#f0a020);box-shadow:0 6px 0 #b06a00,0 8px 18px rgba(0,0,0,.35);display:none;flex-direction:column;align-items:center;justify-content:center;font-family:'Baloo 2',system-ui,sans-serif;color:#5a2d00;z-index:3;touch-action:none;-webkit-user-select:none;user-select:none;padding:0}
+.act.on{display:flex}.act b{font-size:34px;line-height:1}.act span{font-size:12px;font-weight:800;line-height:1.1}
+.act.cd{filter:grayscale(.85) brightness(.85)}.act:active{transform:translateY(3px);box-shadow:0 3px 0 #b06a00}
+.act.new{animation:actp 1s ease-in-out 3}@keyframes actp{50%{transform:scale(1.18)}}
+.ptiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.ptile{border:0;border-radius:16px;padding:10px 6px;background:#e6f6ff;font:800 15px/1.2 'Baloo 2',system-ui,sans-serif;color:#073b4c;cursor:pointer}
+.ptile .e{font-size:34px;display:block}.ptile.lock{background:#eee;color:#999;cursor:default}
+.pcard{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#e6f6ff;border-radius:14px;padding:8px 10px;margin:6px 0;font-size:15px;line-height:1.3}
+.pcard .e{font-size:26px}.pcard.lock{background:#eee;color:#999}
+.dipl{border:3px double #c8901a;border-radius:16px;background:#fff6dc;padding:10px;margin:6px 0 10px}
+.dipl b{display:block;font-size:22px;color:#8a5a00}.dipl .t{font-size:18px;font-weight:800}.dipl .s{font-size:15px;opacity:.8}
 .copy{font:600 12px/1.4 system-ui,sans-serif;color:rgba(7,59,76,.55);margin-top:10px}
 @media (max-width:420px){.hud .pill{font-size:14px;padding:6px 10px}.grow{min-width:70px}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<button class="act" id="bAct" aria-label="Умение"><b id="actE">💨</b><span id="actL">Рывок</span></button>
+<div class="modal" id="mPath" style="z-index:6"><div class="card">
+  <h2>🗺️ Мой путь</h2>
+  <div id="pathBody"></div>
+  <button class="pbtn" id="bPathBack" style="display:none">← Назад</button>
+  <button class="pbtn gold" id="bPathClose">Закрыть</button>
+</div></div>
 <div class="hud"><div class="pill" id="chap">Глава 1: Клетка</div></div>
 <div class="hud hud2"><div class="grow" id="grow"><i></i><span>Рост</span></div></div>
 <div id="msg"></div>
@@ -55,8 +73,10 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100d
   <h2>Путь жизни</h2>
   <p>Ты — крошечная клетка в древнем океане. Ешь крошки и тех, кто меньше тебя. Уплывай от больших!</p>
   <p class="note">Как играть: держи палец на экране — клетка плывёт к нему.</p>
+  <p class="note">Умения — большая жёлтая кнопка справа внизу.</p>
   <button class="pbtn gold" id="bCont" style="display:none">Продолжить</button>
   <button class="pbtn gold" id="bStart">Начать</button>
+  <button class="pbtn" id="bPath1">🗺️ Мой путь</button>
   <div class="copy">© 2026 Ерлан Нугметов · dflowkz.com</div>
 </div></div>
 
@@ -137,7 +157,9 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100d
 <div class="modal" id="mEnd"><div class="card">
   <div class="big">🦠➜🐟➜🦖➜🔥➜🏹➜🇰🇿</div>
   <h2>Ты прошёл весь путь — от клетки до Казахского ханства!</h2>
+  <div class="dipl"><div style="font-size:34px">🎓</div><b>Диплом</b><div class="t">Исследователь пути жизни</div><div class="s" id="dStat"></div><div class="s" id="dDate"></div></div>
   <p>Спасибо, что играл! Скоро — новые главы ✨</p>
+  <button class="pbtn" id="bPath2">🗺️ Мой путь</button>
   <button class="pbtn gold" id="bAgain">Играть снова</button>
   <div class="copy">© 2026 Ерлан Нугметов · dflowkz.com</div>
 </div></div>
@@ -163,7 +185,7 @@ const ptr={on:false,sx:0,sy:0}; const keys={};
 const S1={r0:12,r1:34}, S2={r0:16,r1:34}, S3={r0:16,r1:34}, S4={r0:16,r1:34}, S5={r0:16,r1:34}, S6={r0:16,r1:34}, S7={r0:16,r1:34}, S8={r0:16,r1:34};
 const STEPS10=[0,.1,.2,.3,.4,.5,.6,.7,.8,.9], STEPS5=[0,.2,.4,.6,.8]; let STEPS=STEPS10, sub=0; /* 12.12: новые главы — короткие, по 5 ступеней */
 /* ступени главы 1: клетка → жгутик → глазок → зелёная (свет) → колония → большая колония (колючие враги) → многоклеточный (рывок) → губка (притягивает крошки) → медуза (жалит колючих) → червячок с головой */
-const STEP_MSG=['','Ступень 2: у тебя вырос жгутик — плывёшь быстрее!','Ступень 3: появился глазок — крошки видно издалека!','Ступень 4: ты зелёный! В лучах света растёшь сам ☀️','Ступень 5: клетки держатся вместе — это колония!','Ступень 6: колония растёт! Осторожно: колючие клетки','Ступень 7: ты многоклеточный! Коснись экрана — рывок!','Ступень 8: ты губка — крошки сами плывут к тебе!','Ступень 9: ты медуза — жаль колючих щупальцами!','Ступень 10: ты червячок — у тебя есть голова!'];
+const STEP_MSG=['','Ступень 2: у тебя вырос жгутик — плывёшь быстрее!','Ступень 3: появился глазок — крошки видно издалека!','Ступень 4: ты зелёный! В лучах света растёшь сам ☀️','Ступень 5: клетки держатся вместе — это колония!','Ступень 6: колония растёт! Осторожно: колючие клетки','Ступень 7: ты многоклеточный! Кнопка справа — рывок!','Ступень 8: ты губка — крошки сами плывут к тебе!','Ступень 9: ты медуза — жаль колючих щупальцами!','Ступень 10: ты червячок — у тебя есть голова!'];
 const STEP_MSG2=['','Ступень 2: у тебя костяной панцирь — удары слабее!','Ступень 3: появились челюсти — рыбы твоего размера теперь еда!','Ступень 4: парные плавники — поворачиваешь ловчее!','Ступень 5: осторожно — появились акулы!','Ступень 6: у тебя чешуя — ещё крепче!','Ступень 7: лёгкие! Всплыви наверх — подыши воздухом','Ступень 8: век рыб — вокруг столько рыбок!','Ступень 9: плавники с косточками — спрячься у дна!','Ступень 10: у тебя шея — голова поворачивается!'];
 const STEP_MSG3=['','Ступень 2: у тебя лапы с пальцами — ползи по илу!','Ступень 3: ты вышел на сушу! Следи за капелькой — ныряй в воду 💧','Ступень 4: на суше есть еда — лови насекомых!','Ступень 5: ты земноводное! Кожа сохнет быстрее — чаще в воду','Ступень 6: икра в воде — за тобой плывут головастики!','Ступень 7: выросли первые леса — в тени кожа сохнет медленнее','Ступень 8: ты ящерица с чешуёй — больше не сохнешь!','Ступень 9: осторожно — огромные стрекозы!','Ступень 10: ты откладываешь яйца в скорлупе — найди гнездо 🥚'];
 /* «кто дальше»: кем станешь на следующей ступени (последний пункт — следующая глава) */
@@ -177,11 +199,11 @@ const NEXT=[[],['〰️ жгутик','👁️ глазок','🌿 зелёна�
  ['⚖️ законы','🚩 три жуза','🏹 батыры','👑 курултай','🏁 финиш']];
 let nextT=0;
 function sayNext(delay){clearTimeout(nextT);nextT=setTimeout(()=>{if(running)say('Дальше: '+NEXT[stage][sub],2200)},delay)}
-const STEP_MSG4=['','Ступень 2: длинная шея — достаёшь еду издалека!','Ступень 3: пластины и шипы — хищник отлетает!','Ступень 4: перья — холод не страшен! 🪶','Ступень 5: крылья — коснись экрана: прыжок-полёт!','Ступень 6: птицы — живые динозавры! 🐦','Ступень 7: ты аралозавр — динозавр из Казахстана! 🇰🇿','Ступень 8: рога и воротник — коснись экрана: таран!','Ступень 9: падают метеориты! Прячься в норах ☄️','Ступень 10: ты маленький пушистый зверёк — выживи!'];
-const STEP_MSG5=['','Ступень 2: каменные орудия — разбивай твёрдые орехи! 🪨','Ступень 3: огонь! Хищники боятся факела 🔥','Ступень 4: горы Каратау 🇰🇿 — у родника силы растут 💧','Ступень 5: копьё! Коснись экрана — бросок. Охота на мамонта 🦣'];
-const STEP_MSG6=['','Ступень 2: медь! Собирай зелёную руду 🟢','Ступень 3: печь! Неси руду к печи 🔥','Ступень 4: бронза = медь + олово! Коснись экрана — нож, волки убегут ⚒️','Ступень 5: колесница! Коснись экрана — рывок 🛞'];
-const STEP_MSG7=['','Ступень 2: сакский лук! Коснись экрана — стрела 🏹','Ступень 3: Золотой человек 🇰🇿 — собирай золото саков ✨','Ступень 4: Тюркский каганат 🇰🇿 — неси шёлк к посольству 🤝','Ступень 5: руны — своё письмо! Найди 5 камней с рунами 🪨'];
-const STEP_MSG8=['','Ступень 2: «Жеті жарғы» — помири спорящих ⚖️','Ступень 3: Ордабасы — собери флаги трёх жузов 🚩','Ступень 4: батыры! Защищай аулы — коснись экрана, стрела 🏹','Ступень 5: курултай! Приведи народ к Орде 👑'];
+const STEP_MSG4=['','Ступень 2: длинная шея — достаёшь еду издалека!','Ступень 3: пластины и шипы — хищник отлетает!','Ступень 4: перья — холод не страшен! 🪶','Ступень 5: крылья — кнопка справа: прыжок-полёт!','Ступень 6: птицы — живые динозавры! 🐦','Ступень 7: ты аралозавр — динозавр из Казахстана! 🇰🇿','Ступень 8: рога и воротник — кнопка справа: таран!','Ступень 9: падают метеориты! Прячься в норах ☄️','Ступень 10: ты маленький пушистый зверёк — выживи!'];
+const STEP_MSG5=['','Ступень 2: каменные орудия — разбивай твёрдые орехи! 🪨','Ступень 3: огонь! Хищники боятся факела 🔥','Ступень 4: горы Каратау 🇰🇿 — у родника силы растут 💧','Ступень 5: копьё! Кнопка справа — бросок. Охота на мамонта 🦣'];
+const STEP_MSG6=['','Ступень 2: медь! Собирай зелёную руду 🟢','Ступень 3: печь! Неси руду к печи 🔥','Ступень 4: бронза = медь + олово! Кнопка справа — нож, волки убегут ⚒️','Ступень 5: колесница! Кнопка справа — рывок 🛞'];
+const STEP_MSG7=['','Ступень 2: сакский лук! Кнопка справа — стрела 🏹','Ступень 3: Золотой человек 🇰🇿 — собирай золото саков ✨','Ступень 4: Тюркский каганат 🇰🇿 — неси шёлк к посольству 🤝','Ступень 5: руны — своё письмо! Найди 5 камней с рунами 🪨'];
+const STEP_MSG8=['','Ступень 2: «Жеті жарғы» — помири спорящих ⚖️','Ступень 3: Ордабасы — собери флаги трёх жузов 🚩','Ступень 4: батыры! Защищай аулы — кнопка справа, стрела 🏹','Ступень 5: курултай! Приведи народ к Орде 👑'];
 function msgs(){return [STEP_MSG,STEP_MSG2,STEP_MSG3,STEP_MSG4,STEP_MSG5,STEP_MSG6,STEP_MSG7,STEP_MSG8][stage-1]||STEP_MSG}
 /* главы 7–8: предметы (pk), места (spots), стрелы, свита */
 let pk=[],spots=[],flw=0,runeN=0,haveSilk=false,flags=0,finDone=false,seen7={};
@@ -266,7 +288,7 @@ function fill(){
   bubbles=[];for(let i=0;i<40;i++)bubbles.push({x:R(0,WORLD),y:R(0,H),r:R(1,3.5),v:R(.2,.7)});
 }
 function startStage(n){
-  stage=n;STEPS=n>=5?STEPS5:STEPS10;mam=null;flw=0;runeN=0;haveSilk=false;flags=0;finDone=false;seen7={};mamDone=false;spears=[];cam=0;P.x=200;P.y=H/2;P.vx=P.vy=0;P.r=goal().r0;P.inv=60;P.dash=0;P.dcd=0;sub=0;bub=null;bubN=0;bubWait=180;trail.length=0;lastLab='';
+  stage=n;try{if((+localStorage.getItem('zhol-reach')||0)<n)localStorage.setItem('zhol-reach',n)}catch(e){}STEPS=n>=5?STEPS5:STEPS10;mam=null;flw=0;runeN=0;haveSilk=false;flags=0;finDone=false;seen7={};mamDone=false;spears=[];cam=0;P.x=200;P.y=H/2;P.vx=P.vy=0;P.r=goal().r0;P.inv=60;P.dash=0;P.dcd=0;sub=0;bub=null;bubN=0;bubWait=180;trail.length=0;lastLab='';
   $('chap').textContent=['','Глава 1: Клетка','Глава 2: Рыба','Глава 3: Суша','Глава 4: Динозавры','Глава 5: Каменный век','Глава 6: Кони и бронза','Глава 7: Саки и тюрки','Глава 8: Казахское ханство'][n];moist=1;dryT=0;
   fill();running=true;saveGame();
   say(['','Ешь крошки — расти!','Ешь рачков и мальков!','Ешь мальков на мелководье — берег рядом!','Ешь растения и мелких ящерок — расти!','Собирай фрукты! На дереве хищник не достанет 🌳','Ты на коне — волки не догонят! Собирай яблоки 🍎','Юрта греет в холодной степи — заходи погреться 🏕️','Собирай семьи — веди народ в Жетысу 🐎'][n],1800);
@@ -275,7 +297,20 @@ function startStage(n){
 }
 
 /* ---------- управление ---------- */
-cv.addEventListener('pointerdown',e=>{ptr.on=true;ptr.sx=e.clientX;ptr.sy=e.clientY;tryDash()});
+cv.addEventListener('pointerdown',e=>{ptr.on=true;ptr.sx=e.clientX;ptr.sy=e.clientY});
+/* 16.12: умение — отдельной кнопкой справа внизу (движение пальцем и умение не мешают друг другу) */
+$('bAct').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tryDash()});
+function actInfo(){
+  if(stage===1&&sub>=6)return ['💨','Рывок',P.dcd>0];
+  if(stage===4&&sub>=4&&sub<9)return sub>=7?['🔱','Таран',P.dcd>0]:['🪽','Полёт',P.dcd>0];
+  if(stage===5&&sub>=4)return ['🗡️','Копьё',spCd>0];
+  if(stage===6&&sub>=3)return sub>=4?['🛞','Рывок',knifeT>0]:['🔪','Нож',knifeT>0];
+  if(stage===7&&sub>=1||stage===8&&sub>=3)return ['🏹','Стрела',spCd>0];
+  return null}
+let actKey='';
+function updAct(){const a=running?actInfo():null,b=$('bAct'),k=a?a[0]+a[1]:'';
+  if(k!==actKey){if(a&&actKey===''){b.classList.remove('new');void b.offsetWidth;b.classList.add('new')}actKey=k;b.classList.toggle('on',!!a);if(a){$('actE').textContent=a[0];$('actL').textContent=a[1]}}
+  if(a)b.classList.toggle('cd',!!a[2])}
 function throwSpear(){const bow=stage===7&&sub>=1||stage===8&&sub>=3;if(!(running&&(stage===5&&sub>=4||bow)&&spCd<=0))return false;spCd=bow?22:35;
   let tg=null,bd=bow?420:360;const c=mobs.filter(m=>m.k==='cat'||m.k==='wolf'||m.k==='raid');if(mam)c.push(mam);
   for(const m of c){const d=Math.hypot(m.x-P.x,m.y-P.y);if(d<bd){bd=d;tg=m}}
@@ -308,9 +343,9 @@ function hurt(){
   const g=goal();P.r=Math.max(g.r0,P.r-(g.r1-g.r0)*loss);P.inv=70;
   const shell=stage===2&&(sub>=1||perk==='armor')||stage===4&&sub>=2&&hurtBy==='rex';
   if(shell){P.shield=24;sfx('clank');for(let i=0;i<10;i++)fx.push({x:P.x+R(-P.r,P.r),y:P.y+R(-P.r,P.r),vx:R(-3,3),vy:R(-3,3),l:22,c:'#e9edf2'})}else sfx('hurt');
-  if(stage===8&&sub>=3)say('Ой! Набег! Коснись экрана — стрела 🏹');
-  else if(stage>=7)say(stage===7&&sub>=1?'Ой! Волк! Коснись экрана — стрела 🏹':'Ой! Волк!');
-  else if(stage===6)say(sub>=3?'Ой! Волк! Коснись экрана — нож ⚒️':'Ой! Волк!');
+  if(stage===8&&sub>=3)say('Ой! Набег! Кнопка справа — стрела 🏹');
+  else if(stage>=7)say(stage===7&&sub>=1?'Ой! Волк! Кнопка справа — стрела 🏹':'Ой! Волк!');
+  else if(stage===6)say(sub>=3?'Ой! Волк! Кнопка справа — нож ⚒️':'Ой! Волк!');
   else if(stage===5)say(hurtBy==='mam'?'Ой! Мамонт сильный — бей копьём издалека!':sub>=2?'Ой! Хищник! Держи факел ближе 🔥':'Ой! Хищник! Залезь на дерево 🌳');
   else if(stage===4)say(hurtBy==='met'?'Ой! Метеорит! Прячься в нору ☄️':sub>=2?'Шипы! Хищник отлетел 🛡️':'Ой! Хищный динозавр!');
   else if(stage===3)say(hurtBy==='drag'?'Ой! Стрекоза!':hurtBy==='amph'?'Ой! Большое земноводное!':'Ой! Хищная рыба!');
@@ -1052,7 +1087,7 @@ function draw(){
   }
   ctx.restore();
 }
-function loop(){const n=window.__zhSpd||1;for(let k=0;k<n;k++)step();draw();requestAnimationFrame(loop)}
+function loop(){const n=window.__zhSpd||1;for(let k=0;k<n;k++)step();draw();updAct();requestAnimationFrame(loop)}
 loop();
 
 /* ---------- звук: всё синтезируется кодом (WebAudio), без файлов ----------
@@ -1228,8 +1263,8 @@ const B5=[
 ];
 const F5={em:'🎨',fact:'Люди научились рисовать! Самому древнему известному рисунку — людям и кабану на стене пещеры в Индонезии — не меньше 51 тысячи лет. Скоро — кузница бронзы!'};
 const B6=[
- {em:'🐎',fact:'В Ботае, на севере Казахстана, около 5 500 лет назад люди держали лошадей и пили кобылье молоко. Это одни из самых ранних таких следов в мире.',
-  q:'Каких животных держали люди Ботая?',opts:['Лошадей','Слонов','Пингвинов'],ok:0,topic:'Ботай — древние кони',hint:'Подсказка: на ком ты сейчас скачешь?'},
+ {em:'🐎',fact:'В Ботае, на севере Казахстана, около 5 500 лет назад люди жили рядом с лошадьми. Возможно, они одними из первых в мире начали их приручать — учёные ещё спорят.',
+  q:'С какими животными жили люди Ботая?',opts:['Лошадей','Слонов','Пингвинов'],ok:0,topic:'Ботай — древние кони',hint:'Подсказка: на ком ты сейчас скачешь?'},
  {em:'🟢',fact:'Медь добывали из камня — руды. В Центральном Казахстане, в Аскаралы, нашли древние рудники и могилы рудокопов — одни из самых древних в Центральной Азии.',
   q:'Откуда брали медь?',opts:['Из камня — руды','Из воды','Из дерева'],ok:0,topic:'Медная руда',hint:'Подсказка: что ты сейчас собираешь?'},
  {em:'🔥',fact:'Руду плавили в печах — там очень жарко. Остатки древних плавильных печей нашли в Центральном Казахстане, например у Атасу.',
@@ -1295,13 +1330,13 @@ window.DF_ZHOL_LOOK=()=>ask([B4[6]],()=>{},true);
 $('lookBack').onclick=()=>{$('mLook').classList.remove('on');$('lookF').src='about:blank'};
 function bonus(){const g=goal();P.r=Math.min(g.r1,P.r+(g.r1-g.r0)*.03);for(let k=0;k<20;k++)fx.push({x:P.x,y:P.y,vx:R(-4,4),vy:R(-4,4),l:30,c:'#ffe066'})}
 function openBubble(){
-  const q=[B1,B2,B3,B4,B5,B6,B7,B8][stage-1][bubN];bubN++;bub=null;bubWait=240;
+  const q=[B1,B2,B3,B4,B5,B6,B7,B8][stage-1][bubN];markCard(stage+'-'+bubN);bubN++;bub=null;bubWait=240;
   running=false;ptr.on=false;sfx('open');
   ask([q],()=>{running=true;P.inv=40},true);
 }
 
 /* ---------- переходы ---------- */
-function finishStage(){
+function finishStage(){markCard(stage+'-F');
   running=false;ptr.on=false;sfx('win');
   if(stage<8)try{localStorage.setItem('zhol-save',JSON.stringify({st:stage+1,sub:0,perk}))}catch(e){} /* закрыли между главами — «Продолжить» откроет следующую */
   if(stage===1){
@@ -1327,7 +1362,7 @@ function finishStage(){
     setTimeout(()=>ask([F7],()=>{try{localStorage.setItem('zhol-best','7')}catch(e){}$('mKhan').classList.add('on')}),1500);
   }else{
     say('Глава 8 пройдена! Народ собрался на курултай!',2400);
-    setTimeout(()=>ask([F8],()=>{try{localStorage.setItem('zhol-best','8')}catch(e){}clearSave();$('mEnd').classList.add('on')}),1500);
+    setTimeout(()=>ask([F8],()=>{try{localStorage.setItem('zhol-best','8')}catch(e){}clearSave();showEnd()}),1500);
   }
 }
 $('bStart').onclick=()=>{audioInit();$('mStart').classList.remove('on');perk='';startStage(1)};
@@ -1346,6 +1381,27 @@ $('bBronze').onclick=()=>{$('mBronze').classList.remove('on');startStage(6)};
 $('bSaki').onclick=()=>{$('mSaki').classList.remove('on');startStage(7)};
 $('bKhan').onclick=()=>{$('mKhan').classList.remove('on');startStage(8)};
 $('cFins').onclick=()=>pick('fins');$('cArmor').onclick=()=>pick('armor');
+/* «Мой путь»: карта глав и альбом карточек-знаний (открываются, когда пузырь/карточка показаны) */
+const CHS=[['🦠','Клетка'],['🐟','Рыба'],['🦎','Суша'],['🦖','Динозавры'],['🔥','Каменный век'],['🐎','Кони и бронза'],['🏹','Саки и тюрки'],['🇰🇿','Казахское ханство']];
+function cards(){try{return JSON.parse(localStorage.getItem('zhol-cards')||'[]')}catch(e){return []}}
+function markCard(k){try{const c=cards();if(!c.includes(k)){c.push(k);localStorage.setItem('zhol-cards',JSON.stringify(c))}}catch(e){}}
+function chCards(n){const B=[B1,B2,B3,B4,B5,B6,B7,B8][n-1],F=[F1,F2,F3,F4,F5,F6,F7,F8][n-1];return B.map((q,i)=>[n+'-'+i,q]).concat([[n+'-F',F]])}
+const CARD_TOTAL=[1,2,3,4,5,6,7,8].reduce((a,n)=>a+chCards(n).length,0);
+function reach(){let r=1;try{r=Math.max(+localStorage.getItem('zhol-reach')||1,(+localStorage.getItem('zhol-best')||0)+1,(loadSave()||{}).st||1)}catch(e){}return Math.min(8,r)}
+function pathHome(){const c=cards(),r=reach();$('bPathBack').style.display='none';const box=$('pathBody');box.innerHTML='';const g=document.createElement('div');g.className='ptiles';
+  CHS.forEach((ch,i)=>{const n=i+1,b=document.createElement('button');b.className='ptile'+(n>r?' lock':'');
+    if(n>r)b.innerHTML='<span class="e">❓</span>???';
+    else{const all=chCards(n),got=all.filter(x=>c.includes(x[0])).length;b.innerHTML='<span class="e">'+ch[0]+'</span>';const nm=document.createElement('div');nm.textContent=ch[1];b.appendChild(nm);const st=document.createElement('div');st.textContent='📜 '+got+'/'+all.length;b.appendChild(st);b.onclick=()=>pathCh(n)}
+    g.appendChild(b)});box.appendChild(g);
+  const tot=document.createElement('p');tot.className='note';tot.textContent='📜 '+c.filter(k=>/^\d-/.test(k)).length+'/'+CARD_TOTAL;box.appendChild(tot)}
+function pathCh(n){const c=cards(),box=$('pathBody');box.innerHTML='';const h=document.createElement('p');h.style.fontWeight='800';h.textContent=CHS[n-1][0]+' '+CHS[n-1][1];box.appendChild(h);
+  for(const [k,q] of chCards(n)){const d=document.createElement('div');const open=c.includes(k);d.className='pcard'+(open?'':' lock');
+    const e=document.createElement('div');e.className='e';e.textContent=open?q.em:'🔒';const tx=document.createElement('div');tx.textContent=open?q.fact:'Ещё не найдено';d.appendChild(e);d.appendChild(tx);box.appendChild(d)}
+  $('bPathBack').style.display='block';$('pathBody').parentElement.scrollTop=0}
+function openPath(){pathHome();$('mPath').classList.add('on')}
+$('bPath1').onclick=openPath;$('bPath2').onclick=openPath;$('bPathBack').onclick=pathHome;$('bPathClose').onclick=()=>$('mPath').classList.remove('on');
+function showEnd(){const c=cards().filter(k=>/^\d-/.test(k)).length;$('dStat').textContent='🗺️ 8/8 · 📜 '+c+'/'+CARD_TOTAL;
+  try{$('dDate').textContent=new Date().toLocaleDateString('ru-RU')}catch(e){$('dDate').textContent=''}$('mEnd').classList.add('on')}
 $('bAgain').onclick=()=>{clearSave();audioInit();$('mEnd').classList.remove('on');perk='';startStage(1)};
 /* для проверок */
 window.DF_ZHOL=()=>({stage,P,running,perk,cam,hits,t,progress:progress()});window.DF_ZHOL_W=()=>({food:food.map(o=>[o.x,o.y,o.r]),mobs:mobs.map(o=>[o.x,o.y,o.r,o.pred?1:0])});
