@@ -211,6 +211,16 @@ footer .cr a{color:#fff}
       <tr><td>Планка, за погонный метр<small>Зависит от укладки и зазора</small></td><td>от 650 ₸</td></tr>
       <tr><th colspan="2">Металлопланкен</th></tr>
       <tr><td>Панели, за м²</td><td>32 000 ₸</td></tr>
+      <tr><th colspan="2">Парапеты на цоколь и забор, за погонный метр</th></tr>
+      <tr><td>Посадочный размер 35–40 см<small>Глянец · матовый · под дерево</small></td><td>6 000 · 6 500 · 7 000 ₸</td></tr>
+      <tr><td>Ширина 25–35 см<small>Глянец · матовый · под дерево</small></td><td>5 000 · 5 500 · 6 000 ₸</td></tr>
+      <tr><td>Ширина 13–25 см<small>Глянец · матовый · под дерево</small></td><td>4 000 · 4 500 · 5 000 ₸</td></tr>
+      <tr><th colspan="2">Колпаки на столбы · коричневый, серый</th></tr>
+      <tr><td>Бона моно<small>385 × 385</small></td><td>6 000 ₸</td></tr>
+      <tr><td>Эверест<small>385 × 385 · 510 × 385</small></td><td>7 000 · 13 000 ₸</td></tr>
+      <tr><td>Эльбрус<small>385 × 385 · 510 × 385</small></td><td>8 000 · 14 000 ₸</td></tr>
+      <tr><td>Монблан<small>385 × 385 · 510 × 385</small></td><td>10 000 · 16 000 ₸</td></tr>
+      <tr><td>Бона<small>385 × 385 · 510 × 385</small></td><td>15 000 · 21 000 ₸</td></tr>
       <tr><th colspan="2">Ворота с монтажом</th></tr>
       <tr><td>Распашные ворота с калиткой<small>Каркас и монтаж, заполнение на выбор</small></td><td>350 000 ₸</td></tr>
       <tr><td>Откатные ворота и калитка<small>Каркас и монтаж, заполнение на выбор</small></td><td>450 000 ₸</td></tr>
@@ -253,6 +263,8 @@ footer .cr a{color:#fff}
         <div class="row"><div class="lbl">Ворота и калитка <b id="vG"></b></div><div class="opts" id="oG"></div></div>
         <div class="row"><div class="lbl">Столбы <b id="vP"></b></div><div class="opts" id="oP"></div></div>
         <div class="row"><div class="lbl">Цоколь <b id="vB"></b></div><div class="opts" id="oB"></div></div>
+        <div class="row" id="rK"><div class="lbl">Колпаки на столбы <b id="vK"></b></div><div class="opts" id="oK"></div><div class="opts" id="oKs" style="margin-top:8px"></div><div class="opts" id="oKc" style="margin-top:8px"></div></div>
+        <div class="row" id="rR"><div class="lbl">Парапет на цоколь <b id="vR"></b></div><div class="opts" id="oR"></div><div class="opts" id="oRf" style="margin-top:8px"></div></div>
       </div>
       <div class="sum" id="sumBox"><div id="sum"></div><a class="go" id="send" href="#" target="_blank" rel="noopener">Отправить расчёт в WhatsApp</a><button class="pdfb" id="pdfB" type="button">Получить расчёт в PDF</button><div class="pdfr" id="pdfR" hidden><button class="pdfb on" id="pdfShare" type="button">Отправить PDF</button><a class="pdfb" id="pdfDl" href="#">Скачать PDF</a></div></div>
     </div>
@@ -310,8 +322,13 @@ const COL=[{k:"7024",name:"Графит",c:0x3f4447},{k:"8017",name:"Шокол�
 const PO=[{k:"metal",name:"Металл"},{k:"yb",name:"Кирпич жёлтый"},{k:"rb",name:"Кирпич красный"},{k:"white",name:"Белые (штукатурка)"},{k:"gran",name:"Гранит"}];
 const BS=[{k:"brick",name:"Кирпичный"},{k:"white",name:"Белый"},{k:"gran",name:"Гранит"},{k:"none",name:"Без цоколя"}];
 const GT=[{k:"none",name:"Без ворот"},{k:"wick",name:"Калитка"},{k:"swing",name:"Распашные + калитка",p:350000},{k:"slide",name:"Откатные + калитка",p:450000}];
+const CAPS=[{k:"none",name:"Без колпаков"},{k:"bm",name:"Бона моно",p:{385:6000}},{k:"ev",name:"Эверест",p:{385:7000,510:13000}},{k:"el",name:"Эльбрус",p:{385:8000,510:14000}},{k:"mb",name:"Монблан",p:{385:10000,510:16000}},{k:"bo",name:"Бона",p:{385:15000,510:21000}}];
+const CSZ=[{k:385,name:"385 × 385"},{k:510,name:"510 × 385"}];
+const CCOL=[{k:"br",name:"Коричневый",c:0x4a2e24},{k:"gr",name:"Серый",c:0x8b8d8f}];
+const PAR=[{k:"none",name:"Без парапета"},{k:"s",name:"13–25 см",p:[4000,4500,5000]},{k:"m",name:"25–35 см",p:[5000,5500,6000]},{k:"l",name:"35–40 см",p:[6000,6500,7000]}];
+const PF=[{k:0,name:"Глянец"},{k:1,name:"Матовый"},{k:2,name:"Под дерево"}];
 let LAST=null;
-const st={t:"jal",x:"mat",W:20,D:30,S:["f","l","r","b"],H:1.8,c:"7024",p:"yb",g:"slide",b:"gran"};
+const st={t:"jal",x:"mat",W:20,D:30,S:["f","l","r","b"],H:1.8,c:"7024",p:"yb",g:"slide",b:"gran",k:"ev",ks:385,kc:"br",r:"m",rf:1};
 const SIDES=[{k:"f",name:"Улица"},{k:"l",name:"Слева"},{k:"r",name:"Справа"},{k:"b",name:"Сзади"}];
 const SEC=2.5;
 const ES=()=>st.D===0?["f"]:st.S;
@@ -382,6 +399,12 @@ function infill(g,x0,x1,H,m,mV,mF,y0=0){const w=x1-x0,cx=(x0+x1)/2,b=y0+.06;
   else if(st.t==="rancho"){const bh=.10,n=Math.floor((H-b)/(bh+x.g));for(let i=0;i<n;i++)box(w,bh,.025,m,cx,b+.03+bh/2+i*(bh+x.g),.03,g)}
   else if(st.t==="planken"){const bh=.2,n=Math.floor((H-b-.02)/bh);for(let i=0;i<n;i++){box(w,bh-.008,.022,m,cx,b+.02+bh/2+i*bh,.03,g)}}
   else{const v=st.x==="v",step=.085,n=Math.floor((H-b-.04)/step);for(let i=0;i<n;i++){box(w,.1,.012,m,cx,b+.07+i*step,.03,g,v?(i%2?.5:-.5):-.6)}}}
+function capOn(px,y,pw,mK){const w=pw+.1,k=st.k;
+  const pyr=(h,y0)=>{const g=new THREE.ConeGeometry(w*.7071,h,4,1);g.rotateY(Math.PI/4);addGeo(g,mK,px,y0+h/2,0)};
+  if(k==="bo"){box(w,.04,w,mK,px,y+.02,0,null);box(w-.04,.03,w-.04,mK,px,y+.07,0,null);box(w,.04,w,mK,px,y+.12,0,null);pyr(.05,y+.14)}
+  else if(k==="bm"){box(w,.06,w,mK,px,y+.03,0,null);pyr(.05,y+.06)}
+  else if(k==="mb"){box(w-.06,.05,w-.06,mK,px,y+.025,0,null);box(w,.05,w,mK,px,y+.075,0,null);pyr(.12,y+.1)}
+  else{box(w,.05,w,mK,px,y+.025,0,null);pyr(k==="el"?.2:.18,y+.05)}}
 function build(){
   scene.remove(F);F.traverse(o=>o.geometry&&o.geometry.dispose());F=new THREE.Group();
   const H=st.H,wood=st.c==="wood",col=COL.find(x=>x.k===st.c).c;
@@ -395,13 +418,21 @@ function build(){
   const bKey=st.b==="brick"?(st.p==="rb"?"rb":"yb"):st.b;
   const mBase=B?stoneMat(bKey,1):null; if(mBase&&mBase.map&&bKey!=="white"){mBase.map.repeat.set(SEC*1.6,1);if(mBase.bumpMap)mBase.bumpMap.repeat.set(SEC*1.6,1)}
   const mBcap=st.b==="white"?mCap:new THREE.MeshStandardMaterial({color:0x6b665f,roughness:.6});
+  const mK=new THREE.MeshStandardMaterial({color:CCOL.find(c=>c.k===st.kc).c,roughness:.55,metalness:.1});
+  const mR=st.rf===2?new THREE.MeshStandardMaterial({map:woodTex,roughness:.55,metalness:.15}):metal(wood?0x3f4447:col,{rough:st.rf===0?.25:.45,metal:.55});
+  const parOn=B&&st.r!=="none";
   const run=(L,gw)=>{
   const gx0=-gw/2, gx1=gw/2, x0=-L/2, x1=L/2;
   const seg=[];if(gw){seg.push([x0,gx0-(ston?.2:0)],[gx1+(ston?.2:0),x1])}else seg.push([x0,x1]);
   const posts=new Set();
-  const post=px=>{if(ston){box(pw,H+.25,pw,mPost,px,(H+.25)/2,0,null);box(pw+.06,.07,pw+.06,mCap,px,H+.285,0,null);if(st.p==="white")box(pw-.08,.06,pw-.08,mCap,px,H+.35,0,null)}else box(pw,H+.15,pw,mF,px,(H+.15)/2,0,null)};
+  const post=px=>{if(ston){box(pw,H+.25,pw,mPost,px,(H+.25)/2,0,null);
+      if(st.k!=="none")capOn(px,H+.25,pw,mK);
+      else{box(pw+.06,.07,pw+.06,mCap,px,H+.285,0,null);if(st.p==="white")box(pw-.08,.06,pw-.08,mCap,px,H+.35,0,null)}}
+    else box(pw,H+.15,pw,mF,px,(H+.15)/2,0,null)};
   for(const [a,b] of seg){const n=Math.max(1,Math.round((b-a)/SEC));for(let i=0;i<=n;i++)posts.add(+(a+(b-a)*i/n).toFixed(3));
-    for(let i=0;i<n;i++){const s0=a+(b-a)*i/n+pw/2,s1=a+(b-a)*(i+1)/n-pw/2;infill(null,s0,s1,H,m,mV,mF,B);if(B){box(s1-s0,B,.3,mBase,(s0+s1)/2,B/2,0,null);box(s1-s0+.02,.05,.36,mBcap,(s0+s1)/2,B+.025,0,null)}}}
+    for(let i=0;i<n;i++){const s0=a+(b-a)*i/n+pw/2,s1=a+(b-a)*(i+1)/n-pw/2;infill(null,s0,s1,H,m,mV,mF,B);if(B){box(s1-s0,B,.3,mBase,(s0+s1)/2,B/2,0,null);
+      if(parOn){box(s1-s0+.02,.03,.38,mR,(s0+s1)/2,B+.015,0,null);box(s1-s0+.02,.03,.24,mR,(s0+s1)/2,B+.045,0,null);box(s1-s0+.02,.02,.1,mR,(s0+s1)/2,B+.07,0,null)}
+      else box(s1-s0+.02,.05,.36,mBcap,(s0+s1)/2,B+.025,0,null)}}}
   for(const px of posts)post(px);
   if(gw){
     if(st.g==="wick"){infill(null,gx0+.02,gx1-.02,H-.05,m,mV,mF);box(.03,.12,.05,mCap,gx1-.12,1,.06,null)}
@@ -456,6 +487,16 @@ function ui(np,gw,B){
   opts("oP",PO.map(x=>x.k),"p",k=>nm(PO,k));
   opts("oB",BS.map(x=>x.k),"b",k=>nm(BS,k));
   opts("oG",GT.map(x=>x.k),"g",k=>nm(GT,k));
+  const ston=st.p!=="metal";$("rK").style.display=ston?"":"none";$("rR").style.display=B?"":"none";
+  if(st.k==="bm")st.ks=385;
+  opts("oK",CAPS.map(x=>x.k),"k",k=>nm(CAPS,k));
+  const cp=CAPS.find(c=>c.k===st.k);$("oKs").style.display=$("oKc").style.display=st.k==="none"?"none":"";
+  opts("oKs",CSZ.map(x=>x.k).filter(z=>!cp.p||cp.p[z]),"ks",k=>CSZ.find(c=>c.k===k).name);
+  opts("oKc",CCOL.map(x=>x.k),"kc",k=>{const c=CCOL.find(c=>c.k===k);return `<span class="sw"><i style="background:${hex(c.c)}"></i>${c.name}</span>`});
+  opts("oR",PAR.map(x=>x.k),"r",k=>nm(PAR,k));$("oRf").style.display=st.r==="none"?"none":"";
+  opts("oRf",PF.map(x=>x.k),"rf",k=>nm(PF,k));
+  $("vK").textContent=st.k==="none"?"нет":cp.name+" "+CSZ.find(c=>c.k===st.ks).name+" · "+nm(CCOL,st.kc).toLowerCase();
+  $("vR").textContent=st.r==="none"?"нет":"ширина "+nm(PAR,st.r)+" · "+nm(PF,st.rf).toLowerCase();
   const xs=X?X.o.find(o=>o.k===st.x).name.toLowerCase():"";
   const SE=$("oS");if(!SE.children.length)SIDES.forEach(x=>{const b=document.createElement("button");b.textContent=x.name;b.onclick=()=>{const S=new Set(st.S);S.has(x.k)?S.delete(x.k):S.add(x.k);if(!S.size)return;st.S=SIDES.map(y=>y.k).filter(k=>S.has(k));if(!S.has("f"))st.g="none";build()};SE.appendChild(b)});
   [...SE.children].forEach((b,i)=>b.className=st.S.includes(SIDES[i].k)?"on":"");
@@ -473,10 +514,15 @@ function ui(np,gw,B){
   else lines.push([`Металлопланкен ${fm(fl)} м<small>${parts}</small>`,"по запросу"]);
   if(gw){if(gt.p){total+=gt.p;lines.push([`${gt.name}: каркас и монтаж`,tg(gt.p)])}else lines.push(["Каркас калитки","по запросу"]);
     if(pm){const gf=pm.v*gFill;total+=gf;lines.push([`Заполнение ворот/калитки ${fm(gFill)} м`,tg(gf)])}}
+  let capTxt="",parTxt="";
+  if(st.p!=="metal"&&st.k!=="none"&&np>0){const cp=CAPS.find(c=>c.k===st.k),pr=cp.p[st.ks],f=pr*np;total+=f;capTxt=`${cp.name} ${CSZ.find(c=>c.k===st.ks).name}, ${nm(CCOL,st.kc).toLowerCase()}, ${np} шт`;
+    lines.push([`Колпаки на столбы ${cp.name} ${CSZ.find(c=>c.k===st.ks).name}<small>${np} шт × ${pr.toLocaleString("ru-RU")} ₸ · ${nm(CCOL,st.kc).toLowerCase()}</small>`,tg(f)])}
+  if(B&&st.r!=="none"&&fl>0){const pa=PAR.find(x=>x.k===st.r),pr=pa.p[st.rf],f=pr*fl;total+=f;parTxt=`ширина ${pa.name}, ${nm(PF,st.rf).toLowerCase()}, ${fm(fl)} м`;
+    lines.push([`Парапет на цоколь ${fm(fl)} м<small>ширина ${pa.name} · ${nm(PF,st.rf).toLowerCase()} · ${pr.toLocaleString("ru-RU")} ₸ за метр</small>`,tg(f)])}
   lines.push([`Столбы (${np} шт), ${st.b!=="none"?"цоколь, ":""}монтаж забора`,"по замеру"]);
   LAST={lines,total,ok,parts,fl,xs,np};$("pdfR").hidden=true;$("pdfB").hidden=false;$("pdfB").textContent="Получить расчёт в PDF";
   $("sum").innerHTML=`<div class="t">Примерная стоимость${ok?"":" (без металлопланкена)"}</div><div class="p">${total?"≈ "+tg(total):"по запросу"}</div><ul>${lines.map(l=>`<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join("")}</ul><p class="note">Расчёт по прайсу Tumar. Точную цену назовём после замера.</p>`;
-  const msg=`Здравствуйте! Собрал забор на сайте:\n— вид: ${nm(TY,st.t)}${xs?", "+xs:""}\n— ${st.D?`участок ${st.W} × ${st.D} м, забор: `:"забор только по улице: "}${parts} = ${fm(fl)} м, высота ${fm(st.H)} м\n— цвет: ${nm(COL,st.c)}${st.c!=="wood"?" (RAL "+st.c+")":""}\n— столбы: ${nm(PO,st.p).toLowerCase()}, ${np} шт\n— цоколь: ${nm(BS,st.b).toLowerCase()}\n— ${nm(GT,st.g).toLowerCase()}\n${total?"Сайт посчитал примерно "+tg(total)+" (без столбов и монтажа забора).\n":""}Посчитайте точно, пожалуйста. Когда можно на замер?`;
+  const msg=`Здравствуйте! Собрал забор на сайте:\n— вид: ${nm(TY,st.t)}${xs?", "+xs:""}\n— ${st.D?`участок ${st.W} × ${st.D} м, забор: `:"забор только по улице: "}${parts} = ${fm(fl)} м, высота ${fm(st.H)} м\n— цвет: ${nm(COL,st.c)}${st.c!=="wood"?" (RAL "+st.c+")":""}\n— столбы: ${nm(PO,st.p).toLowerCase()}, ${np} шт\n— цоколь: ${nm(BS,st.b).toLowerCase()}\n${capTxt?"— колпаки: "+capTxt+"\n":""}${parTxt?"— парапет: "+parTxt+"\n":""}— ${nm(GT,st.g).toLowerCase()}\n${total?"Сайт посчитал примерно "+tg(total)+" (без столбов и монтажа забора).\n":""}Посчитайте точно, пожалуйста. Когда можно на замер?`;
   $("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
   $("dims").insertAdjacentHTML("beforeend",`<strong>${total?"≈ "+tg(total):"цена по запросу"}</strong>`);$("barP").textContent=total?"≈ "+tg(total):"по запросу";$("barGo").href=$("send").href;
 }
@@ -521,7 +567,7 @@ async function makePdf(){
   if(shot){const iw=W-2*P,ih=Math.min(440,iw*shot.height/shot.width);cover(g,shot,P,y,iw,ih,18);y+=ih+40}
   const t=TY.find(x=>x.k===st.t),X=XO[st.t];
   g.fillStyle=INK;g.font=F(700,44,"h");g.fillText(t.name+(d.xs?", "+d.xs:""),P,y+34);y+=92;
-  const rows=[["Участок",st.D?`${st.W} × ${st.D} м · ${d.parts}`:`забор только по улице ${st.W} м`],["Длина забора",fm(d.fl)+" м, высота "+fm(st.H)+" м"],["Цвет",nm(COL,st.c)+(st.c!=="wood"?" · RAL "+st.c:"")],["Столбы и цоколь",nm(PO,st.p)+" · "+nm(BS,st.b).toLowerCase()],["Ворота",nm(GT,st.g)]];
+  const rows=[["Участок",st.D?`${st.W} × ${st.D} м · ${d.parts}`:`забор только по улице ${st.W} м`],["Длина забора",fm(d.fl)+" м, высота "+fm(st.H)+" м"],["Цвет",nm(COL,st.c)+(st.c!=="wood"?" · RAL "+st.c:"")],["Столбы и цоколь",nm(PO,st.p)+" · "+nm(BS,st.b).toLowerCase()+(st.p!=="metal"&&st.k!=="none"?" · колпаки "+nm(CAPS,st.k)+" "+CSZ.find(c=>c.k===st.ks).name:"")+(st.b!=="none"&&st.r!=="none"?" · парапет "+nm(PAR,st.r):"")],["Ворота",nm(GT,st.g)]];
   for(const[k,v]of rows){g.font=F(400,24);g.fillStyle=MUTE;g.fillText(k,P,y);g.fillStyle=INK;g.font=F(600,24);y=wrap(g,v,P+300,y,W-2*P-300,32)+8}
   y+=8;g.fillStyle=LINE;g.fillRect(P,y,W-2*P,2);y+=44;
   const strip=h=>h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
