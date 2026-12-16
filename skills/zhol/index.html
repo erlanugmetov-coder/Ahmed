@@ -342,6 +342,8 @@ function speed(){let s=stage===1?2.6:3.0;if(perk==='fins')s*=1.25;if(stage===1&&
 let heroCave=false,caveSeen=false,coreT=0,emo={sq:0,pulse:0,fear:0},scan=null,scanT=0,shRdy=true,shT=0,ease=1,hitLog=[],easeSeen=false,reefs=[],trial=null,reefSeen=0,colSeen=false;
 const ABIL1=[null,['🌀','Жгутик','Рывок — жёлтая кнопка справа'],['👁️','Глазок-сканер','Волна находит еду и врагов'],['☀️','Фотосинтез','В лучах света растёшь сам'],['🦠','Колония','Вместе удары слабее'],['🦠','Большая колония','Осторожно: колючие клетки'],['🛡️','Многоклеточный','Щит держит один удар'],['🧽','Губка','Крошки сами плывут к тебе'],['🪼','Медуза','Щупальца усыпляют колючих'],['🪱','Червячок','Пролезает в глубокую щель — к золотой еде']];
 let ulT=0;function unlockShow(a){if(!a)return;$('ulE').textContent=a[0];$('ulS').textContent='НОВОЕ УМЕНИЕ';$('ulN').textContent=a[1];$('ulD').textContent=a[2];$('unlock').classList.add('on');clearTimeout(ulT);ulT=setTimeout(()=>$('unlock').classList.remove('on'),3200)}
+/* 16.12: споры, портал и пузырь знаний никогда не прячутся в скалах */
+function outReef(o,pad){for(const rf of reefs){let dx=o.x-rf.x,dy=o.y-rf.y,d=Math.hypot(dx,dy);if(d<rf.r+pad){if(d<1){dx=0;dy=-1;d=1}o.x=rf.x+dx/d*(rf.r+pad);o.y=Math.max(150,Math.min(H-60,rf.y+dy/d*(rf.r+pad)))}}}
 function inReef(x,y,pad){for(const rf of reefs)if(Math.hypot(rf.x-x,rf.y-y)<rf.r+(pad||0))return rf;return null}
 let hits=0,hurtBy='',jawSeen=false,hideSeen=false,shadeSeen=false;
 function hurt(){
@@ -388,6 +390,11 @@ function autoDir(){let ax=0,ay=0;for(const m of mobs)if(m.pred){const dx=P.x-m.x
   if(stage===1&&trial&&!trial.done){c.length=0;if(trial.portal)c.push(trial.portal);else for(const o of trial.sp)c.push(o)}
   for(const f of c){if(f.x<P.x-60&&c.length>1)continue;if(stage===1&&sub<9&&inReef(f.x,f.y,P.r*.6))continue;if(stage===5&&sub<1&&f.k==='nut')continue;const d=Math.hypot(f.x-P.x,f.y-P.y);if(d<bd){bd=d;best=f}}
   if(best){ax+=(best.x-P.x)/bd;ay+=(best.y-P.y)/bd}else ax+=1;
+  /* автопилот: стены пещер обходим по касательной */
+  if(stage===1&&!heroCave)for(const rf of reefs){const dx=P.x-rf.x,dy=P.y-rf.y,d=Math.hypot(dx,dy)||1;if(d<rf.r+P.r+35){const tg=(ax*-dy+ay*dx)>=0?1:-1;ax+=dx/d*1.2+(-dy/d)*tg*1.5;ay+=dy/d*1.2+(dx/d)*tg*1.5}}
+  /* автопилот: из пещеры — только через вход */
+  if(stage===1&&heroCave)for(const rf of reefs){const d=Math.hypot(P.x-rf.x,P.y-rf.y);if(d<rf.r*.7&&!(best&&Math.hypot(best.x-rf.x,best.y-rf.y)<rf.r*.7)){const ex=rf.x+Math.cos(rf.g)*(rf.r+30),ey=rf.y+Math.sin(rf.g)*(rf.r+30),mx=rf.x+Math.cos(rf.g)*rf.r*.5,my=rf.y+Math.sin(rf.g)*rf.r*.5;
+    const tx=Math.hypot(P.x-mx,P.y-my)>14&&d<rf.r*.55?mx:ex,ty=tx===mx?my:ey,dd=Math.hypot(tx-P.x,ty-P.y)||1;ax=(tx-P.x)/dd;ay=(ty-P.y)/dd}}
   if(stage===3&&sub>=2&&sub<=6&&moist<.35&&!wet(P.x,P.y)){ax=.3;ay=3}
   if(stage===5&&mam){const dx=P.x-mam.x,dy=P.y-mam.y,d=Math.hypot(dx,dy)||1;if(d<mam.r+P.r+110){ax+=dx/d*4;ay+=dy/d*4}}
   if(stage===4)for(const m of mets){const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy)||1;if(d<90){ax+=dx/d*4;ay+=dy/d*4}}
@@ -517,10 +524,10 @@ function step(){
     /* испытание древнего океана в конце главы */
     if(sub===9&&!trial&&progress()>=.95){trial={n:0,sp:[],portal:null,done:false};for(let i=0;i<5;i++)trial.sp.push({x:cam+W*.7+i*R(150,220),y:R(170,H-90),ph:R(0,6)});sfx('appear');
       setTimeout(()=>say('Испытание древнего океана! Собери 5 светящихся спор 🌟',2800),300)}
-    if(trial&&!trial.done){for(let i=trial.sp.length-1;i>=0;i--){const o=trial.sp[i];o.ph+=.08;if(o.x<cam-150)o.x=cam+W+R(60,300);
+    if(trial&&!trial.done){for(let i=trial.sp.length-1;i>=0;i--){const o=trial.sp[i];o.ph+=.08;if(o.x<cam-150)o.x=cam+W+R(60,300);outReef(o,24);
         if(Math.hypot(o.x-P.x,o.y-P.y)<P.r+16){trial.sp.splice(i,1);trial.n++;sfx('ok');emo.pulse=16;for(let k=0;k<14;k++)fx.push({x:o.x,y:o.y,vx:R(-3,3),vy:R(-3,3),l:26,c:'#9ff8ff'});
           if(trial.n>=5){trial.portal={x:cam+W*.8,y:H*.55,ph:0};say('Все споры! Плыви в светящийся портал 🌀',2400)}else say('Спора '+trial.n+'/5 🌟',900)}}
-      if(trial.portal){const o=trial.portal;o.ph+=.05;if(o.x<cam-100)o.x=cam+W*.8;if(Math.hypot(o.x-P.x,o.y-P.y)<P.r+40){trial.done=true;sfx('win');for(let k=0;k<40;k++)fx.push({x:o.x,y:o.y,vx:R(-5,5),vy:R(-5,5),l:34,c:k%2?'#9ff8ff':'#fff3a0'});say('Испытание пройдено! Ты готов к новой жизни 🐟',2400);P.r=goal().r1}}}
+      if(trial.portal){const o=trial.portal;o.ph+=.05;if(o.x<cam-100)o.x=cam+W*.8;outReef(o,50);if(Math.hypot(o.x-P.x,o.y-P.y)<P.r+40){trial.done=true;sfx('win');for(let k=0;k<40;k++)fx.push({x:o.x,y:o.y,vx:R(-5,5),vy:R(-5,5),l:34,c:k%2?'#9ff8ff':'#fff3a0'});say('Испытание пройдено! Ты готов к новой жизни 🐟',2400);P.r=goal().r1}}}
     if(sub===9&&!(trial&&trial.done)){const g=goal(),cap=g.r0+(g.r1-g.r0)*.97;if(P.r>cap)P.r=cap}
   }
   /* еда */
@@ -584,6 +591,7 @@ function step(){
     for(const a of [trees,nests,colds,holes,springs,furns,spots,reefs])for(const o of a){o.x-=sh;if(o.x<0){o.x+=WORLD;o.used=0;if(stage===3)o.y=Math.min(o.y,shoreY(o.x)-50);o.egg=0}}}
 
   if(stage===5&&!mamDone){const g=goal(),cap=g.r0+(g.r1-g.r0)*.96;if(P.r>cap){P.r=cap;if(sub>=4&&t-nutT>400){nutT=t;say('Чтобы закончить главу — добудь мамонта копьём! 🦣',2200)}}}
+  if(stage===1&&sub===9&&!(trial&&trial.done)){const g=goal(),cap=g.r0+(g.r1-g.r0)*.97;if(P.r>cap)P.r=cap} /* глава 1 кончается только порталом */
   const p=progress();
   if(sub<STEPS.length-1&&p>=STEPS[sub+1]){sub++;P.inv=50;sfx('step');saveGame();if(stage===1){unlockShow(ABIL1[sub]);emo.pulse=24;if(sub===6)shRdy=true}
     say(msgs()[sub],2600);sayNext(2800);
@@ -592,7 +600,7 @@ function step(){
   /* пузырь знаний: появляется впереди, светится; подплыл — пауза и один вопрос */
   const th=bubSteps();
   if(!bub&&bubN<th.length&&p>=th[bubN]){if(bubWait>0)bubWait--;else{bub={x:cam+W*.85,y:R(160,H-80),ph:0};sfx('appear');if(!bubSeen){bubSeen=true;say('Золотой пузырь знаний! Подплыви к нему ✨',2400)}}}
-  if(bub){bub.ph+=.05;bub.y=Math.max(150,Math.min(H-60,bub.y+Math.sin(bub.ph)*.5));bub.x-=.2;if(bub.x<cam-40)bub.x=cam+W*.85;
+  if(bub){if(stage===1)outReef(bub,26);bub.ph+=.05;bub.y=Math.max(150,Math.min(H-60,bub.y+Math.sin(bub.ph)*.5));bub.x-=.2;if(bub.x<cam-40)bub.x=cam+W*.85;
     if(Math.hypot(bub.x-P.x,bub.y-P.y)<P.r+20){openBubble();return}}
   const nx=STEPS[sub+1]??1,stp=Math.max(0,Math.min(99,Math.floor((p-STEPS[sub])/(nx-STEPS[sub])*100)));
   const lab='Рост · '+(sub+1)+'/'+STEPS.length+' → '+NEXT[stage][sub].split(' ')[0]+' '+stp+'%';if(lab!==lastLab){lastLab=lab;$('grow').lastElementChild.textContent=lab}
@@ -1526,7 +1534,7 @@ function showEnd(){const c=cards().filter(k=>/^\d-/.test(k)).length;$('dStat').t
 $('bAgain').onclick=()=>{clearSave();audioInit();$('mEnd').classList.remove('on');perk='';startStage(1)};
 /* для проверок */
 window.DF_ZHOL=()=>({stage,P,running,perk,cam,hits,t,progress:progress()});window.DF_ZHOL_W=()=>({food:food.map(o=>[o.x,o.y,o.r]),mobs:mobs.map(o=>[o.x,o.y,o.r,o.pred?1:0])});
-window.DF_ZHOL_B=()=>bub;window.DF_ZHOL_MAM=()=>mam;window.DF_ZHOL_F=()=>food;window.DF_ZHOL_RF=()=>reefs;window.DF_ZHOL_BAG=()=>bag;window.DF_ZHOL_78=()=>({flw,runeN,haveSilk,flags,finDone,pk:pk.length});window.DF_ZHOL_M=()=>moist;window.DF_ZHOL_SND=()=>SND;window.DF_ZHOL_GROW=v=>{P.r=goal().r0+(goal().r1-goal().r0)*v};
+window.DF_ZHOL_B=()=>bub;window.DF_ZHOL_MAM=()=>mam;window.DF_ZHOL_F=()=>food;window.DF_ZHOL_RF=()=>reefs;window.DF_ZHOL_TR=()=>({trial,heroCave,sub});window.DF_ZHOL_BAG=()=>bag;window.DF_ZHOL_78=()=>({flw,runeN,haveSilk,flags,finDone,pk:pk.length});window.DF_ZHOL_M=()=>moist;window.DF_ZHOL_SND=()=>SND;window.DF_ZHOL_GROW=v=>{P.r=goal().r0+(goal().r1-goal().r0)*v};
 }
 </script>
 <script>/* единая кнопка «← В начало» — слева в верхней панели */
