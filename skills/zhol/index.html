@@ -375,7 +375,7 @@ function eat(o,gain){
   for(let i=0;i<5;i++)fx.push({x:o.x,y:o.y,vx:R(-1.5,1.5),vy:R(-1.5,1.5),l:20,c:'#d8ff8a'});
 }
 const FOOD5=.06*2.5, MOB5=.045*2.5, FOOD6=.1, MOB6=.08, FOOD7=.1, MOB7=.08;
-const FOOD1=.08*6, MOB1=.045*6, FOOD2=.06*2.5, MOB2=.055*2.5, FOOD3=.06*3.5, MOB3=.045*3.5, FOOD4=.045*2.5, MOB4=.035*2.5; /* 12.12 «короткий проход»: ≈2 мин на главу у ребёнка (автопилот ≈50–60 с) */
+const FOOD1=.08*4, MOB1=.045*4, /* 16.12: глава 1 «полноценная» ≈5 мин у ребёнка */ FOOD2=.06*2.5, MOB2=.055*2.5, FOOD3=.06*3.5, MOB3=.045*3.5, FOOD4=.045*2.5, MOB4=.035*2.5; /* 12.12 «короткий проход»: ≈2 мин на главу у ребёнка (автопилот ≈50–60 с) */
 function inLight(sx,y){const f=y/H;for(let i=0;i<5;i++){const x=((i*330-cam*.3)%(W+400)+W+400)%(W+400)-200;if(sx>x+120*f&&sx<x+70+150*f)return true}return false}
 /* автопилот — только для проверок (window.__zhAuto) */
 function autoDir(){let ax=0,ay=0;for(const m of mobs)if(m.pred){const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy);if(d<m.r+P.r+90){ax+=dx/d*3;ay+=dy/d*3}}
