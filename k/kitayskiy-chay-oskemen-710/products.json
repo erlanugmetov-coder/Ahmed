@@ -1,0 +1,82 @@
+[
+ {
+  "id": 1,
+  "cat": "Чай",
+  "name": "Шу пуэр",
+  "sub": "",
+  "img": "img/1.svg",
+  "price": null
+ },
+ {
+  "id": 2,
+  "cat": "Чай",
+  "name": "Шэн пуэр",
+  "sub": "",
+  "img": "img/2.svg",
+  "price": null
+ },
+ {
+  "id": 3,
+  "cat": "Чай",
+  "name": "Улун",
+  "sub": "",
+  "img": "img/3.svg",
+  "price": null
+ },
+ {
+  "id": 4,
+  "cat": "Чай",
+  "name": "Красный чай",
+  "sub": "",
+  "img": "img/4.svg",
+  "price": null
+ },
+ {
+  "id": 5,
+  "cat": "Посуда",
+  "name": "Чайник для гунфу",
+  "sub": "",
+  "img": "img/5.svg",
+  "price": null
+ },
+ {
+  "id": 6,
+  "cat": "Посуда",
+  "name": "Гайвань",
+  "sub": "",
+  "img": "img/6.svg",
+  "price": null
+ },
+ {
+  "id": 7,
+  "cat": "Посуда",
+  "name": "Пиалы для чая",
+  "sub": "",
+  "img": "img/7.svg",
+  "price": null
+ },
+ {
+  "id": 8,
+  "cat": "Аксессуары",
+  "name": "Нож для пуэра",
+  "sub": "",
+  "img": "img/8.svg",
+  "price": null
+ },
+ {
+  "id": 9,
+  "cat": "Аксессуары",
+  "name": "Чайные фигурки",
+  "sub": "",
+  "img": "img/9.svg",
+  "price": null
+ },
+ {
+  "id": 10,
+  "cat": "Аксессуары",
+  "name": "Чабань (чайная доска)",
+  "sub": "",
+  "img": "img/10.svg",
+  "price": null
+ }
+]

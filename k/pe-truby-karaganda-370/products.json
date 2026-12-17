@@ -1,0 +1,90 @@
+[
+ {
+  "id": 1,
+  "cat": "Трубы",
+  "name": "Труба ПЭ / ПНД",
+  "sub": "Ø 25–1200 мм",
+  "img": "img/1.svg",
+  "price": null
+ },
+ {
+  "id": 2,
+  "cat": "Фитинги",
+  "name": "Втулки",
+  "sub": "",
+  "img": "img/2.svg",
+  "price": null
+ },
+ {
+  "id": 3,
+  "cat": "Фитинги",
+  "name": "Адаптеры",
+  "sub": "",
+  "img": "img/3.svg",
+  "price": null
+ },
+ {
+  "id": 4,
+  "cat": "Фитинги",
+  "name": "Отводы",
+  "sub": "",
+  "img": "img/4.svg",
+  "price": null
+ },
+ {
+  "id": 5,
+  "cat": "Фитинги",
+  "name": "Тройники",
+  "sub": "",
+  "img": "img/5.svg",
+  "price": null
+ },
+ {
+  "id": 6,
+  "cat": "Фитинги",
+  "name": "Переходы",
+  "sub": "",
+  "img": "img/6.svg",
+  "price": null
+ },
+ {
+  "id": 7,
+  "cat": "Фитинги",
+  "name": "Нестандартные изделия",
+  "sub": "на заказ",
+  "img": "img/7.svg",
+  "price": null
+ },
+ {
+  "id": 8,
+  "cat": "Арматура",
+  "name": "Стальные фланцы",
+  "sub": "",
+  "img": "img/8.svg",
+  "price": null
+ },
+ {
+  "id": 9,
+  "cat": "Арматура",
+  "name": "Задвижки",
+  "sub": "",
+  "img": "img/9.svg",
+  "price": null
+ },
+ {
+  "id": 10,
+  "cat": "Арматура",
+  "name": "Обратные клапаны",
+  "sub": "",
+  "img": "img/10.svg",
+  "price": null
+ },
+ {
+  "id": 11,
+  "cat": "Арматура",
+  "name": "Затворы",
+  "sub": "",
+  "img": "img/11.svg",
+  "price": null
+ }
+]

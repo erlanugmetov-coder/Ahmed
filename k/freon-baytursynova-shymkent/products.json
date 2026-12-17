@@ -1,0 +1,74 @@
+[
+ {
+  "id": 1,
+  "cat": "R134a",
+  "name": "Фреон R134a",
+  "sub": "FRIO+, COOLIB, Arkema, JH, Sanmei · баллон",
+  "img": "img/1.svg",
+  "price": 65000
+ },
+ {
+  "id": 2,
+  "cat": "Другие фреоны",
+  "name": "Фреон R22 Frio+",
+  "sub": "баллон",
+  "img": "img/2.svg",
+  "price": null
+ },
+ {
+  "id": 3,
+  "cat": "Другие фреоны",
+  "name": "Фреон R22 DuPont",
+  "sub": "баллон",
+  "img": "img/3.svg",
+  "price": null
+ },
+ {
+  "id": 4,
+  "cat": "Другие фреоны",
+  "name": "Фреон R507 Frio+",
+  "sub": "баллон",
+  "img": "img/4.svg",
+  "price": null
+ },
+ {
+  "id": 5,
+  "cat": "Другие фреоны",
+  "name": "Фреон R410 JH",
+  "sub": "баллон · скидка 10%",
+  "img": "img/5.svg",
+  "price": null
+ },
+ {
+  "id": 6,
+  "cat": "Другие фреоны",
+  "name": "Фреон R404A",
+  "sub": "пример позиции",
+  "img": "img/6.svg",
+  "price": null
+ },
+ {
+  "id": 7,
+  "cat": "Другие фреоны",
+  "name": "Фреон R407C",
+  "sub": "пример позиции",
+  "img": "img/7.svg",
+  "price": null
+ },
+ {
+  "id": 8,
+  "cat": "Другие фреоны",
+  "name": "Фреон R32",
+  "sub": "пример позиции",
+  "img": "img/8.svg",
+  "price": null
+ },
+ {
+  "id": 9,
+  "cat": "Услуги",
+  "name": "Проверка на газоанализаторе",
+  "sub": "бесплатно",
+  "img": "img/9.svg",
+  "price": null
+ }
+]

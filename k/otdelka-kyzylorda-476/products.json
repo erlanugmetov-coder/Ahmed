@@ -1,0 +1,74 @@
+[
+ {
+  "id": 1,
+  "cat": "Пол",
+  "name": "Линолеум",
+  "sub": "",
+  "img": "img/1.svg",
+  "price": null
+ },
+ {
+  "id": 2,
+  "cat": "Пол",
+  "name": "Ламинат",
+  "sub": "",
+  "img": "img/2.svg",
+  "price": null
+ },
+ {
+  "id": 3,
+  "cat": "Пол",
+  "name": "Плинтус",
+  "sub": "",
+  "img": "img/3.svg",
+  "price": null
+ },
+ {
+  "id": 4,
+  "cat": "Стены",
+  "name": "Кафель",
+  "sub": "",
+  "img": "img/4.svg",
+  "price": null
+ },
+ {
+  "id": 5,
+  "cat": "Стены",
+  "name": "Обои",
+  "sub": "",
+  "img": "img/5.svg",
+  "price": null
+ },
+ {
+  "id": 6,
+  "cat": "Стены",
+  "name": "Гибкий мрамор",
+  "sub": "",
+  "img": "img/6.svg",
+  "price": null
+ },
+ {
+  "id": 7,
+  "cat": "Декор",
+  "name": "Лувер (реечные панели)",
+  "sub": "",
+  "img": "img/7.svg",
+  "price": null
+ },
+ {
+  "id": 8,
+  "cat": "Декор",
+  "name": "Галтель",
+  "sub": "",
+  "img": "img/8.svg",
+  "price": null
+ },
+ {
+  "id": 9,
+  "cat": "Стены",
+  "name": "Клей для плитки и обоев",
+  "sub": "",
+  "img": "img/9.svg",
+  "price": null
+ }
+]

@@ -1,0 +1,66 @@
+[
+ {
+  "id": 1,
+  "cat": "LMArte",
+  "name": "LMArte Condensa",
+  "sub": "инструмент для композита",
+  "img": "img/1.svg",
+  "price": 15000
+ },
+ {
+  "id": 2,
+  "cat": "LMArte",
+  "name": "LMArte Modella",
+  "sub": "инструмент для композита",
+  "img": "img/2.svg",
+  "price": 15000
+ },
+ {
+  "id": 3,
+  "cat": "LMArte",
+  "name": "LMArte Applica",
+  "sub": "инструмент для композита",
+  "img": "img/3.svg",
+  "price": 15000
+ },
+ {
+  "id": 4,
+  "cat": "LMArte",
+  "name": "LMArte Applica Twist",
+  "sub": "инструмент для композита",
+  "img": "img/4.svg",
+  "price": 15000
+ },
+ {
+  "id": 5,
+  "cat": "LMArte",
+  "name": "LMArte Fissura",
+  "sub": "инструмент для композита",
+  "img": "img/5.svg",
+  "price": 15000
+ },
+ {
+  "id": 6,
+  "cat": "Кисти",
+  "name": "Набор кистей для композита ZenGears",
+  "sub": "набор",
+  "img": "img/6.svg",
+  "price": 22500
+ },
+ {
+  "id": 7,
+  "cat": "LM-ErgoMax",
+  "name": "Гладилки LM-ErgoMax",
+  "sub": "наличие — уточняйте",
+  "img": "img/7.svg",
+  "price": null
+ },
+ {
+  "id": 8,
+  "cat": "LM-ErgoMax",
+  "name": "Штопферы LM-ErgoMax",
+  "sub": "наличие — уточняйте",
+  "img": "img/8.svg",
+  "price": null
+ }
+]

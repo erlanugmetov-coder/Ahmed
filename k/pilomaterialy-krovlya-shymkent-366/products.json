@@ -1,0 +1,90 @@
+[
+ {
+  "id": 1,
+  "cat": "Пиломатериалы",
+  "name": "Стропила",
+  "sub": "",
+  "img": "img/1.svg",
+  "price": null
+ },
+ {
+  "id": 2,
+  "cat": "Пиломатериалы",
+  "name": "Балка",
+  "sub": "",
+  "img": "img/2.svg",
+  "price": null
+ },
+ {
+  "id": 3,
+  "cat": "Пиломатериалы",
+  "name": "Рейка",
+  "sub": "",
+  "img": "img/3.svg",
+  "price": null
+ },
+ {
+  "id": 4,
+  "cat": "Пиломатериалы",
+  "name": "Брус",
+  "sub": "",
+  "img": "img/4.svg",
+  "price": null
+ },
+ {
+  "id": 5,
+  "cat": "Пиломатериалы",
+  "name": "Кругляк",
+  "sub": "",
+  "img": "img/5.svg",
+  "price": null
+ },
+ {
+  "id": 6,
+  "cat": "Пиломатериалы",
+  "name": "Столбы 3 м",
+  "sub": "",
+  "img": "img/6.svg",
+  "price": null
+ },
+ {
+  "id": 7,
+  "cat": "Кровля",
+  "name": "Профнастил",
+  "sub": "",
+  "img": "img/7.svg",
+  "price": null
+ },
+ {
+  "id": 8,
+  "cat": "Кровля",
+  "name": "Черепица",
+  "sub": "",
+  "img": "img/8.svg",
+  "price": null
+ },
+ {
+  "id": 9,
+  "cat": "Плиты",
+  "name": "OSB 6 мм",
+  "sub": "за лист",
+  "img": "img/9.svg",
+  "price": null
+ },
+ {
+  "id": 10,
+  "cat": "Плиты",
+  "name": "OSB 9 мм",
+  "sub": "за лист",
+  "img": "img/10.svg",
+  "price": null
+ },
+ {
+  "id": 11,
+  "cat": "Плиты",
+  "name": "ДВП",
+  "sub": "за лист",
+  "img": "img/11.svg",
+  "price": null
+ }
+]
