@@ -13,7 +13,8 @@ config.json:
  "accent": "#d62828",                     # необязательно: основной цвет
  "cats": [{"name": "Профтруба", "icon": "🔩"}, ...],
  "items": [{"cat": "Профтруба", "name": "Профтруба 20×20", "sub": "толщина 1,5–2 мм · за метр", "price": 450, "emoji": "🔩"}, ...],
- "note": "необязательно: текст в подвале"
+ "note": "необязательно: текст в подвале",
+ "phone": "необязательно: номер WhatsApp продавца (иначе заявки идут Ерлану)"
 }
 price: число (только если цена есть в объявлении) или null → «Цена — по запросу».
 """
@@ -70,6 +71,13 @@ subs = [
  (r"🧯", "🛒"),
  (r'SL="ognetushiteli"', f'SL="k-{slug}"'),
 ]
+ph = re.sub(r"\D", "", c.get("phone", ""))
+if ph:
+    if ph.startswith("8"): ph = "7" + ph[1:]
+    pretty = "8 " + ph[1:4] + " " + ph[4:7] + " " + ph[7:9] + " " + ph[9:11]
+    a, b = h.split('<div id="demoEnd"', 1); b1, b2 = b.split("</div></div>", 1)
+    h = (a + '<div id="demoEnd"' + b1 + "</div></div>" + b2.replace("77773666265", ph)).replace("8 777 366 62 65 (демо)", pretty)
+    h = h.replace(a, a.replace("77773666265", ph), 1)
 for pat, rep in subs:
     h2 = re.sub(pat, rep if callable(rep) else rep.replace("\\", "\\\\"), h, count=1, flags=re.S)
     if h2 == h and pat != r"🧯": print("ПРОПУЩЕНО:", pat[:50])
