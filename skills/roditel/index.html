@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Игра-тренажёр под тему вашего ребёнка</title>
+<meta name="description" content="Ребёнок не понимает тему в школе? Сделаю игру-тренажёр под его тему: дроби, казахский, умножение — любой урок. С телефона, 5 минут в день.">
+<meta property="og:title" content="Игра-тренажёр под тему вашего ребёнка">
+<meta property="og:description" content="Дроби, казахский, умножение — любой урок превращаю в игру. Напишите класс и тему.">
+<meta property="og:image" content="https://dflowkz.com/skills/img/hero-b1.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Страница для родителя (14.12→17.12): сюда ведёт ссылка из профиля TikTok/Instagram. Цель — написать в WhatsApp; пример — кабинет с играми. Цену не называем. */
+:root{--ink:#1d2a5c;--muted:#56618a;--card:#fff;--line:#d9e6f5;--wa:#25d366;--wa2:#1aa851;--sun:#ffc531;--sun2:#d99a00}
+*{box-sizing:border-box}
+body{margin:0;font:600 17px/1.45 'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:linear-gradient(180deg,#8fd3ff 0,#cdeeff 420px,#fff8ec 900px);min-height:100vh}
+.w{max-width:520px;margin:0 auto;padding:14px 16px 28px}
+.top{display:flex;justify-content:flex-end;margin:0 0 10px}
+.lang{display:inline-flex;background:#fff;border-radius:999px;border:2px solid var(--line);overflow:hidden}
+.lang a{padding:6px 14px;font-weight:800;font-size:14px;color:var(--ink);text-decoration:none}
+.lang a.on{background:var(--sun)}
+.hero{border-radius:24px;overflow:hidden;border:5px solid #fff;box-shadow:0 8px 0 rgba(29,42,92,.12)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+h1{font-weight:900;font-size:31px;line-height:1.12;margin:18px 0 10px;letter-spacing:-.01em}
+h1 span{color:#ff7a00}
+.lead{font-size:19px;margin:0 0 16px;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border-radius:20px;font-family:inherit;font-weight:900;font-size:21px;line-height:1.2;text-decoration:none;margin:0 0 12px;padding:10px 16px;text-align:center}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 6px 0 var(--wa2)}
+.btn.demo{background:#fff;color:var(--ink);border:3px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.btn svg{width:28px;height:28px;flex:none}
+.note{font-size:14px;color:var(--muted);text-align:center;margin:-4px 0 18px}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:0 0 14px;box-shadow:0 5px 0 var(--line)}
+.card h2{font-weight:900;font-size:21px;margin:0 0 10px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px}
+.steps li:before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--sun);font-weight:900;display:flex;align-items:center;justify-content:center}
+.ex{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ex figure{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+.ex img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:2px solid var(--line);display:block;margin:0 0 4px;background:#f3f7fc}
+.me{display:flex;gap:12px;align-items:flex-start}
+.me .em{font-size:38px;line-height:1}
+.me p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chips span{background:#eef5ff;border-radius:999px;padding:4px 10px;font-size:14px}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="w" id="app">
+  <div class="top"><div class="lang"><a href="?lang=kk" data-l="kk">ҚАЗ</a><a href="?lang=ru" data-l="ru">РУС</a></div></div>
+  <div class="hero"><img src="../img/hero-b1.webp" alt="" width="960" height="540"></div>
+  <h1 data-t="h1"></h1>
+  <p class="lead" data-t="lead"></p>
+  <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.4.2.5.3.1.1.1.6-.1 1.3Z"/></svg><span data-t="wa"></span></a>
+  <a class="btn demo" id="demo" href="../?ref=roditel"><span data-t="demo"></span></a>
+  <p class="note" data-t="note"></p>
+
+  <div class="card"><h2 data-t="howh"></h2><ol class="steps"><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol></div>
+
+  <div class="card"><h2 data-t="exh"></h2>
+    <div class="ex">
+      <figure><img src="../img/c-drobi.webp" alt="" loading="lazy"><figcaption data-t="e1"></figcaption></figure>
+      <figure><img src="../img/c-tilashar.webp" alt="" loading="lazy"><figcaption data-t="e2"></figcaption></figure>
+      <figure><img src="../img/c-line.webp" alt="" loading="lazy"><figcaption data-t="e3"></figcaption></figure>
+    </div>
+    <div class="chips" data-t="chips"></div>
+  </div>
+
+  <div class="card me"><div class="em">👋</div><p data-t="me"></p></div>
+
+  <a class="btn wa" id="wa2" href="#" target="_blank" rel="noopener"><span data-t="wa2"></span></a>
+  <div class="foot">© 2026 Ерлан Нугметов · dflowkz.com</div>
+</div>
+<script>/* статистика Umami: без cookies и личных данных; ?me — не считать мои визиты */try{if(/[?&]me\b/.test(location.search))localStorage.setItem("umami.disabled","1")}catch(e){}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="6d2b6a17-7912-4605-9b28-60060411b79f" data-domains="dflowkz.com"></script>
+<script>
+(function(){
+var KK=false;try{var lq=(location.search.match(/[?&]lang=(kk|ru)\b/)||[])[1];if(lq)localStorage.setItem("skills-lang",lq);KK=(lq||localStorage.getItem("skills-lang"))==="kk"}catch(e){}
+var T={
+ h1:['Ребёнок не понимает тему в школе? <span>Сделаю игру под неё</span>','Бала мектептегі тақырыпты түсінбей ме? <span>Соған ойын жасаймын</span>'],
+ lead:['Игра-тренажёр именно под тему вашего ребёнка: дроби, казахский, умножение — любой урок. С телефона, по 5 минут в день.','Дәл балаңыздың тақырыбына арналған ойын-жаттықтырғыш: бөлшектер, қазақ тілі, көбейту — кез келген сабақ. Телефоннан, күніне 5 минут.'],
+ wa:['Написать в WhatsApp','WhatsApp-қа жазу'],
+ demo:['▶ Посмотреть пример — бесплатно','▶ Мысалды көру — тегін'],
+ note:['Напишите класс и тему — отвечу сам.','Сынып пен тақырыпты жазыңыз — өзім жауап беремін.'],
+ howh:['Как это работает','Қалай жұмыс істейді'],
+ s1:['Вы пишете класс и тему, с которой трудно.','Сіз сыныпты және қиын тақырыпты жазасыз.'],
+ s2:['Я делаю игру-тренажёр под эту тему.','Мен осы тақырыпқа ойын-жаттықтырғыш жасаймын.'],
+ s3:['Ребёнок играет с телефона, а вы видите в дневнике, где он ошибается.','Бала телефоннан ойнайды, ал сіз күнделіктен оның қай жерде қателесетінін көресіз.'],
+ exh:['Так выглядят игры','Ойындар осындай'],
+ e1:['Дроби','Бөлшектер'],e2:['Казахский','Қазақ тілі'],e3:['Числовая прямая','Сан түзуі'],
+ chips:['<span>➗ дроби</span><span>✖️ умножение</span><span>🇰🇿 казахский</span><span>📏 единицы</span><span>🧮 соробан</span>','<span>➗ бөлшектер</span><span>✖️ көбейту</span><span>🇰🇿 қазақ тілі</span><span>📏 өлшем бірліктері</span><span>🧮 соробан</span>'],
+ me:['Меня зовут Ерлан. Сначала я делал такие игры для своего сына, теперь делаю для других детей.','Менің атым — Ерлан. Алдымен мұндай ойындарды ұлыма жасадым, енді басқа балаларға жасаймын.'],
+ wa2:['💬 Написать в WhatsApp','💬 WhatsApp-қа жазу']
+};
+document.documentElement.lang=KK?'kk':'ru';
+document.title=KK?'Балаңыздың тақырыбына ойын-жаттықтырғыш':'Игра-тренажёр под тему вашего ребёнка';
+document.querySelectorAll('[data-t]').forEach(function(e){var v=T[e.dataset.t];if(v)e.innerHTML=v[KK?1:0]});
+document.querySelectorAll('.lang a').forEach(function(a){if((a.dataset.l==='kk')===KK)a.classList.add('on')});
+var ref=(location.search.match(/[?&]ref=([\w-]+)/)||[])[1]||'';
+var msg=KK?'Сәлеметсіз бе! Балама ойын-жаттықтырғыш керек.\nСынып: \nТақырып: ':'Здравствуйте! Хочу игру-тренажёр для ребёнка.\nКласс: \nТема: ';
+var url='https://wa.me/77773666265?text='+encodeURIComponent(msg);
+['wa','wa2'].forEach(function(id){var a=document.getElementById(id);a.href=url;a.addEventListener('click',function(){try{umami.track('roditel-wa',{ref:ref,btn:id})}catch(e){}})});
+var d=document.getElementById('demo');d.href='../?ref=roditel'+(ref?'-'+ref:'')+(KK?'&lang=kk':'');
+d.addEventListener('click',function(){try{umami.track('roditel-demo',{ref:ref})}catch(e){}});
+})();
+</script>
+</body>
+</html>
