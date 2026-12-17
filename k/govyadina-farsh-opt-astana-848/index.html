@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Говядина и фарш оптом для HoReCa — Мясо оптом · Астана</title>
-<meta name="description" content="Для ресторанов, кафе, бургерных и мясных магазинов: поставки от 40 кг, доставка по Астане. Отметьте нужное и отправьте заявку в WhatsApp.">
-<meta property="og:title" content="Говядина и фарш оптом для HoReCa — каталог">
+<title>Мраморная говядина оптом для HoReCa — Мясо оптом · Астана</title>
+<meta name="description" content="Для ресторанов, кафе и бургерных: пиканья, рибай, стриплойн, рёбра, фарш. Цены за кг, заказ от 40 кг, доставка по Астане. Отметьте нужное и отправьте заявку в WhatsApp.">
+<meta property="og:title" content="Мраморная говядина оптом для HoReCa — каталог">
 <meta property="og:description" content="Выберите товары и отправьте заявку в WhatsApp одной кнопкой">
 <meta name="theme-color" content="#faebea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +83,6 @@ footer a{color:var(--rose2)}
 .hint{font-size:12.5px;color:var(--mute);padding:4px 18px 0}
 .send{display:flex;align-items:center;justify-content:center;margin:12px 18px calc(14px + env(safe-area-inset-bottom));height:56px;border-radius:18px;background:var(--wa);color:#fff;font-size:17px;font-weight:800;text-decoration:none}
 .empty{text-align:center;color:var(--mute);padding:30px 0}
-.ph img[src$=".jpg"]{object-fit:contain;background:#fff}
 </style>
 </head>
 <body>
@@ -100,17 +99,17 @@ footer a{color:var(--rose2)}
   </div>
   <div class="hero">
     <div class="tx">
-      <h1>Говядина и фарш оптом для HoReCa</h1>
-      <p>Для ресторанов, кафе, бургерных и мясных магазинов: поставки от 40 кг, доставка по Астане.</p>
+      <h1>Мраморная говядина оптом для HoReCa</h1>
+      <p>Для ресторанов, кафе и бургерных: пиканья, рибай, стриплойн, рёбра, фарш. Цены за кг, заказ от 40 кг, доставка по Астане.</p>
       <div class="steps"><span>1. Выберите товары</span><span>2. Укажите количество</span><span>3. Отправьте в WhatsApp</span></div>
     </div>
-    <img src="img/1.svg" alt="">
+    <img src="img/hero.jpg" alt="Мраморная говядина KazBeef">
   </div>
 </header>
 <div class="bar"><div class="chips" id="chips"></div></div>
 <main id="main"></main>
 <footer>
-  Демо-каталог: цены — из ваших объявлений на Kaspi, остальные позиции — пример. Пришлите прайс и фото — поставим ваши.<br>
+  Цены — за кг. Заказ от 40 кг. Доставка по Астане. Наличие и вес уточняйте в WhatsApp.<br>
   Телефон / WhatsApp: <a href="tel:+77774444144">8 777 444 41 44</a>
 </footer>
 <div class="cartbar" id="cartbar"><button id="openCart"><span id="cbCount">Заявка</span><span id="cbSum"></span></button></div>
@@ -130,8 +129,8 @@ footer a{color:var(--rose2)}
 </div>
 <script>
 const PHONE="77774444144";
-const ORDER=["Стейки", "Отрубы", "Фарш"];
-const ICON={"Стейки": "🥩", "Отрубы": "🍖", "Фарш": "🍔"};
+const ORDER=["Стейковые отрубы", "Рёбра", "Фарш"];
+const ICON={"Стейковые отрубы": "🥩", "Рёбра": "🍖", "Фарш": "🍔"};
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -154,7 +153,7 @@ function render(){const list=P.filter(p=>cat==="all"||p.cat===cat);
 function totals(){let n=0,s=0,ask=false;for(const k in cart){const it=item(k);if(!it)continue;n+=cart[k];if(it.price)s+=it.price*cart[k];else ask=true}return{n,s,ask}}
 function bar(){const t=totals();$("cartbar").classList.toggle("show",t.n>0);$("cbCount").textContent=`🛒 Заявка · ${Object.keys(cart).length} поз.`;$("cbSum").textContent="Отправить →"}
 function msg(){let L=["🛒 *Заявка с сайта*",""],i=0,t=totals();
-  for(const k in cart){const it=item(k);if(!it)continue;i++;L.push(`${i}. ${it.name} — ${cart[k]} шт${it.price?" × "+fmt(it.price)+" = "+fmt(it.price*cart[k]):""}`)}
+  for(const k in cart){const it=item(k);if(!it)continue;i++;L.push(`${i}. ${it.name} — ${cart[k]} кг${it.price?" × "+fmt(it.price)+" = "+fmt(it.price*cart[k]):""}`)}
   L.push("",`Прошу подтвердить наличие и цену.`);
   const n=$("fName").value.trim(),a=$("fAddr").value.trim(),c=$("fNote").value.trim();
   if(n)L.push("Имя: "+n);if(a)L.push("Адрес: "+a);if(c)L.push("Комментарий: "+c);return L.join("\n")}
