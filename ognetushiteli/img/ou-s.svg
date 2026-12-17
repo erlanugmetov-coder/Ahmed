@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#ececf3"/>
+<rect x="74" y="70" width="52" height="90" rx="22" fill="#c1121f"/>
+<rect x="74" y="102" width="52" height="27" fill="#fff" opacity=".9"/>
+<text x="100" y="121" font-size="15" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" fill="#222">ОУ</text>
+<rect x="90" y="56" width="20" height="16" rx="3" fill="#333"/>
+<path d="M110 60 h22 l8 -8" stroke="#333" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M90 64 q-26 4 -26 40" stroke="#222" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="70" y="160" width="60" height="8" rx="4" fill="#00000022"/></svg>
