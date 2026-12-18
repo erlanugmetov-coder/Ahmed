@@ -56,6 +56,7 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100d
 .dipl b{display:block;font-size:22px;color:#8a5a00}.dipl .t{font-size:18px;font-weight:800}.dipl .s{font-size:15px;opacity:.8}
 .copy{font:600 12px/1.4 system-ui,sans-serif;color:rgba(7,59,76,.55);margin-top:10px}
 @media (max-width:420px){.hud .pill{font-size:14px;padding:6px 10px}.grow{min-width:70px}}
+.lnbox{display:grid;gap:8px;margin:10px 0;text-align:left;max-height:46vh;overflow:auto}.lnbox .lc{display:flex;gap:10px;align-items:center;background:#f3f8fb;border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.3;opacity:0;transform:rotateY(90deg);transition:.45s}.lnbox .lc.on{opacity:1;transform:none}.lnbox .lc .e{font-size:26px}
 </style>
 </head>
 <body>
@@ -112,18 +113,22 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100d
 <div class="modal" id="mRetry"><div class="card">
   <div class="big">💪</div>
   <h2 id="rtT">Ещё чуть-чуть!</h2>
-  <p>Гигант устаёт после рывка — тогда кусай светящееся пятно на спине.</p>
+  <p>Он устаёт после броска — тогда кусай светящееся слабое место.</p>
   <button class="pbtn gold" id="rtB">Ещё раз</button>
+</div></div>
+<div class="modal" id="mLearn"><div class="card">
+  <div class="big">📚</div>
+  <h2 id="lnT">Что ты узнал</h2>
+  <div id="lnBox" class="lnbox"></div>
+  <p class="note" id="lnN">Проверь себя: 3 вопроса — 3 звезды</p>
+  <button class="pbtn gold" id="lnB">Проверь себя ⭐</button>
 </div></div>
 <div class="modal" id="mFish"><div class="card">
   <div class="big">🐟</div>
   <h2>Прошли миллионы лет… Появились первые рыбы!</h2>
-  <p>Что отрастить?</p>
-  <div class="choose">
-    <button id="cFins"><div class="e">💨</div><b>Плавники</b><span>Быстрее уплываешь от хищников</span></button>
-    <button id="cArmor"><div class="e">🛡️</div><b>Панцирь</b><span>Хищник отнимает меньше</span></button>
-  </div>
-  <p class="note">Ешь рачков и мальков. Берегись больших хищных рыб!</p>
+  <p>Глава 2: Рыба</p>
+  <p class="note">Ешь тех, кто меньше тебя. Выбирай мутации — у каждого своя рыба!</p>
+  <button class="pbtn gold" id="cFins">Вперёд!</button><button id="cArmor" style="display:none"></button>
 </div></div>
 
 <div class="modal" id="mLand"><div class="card">
@@ -315,7 +320,7 @@ function startStage(n){
   fill();running=true;saveGame();
   say(['','Ешь крошки — расти!','Ешь рачков и мальков!','Ешь мальков на мелководье — берег рядом!','Ешь растения и мелких ящерок — расти!','Собирай фрукты! На дереве хищник не достанет 🌳','Ты на коне — волки не догонят! Собирай яблоки 🍎','Юрта греет в холодной степи — заходи погреться 🏕️','Собирай семьи — веди народ в Жетысу 🐎'][n],1800);
   if(n===3)P.y=shoreY(P.x)+60;
-  if(n===1){CELL1.start(!!window.__ch1Resume);window.__ch1Resume=false;return}
+  if(n<=2){(n===1?CELL1:FISH2).start(!!window.__ch1Resume);window.__ch1Resume=false;return}
   sayNext(2200);
 }
 
@@ -324,7 +329,7 @@ cv.addEventListener('pointerdown',e=>{ptr.on=true;ptr.id=e.pointerId;ptr.sx=e.cl
 /* 16.12: умение — отдельной кнопкой справа внизу (движение пальцем и умение не мешают друг другу) */
 $('bAct').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tryDash()});
 function actInfo(){
-  if(stage===1)return CELL1.actInfo();
+  if(stage===1||stage===2)return (stage===1?CELL1:FISH2).actInfo();
   if(stage===1&&sub>=1)return ['💨','Рывок',P.dcd>0,P.dcd/150];
   if(stage===4&&sub>=4&&sub<9)return sub>=7?['🔱','Таран',P.dcd>0,P.dcd/150]:['🪽','Полёт',P.dcd>0,P.dcd/150];
   if(stage===5&&sub>=4)return ['🗡️','Копьё',spCd>0,spCd/35];
@@ -345,7 +350,7 @@ function knife(){if(!(running&&stage===6&&sub>=3&&knifeT<=0))return false;knifeT
   if(n)say('Бронзовый нож! Волк убежал ⚒️',1200);
   if(sub>=4&&P.dcd<=0){P.dash=24;P.dcd=120;P.inv=Math.max(P.inv,24);for(let k=0;k<12;k++)fx.push({x:P.x,y:P.y,vx:-P.dir*R(1,4),vy:R(-1.5,1.5),l:24,c:'#e8d6a0'})}
   return true}
-function tryDash(){if(stage===1){CELL1.act();return}if(throwSpear())return;if(knife())return;if(running&&(stage===1&&sub>=1||stage===4&&sub>=4&&sub<9)&&P.dcd<=0){P.dash=22;P.dcd=150;{const v=Math.hypot(P.vx,P.vy);if(v>.5){P.ddx=P.vx/v;P.ddy=P.vy/v}else{P.ddx=P.dir;P.ddy=0}const s0=speed();P.vx=P.ddx*s0*1.6;P.vy=P.ddy*s0*1.6}if(stage===4)P.inv=Math.max(P.inv,26);sfx('dash');for(let k=0;k<12;k++)fx.push({x:P.x,y:P.y,vx:-P.dir*R(1,4),vy:R(-1.5,1.5),l:24,c:'#bff7ff'})}}
+function tryDash(){if(stage===1||stage===2){(stage===1?CELL1:FISH2).act();return}if(throwSpear())return;if(knife())return;if(running&&(stage===1&&sub>=1||stage===4&&sub>=4&&sub<9)&&P.dcd<=0){P.dash=22;P.dcd=150;{const v=Math.hypot(P.vx,P.vy);if(v>.5){P.ddx=P.vx/v;P.ddy=P.vy/v}else{P.ddx=P.dir;P.ddy=0}const s0=speed();P.vx=P.ddx*s0*1.6;P.vy=P.ddy*s0*1.6}if(stage===4)P.inv=Math.max(P.inv,26);sfx('dash');for(let k=0;k<12;k++)fx.push({x:P.x,y:P.y,vx:-P.dir*R(1,4),vy:R(-1.5,1.5),l:24,c:'#bff7ff'})}}
 addEventListener('pointermove',e=>{if(ptr.on&&e.pointerId===ptr.id){ptr.sx=e.clientX;ptr.sy=e.clientY}});
 /* 16.12: отпускание пальца на кнопке не останавливает движение другим пальцем */
 addEventListener('pointerup',e=>{if(e.pointerId===ptr.id)ptr.on=false});addEventListener('pointercancel',e=>{if(e.pointerId===ptr.id)ptr.on=false});
@@ -532,7 +537,7 @@ function autoDir(){let ax=0,ay=0;for(const m of mobs)if(m.pred){const dx=P.x-m.x
 function step(){
   t++;
   if(!running)return;
-  if(stage===1){CELL1.step();return} /* 18.12: глава 1 — отдельный модуль ch1.js */
+  if(stage===1||stage===2){(stage===1?CELL1:FISH2).step();return} /* 18.12: главы 1–2 — новый движок mkChap */
   /* куда плыть */
   let ax=0,ay=0;
   if(ptr.on){const tx=ptr.sx+cam,ty=ptr.sy,dx=tx-P.x,dy=ty-P.y,d=Math.hypot(dx,dy);if(d>6){ax=dx/d;ay=dy/d;const k=Math.min(1,d/60);ax*=k;ay*=k}}
@@ -1241,7 +1246,7 @@ function drawHero1_old(){
   eyes(x,y,r*.8,d,false);ctx.strokeStyle='#7a3a10';ctx.lineWidth=Math.max(1.5,r*.06);ctx.beginPath();ctx.arc(x+d*r*.25,y+r*.18,r*.15,.2,2.9);ctx.stroke();
 }
 function draw(){
-  if(stage===1){CELL1.draw();return}
+  if(stage===1||stage===2){(stage===1?CELL1:FISH2).draw();return}
   bg();
   ctx.save();ctx.translate(-cam,0);
   ctx.fillStyle='rgba(255,255,255,.35)';
@@ -1642,15 +1647,28 @@ function powerUp(full){
   else{pwSh=240;sfx('appear');say('Щит знания на 4 секунды 🛡️ В следующий раз получится!',2400)}}
 
 /* ---------- переходы ---------- */
+function learnThen(done){/* 18.12: в конце главы — карточки «Что ты узнал» и 3 вопроса на звёзды */
+  const n=stage,B=[B1,B2][n-1],c=cards(),got=B.map((q,i)=>[i,q]).filter(([i,q])=>c.includes(n+'-'+i)&&q.fact);
+  const box=$('lnBox');box.innerHTML='';$('lnT').textContent='Что ты узнал · глава '+n;
+  got.forEach(([i,q],k)=>{const d=document.createElement('div');d.className='lc';const e=document.createElement('span');e.className='e';e.textContent=q.em;const tx=document.createElement('span');tx.textContent=q.fact;d.appendChild(e);d.appendChild(tx);box.appendChild(d);setTimeout(()=>d.classList.add('on'),300+k*350)});
+  const pool=got.filter(([i,q])=>q.q&&q.em!=='🔢').map(x=>x[1]).sort(()=>Math.random()-.5).slice(0,3);
+  $('lnB').style.display=pool.length?'block':'none';$('lnN').textContent=pool.length?'Проверь себя: '+pool.length+' вопроса — звёзды в диплом':'';
+  if(!pool.length){$('lnB').style.display='block';$('lnB').textContent='Дальше';$('lnB').onclick=()=>{$('mLearn').classList.remove('on');done()};$('mLearn').classList.add('on');return}
+  $('lnB').textContent='Проверь себя ⭐';
+  $('lnB').onclick=()=>{$('mLearn').classList.remove('on');let st=0,k=0;
+    const next=()=>{if(k>=pool.length){let S={};try{S=JSON.parse(localStorage.getItem('zhol-stars')||'{}')}catch(e){}S[n]=Math.max(S[n]||0,st);try{localStorage.setItem('zhol-stars',JSON.stringify(S))}catch(e){}
+        say('⭐'.repeat(st)+'☆'.repeat(pool.length-st)+' Звёзды в диплом!',2400);sfx(st?'win':'ok');setTimeout(done,1600);return}
+      ask([pool[k++]],()=>{if(qFirstOk)st++;next()})};next()};
+  $('mLearn').classList.add('on');if(window.__zhAuto)setTimeout(()=>$('lnB').click(),400)}
 function finishStage(){markCard(stage+'-F');
   running=false;ptr.on=false;sfx('win');
   if(stage<8)try{localStorage.setItem('zhol-save',JSON.stringify({st:stage+1,sub:0,perk}))}catch(e){} /* закрыли между главами — «Продолжить» откроет следующую */
   if(stage===1){
     say('Глава 1 пройдена! Ты победил гиганта!',2600);
-    setTimeout(()=>ask([F1],()=>$('mFish').classList.add('on')),1600);
+    setTimeout(()=>learnThen(()=>ask([F1],()=>$('mFish').classList.add('on'))),1600);
   }else if(stage===2){
-    say('Глава 2 пройдена! Дальше — на сушу!',2400);
-    setTimeout(()=>ask([F2],()=>{try{localStorage.setItem('zhol-best','2')}catch(e){}$('mLand').classList.add('on')}),1500);
+    say('Глава 2 пройдена! Ты победил дунклеостея!',2400);
+    setTimeout(()=>learnThen(()=>ask([F2],()=>{try{localStorage.setItem('zhol-best','2')}catch(e){}$('mLand').classList.add('on')})),1500);
   }else if(stage===3){
     say('Глава 3 пройдена! Дальше — динозавры!',2400);
     setTimeout(()=>ask([F3],()=>{try{localStorage.setItem('zhol-best','3')}catch(e){}$('mDino').classList.add('on')}),1500);
@@ -1677,7 +1695,7 @@ const SAVE=loadSave();
 if(SAVE&&(SAVE.st>1||SAVE.sub>0)){$('bCont').style.display='block';$('bStart').textContent='Сначала';$('bStart').className='pbtn'}
 $('bCont').onclick=()=>{audioInit();$('mStart').classList.remove('on');perk=SAVE.perk||'';
   if(SAVE.st===2&&!SAVE.perk&&!SAVE.sub){$('mFish').classList.add('on');return} /* вышли до выбора плавники/панцирь */
-  if(SAVE.st===1){window.__ch1Resume=true;startStage(1);return}
+  if(SAVE.st<=2&&!(SAVE.st===2&&!SAVE.perk&&!SAVE.sub&&!localStorage.getItem('zhol-ch2'))){window.__ch1Resume=true;startStage(SAVE.st);return}
   startStage(SAVE.st);
   if(SAVE.sub>0){sub=Math.min(SAVE.sub,STEPS.length-1);const g=goal();P.r=g.r0+(g.r1-g.r0)*STEPS[sub]+.05;bubN=sub;bubSeen=true;fill();if(stage===3)P.y=shoreY(P.x)+60;say(msgs()[sub],2400)}};
 function pick(p){perk=p;$('mFish').classList.remove('on');startStage(2)}
@@ -1707,7 +1725,7 @@ function pathCh(n){const c=cards(),box=$('pathBody');box.innerHTML='';const h=do
   $('bPathBack').style.display='block';$('pathBody').parentElement.scrollTop=0}
 function openPath(){pathHome();$('mPath').classList.add('on')}
 $('bPath1').onclick=openPath;$('bPath2').onclick=openPath;$('bPathBack').onclick=pathHome;$('bPathClose').onclick=()=>$('mPath').classList.remove('on');
-function showEnd(){const c=cards().filter(k=>/^\d-/.test(k)).length;$('dStat').textContent='🗺️ 8/8 · 📜 '+c+'/'+CARD_TOTAL;
+function showEnd(){const c=cards().filter(k=>/^\d-/.test(k)).length;let st=0;try{const S=JSON.parse(localStorage.getItem('zhol-stars')||'{}');for(const k in S)st+=S[k]}catch(e){}$('dStat').textContent='🗺️ 8/8 · 📜 '+c+'/'+CARD_TOTAL+(st?' · ⭐ '+st:'');
   try{$('dDate').textContent=new Date().toLocaleDateString('ru-RU')}catch(e){$('dDate').textContent=''}$('mEnd').classList.add('on')}
 $('bAgain').onclick=()=>{clearSave();audioInit();$('mEnd').classList.remove('on');perk='';startStage(1)};
 /* для проверок */
@@ -1720,21 +1738,13 @@ window.DF_ZHOL_B=()=>bub;window.DF_ZHOL_PU=()=>({pu,cyHits,caps:caps.length,full
    4 зоны: Тихая заводь → Риф → Тёмная глубина → Бой с гигантом. 3 выбора мутаций навсегда, пещеры с редкими мутациями,
    контрольные точки с вопросом, мягкая смерть, 3 сердечка только у гиганта.
    Использует общие переменные игры (ctx, W, H, DPR, P, cam, t, running, ptr, fx, sfx, say, sciCell, ask, B1, markCard, finishStage). */
-(function(){
-const U=14, WH=1100;
+function mkChap(C){
+const U=14, WH=1100, N=C.n, B=C.B;
 const ZX=[0,1500,3700,5900,6800];            /* границы зон по x */
 const ZMAX=[1.6,2.5,3.5,3.5];                /* размер, до которого растёшь в зоне */
 const ZMIN=[1,1.6,2.5,3.5];
-const GAIN=[.09,.045,.04,.05];
-const ZONES=[['🌊','Тихая заводь','Ешь тех, кто меньше тебя. От красных — уплывай!'],['🪸','Риф','Хищники! В пещерах — редкие мутации'],['🌑','Тёмная глубина','Здесь темно. Слушай и смотри в оба'],['⚔️','Гигант','Кусай светящееся пятно, когда он устанет']];
-const CPQ=[0,1,2,6], CAVEQ=[3,4,5,7,8];        /* какие вопросы главы — на контрольных точках, какие — карточки в пещерах */
-const MUT={
-  fl:['〰️','Жгутик','Рывок — жёлтая кнопка. Убегать и догонять','Жгутиком плавают многие клетки','Двойной рывок'],
-  cy:['🛡️','Циста','Крепкая оболочка: раз в полминуты держит один укус','Так клетки прячутся от беды','Циста раз в 15 секунд'],
-  sp:['🦔','Иглы','Кто укусит — уколется и отпустит','Так защищаются солнечники','Иглы с ядом: обидчик сжимается'],
-  ci:['🌀','Реснички','Быстрее плывёшь, мелкая еда плывёт к тебе','Так плавает и ест инфузория-туфелька','Реснички сильнее'],
-  fx:['💡','Вспышка','Хищник рядом — вспышка, он ослеп на 2 секунды','Так светятся одноклеточные в ночном море','Вспышка чаще'],
-  ch:['🌿','Хлоропласты','В лучах света растёшь сам','Так эвглена делает еду из света','Хлоропласты сильнее']};
+const GAIN=C.gain||[.09,.045,.04,.05];
+const ZONES=C.zones, CPQ=C.cpq, CAVEQ=C.caveq, MUT=C.mut;
 let S=null;  /* всё состояние главы */
 const kk=()=>isKK();
 function size(){return P.r/U}
@@ -1743,12 +1753,12 @@ function zoomT(){return S&&S.boss?.52:1.8*Math.pow(Math.max(1,size()),-.62)}
 function zoom(){return S&&S.zm?S.zm:zoomT()}
 function has(k){return S.mut[k]>0}
 function lv2(k){return S.mut[k]>=2}
-function sp0(){return (2.3+.35*size())*(has('ci')?(lv2('ci')?1.28:1.16):1)*(S.pw>0?1.25:1)}
+function sp0(){return (2.3+.35*size())*(has('ci')?(lv2('ci')?1.28:1.16):1)*(S.pw>0?1.25:1)*(has('lf')&&P.y>WH-230?(lv2('lf')?1.25:1.12):1)}
 function rnd(a,b){return a+Math.random()*(b-a)}
 function inLight(x){if(x>=ZX[2]&&x<ZX[3])return false;const k=((x%330)+330)%330;return k<110}
 
 /* ---------- мир ---------- */
-function mkPrey(z,x){const r=[[.4,.7],[.8,1.4],[1.5,2.2],[1.2,1.6]][z];return {k:'prey',z,s:rnd(r[0],r[1]),x:x??rnd(ZX[z]+60,ZX[z+1]-60),y:rnd(60,WH-60),vx:0,vy:0,ph:rnd(0,6),hue:z===2?'glow':'g'}}
+function mkPrey(z,x){const r=[[.4,.7],[.8,1.4],[1.5,2.2],[1.2,1.6]][z];/* размеры добычи */return {k:'prey',z,s:rnd(r[0],r[1]),x:x??rnd(ZX[z]+60,ZX[z+1]-60),y:rnd(60,WH-60),vx:0,vy:0,ph:rnd(0,6),hue:z===2?'glow':'g'}}
 function mkHunter(z,s,x){return {k:'hunt',z,s,s0:s,x:x??rnd(ZX[z]+200,ZX[z+1]-100),y:rnd(80,WH-80),vx:0,vy:0,ph:rnd(0,6),cool:0,stun:0,home:null}}
 function build(){S.ents=[];S.caves=[];S.cps=[];S.corals=[];
   for(let i=0;i<20;i++)S.ents.push(mkPrey(0));
@@ -1758,10 +1768,11 @@ function build(){S.ents=[];S.caves=[];S.cps=[];S.corals=[];
   for(let i=0;i<14;i++)S.ents.push(mkPrey(2));
   for(let i=0;i<3;i++)S.ents.push(mkHunter(2,4.0));
   for(let i=0;i<14;i++)S.corals.push({x:rnd(ZX[1]+60,ZX[2]-60),y:rnd(120,WH-60),r:rnd(30,55),ph:rnd(0,6)});
+  if(C.decor2)for(let i=0;i<12;i++)S.corals.push({x:rnd(ZX[0]+300,ZX[1]-60),y:rnd(WH-200,WH-60),r:rnd(25,45),ph:rnd(0,6)});
   const cv=[[2050,300,130],[2650,800,130],[3250,380,130],[4450,760,170],[5250,330,170]];
   cv.forEach((c,i)=>S.caves.push({x:c[0],y:c[1],R:c[2],g:rnd(0,6.28),w:(i%2?1:-1)*.003,got:false,q:CAVEQ[i],gph:rnd(0,6)}));
   for(let z=0;z<4;z++)S.cps.push({x:ZX[z]+(z===0?460:z===3?90:170),y:WH/2,z,done:false,ph:0});
-  S.giant={x:6520,y:WH/2,vx:0,vy:0,r:U*6,st:'wait',T:0,bites:0,face:-1,tx:0,ty:0,blind:0,seq:0,minis:[]};
+  S.giant={x:6520,y:WH/2,vx:0,vy:0,r:U*(C.bossR||6),st:'wait',T:0,bites:0,face:-1,tx:0,ty:0,blind:0,seq:0,minis:[]};
 }
 function caveHit(c,x,y,r){/* скальное кольцо с одним входом: true — точка (x,y,r) задевает камни */
   const dx=x-c.x,dy=y-c.y,d=Math.hypot(dx,dy);if(d<c.R*.66-r||d>c.R+r)return false;
@@ -1774,22 +1785,22 @@ function start(resume){
      hearts:3,boss:false,won:false,camX:0,camY:0,shake:0,lastQ:-1,shadow:{x:-400,y:300,on:false,T:0},pass:null,passT:1500,mini:0,auto:{},darkSeen:false};
   build();
   P.x=120;P.y=WH/2;P.r=U;P.vx=P.vy=0;P.inv=60;P.dash=0;P.dcd=0;
-  if(!resume)try{localStorage.removeItem('zhol-ch1')}catch(e){}
-  if(resume){try{const v=JSON.parse(localStorage.getItem('zhol-ch1')||'null');if(v){S.mut=v.mut||{};S.picks=v.picks||{};S.maxZone=v.z|0;
+  if(!resume)try{localStorage.removeItem('zhol-ch'+N)}catch(e){}
+  if(resume){try{const v=JSON.parse(localStorage.getItem('zhol-ch'+N)||'null');if(v){S.mut=v.mut||{};S.picks=v.picks||{};S.maxZone=v.z|0;
     for(const c of S.caves)if(v.caves&&v.caves.includes(c.q))c.got=true;
     const z=S.maxZone;P.x=S.cps[z].x;P.y=WH/2;P.r=U*ZMIN[z];S.cpSize=ZMIN[z];for(let i=0;i<z;i++)S.cps[i].done=true}}catch(e){}}
   S.zone=zoneAt(P.x);sub=S.zone;
   zoneBanner(S.zone);hud(true);
-  say('Ешь тех, кто меньше тебя! От красных — уплывай',2600);
+  say(C.T.start,2600);
 }
-function save(){try{localStorage.setItem('zhol-ch1',JSON.stringify({mut:S.mut,picks:S.picks,z:S.maxZone,caves:S.caves.filter(c=>c.got).map(c=>c.q)}))}catch(e){}
-  sub=S.maxZone;try{localStorage.setItem('zhol-save',JSON.stringify({st:1,sub:S.maxZone,perk:''}))}catch(e){}}
+function save(){try{localStorage.setItem('zhol-ch'+N,JSON.stringify({mut:S.mut,picks:S.picks,z:S.maxZone,caves:S.caves.filter(c=>c.got).map(c=>c.q)}))}catch(e){}
+  sub=S.maxZone;try{localStorage.setItem('zhol-save',JSON.stringify({st:N,sub:S.maxZone,perk:''}))}catch(e){}}
 function zoneBanner(z){const Z=ZONES[z];$('ulE').textContent=Z[0];$('ulS').textContent='ЗОНА '+(z+1)+' ИЗ 4';$('ulN').textContent=Z[1];$('ulD').textContent=Z[2];
   const u=$('unlock');u.classList.add('on');clearTimeout(u._t);u._t=setTimeout(()=>u.classList.remove('on'),3400);
-  $('chap').textContent='Глава 1 · '+Z[1]}
+  $('chap').textContent='Глава '+N+' · '+Z[1]}
 let lastHud='';
 function hud(force){const z=S.zone;let lab,p;
-  if(S.boss){lab='Гигант · укусы '+S.giant.bites+'/3';p=S.giant.bites/3}
+  if(S.boss){lab=C.T.boss+' · укусы '+S.giant.bites+'/3';p=S.giant.bites/3}
   else{const sz=size();p=Math.max(0,Math.min(1,(sz-ZMIN[z])/(ZMAX[z]-ZMIN[z])));lab='Зона '+(z+1)+'/4 · рост '+Math.round(p*100)+'%'}
   if(force||lab!==lastHud){lastHud=lab;$('grow').lastElementChild.textContent=lab}
   $('grow').firstElementChild.style.width=(p*100).toFixed(1)+'%'}
@@ -1800,7 +1811,8 @@ function grow(s){const z=S.zone,sz=size();const ns=Math.min(ZMAX[Math.min(z,2)],
     if(z<2)setTimeout(()=>say('Ты дорос! Плыви вправо — проход открыт →',2600),400)}
   if(z===2&&ns>=3.0&&!S.picks[3])askMut(3)}
 function eatFx(x,y,big){sfx(big?'bite':'eat');P.pulse=big?16:9;for(let k=0;k<(big?18:8);k++)fx.push({x,y,vx:rnd(-3,3)*(big?1.4:1),vy:rnd(-3,3)*(big?1.4:1),l:24,c:big?'#ffe08a':'#b6ffcf'})}
-function edible(e){if(e.k==='prey')return e.s<size()*.92;return e.s<size()*.9||S.pw>0&&!e.giant}
+function eatK(){return has('jw')?(lv2('jw')?1.3:1.15):.92}
+function edible(e){if(e.k==='prey')return e.s<size()*eatK();return e.s<size()*(eatK()-.02)||S.pw>0&&!e.giant}
 function danger(e){return e.k==='hunt'&&!(S.pw>0)&&e.s>size()*1.08}
 function hurt(e){
   if(P.inv>0||S.sh>0)return;
@@ -1810,35 +1822,34 @@ function hurt(e){
   if(whole){die();return}
   const sz=size(),loss=has('sp')?.04:.08;P.r=Math.max(ZMIN[S.zone],sz*(1-loss))*U;P.inv=90;P.blink=90;sfx('hurt');
   for(let k=0;k<12;k++)fx.push({x:P.x,y:P.y,vx:rnd(-3,3),vy:rnd(-3,3),l:28,c:'#ff8a8a'});
-  if(!has('sp'))say('Ой! Откусили кусочек — уплывай от красных!',1300);knock(e,5)}
+  if(!has('sp'))say(C.T.bitten,1300);knock(e,5)}
 function knock(e,v){const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1;P.vx=dx/d*v;P.vy=dy/d*v;e.vx=-dx/d*3;e.vy=-dy/d*3;e.cool=Math.max(e.cool,150)}
 function die(){sfx('no');const z=S.zone,cp=S.cps[z];
   for(let k=0;k<30;k++)fx.push({x:P.x,y:P.y,vx:rnd(-5,5),vy:rnd(-5,5),l:30,c:'#ff8a8a'});
   const sz=Math.max(S.cpSize,(S.cpSize+size())/2);P.r=sz*U;P.x=cp.x;P.y=cp.y+60;P.vx=P.vy=0;P.inv=180;S.shake=12;
   for(const e of S.ents)if(e.k==='hunt'&&Math.hypot(e.x-P.x,e.y-P.y)<500){e.x=Math.min(ZX[e.z+1]-60,e.x+600);e.cool=200}
-  say('Тебя съели! Не страшно — ты у контрольной точки 💪',2600)}
+  say(C.T.eaten,2600)}
 
 /* ---------- мутации ---------- */
-const PAIRS={1:()=>['fl','cy'],2:()=>['sp','ci'],3:()=>['fx',has('fl')?'cy':'fl']};
 function askMut(n){if(S.picks[n]||S.asking)return;S.asking=true;S.picks[n]='?';running=false;ptr.on=false;sfx('open');
-  const pr=PAIRS[n]();
+  const pr=C.pairs(n,has);
   const put=(id,k)=>{$(id+'e').textContent=MUT[k][0];$(id+'n').textContent=MUT[k][1];$(id+'d').textContent=MUT[k][2];
     $(id).onclick=()=>{$('mMut').classList.remove('on');S.asking=false;S.picks[n]=k;S.mut[k]=1;running=true;P.inv=90;sfx('win');P.pulse=30;
       for(let i=0;i<26;i++)fx.push({x:P.x,y:P.y,vx:rnd(-5,5),vy:rnd(-5,5),l:32,c:'#b6ffcf'});say(MUT[k][0]+' '+MUT[k][1]+'! '+MUT[k][3],3200);save()}};
   $('muT').textContent='Мутация '+n+' из 3';put('muA',pr[0]);put('muB',pr[1]);$('mMut').classList.add('on');
   if(window.__zhAuto)setTimeout(()=>$(Math.random()<.5?'muA':'muB').click(),60)}
-function caveGet(c){c.got=true;sfx('win');P.pulse=30;markCard('1-'+c.q);
+function caveGet(c){c.got=true;sfx('win');P.pulse=30;markCard(N+'-'+c.q);
   for(let k=0;k<30;k++)fx.push({x:c.x,y:c.y,vx:rnd(-4,4),vy:rnd(-4,4),l:32,c:'#b6ffcf'});
   const own=Object.keys(S.mut).filter(k=>S.mut[k]===1);let txt;
   if(own.length){const k=own[Math.random()*own.length|0];S.mut[k]=2;txt=MUT[k][0]+' Редкая мутация: '+MUT[k][4]+'!'}
-  else if(!has('ch')){S.mut.ch=1;txt='🌿 Редкая мутация: Хлоропласты! '+MUT.ch[2]}
+  else if(C.rare&&!has(C.rare)){S.mut[C.rare]=1;txt=MUT[C.rare][0]+' Редкая мутация: '+MUT[C.rare][1]+'! '+MUT[C.rare][2]}
   else{P.r=Math.min(ZMAX[Math.min(S.zone,2)],size()+.15)*U;txt='🧬 Редкая находка — ты подрос!'}
-  const q=B1[c.q];$('ulE').textContent=q.em;$('ulS').textContent='РЕДКАЯ КАРТОЧКА';$('ulN').textContent=txt;$('ulD').textContent=q.fact||'';
+  const q=B[c.q];$('ulE').textContent=q.em;$('ulS').textContent='РЕДКАЯ КАРТОЧКА';$('ulN').textContent=txt;$('ulD').textContent=q.fact||'';
   const u=$('unlock');u.classList.add('on');clearTimeout(u._t);u._t=setTimeout(()=>u.classList.remove('on'),5200);save()}
 
 /* ---------- контрольная точка: вопрос ---------- */
 function cpOpen(cp){cp.done=true;S.cpSize=Math.max(S.cpSize,size());S.maxZone=Math.max(S.maxZone,cp.z);save();
-  const q=B1[CPQ[cp.z]];markCard('1-'+CPQ[cp.z]);running=false;ptr.on=false;sfx('open');
+  const q=B[CPQ[cp.z]];markCard(N+'-'+CPQ[cp.z]);running=false;ptr.on=false;sfx('open');
   ask([q],()=>{running=true;P.inv=60;
     if(qFirstOk){S.pw=480;P.r=Math.min(ZMAX[Math.min(S.zone,2)],size()+(ZMAX[Math.min(S.zone,2)]-ZMIN[S.zone])*.06)*U;sfx('win');P.pulse=24;
       for(const e of S.ents)if(e.k==='hunt'&&Math.hypot(e.x-P.x,e.y-P.y)<300)e.stun=90;
@@ -1867,11 +1878,11 @@ function step(){
   if(S.dashT>0&&--S.dashT<=0)S.dashN=0;
   /* смена зоны */
   const z=zoneAt(P.x);if(z!==S.zone){S.zone=z;sub=z;if(z>S.maxZone){S.maxZone=z;S.cpSize=Math.max(S.cpSize,size());save()}zoneBanner(z);sfx('step');
-    if(z===3&&!S.boss){S.boss=true;S.giant.st='intro';S.giant.T=120;S.hearts=3;say('Гигант! Он не съедобен. Кусай светящееся пятно на спине, когда он устанет!',3600)}}
+    if(z===3&&!S.boss){S.boss=true;S.giant.st='intro';S.giant.T=120;S.hearts=3;say(C.T.intro,3600)}}
   /* мутации, решения на воротах */
   for(let g=1;g<=2;g++)if(!S.picks[g]&&size()>=ZMAX[g-1]-1e-6&&!S.asking)askMut(g);
   if(S.zone===2&&!S.picks[3]&&size()>=3-1e-6&&!S.asking)askMut(3);
-  if(has('ch')&&inLight(P.x)&&!S.boss){P.r=Math.min(ZMAX[Math.min(S.zone,2)],size()+(lv2('ch')?.0009:.0005))*U;if(t%12===0)fx.push({x:P.x+rnd(-P.r,P.r),y:P.y+rnd(-P.r,P.r),vx:0,vy:-.6,l:24,c:'#9dff7a'})}
+  if((has('ch')&&inLight(P.x)||has('lu')&&P.y<260)&&!S.boss){const kq=has('ch')?'ch':'lu';P.r=Math.min(ZMAX[Math.min(S.zone,2)],size()+(lv2(kq)?.0009:.0005))*U;if(t%12===0)fx.push({x:P.x+rnd(-P.r,P.r),y:P.y+rnd(-P.r,P.r),vx:0,vy:-.6,l:24,c:'#9dff7a'})}
   /* контрольные точки */
   for(const cp of S.cps){cp.ph+=.05;if(!cp.done&&Math.hypot(cp.x-P.x,cp.y-P.y)<P.r+26){cpOpen(cp);return}}
   /* пещеры */
@@ -1884,7 +1895,7 @@ function step(){
   if(has('fx')&&S.fxT<=0&&!(P.inv>0)){let near=null;for(const e of S.ents)if(e.k==='hunt'&&danger(e)&&!e.stun&&Math.hypot(e.x-P.x,e.y-P.y)<P.r+e.s*U+70){near=e;break}
     if(S.boss&&!near){const G=S.giant;if((G.st==='aim'||G.st==='charge')&&Math.hypot(G.x-P.x,G.y-P.y)<G.r+150)near=G}
     if(near){S.fxT=lv2('fx')?420:720;S.flash=40;sfx('appear');for(const e of S.ents)if(e.k==='hunt'&&Math.hypot(e.x-P.x,e.y-P.y)<300){e.stun=120;e.vx*=.2;e.vy*=.2}
-      if(S.boss&&Math.hypot(S.giant.x-P.x,S.giant.y-P.y)<S.giant.r+200)tire(150,'💡 Гигант ослеп — кусай пятно!');else say('💡 Вспышка! Хищник ослеп',1000)}}
+      if(S.boss&&Math.hypot(S.giant.x-P.x,S.giant.y-P.y)<S.giant.r+200)tire(150,C.T.blind);else say('💡 Вспышка! Хищник ослеп',1000)}}
   if(S.flash>0)S.flash--;
   /* существа */
   const sz=size();let flip=false;
@@ -1898,7 +1909,7 @@ function step(){
     }else{
       if(e.stun>0){e.vx*=.9;e.vy*=.9}
       else if(edible(e)&&d<220){e.vx+=(-dx/d*1.5-e.vx)*.06;e.vy+=(-dy/d*1.5-e.vy)*.06}
-      else if(danger(e)&&!hidden&&!(e.cool>0)&&d<(e.z===2?300:240)&&P.inv===0){const v=(e.z===0?1.15:e.z===1?1.6:1.9)*(1+.12*sz);e.vx+=(dx/d*v-e.vx)*.04;e.vy+=(dy/d*v-e.vy)*.04}
+      else if(danger(e)&&!hidden&&!(has('lf')&&P.y>WH-230)&&!(e.cool>0)&&d<(e.z===2?300:240)&&P.inv===0){const v=(e.z===0?1.15:e.z===1?1.6:1.9)*(1+.12*sz);e.vx+=(dx/d*v-e.vx)*.04;e.vy+=(dy/d*v-e.vy)*.04}
       else{e.vx=e.vx*.98+Math.cos(e.ph*.5)*.03;e.vy=e.vy*.98+Math.sin(e.ph*.8)*.03}
       if(!e.wasEd&&edible(e)&&e.s0===e.s&&!S.pw){e.wasEd=true;if(!S.flipSeen&&d<500){flip=true}}
     }
@@ -1915,7 +1926,7 @@ function step(){
   if(flip&&!S.flipSeen){S.flipSeen=true;say('Ты вырос! Хищник из заводи теперь меньше тебя — съешь его! 😋',3200)}
   /* тень гиганта в зонах 1–2, проход рядом в зоне 3 */
   const sh=S.shadow;if(!S.boss&&S.zone<2){if(!sh.on&&t%900===300){sh.on=true;sh.x=S.camX+W/z0+200;sh.y=rnd(200,WH-200)}if(sh.on){sh.x-=1.1;if(sh.x<S.camX-400)sh.on=false}}
-  if(S.zone===2&&!S.boss){if(--S.passT<=0&&!S.pass){S.passT=1700;const dir=Math.random()<.5?1:-1;S.pass={x:P.x-dir*(W/z0*.8+200),y:P.y<WH/2?P.y+300:P.y-300,dir};S.shake=40;sfx('hurt');say('Тсс… Это гигант. Скоро встретимся',2600)}
+  if(S.zone===2&&!S.boss){if(--S.passT<=0&&!S.pass){S.passT=1700;C.passMsg=C.passMsg;const dir=Math.random()<.5?1:-1;S.pass={x:P.x-dir*(W/z0*.8+200),y:P.y<WH/2?P.y+300:P.y-300,dir};S.shake=40;sfx('hurt');say(C.T.pass,2600)}
     if(S.pass){S.pass.x+=S.pass.dir*2.6;if(Math.abs(S.pass.x-P.x)>W/z0+500)S.pass=null}}
   if(S.boss)boss();
   /* частицы, камера */
@@ -1923,7 +1934,7 @@ function step(){
   S.zm=(S.zm||zoomT())+(zoomT()-(S.zm||zoomT()))*.04;
   const z1=zoom(),vw=W/z1,vh=H/z1;let tx=P.x-vw*.42,ty=P.y-vh*.5;
   if(S.boss){const G=S.giant;tx=(P.x+G.x)/2-vw/2;ty=(P.y+G.y)/2-vh/2;tx=Math.max(ZX[3]-30,tx)}
-  tx=Math.max(0,Math.min(ZX[4]-vw,tx));ty=Math.max(0,Math.min(WH-vh,ty));
+  tx=Math.max(0,Math.min(ZX[4]-vw,tx));ty=vh>=WH?(WH-vh)/2-40:Math.max(0,Math.min(WH-vh,ty));
   S.camX+=(tx-S.camX)*.1;S.camY+=(ty-S.camY)*.1;cam=S.camX;
   hud();
 }
@@ -1932,20 +1943,22 @@ function respawn(e){const z=e.z,vw=W/zoom();let x;for(let k=0;k<8;k++){x=rnd(ZX[
 
 /* ---------- гигант ---------- */
 function tire(n,msg){const G=S.giant;if(G.st==='dead'||G.st==='intro')return;G.st='tired';G.T=n;G.vx*=.2;G.vy*=.2;if(msg)say(msg,1300)}
-function spot(){const G=S.giant;return {x:G.x-G.face*G.r*.72,y:G.y-G.r*.35}}
+function spot(){const G=S.giant;return C.spot?C.spot(G):{x:G.x-G.face*G.r*.72,y:G.y-G.r*.35}}
 function boss(){const G=S.giant;if(G.st==='dead')return;
   const dx=P.x-G.x,dy=P.y-G.y,d=Math.hypot(dx,dy)||1;
-  if(G.st!=='charge')G.face=dx>0?1:-1;
+  if(G.st!=='charge'&&G.st!=='tired'&&G.st!=='hit')G.face=dx>0?1:-1;
   G.T--;
   if(G.st==='intro'){G.vx=(6520-G.x)*.02;G.vy=(WH/2-G.y)*.02;if(G.T<=0){G.st='idle';G.T=80}}
-  else if(G.st==='idle'){G.vx+=(dx/d*1.2-G.vx)*.03;G.vy+=(dy/d*1.2-G.vy)*.03;if(G.T<=0){const a=['charge','suck','charge','spawn'][G.seq++%4];G.st=a==='charge'?'aim':a;G.T=a==='charge'?60:a==='suck'?130:40;if(a==='suck')say('Он втягивает воду — плыви прочь!',1300)}}
+  else if(G.st==='idle'){G.vx+=(dx/d*1.2-G.vx)*.03;G.vy+=(dy/d*1.2-G.vy)*.03;if(G.T<=0){const a=['charge','suck','charge','spawn'][G.seq++%4];G.st=a==='charge'?'aim':a;G.T=a==='charge'?60:a==='suck'?110:40;if(a==='suck')say('Он втягивает воду — плыви прочь!',1300)}}
   else if(G.st==='aim'){G.vx*=.9;G.vy*=.9;G.tx=P.x;G.ty=P.y;if(G.T<=0){G.st='charge';G.T=55;const a=Math.atan2(G.ty-G.y,G.tx-G.x);G.vx=Math.cos(a)*9;G.vy=Math.sin(a)*9;sfx('dash')}}
-  else if(G.st==='charge'){if(G.T<=0||G.x<ZX[3]+G.r||G.x>ZX[4]-G.r||G.y<G.r+112||G.y>WH-G.r*.62){tire(110,G.bites?'':'Устал! Кусай светящееся пятно 🟡')}}
-  else if(G.st==='suck'){G.vx*=.9;G.vy*=.9;if(d<560){const f=.32*(1-d/600);P.vx-=dx/d*f*4;P.vy-=dy/d*f*4}if(t%3===0)fx.push({x:G.x+dx*.8+rnd(-30,30),y:G.y+dy*.8+rnd(-30,30),vx:-dx/d*4,vy:-dy/d*4,l:22,c:'#bfe6ff'});if(G.T<=0)tire(100)}
+  else if(G.st==='charge'){if(G.T<=0||G.x<ZX[3]+G.r*1.55||G.x>ZX[4]-G.r*1.55||G.y<G.r+112||G.y>WH-G.r*.62){tire(110,G.bites?'':'Устал! Кусай светящееся пятно 🟡')}}
+  else if(G.st==='suck'){G.vx*=.9;G.vy*=.9;if(d<560){const f=.24*(1-d/600);P.vx-=dx/d*f*4;P.vy-=dy/d*f*4}if(t%3===0)fx.push({x:G.x+dx*.8+rnd(-30,30),y:G.y+dy*.8+rnd(-30,30),vx:-dx/d*4,vy:-dy/d*4,l:22,c:'#bfe6ff'});if(G.T<=0)tire(100)}
   else if(G.st==='spawn'){G.vx*=.9;G.vy*=.9;if(G.T===20){for(let i=0;i<4;i++)G.minis.push({x:G.x+rnd(-40,40),y:G.y+rnd(-40,40),vx:rnd(-3,3),vy:rnd(-3,3),s:1.4,ph:rnd(0,6)});say('Мелкие клетки! Съешь их — вернёшь ❤️',1600)}if(G.T<=0)tire(90)}
   else if(G.st==='tired'){G.vx*=.95;G.vy*=.95;if(G.T<=0){G.st='idle';G.T=70}}
   else if(G.st==='hit'){G.vx*=.92;G.vy*=.92;if(G.T<=0){G.st='idle';G.T=90}}
-  G.x+=G.vx;G.y+=G.vy;G.x=Math.max(ZX[3]+G.r*.8,Math.min(ZX[4]-G.r*.8,G.x));G.y=Math.max(G.r+110,Math.min(WH-G.r*.6,G.y));
+  G.x+=G.vx;G.y+=G.vy;G.x=Math.max(ZX[3]+G.r*1.5,Math.min(ZX[4]-G.r*1.5,G.x));G.y=Math.max(G.r+110,Math.min(WH-G.r*.6,G.y));
+  /* тело гиганта непроходимо: выталкиваем героя наружу */
+  {const bd=Math.hypot(P.x-G.x,P.y-G.y)||1,min=G.r*.8+P.r*.8;if(bd<min&&(G.st==='tired'||G.st==='hit'||P.inv>0||S.sh>0)){P.x=G.x+(P.x-G.x)/bd*min;P.y=G.y+(P.y-G.y)/bd*min}}
   /* укус пятна */
   const s=spot(),open=G.st==='tired';
   if(open&&Math.hypot(s.x-P.x,s.y-P.y)<P.r+18){G.bites++;sfx('bite');S.shake=16;P.pulse=20;for(let k=0;k<26;k++)fx.push({x:s.x,y:s.y,vx:rnd(-5,5),vy:rnd(-5,5),l:30,c:'#ffe08a'});
@@ -1953,7 +1966,7 @@ function boss(){const G=S.giant;if(G.st==='dead')return;
     G.st='hit';G.T=40;G.vx=-dx/d*-5;G.vy=-dy/d*-5;P.vx=dx/d*6;P.vy=dy/d*6;P.inv=60;say(G.bites===1?'Укус! 🦷 Ещё два':'Укус! 🦷 Последний!',1500)}
   else if(d<G.r*.85+P.r&&G.st!=='tired'&&G.st!=='hit'&&P.inv===0&&S.sh<=0){
     if(has('cy')&&S.cyT<=0){S.cyT=lv2('cy')?900:1800;P.inv=70;sfx('clank');say('🛡️ Циста выдержала!',1100)}
-    else if(has('sp')&&G.st!=='intro'){S.hearts--;P.inv=90;sfx('clank');tire(lv2('sp')?170:120,'🦔 Гигант укололся — кусай пятно!')}
+    else if(has('sp')&&G.st!=='intro'){S.hearts--;P.inv=90;sfx('clank');tire(lv2('sp')?170:120,C.T.spiked)}
     else{S.hearts--;P.inv=100;P.blink=100;sfx('hurt');S.shake=14;say('Ой! Осталось ❤️'+Math.max(0,S.hearts),1300)}
     P.vx=dx/d*8;P.vy=dy/d*8;
     if(S.hearts<=0)lose()}
@@ -1967,9 +1980,9 @@ function lose(){running=false;ptr.on=false;const n=3-S.giant.bites;
   if(window.__zhAuto)setTimeout(()=>$('rtB').click(),60)}
 function retry(){$('mRetry').classList.remove('on');const G=S.giant;Object.assign(G,{x:6520,y:WH/2,vx:0,vy:0,st:'intro',T:90,bites:0,seq:0,minis:[]});S.hearts=3;S.mini=0;P.x=ZX[3]+120;P.y=WH/2;P.vx=P.vy=0;P.inv=120;running=true;say('Ещё раз! У тебя получится 💪',1600)}
 function win(){S.won=true;sfx('win');S.shake=20;const G=S.giant;for(let k=0;k<60;k++)fx.push({x:G.x,y:G.y,vx:rnd(-7,7),vy:rnd(-7,7),l:40,c:k%2?'#ffe08a':'#9ff8ff'});
-  markCard('1-9');say('Победа! Гигант уплыл, а ты — самая сильная клетка океана!',3000);
-  try{localStorage.removeItem('zhol-ch1')}catch(e){}
-  setTimeout(()=>{if(stage===1)finishStage()},2200)}
+  markCard(N+'-'+C.winQ);say(C.T.win,3000);
+  try{localStorage.removeItem('zhol-ch'+N)}catch(e){}
+  setTimeout(()=>{if(stage===N)finishStage()},2200)}
 
 /* ---------- автопилот (для проверок) ---------- */
 function auto(){const sz=size();let fx_=0,fy=0;
@@ -1998,7 +2011,7 @@ function act(){if(!running||!has('fl'))return;const max=lv2('fl')?2:1;if(P.dcd>0
 function actInfo(){if(!S||!has('fl'))return null;return ['💨','Рывок',P.dcd>0,P.dcd/150]}
 
 /* ---------- рисование ---------- */
-function bgCol(x){const z=zoneAt(x);return [['#0e6f86','#073e5a'],['#0d6b7a','#063448'],['#061826','#01060c'],['#1a1238','#060312']][z]}
+function bgCol(x){return C.bg[zoneAt(x)]}
 function draw(){
   const z=zoom(),sx=S.shake>0?rnd(-1,1)*S.shake*.6:0,sy=S.shake>0?rnd(-1,1)*S.shake*.6:0;
   ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -2008,13 +2021,13 @@ function draw(){
   const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,mix(c0[0],c1[0],k));g.addColorStop(1,mix(c0[1],c1[1],k));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.setTransform(DPR*z,0,0,DPR*z,(-S.camX*z+sx)*DPR,(-S.camY*z+sy)*DPR);
   /* лучи света (там растут хлоропласты) */
-  ctx.fillStyle='rgba(255,255,255,'+(has('ch')?.09:.05)+')';
+  ctx.fillStyle='rgba(255,255,255,'+(has('ch')?.09:.05)+')';if(has('lu')){ctx.fillStyle='rgba(255,255,255,.07)';ctx.fillRect(S.camX,0,W/z,260);ctx.fillStyle='rgba(255,255,255,.05)'}
   for(let x=Math.floor(S.camX/330)*330;x<S.camX+W/z+330;x+=330){if(x>=ZX[2]&&x<ZX[3])continue;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+110,0);ctx.lineTo(x+170,WH);ctx.lineTo(x+60,WH);ctx.fill()}
   /* тень гиганта вдали */
-  const sh=S.shadow;if(sh.on)giantBody(sh.x,sh.y,U*9,-1,.12,true);
-  if(S.pass)giantBody(S.pass.x,S.pass.y,U*6,S.pass.dir,.55,true);
+  const sh=S.shadow;if(sh.on)C.giantBody(sh.x,sh.y,U*9,-1,.12,true);
+  if(S.pass)C.giantBody(S.pass.x,S.pass.y,U*6,S.pass.dir,.55,true);
   /* кораллы рифа */
-  for(const c of S.corals){if(c.x<S.camX-80||c.x>S.camX+W/z+80)continue;ctx.fillStyle='rgba(255,140,170,.18)';for(let i=0;i<5;i++){const a=-Math.PI/2+(i-2)*.45+Math.sin(t*.01+c.ph+i)*.05;ctx.beginPath();ctx.ellipse(c.x+Math.cos(a)*c.r*.5,c.y+Math.sin(a)*c.r*.5,c.r*.18,c.r*.55,a+Math.PI/2,0,7);ctx.fill()}}
+  for(const c of S.corals){if(c.x<S.camX-80||c.x>S.camX+W/z+80)continue;C.decor(c)}
   /* ворота */
   for(let gi=1;gi<=3;gi++){const gx2=ZX[gi];if(gx2<S.camX-100||gx2>S.camX+W/z+100)continue;const need=ZMAX[gi-1],open=size()>=need-1e-6;
     ctx.strokeStyle=open?'rgba(160,255,200,.35)':'rgba(150,220,255,.55)';ctx.lineWidth=3;const dr=open?1:-1;for(let y=20;y<WH;y+=46){const o=((t*1.5)%46)*dr*.3;ctx.beginPath();ctx.moveTo(gx2-14*dr+o,y);ctx.lineTo(gx2-2*dr+o,y+10);ctx.lineTo(gx2-14*dr+o,y+20);ctx.stroke()}
@@ -2027,8 +2040,8 @@ function draw(){
   /* существа */
   const sz=size(),dark=S.zone===2||(zoneAt(S.camX+W/z*.5)===2);
   for(const e of S.ents){const er=e.s*U;if(e.x<S.camX-er-40||e.x>S.camX+W/z+er+40)continue;
-    if(e.k==='prey'){const ed=edible(e);sciCell(e.x,e.y,er,e.z===2?[160,255,230]:ed?[150,240,170]:[230,220,150],e.ph,e.z===2?1.8:1,0)}
-    else{const dg=danger(e),ed=edible(e);sciCell(e.x,e.y,er,ed?[255,190,120]:[255,90,110],e.ph,1.1,dg?60:0);
+    if(e.k==='prey')C.drawPrey(e,er,edible(e));
+    else{const dg=danger(e),ed=edible(e);C.drawHunt(e,er,dg,ed);
       if(e.stun>0&&t%16<9){ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,er+6,0,7);ctx.stroke()}}}
   /* гигант */
   if(S.boss&&S.giant.st!=='dead')giantDraw();
@@ -2037,13 +2050,14 @@ function draw(){
   for(const f of fx){ctx.globalAlpha=Math.max(0,f.l/30);ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,2.6,0,7);ctx.fill()}ctx.globalAlpha=1;
   /* темнота глубины */
   ctx.setTransform(DPR,0,0,DPR,0,0);
+  const seeK=has('se')?(lv2('se')?2.2:1.8):1;
   const darkK=Math.max(0,Math.min(1,1-Math.abs(cx-(ZX[2]+ZX[3])/2)/((ZX[3]-ZX[2])/2+150)))*(cx>ZX[2]-300&&cx<ZX[3]+300?1:0);
-  if(darkK>0){const hx=(P.x-S.camX)*z,hy=(P.y-S.camY)*z,rr=(P.r*3.2+(S.flash>0?260:0))*z+60;
+  if(darkK>0){const hx=(P.x-S.camX)*z,hy=(P.y-S.camY)*z,rr=(P.r*3.2*seeK+(S.flash>0?260:0))*z+60;
     const dg=ctx.createRadialGradient(hx,hy,rr*.35,hx,hy,rr*1.6);dg.addColorStop(0,'rgba(0,4,10,0)');dg.addColorStop(1,'rgba(0,4,10,'+(.93*darkK)+')');ctx.fillStyle=dg;ctx.fillRect(0,0,W,H);
     /* светящиеся: еда видна огоньками, хищники — глазами вблизи */
     for(const e of S.ents){if(e.z!==2)continue;const ex=(e.x-S.camX)*z,ey=(e.y-S.camY)*z;if(ex<-40||ex>W+40||ey<-40||ey>H+40)continue;
       if(e.k==='prey'){ctx.fillStyle='rgba(160,255,230,'+(.55+.3*Math.sin(e.ph*2))+')';ctx.beginPath();ctx.arc(ex,ey,3.5,0,7);ctx.fill()}
-      else{const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<420){ctx.fillStyle='rgba(255,70,90,'+(.9*(1-d/420))+')';ctx.beginPath();ctx.arc(ex-5,ey-3,2.6,0,7);ctx.arc(ex+5,ey-3,2.6,0,7);ctx.fill()}}}}
+      else{const d=Math.hypot(e.x-P.x,e.y-P.y),VR=420*seeK;if(d<VR){ctx.fillStyle='rgba(255,70,90,'+(.9*(1-d/VR))+')';ctx.beginPath();ctx.arc(ex-5,ey-3,2.6,0,7);ctx.arc(ex+5,ey-3,2.6,0,7);ctx.fill()}}}}
   if(S.flash>0){ctx.fillStyle='rgba(180,255,230,'+(S.flash/40*.35)+')';ctx.fillRect(0,0,W,H)}
   /* стрелка к цели */
   arrow(z);
@@ -2057,36 +2071,32 @@ function mix(a,b,k){const p=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16));const 
 function caveDraw(c){/* тёмная полость, кольцо камней с одним входом, редкая находка, страж */
   ctx.fillStyle='rgba(0,8,16,.55)';ctx.beginPath();ctx.arc(c.x,c.y,c.R*.72,0,7);ctx.fill();
   const n=18;for(let i=0;i<n;i++){const a=c.g+i/n*Math.PI*2,df=Math.atan2(Math.sin(a-c.g),Math.cos(a-c.g));if(Math.abs(df)<.42)continue;
-    const rr=c.R*.86,bx=c.x+Math.cos(a)*rr,by=c.y+Math.sin(a)*rr,br=c.R*.2;const gg=ctx.createRadialGradient(bx-br*.3,by-br*.3,2,bx,by,br);gg.addColorStop(0,'#4a5a6c');gg.addColorStop(1,'#1c2630');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(bx,by,br,0,7);ctx.fill()}
+    const rr=c.R*.86,bx=c.x+Math.cos(a)*rr,by=c.y+Math.sin(a)*rr,br=c.R*.2;if(C.rock){C.rock(bx,by,br,i,c);continue}const gg=ctx.createRadialGradient(bx-br*.3,by-br*.3,2,bx,by,br);gg.addColorStop(0,'#4a5a6c');gg.addColorStop(1,'#1c2630');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(bx,by,br,0,7);ctx.fill()}
   for(const s of [-1,1]){const a=c.g+s*.5,lx=c.x+Math.cos(a)*c.R*1.02,ly=c.y+Math.sin(a)*c.R*1.02;ctx.fillStyle='rgba(120,255,220,'+(.5+.4*Math.sin(t*.1))+')';ctx.beginPath();ctx.arc(lx,ly,5,0,7);ctx.fill()}
   if(!c.got){const p=.6+.3*Math.sin(t*.08),gg=ctx.createRadialGradient(c.x,c.y,2,c.x,c.y,30);gg.addColorStop(0,'rgba(182,255,207,'+p+')');gg.addColorStop(1,'rgba(182,255,207,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(c.x,c.y,30,0,7);ctx.fill();
     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c.x,c.y,13,0,7);ctx.fill();ctx.font='15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🧬',c.x,c.y+1);
-    if(c.gx){const L=c.on?13:4;sciCell(c.gx,c.gy,12,[255,110,150],c.gph,1,0);ctx.strokeStyle='rgba(255,170,200,.95)';ctx.lineWidth=2;for(let i=0;i<10;i++){const a=i*.628+c.gph*.2;ctx.beginPath();ctx.moveTo(c.gx+Math.cos(a)*11,c.gy+Math.sin(a)*11);ctx.lineTo(c.gx+Math.cos(a)*(12+L),c.gy+Math.sin(a)*(12+L));ctx.stroke()}}}}
-function giantBody(x,y,r,face,alpha,shadow){ctx.save();ctx.globalAlpha=alpha;
-  ctx.fillStyle=shadow?'#020a12':'#3a1a46';ctx.beginPath();for(let i=0;i<=28;i++){const a=i/28*Math.PI*2,w=r*(1+Math.sin(a*4+t*.05)*.05)*(Math.abs(Math.cos(a))*.25+.85);ctx.lineTo(x+Math.cos(a)*w*1.25,y+Math.sin(a)*w*.85)}ctx.closePath();ctx.fill();
-  ctx.strokeStyle=shadow?'rgba(0,0,0,0)':'rgba(220,120,255,.8)';ctx.lineWidth=4;ctx.stroke();
-  if(!shadow){ctx.fillStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.ellipse(x+face*r*1.05,y+r*.1,r*.22,r*.3,0,0,7);ctx.fill()}
-  ctx.restore()}
+    if(c.gx){const L=c.on?13:4;C.guard?C.guard(c):sciCell(c.gx,c.gy,12,[255,110,150],c.gph,1,0);if(!C.guard){ctx.strokeStyle='rgba(255,170,200,.95)';ctx.lineWidth=2;for(let i=0;i<10;i++){const a=i*.628+c.gph*.2;ctx.beginPath();ctx.moveTo(c.gx+Math.cos(a)*11,c.gy+Math.sin(a)*11);ctx.lineTo(c.gx+Math.cos(a)*(12+L),c.gy+Math.sin(a)*(12+L));ctx.stroke()}}}}}
+
 function giantDraw(){const G=S.giant,shk=G.st==='aim'?rnd(-3,3):0,x=G.x+shk;
   if(G.st==='aim'){ctx.strokeStyle='rgba(255,60,80,.7)';ctx.lineWidth=4;ctx.setLineDash([10,8]);ctx.beginPath();ctx.moveTo(G.x,G.y);ctx.lineTo(P.x,P.y);ctx.stroke();ctx.setLineDash([])}
-  giantBody(x,G.y,G.r,G.face,1,false);
+  C.giantBody(x,G.y,G.r,G.face,1,false);
   const s=spot(),open=G.st==='tired',pr=14+(open?Math.sin(t*.3)*4:0);
   const gg=ctx.createRadialGradient(s.x,s.y,2,s.x,s.y,pr*2.2);gg.addColorStop(0,open?'rgba(255,240,120,1)':'rgba(255,240,120,.35)');gg.addColorStop(1,'rgba(255,240,120,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(s.x,s.y,pr*2.2,0,7);ctx.fill();
   if(G.st==='tired'){ctx.fillStyle='#fff';ctx.font='700 20px system-ui';ctx.textAlign='center';ctx.fillText('💤',G.x,G.y-G.r*.9)}
-  for(const m of G.minis)sciCell(m.x,m.y,m.s*U,[150,240,170],m.ph,1,0)}
+  for(const m of G.minis)C.drawPrey({x:m.x,y:m.y,ph:m.ph,z:3,s:m.s,vx:m.vx},m.s*U,true)}
 function heroDraw(){const r=P.r,x=P.x,y=P.y,pu=(P.pulse||0)/30;
   if(P.blink>0&&t%10<5)return;
   if(S.pw>0){const gg=ctx.createRadialGradient(x,y,r*.8,x,y,r*2.5);gg.addColorStop(0,'rgba(255,215,90,.5)');gg.addColorStop(1,'rgba(255,215,90,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(x,y,r*2.5,0,7);ctx.fill()}
   if(S.sh>0){ctx.strokeStyle='rgba(120,230,255,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r*1.45,0,7);ctx.stroke()}
-  if(has('fl')){ctx.strokeStyle='rgba(200,255,200,.9)';ctx.lineWidth=Math.max(2,r*.1);const n=lv2('fl')?2:1;for(let j=0;j<n;j++){ctx.beginPath();for(let i=0;i<=10;i++){const d=r+i*r*.13,w=Math.sin(t*.4+i*.9+j*2)*r*.15;ctx.lineTo(x-P.dir*d,y+w+(j-(n-1)/2)*r*.3)}ctx.stroke()}}
-  if(has('ci')){ctx.strokeStyle='rgba(200,250,255,.85)';ctx.lineWidth=1.3;for(let i=0;i<30;i++){const a=i*.21,w=Math.sin(t*.4+i)*2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.lineTo(x+Math.cos(a)*(r+5)+w*Math.sin(a),y+Math.sin(a)*(r+5)-w*Math.cos(a));ctx.stroke()}}
-  if(has('sp')){const L=r*(lv2('sp')?.6:.42);ctx.strokeStyle=lv2('sp')?'rgba(220,140,255,.95)':'rgba(255,220,235,.95)';ctx.lineWidth=2;for(let i=0;i<16;i++){const a=i*.3927;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.9,y+Math.sin(a)*r*.9);ctx.lineTo(x+Math.cos(a)*(r+L),y+Math.sin(a)*(r+L));ctx.stroke()}}
+  if(C.cellExtras!==false&&has('fl')){ctx.strokeStyle='rgba(200,255,200,.9)';ctx.lineWidth=Math.max(2,r*.1);const n=lv2('fl')?2:1;for(let j=0;j<n;j++){ctx.beginPath();for(let i=0;i<=10;i++){const d=r+i*r*.13,w=Math.sin(t*.4+i*.9+j*2)*r*.15;ctx.lineTo(x-P.dir*d,y+w+(j-(n-1)/2)*r*.3)}ctx.stroke()}}
+  if(C.cellExtras!==false&&has('ci')){ctx.strokeStyle='rgba(200,250,255,.85)';ctx.lineWidth=1.3;for(let i=0;i<30;i++){const a=i*.21,w=Math.sin(t*.4+i)*2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.lineTo(x+Math.cos(a)*(r+5)+w*Math.sin(a),y+Math.sin(a)*(r+5)-w*Math.cos(a));ctx.stroke()}}
+  if(C.cellExtras!==false&&has('sp')){const L=r*(lv2('sp')?.6:.42);ctx.strokeStyle=lv2('sp')?'rgba(220,140,255,.95)':'rgba(255,220,235,.95)';ctx.lineWidth=2;for(let i=0;i<16;i++){const a=i*.3927;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.9,y+Math.sin(a)*r*.9);ctx.lineTo(x+Math.cos(a)*(r+L),y+Math.sin(a)*(r+L));ctx.stroke()}}
   if(has('cy')&&S.cyT<=0){ctx.strokeStyle='rgba(255,210,120,.85)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,r+6,0,7);ctx.stroke()}
   if(has('fx')&&S.fxT<=0){const gg=ctx.createRadialGradient(x,y,r,x,y,r*1.9);gg.addColorStop(0,'rgba(138,255,208,.25)');gg.addColorStop(1,'rgba(138,255,208,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(x,y,r*1.9,0,7);ctx.fill()}
   /* страх телом: дрожь рядом с опасным */
   let fear=0;for(const e of S.ents)if(e.k==='hunt'&&danger(e)){const d=Math.hypot(e.x-x,e.y-y)-e.s*U-r;if(d<120)fear=Math.max(fear,1-d/120)}
   const jx=fear>0?rnd(-1,1)*fear*2:0,sq=pu*.12;
-  ctx.save();ctx.translate(x+jx,y);ctx.scale(1+sq,1-sq);sciCell(0,0,r,has('ch')?[150,240,120]:[255,210,90],t*.05,1.3+pu,0);ctx.restore()}
+  ctx.save();ctx.translate(x+jx,y);ctx.scale(1+sq,1-sq);C.drawHero(r,pu,has,lv2);ctx.restore()}
 function arrow(z){let T=null;
   const cp=S.cps.find(c=>!c.done&&c.z===S.zone);if(cp)T=[cp.x,cp.y,'#ffd84a'];
   else if(!S.boss&&size()>=ZMAX[S.zone]-1e-6)T=[ZX[S.zone+1]+60,P.y,'#9fffc8'];
@@ -2095,9 +2105,84 @@ function arrow(z){let T=null;
   const hx=(P.x-S.camX)*z,hy=(P.y-S.camY)*z,a=Math.atan2(ey-hy,ex-hx),ax=Math.max(24,Math.min(W-24,ex)),ay=Math.max(130,Math.min(H-40,ey));
   ctx.save();ctx.translate(ax,ay);ctx.rotate(a);const pl=1+.15*Math.sin(t*.2);ctx.scale(pl,pl);ctx.fillStyle=T[2];ctx.beginPath();ctx.moveTo(15,0);ctx.lineTo(-9,-11);ctx.lineTo(-3,0);ctx.lineTo(-9,11);ctx.closePath();ctx.fill();ctx.restore()}
 
-window.CELL1={start,step,draw,act,actInfo,retry,state:()=>S&&{zone:S.zone,size:+size().toFixed(2),mut:S.mut,boss:S.boss,bites:S.giant.bites,hearts:S.hearts,st:S.giant.st,cps:S.cps.map(c=>c.done?1:0).join(''),caves:S.caves.filter(c=>c.got).length,pw:S.pw,won:S.won},
+return {start,step,draw,act,actInfo,retry,state:()=>S&&{zone:S.zone,size:+size().toFixed(2),mut:S.mut,boss:S.boss,bites:S.giant.bites,hearts:S.hearts,st:S.giant.st,cps:S.cps.map(c=>c.done?1:0).join(''),caves:S.caves.filter(c=>c.got).length,pw:S.pw,won:S.won},
   dbg:{grow:s=>{P.r=s*U},tp:x=>{P.x=x;P.y=WH/2},hit:()=>hurt({x:P.x+5,y:P.y,s:size()*1.5,vx:0,vy:0,cool:0,stun:0}),eat:()=>hurt({x:P.x+5,y:P.y,s:size()*2.2,vx:0,vy:0,cool:0,stun:0}),S:()=>S}};
-})();
+}
+
+function CH_GB(x,y,r,face,alpha,shadow){ctx.save();ctx.globalAlpha=alpha;
+  ctx.fillStyle=shadow?'#020a12':'#3a1a46';ctx.beginPath();for(let i=0;i<=28;i++){const a=i/28*Math.PI*2,w=r*(1+Math.sin(a*4+t*.05)*.05)*(Math.abs(Math.cos(a))*.25+.85);ctx.lineTo(x+Math.cos(a)*w*1.25,y+Math.sin(a)*w*.85)}ctx.closePath();ctx.fill();
+  ctx.strokeStyle=shadow?'rgba(0,0,0,0)':'rgba(220,120,255,.8)';ctx.lineWidth=4;ctx.stroke();
+  if(!shadow){ctx.fillStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.ellipse(x+face*r*1.05,y+r*.1,r*.22,r*.3,0,0,7);ctx.fill()}
+  ctx.restore()}
+const CFG1={n:1,B:B1,cpq:[0,1,2,6],caveq:[3,4,5,7,8],winQ:9,rare:'ch',
+  zones:[['🌊','Тихая заводь','Ешь тех, кто меньше тебя. От красных — уплывай!'],['🪸','Риф','Хищники! В пещерах — редкие мутации'],['🌑','Тёмная глубина','Здесь темно. Слушай и смотри в оба'],['⚔️','Гигант','Кусай светящееся пятно, когда он устанет']],
+  mut:{fl:['〰️','Жгутик','Рывок — жёлтая кнопка. Убегать и догонять','Жгутиком плавают многие клетки','Двойной рывок'],
+    cy:['🛡️','Циста','Крепкая оболочка: раз в полминуты держит один укус','Так клетки прячутся от беды','Циста раз в 15 секунд'],
+    sp:['🦔','Иглы','Кто укусит — уколется и отпустит','Так защищаются солнечники','Иглы с ядом: обидчик сжимается'],
+    ci:['🌀','Реснички','Быстрее плывёшь, мелкая еда плывёт к тебе','Так плавает и ест инфузория-туфелька','Реснички сильнее'],
+    fx:['💡','Вспышка','Хищник рядом — вспышка, он ослеп на 2 секунды','Так светятся одноклеточные в ночном море','Вспышка чаще'],
+    ch:['🌿','Хлоропласты','В лучах света растёшь сам','Так эвглена делает еду из света','Хлоропласты сильнее']},
+  pairs:(n,has)=>n===1?['fl','cy']:n===2?['sp','ci']:['fx',has('fl')?'cy':'fl'],
+  bg:[['#0e6f86','#073e5a'],['#0d6b7a','#063448'],['#061826','#01060c'],['#1a1238','#060312']],
+  T:{boss:'Гигант',start:'Ешь тех, кто меньше тебя! От красных — уплывай',bitten:'Ой! Откусили кусочек — уплывай от красных!',eaten:'Тебя съели! Не страшно — ты у контрольной точки 💪',
+    intro:'Гигант! Он не съедобен. Кусай светящееся пятно на спине, когда он устанет!',pass:'Тсс… Это гигант. Скоро встретимся',blind:'💡 Гигант ослеп — кусай пятно!',spiked:'🦔 Гигант укололся — кусай пятно!',win:'Победа! Гигант уплыл, а ты — самая сильная клетка океана!'},
+  decor:c=>{ctx.fillStyle='rgba(255,140,170,.18)';for(let i=0;i<5;i++){const a=-Math.PI/2+(i-2)*.45+Math.sin(t*.01+c.ph+i)*.05;ctx.beginPath();ctx.ellipse(c.x+Math.cos(a)*c.r*.5,c.y+Math.sin(a)*c.r*.5,c.r*.18,c.r*.55,a+Math.PI/2,0,7);ctx.fill()}},
+  drawPrey:(e,er,ed)=>sciCell(e.x,e.y,er,e.z===2?[160,255,230]:ed?[150,240,170]:[230,220,150],e.ph,e.z===2?1.8:1,0),
+  drawHunt:(e,er,dg,ed)=>sciCell(e.x,e.y,er,ed?[255,190,120]:[255,90,110],e.ph,1.1,dg?60:0),
+  drawHero:(r,pu,has)=>sciCell(0,0,r,has('ch')?[150,240,120]:[255,210,90],t*.05,1.3+pu,0),
+  giantBody:(...a)=>CH_GB(...a)};
+
+/* ГЛАВА 2 «РЫБА» на том же движке (18.12): мелководье → заросли → тёмная глубина (акулы) → бой с дунклеостеем */
+function euryp(x,y,r,dir,col){/* ракоскорпион: сегменты, клешни, хвост-шип */
+  ctx.save();ctx.translate(x,y);ctx.scale(dir,1);const w=Math.sin(t*.2)*r*.08;
+  ctx.strokeStyle=col;ctx.lineWidth=Math.max(2,r*.12);ctx.lineCap='round';
+  for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(r*.6,s*r*.25);ctx.lineTo(r*1.15,s*r*.55+w);ctx.lineTo(r*1.35,s*r*.3);ctx.stroke()}
+  for(let i=0;i<3;i++)for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(r*(.3-i*.3),s*r*.3);ctx.lineTo(r*(.2-i*.3),s*r*(.7+(i===2?.2:0))+(i%2?w:-w));ctx.stroke()}
+  ctx.fillStyle=col;for(let i=0;i<6;i++){const xx=r*(.6-i*.32),rw=r*(.42-i*.045);ctx.beginPath();ctx.ellipse(xx,0,r*.22,rw,0,0,7);ctx.fill()}
+  ctx.beginPath();ctx.moveTo(-r*1.2,0);ctx.lineTo(-r*1.75,-r*.08+w);ctx.lineTo(-r*1.2,r*.1);ctx.fill();
+  ctx.restore();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(x+dir*r*.7,y-r*.15,Math.max(1.5,r*.07),0,7);ctx.arc(x+dir*r*.7,y+r*.15,Math.max(1.5,r*.07),0,7);ctx.fill()}
+function ring2(x,y,r,dg,ed){if(dg){ctx.strokeStyle='rgba(255,60,80,'+(.6+.35*Math.sin(t*.3))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r*1.45,0,7);ctx.stroke()}
+  else if(ed){ctx.strokeStyle='rgba(140,255,170,.55)';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.beginPath();ctx.arc(x,y,r*1.35,0,7);ctx.stroke();ctx.setLineDash([])}}
+function dunk(x,y,r,face,alpha,shadow){/* дунклеостей: броня на голове, мягкое тело и хвост */
+  ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.scale(face,1);const w=Math.sin(t*.12)*r*.12;
+  ctx.fillStyle=shadow?'#020a12':'#4d5a52';
+  ctx.beginPath();ctx.moveTo(-r*.6,0);ctx.lineTo(-r*1.5,-r*.55+w);ctx.lineTo(-r*1.35,0);ctx.lineTo(-r*1.5,r*.45+w);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.ellipse(-r*.1,0,r*1.05,r*.55,0,0,7);ctx.fill();
+  if(!shadow){ctx.fillStyle='#7a6a55';ctx.beginPath();ctx.ellipse(r*.55,-r*.02,r*.62,r*.6,0,0,7);ctx.fill();
+    ctx.strokeStyle='#3b3024';ctx.lineWidth=r*.04;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(r*(.15+k*.25),-r*.55);ctx.lineTo(r*(.25+k*.25),r*.5);ctx.stroke()}
+    ctx.fillStyle='#e9e2cf';ctx.beginPath();ctx.moveTo(r*.85,r*.18);ctx.lineTo(r*1.18,r*.08);ctx.lineTo(r*.95,r*.36);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(r*.85,r*.3);ctx.lineTo(r*1.12,r*.42);ctx.lineTo(r*.92,r*.46);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#ffd45a';ctx.beginPath();ctx.arc(r*.78,-r*.18,r*.07,0,7);ctx.fill()}
+  ctx.restore()}
+const CFG2={n:2,B:B2,cpq:[0,1,4,2],caveq:[3,5,6,7,8],winQ:9,rare:null,cellExtras:false,bossR:6.5,
+  zones:[['🐚','Тёплое мелководье','Ешь тех, кто меньше тебя. Берегись ракоскорпиона!'],['🌿','Заросли','Хищники! В зарослях — редкие мутации'],['🌑','Тёмная глубина','Здесь охотятся первые акулы'],['⚔️','Дунклеостей','Кусай за хвост, когда он устанет']],
+  mut:{jw:['🦷','Челюсти','Ешь добычу крупнее себя','Первые челюсти появились у панцирных рыб','Челюсти сильнее'],
+    cy:['🛡️','Панцирь','Костяная броня: раз в полминуты держит один укус','Так защищались древние панцирные рыбы','Панцирь крепче'],
+    fl:['🐟','Парные плавники','Рывок — жёлтая кнопка. Быстрый разгон','Парные плавники помогают рыбе рулить и разгоняться','Двойной рывок'],
+    se:['⚡','Чувство тока','В темноте видишь дальше','Акулы чувствуют слабый ток от мышц добычи','Чувство тока сильнее'],
+    lu:['🫁','Лёгкие','У поверхности растёшь сам','Двоякодышащие рыбы дышат и жабрами, и лёгкими','Лёгкие сильнее'],
+    lf:['🦴','Кистепёрые плавники','У дна хищники тебя не достают','В плавниках кистепёрых рыб есть косточки','Кистепёрые плавники сильнее']},
+  pairs:n=>n===1?['jw','cy']:n===2?['fl','se']:['lu','lf'],
+  bg:[['#2a93a6','#145f78'],['#1d7d6c','#0b4740'],['#061a22','#01070b'],['#1e2230','#06070d']],
+  T:{boss:'Дунклеостей',start:'Ешь тех, кто меньше тебя! От красных — уплывай',bitten:'Ой! Откусили кусочек — уплывай от красных!',eaten:'Тебя съели! Не страшно — ты у контрольной точки 💪',
+    intro:'Дунклеостей! Голова в броне. Кусай за хвост, когда он устанет после броска!',pass:'Тсс… Это дунклеостей. Скоро встретимся',blind:'',spiked:'',win:'Победа! Дунклеостей уплыл. Ты — самая сильная рыба древнего моря!'},
+  spot:G=>({x:G.x-G.face*G.r*1.35,y:G.y}),
+  decor:c=>{ctx.strokeStyle='rgba(90,200,120,.35)';ctx.lineWidth=Math.max(3,c.r*.12);ctx.lineCap='round';for(let i=0;i<4;i++){ctx.beginPath();const bx=c.x+(i-1.5)*c.r*.35;ctx.moveTo(bx,c.y+c.r);for(let k=1;k<=6;k++)ctx.lineTo(bx+Math.sin(t*.02+c.ph+k*.7+i)*c.r*.18,c.y+c.r-k*c.r*.38);ctx.stroke()}},
+  rock:(bx,by,br,i,c)=>{ctx.fillStyle=i%2?'rgba(40,120,70,.95)':'rgba(30,100,60,.95)';ctx.beginPath();for(let k=0;k<=10;k++){const a=k/10*Math.PI*2,w=br*(1+Math.sin(a*3+t*.03+i)*.15);ctx.lineTo(bx+Math.cos(a)*w,by+Math.sin(a)*w)}ctx.fill();
+    ctx.strokeStyle='rgba(120,220,140,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bx,by+br*.6);ctx.quadraticCurveTo(bx+Math.sin(t*.04+i)*br*.4,by,bx,by-br*.8);ctx.stroke()},
+  guard:c=>{const L=c.on?16:5;ctx.strokeStyle='rgba(255,150,190,.95)';ctx.lineWidth=3;ctx.lineCap='round';for(let i=0;i<9;i++){const a=i*.698+Math.sin(t*.1+i)*.15;ctx.beginPath();ctx.moveTo(c.gx,c.gy);ctx.lineTo(c.gx+Math.cos(a)*(8+L),c.gy+Math.sin(a)*(8+L));ctx.stroke()}ctx.fillStyle='#ff7aa8';ctx.beginPath();ctx.arc(c.gx,c.gy,9,0,7);ctx.fill()},
+  drawPrey:(e,er,ed)=>{const d=(e.vx||0)>=0?1:-1;if(e.z===0)shrimp(e.x,e.y,er*.8,e.ph);
+    else{if(e.z===2){const g=ctx.createRadialGradient(e.x,e.y,1,e.x,e.y,er*2);g.addColorStop(0,'rgba(150,255,230,.45)');g.addColorStop(1,'rgba(150,255,230,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(e.x,e.y,er*2,0,7);ctx.fill()}
+      fish(e.x,e.y,er*.85,d,e.z===2?'#8ff0d8':'#b7e0c8',e.z===2?'#4fc9a8':'#80b89c')}},
+  drawHunt:(e,er,dg,ed)=>{const d=(e.vx||0)>=0?1:-1;ring2(e.x,e.y,er,dg,ed);
+    if(e.s0>=4)shark(e.x,e.y,er*.85,d);else if(e.s0>=3)fish(e.x,e.y,er*.9,d,'#b06a5a','#7a443a',{armor:true,teeth:true});else euryp(e.x,e.y,er*.8,d,ed?'#c98a5a':'#b0504a')},
+  drawHero:(r,pu,has,lv2)=>{const d=P.dir||1;
+    if(has('lf')){ctx.fillStyle='#f28a1c';for(const k of[-.25,.35]){ctx.beginPath();ctx.ellipse(d*r*k,r*.62,r*.34,r*.17,d*.5,0,7);ctx.fill()}}
+    fish(0,0,r,d,has('cy')?'#e6c060':'#ffd23f','#ff9f1c',{fins:has('fl'),armor:has('cy'),teeth:has('jw')});
+    if(has('se')){ctx.fillStyle='rgba(140,230,255,'+(.6+.3*Math.sin(t*.2))+')';for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(d*r*(.7+(i%2)*.12),-r*.3+i*r*.13,Math.max(1,r*.05),0,7);ctx.fill()}}
+    if(has('lu')&&P.y<300&&t%40<20){ctx.fillStyle='rgba(232,251,255,.8)';ctx.beginPath();ctx.arc(d*r*1.1,-r*.45,r*.13,0,7);ctx.fill()}},
+  giantBody:dunk};
+window.CELL1=mkChap(CFG1);window.FISH2=mkChap(CFG2);
+
 
 }
 </script>
@@ -2109,6 +2194,6 @@ function bump(){window.__dfLastAct=Date.now()}['pointerdown','keydown','touchsta
 function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
 setInterval(function(){if(document.hidden||Date.now()-window.__dfLastAct>=60000)return;try{var a=JSON.parse(localStorage.getItem('skills-active')||'{}')||{},k=key(new Date());a[k]=a[k]||{};a[k][id]=(a[k][id]||0)+1;
   for(var x in a){if(x<key(new Date(Date.now()-30*864e5)))delete a[x]}localStorage.setItem('skills-active',JSON.stringify(a))}catch(e){}},1000)})();</script>
-<script>document.getElementById("rtB").onclick=()=>CELL1.retry()</script><script src="kk.js"></script><script src="../i18n.js"></script><script src="../bug.js"></script>
+<script>document.getElementById("rtB").onclick=()=>(window.DF_ZHOL().stage===2?FISH2:CELL1).retry()</script><script src="kk.js"></script><script src="../i18n.js"></script><script src="../bug.js"></script>
 </body>
 </html>
