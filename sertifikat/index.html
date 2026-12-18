@@ -222,8 +222,10 @@ h3.sub{font-size:19px;margin-bottom:10px}
     <input id="toName" maxlength="30" placeholder="Имя получателя" value="Айгерим">
     <label for="fromName">От кого</label>
     <input id="fromName" maxlength="30" placeholder="Ваше имя" value="Ерболат">
-    <label for="msg">Пожелание</label>
-    <textarea id="msg" maxlength="90">С 8 Марта! Отдохни и побалуй себя.</textarea>
+    <label>Повод</label>
+    <div class="chips" id="occ" role="group" aria-label="Повод"></div>
+    <label for="msg">Надпись на сертификате</label>
+    <textarea id="msg" maxlength="90" placeholder="Напишите своё пожелание">С 8 Марта! Отдохни и побалуй себя.</textarea>
     <button class="btn wide" type="submit" id="payBtn">Оплатить</button>
    </form>
   </div>
@@ -339,6 +341,13 @@ function renderBuy(){
 $('sums').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.sum=+b.dataset.v;$('custom').value='';renderBuy();save()});
 document.querySelector('.designs').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;S.design=b.dataset.d;renderBuy();save()});
 ['custom','toName','fromName','msg'].forEach(id=>$(id).addEventListener('input',renderBuy));
+const OCC=[['m8','С 8 Марта','С 8 Марта! Отдохни и побалуй себя.'],['bd','С днём рождения','С днём рождения! Пусть этот день будет только твоим.'],['ny','С Новым годом','С Новым годом! Начни год с заботы о себе.'],['none','Просто так',''],['own','Свой текст',null]];
+let occ='m8';
+function renderOcc(){$('occ').innerHTML=OCC.map(o=>`<button type="button" class="chip" data-o="${o[0]}" aria-pressed="${o[0]===occ}">${o[1]}</button>`).join('')}
+$('occ').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;occ=b.dataset.o;const o=OCC.find(x=>x[0]===occ);
+ if(o[2]===null){$('msg').value='';$('msg').focus()}else{$('msg').value=o[2]}renderOcc();renderBuy()});
+$('msg').addEventListener('input',()=>{const o=OCC.find(x=>x[2]===$('msg').value.trim());const n=o?o[0]:'own';if(n!==occ){occ=n;renderOcc()}});
+renderOcc();
 
 let pending=null,last=null;
 const AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
