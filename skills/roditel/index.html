@@ -27,6 +27,7 @@ h1 span{color:#ff7a00}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border-radius:20px;font-family:inherit;font-weight:900;font-size:21px;line-height:1.2;text-decoration:none;margin:0 0 12px;padding:10px 16px;text-align:center}
 .btn.wa{background:var(--wa);color:#fff;box-shadow:0 6px 0 var(--wa2)}
 .btn.demo{background:#fff;color:var(--ink);border:3px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.btn.play{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 var(--sun2);margin:14px 0 4px}
 .btn:active{transform:translateY(4px);box-shadow:none}
 .btn svg{width:28px;height:28px;flex:none}
 .note{font-size:14px;color:var(--muted);text-align:center;margin:-4px 0 18px}
@@ -65,6 +66,7 @@ h1 span{color:#ff7a00}
       <figure><img src="../img/c-line.webp" alt="" loading="lazy"><figcaption data-t="e3"></figcaption></figure>
     </div>
     <div class="chips" data-t="chips"></div>
+    <a class="btn play" id="play" href="../?ref=roditel"><span data-t="play"></span></a>
   </div>
 
   <div class="card me"><div class="em">👋</div><p data-t="me"></p></div>
@@ -91,7 +93,8 @@ var T={
  e1:['Дроби','Бөлшектер'],e2:['Казахский','Қазақ тілі'],e3:['Числовая прямая','Сан түзуі'],
  chips:['<span>➗ дроби</span><span>✖️ умножение</span><span>🇰🇿 казахский</span><span>📏 единицы</span><span>🧮 соробан</span>','<span>➗ бөлшектер</span><span>✖️ көбейту</span><span>🇰🇿 қазақ тілі</span><span>📏 өлшем бірліктері</span><span>🧮 соробан</span>'],
  me:['Меня зовут Ерлан. Сначала я делал такие игры для своего сына, теперь делаю для других детей.','Менің атым — Ерлан. Алдымен мұндай ойындарды ұлыма жасадым, енді басқа балаларға жасаймын.'],
- wa2:['💬 Написать в WhatsApp','💬 WhatsApp-қа жазу']
+ wa2:['💬 Написать в WhatsApp','💬 WhatsApp-қа жазу'],
+ play:['▶ Играть бесплатно','▶ Тегін ойнау']
 };
 document.documentElement.lang=KK?'kk':'ru';
 document.title=KK?'Балаңыздың тақырыбына ойын-жаттықтырғыш':'Игра-тренажёр под тему вашего ребёнка';
@@ -103,6 +106,7 @@ var url='https://wa.me/77773666265?text='+encodeURIComponent(msg);
 ['wa','wa2'].forEach(function(id){var a=document.getElementById(id);a.href=url;a.addEventListener('click',function(){try{umami.track('roditel-wa',{ref:ref,btn:id})}catch(e){}})});
 var d=document.getElementById('demo');d.href='../?ref=roditel'+(ref?'-'+ref:'')+(KK?'&lang=kk':'');
 d.addEventListener('click',function(){try{umami.track('roditel-demo',{ref:ref})}catch(e){}});
+var pl=document.getElementById('play');pl.href=d.href;pl.addEventListener('click',function(){try{umami.track('roditel-play',{ref:ref})}catch(e){}});
 })();
 </script>
 </body>
