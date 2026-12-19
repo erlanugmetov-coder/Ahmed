@@ -1759,17 +1759,17 @@ function inLight(x){if(x>=ZX[2]&&x<ZX[3])return false;const k=((x%330)+330)%330;
 
 /* ---------- мир ---------- */
 function mkPrey(z,x){const r=[[.4,.7],[.8,1.4],[1.5,2.2],[1.2,1.6]][z];/* размеры добычи */return {k:'prey',z,s:rnd(r[0],r[1]),x:x??rnd(ZX[z]+60,ZX[z+1]-60),y:rnd(60,WH-60),vx:0,vy:0,ph:rnd(0,6),hue:z===2?'glow':'g'}}
-function mkHunter(z,s,x){return {k:'hunt',z,s,s0:s,x:x??rnd(ZX[z]+200,ZX[z+1]-100),y:rnd(80,WH-80),vx:0,vy:0,ph:rnd(0,6),cool:0,stun:0,home:null}}
+function mkHunter(z,s,x){return {k:'hunt',z,s,s0:s,x:x??rnd(ZX[z]+(z===0?650:200),ZX[z+1]-100),y:rnd(80,WH-80),vx:0,vy:0,ph:rnd(0,6),cool:0,stun:0,home:null}}
 function build(){S.ents=[];S.caves=[];S.cps=[];S.corals=[];
   for(let i=0;i<20;i++)S.ents.push(mkPrey(0));
-  S.ents.push(mkHunter(0,2.0,1050));
   for(let i=0;i<18;i++)S.ents.push(mkPrey(1));
-  for(let i=0;i<4;i++)S.ents.push(mkHunter(1,2.0));for(let i=0;i<2;i++)S.ents.push(mkHunter(1,3.2));
   for(let i=0;i<14;i++)S.ents.push(mkPrey(2));
-  for(let i=0;i<3;i++)S.ents.push(mkHunter(2,4.0));
+  const HN=C.hunters||[[[2.0,1]],[[2.0,4],[3.2,2]],[[4.0,3]]];
+  HN.forEach((L,z)=>L.forEach(([sz,n])=>{for(let i=0;i<n;i++)S.ents.push(mkHunter(z,sz,z===0&&n===1?1050:undefined))}));
+  S.cur=[];if(C.currents)for(const [z,n] of [[0,2],[1,2],[2,1]])for(let i=0;i<n;i++){const x0=ZX[z]+200+i*(ZX[z+1]-ZX[z]-400)/n;S.cur.push({x0,x1:x0+rnd(500,700),y:rnd(220,WH-200),h:110,dir:1})}
   for(let i=0;i<14;i++)S.corals.push({x:rnd(ZX[1]+60,ZX[2]-60),y:rnd(120,WH-60),r:rnd(30,55),ph:rnd(0,6)});
   if(C.decor2)for(let i=0;i<12;i++)S.corals.push({x:rnd(ZX[0]+300,ZX[1]-60),y:rnd(WH-200,WH-60),r:rnd(25,45),ph:rnd(0,6)});
-  const cv=[[2050,300,130],[2650,800,130],[3250,380,130],[4450,760,170],[5250,330,170]];
+  const cv=[[2050,340,130],[2650,780,130],[3250,400,130],[4450,740,170],[5250,420,170]]; /* сверху и снизу пещеры — место проплыть */
   cv.forEach((c,i)=>S.caves.push({x:c[0],y:c[1],R:c[2],g:rnd(0,6.28),w:(i%2?1:-1)*.003,got:false,q:CAVEQ[i],gph:rnd(0,6)}));
   for(let z=0;z<4;z++)S.cps.push({x:ZX[z]+(z===0?460:z===3?90:170),y:WH/2,z,done:false,ph:0});
   S.giant={x:6520,y:WH/2,vx:0,vy:0,r:U*(C.bossR||6),st:'wait',T:0,bites:0,face:-1,tx:0,ty:0,blind:0,seq:0,minis:[]};
@@ -1869,9 +1869,11 @@ function step(){
   /* ворота между зонами: течение не пускает, пока не дорос */
   for(let g=1;g<=3;g++){const gx=ZX[g];if(P.x<gx&&nx+P.r>gx-6){const need=ZMAX[g-1],small=size()<need-1e-6,nopick=g<3&&!(S.picks[g]&&S.picks[g]!=='?');
     if(small||nopick){nx=gx-6-P.r;P.vx=-2;if(small&&(!S.gateSeen[g]||t-S.gateSeen[g]>300)){S.gateSeen[g]=t;say('Течение не пускает — подрасти до светящегося круга!',1800)}}}}
+  for(let g=1;g<=3;g++){const gx=ZX[g];if(P.x>=gx&&nx-P.r<gx+6)nx=gx+6+P.r} /* назад в прошлую зону нельзя */
   if(S.boss&&nx<ZX[3]+P.r)nx=ZX[3]+P.r;
   P.x=Math.max(P.r,Math.min(ZX[4]-P.r,nx));P.y=Math.max(95+P.r*.6,Math.min(WH-P.r,ny));
   for(const c of S.caves)if(caveHit(c,P.x,P.y,P.r)){const dx=P.x-c.x,dy=P.y-c.y,d=Math.hypot(dx,dy)||1,ins=d<c.R*.83;const k=ins?c.R*.66-P.r-1:c.R+P.r+1;P.x=c.x+dx/d*k;P.y=c.y+dy/d*k;P.vx*=.5;P.vy*=.5}
+  if(S.cur)for(const c of S.cur)if(P.x>c.x0&&P.x<c.x1&&Math.abs(P.y-c.y)<c.h/2){P.x+=2.2*c.dir;if(!S.curSeen){S.curSeen=1;say(C.T.cur||'Течение! Оно несёт тебя быстро 🌊',1800)}}
   if(Math.abs(P.vx)>.3)P.dir=P.vx>0?1:-1;
   if(P.inv>0)P.inv--;if(P.dash>0)P.dash--;if(P.dcd>0)P.dcd--;if(P.blink>0)P.blink--;if(P.pulse>0)P.pulse--;
   if(S.pw>0){S.pw--;if(S.pw===90)say('Сила знания заканчивается…',1100)}if(S.sh>0)S.sh--;if(S.cyT>0)S.cyT--;if(S.fxT>0)S.fxT--;if(S.shake>0)S.shake--;
@@ -1903,13 +1905,15 @@ function step(){
     e.ph+=.04;if(e.cool>0)e.cool--;if(e.stun>0)e.stun--;
     const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1,er=e.s*U,hidden=!!S.inCave;
     if(e.k==='prey'){
-      if(edible(e)&&d<150){e.vx+=(-dx/d*1.1-e.vx)*.05;e.vy+=(-dy/d*1.1-e.vy)*.05}
+      if(C.preyFast&&edible(e)&&d<190){const v=1.7+.25*sz;e.vx+=(-dx/d*v-e.vx)*.12;e.vy+=(-dy/d*v-e.vy)*.12;if(d<P.r+55&&!(e.juke>0)&&!(P.dash>0)){e.juke=40;const sd=Math.random()<.5?1:-1;e.vx+=-dy/d*sd*3.2;e.vy+=dx/d*sd*3.2}if(e.juke>0)e.juke--}
+      else if(edible(e)&&d<150){e.vx+=(-dx/d*1.1-e.vx)*.05;e.vy+=(-dy/d*1.1-e.vy)*.05}
       else{e.vx=e.vx*.98+Math.cos(e.ph*.7)*.03;e.vy=e.vy*.98+Math.sin(e.ph)*.03}
       if(has('ci')&&edible(e)&&d<(lv2('ci')?220:140)){e.x+=dx/d*1.6;e.y+=dy/d*1.6}
     }else{
       if(e.stun>0){e.vx*=.9;e.vy*=.9}
       else if(edible(e)&&d<220){e.vx+=(-dx/d*1.5-e.vx)*.06;e.vy+=(-dy/d*1.5-e.vy)*.06}
-      else if(danger(e)&&!hidden&&!(has('lf')&&P.y>WH-230)&&!(e.cool>0)&&d<(e.z===2?300:240)&&P.inv===0){const v=(e.z===0?1.15:e.z===1?1.6:1.9)*(1+.12*sz);e.vx+=(dx/d*v-e.vx)*.04;e.vy+=(dy/d*v-e.vy)*.04}
+      else if(danger(e)&&!hidden&&!(has('lf')&&P.y>WH-230)&&!(e.cool>0)&&d<(C.sense?C.sense[e.z]:e.z===2?300:240)&&P.inv===0){const v=(e.z===0?1.15:e.z===1?1.6:1.9)*(1+.12*sz);e.vx+=(dx/d*v-e.vx)*.04;e.vy+=(dy/d*v-e.vy)*.04}
+      else if(C.stalk&&danger(e)&&!hidden&&!(e.cool>0)&&d<800){e.vx+=(dx/d*.7-e.vx)*.02;e.vy+=(dy/d*.7-e.vy)*.02}
       else{e.vx=e.vx*.98+Math.cos(e.ph*.5)*.03;e.vy=e.vy*.98+Math.sin(e.ph*.8)*.03}
       if(!e.wasEd&&edible(e)&&e.s0===e.s&&!S.pw){e.wasEd=true;if(!S.flipSeen&&d<500){flip=true}}
     }
@@ -1994,21 +1998,23 @@ function auto(){const sz=size();let fx_=0,fy=0;
     if(G.st==='tired'){tx=s.x;ty=s.y}
     else if(G.minis.length&&S.hearts<3){const m=G.minis[0];tx=m.x;ty=m.y}
     else{const dx=P.x-G.x,dy=P.y-G.y,d=Math.hypot(dx,dy)||1;if(d<G.r+260){fx_+=dx/d*2.5-dy/d*1.5;fy+=dy/d*2.5+dx/d*1.5}else{tx=G.x-dy/d*300;ty=G.y+dx/d*300}}
-    if(has('fl')&&P.dcd<=0&&G.st==='tired'&&Math.hypot(s.x-P.x,s.y-P.y)<260&&Math.random()<.05)act();}
+    if(canDash()&&P.dcd<=0&&G.st==='tired'&&Math.hypot(s.x-P.x,s.y-P.y)<260&&Math.random()<.05)act();}
   else if(cp){tx=cp.x;ty=cp.y}
   else if(size()>=ZMAX[S.zone]-1e-6){tx=ZX[S.zone+1]+200;ty=WH/2}
   else{let best=null,bd=1e9;for(const e of S.ents)if(edible(e)&&e.z===S.zone){const d=Math.hypot(e.x-P.x,e.y-P.y)/(e.s+.2);if(d<bd){bd=d;best=e}}if(best){tx=best.x;ty=best.y}}
   let ax=fx_,ay=fy;if(tx!==null){const dx=tx-P.x,dy=ty-P.y,d=Math.hypot(dx,dy)||1;ax+=dx/d;ay+=dy/d}
   for(const c of S.caves){const dx=P.x-c.x,dy=P.y-c.y,d=Math.hypot(dx,dy)||1;if(d<c.R+P.r+30&&d>c.R*.6){const side=(ax*-dy+ay*dx)>=0?1:-1;ax+=dx/d*.8+(-dy/d)*side*1.6;ay+=dy/d*.8+(dx/d)*side*1.6}}
-  if(has('fl')&&P.dcd<=0&&(Math.abs(fx_)+Math.abs(fy))>2&&Math.random()<.08)act();
+  if(canDash()&&P.dcd<=0&&(Math.abs(fx_)+Math.abs(fy))>2&&Math.random()<.08)act();
+  if(C.baseDash&&P.dcd<=0&&tx!==null&&!S.boss&&Math.hypot(tx-P.x,ty-P.y)<P.r+90&&Math.random()<.15)act();
   const m=Math.hypot(ax,ay)||1;return [ax/m,ay/m]}
 
 /* ---------- кнопка умения ---------- */
-function act(){if(!running||!has('fl'))return;const max=lv2('fl')?2:1;if(P.dcd>0&&!(max===2&&S.dashN===1))return;
+function canDash(){return has('fl')||!!C.baseDash}
+function act(){if(!running||!canDash())return;const max=lv2('fl')||C.baseDash&&has('fl')?2:1;if(P.dcd>0&&!(max===2&&S.dashN===1))return;
   const v=Math.hypot(P.vx,P.vy);if(v>.5){P.ddx=P.vx/v;P.ddy=P.vy/v}else{P.ddx=P.dir||1;P.ddy=0}
-  P.dash=20;S.dashN++;S.dashT=50;if(S.dashN>=max){P.dcd=150;S.dashN=0}sfx('dash');
+  P.dash=20;S.dashN++;S.dashT=50;if(S.dashN>=max){P.dcd=C.baseDash?100:150;S.dashN=0}sfx('dash');
   for(let k=0;k<12;k++)fx.push({x:P.x,y:P.y,vx:-P.ddx*rnd(1,4),vy:rnd(-1.5,1.5),l:24,c:'#bff7ff'})}
-function actInfo(){if(!S||!has('fl'))return null;return ['💨','Рывок',P.dcd>0,P.dcd/150]}
+function actInfo(){if(!S||!canDash())return null;return C.actLab?[C.actLab[0],C.actLab[1],P.dcd>0,P.dcd/(C.baseDash?100:150)]:['💨','Рывок',P.dcd>0,P.dcd/150]}
 
 /* ---------- рисование ---------- */
 function bgCol(x){return C.bg[zoneAt(x)]}
@@ -2032,6 +2038,8 @@ function draw(){
   for(let gi=1;gi<=3;gi++){const gx2=ZX[gi];if(gx2<S.camX-100||gx2>S.camX+W/z+100)continue;const need=ZMAX[gi-1],open=size()>=need-1e-6;
     ctx.strokeStyle=open?'rgba(160,255,200,.35)':'rgba(150,220,255,.55)';ctx.lineWidth=3;const dr=open?1:-1;for(let y=20;y<WH;y+=46){const o=((t*1.5)%46)*dr*.3;ctx.beginPath();ctx.moveTo(gx2-14*dr+o,y);ctx.lineTo(gx2-2*dr+o,y+10);ctx.lineTo(gx2-14*dr+o,y+20);ctx.stroke()}
     if(!open){ctx.setLineDash([8,7]);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(gx2+need*U*.35,Math.max(150,Math.min(WH-80,P.y)),need*U,0,7);ctx.stroke();ctx.setLineDash([])}}
+  if(S.cur)for(const c of S.cur){if(c.x1<S.camX||c.x0>S.camX+W/z)continue;ctx.fillStyle='rgba(200,245,255,.07)';ctx.fillRect(c.x0,c.y-c.h/2,c.x1-c.x0,c.h);ctx.strokeStyle='rgba(220,250,255,.35)';ctx.lineWidth=2;ctx.lineCap='round';
+    for(let i=0;i<14;i++){const yy=c.y-c.h/2+10+((i*37)%(c.h-20)),xx=c.x0+(((t*2.4+i*97)%(c.x1-c.x0)));ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(Math.min(c.x1,xx+36),yy);ctx.stroke()}}
   /* пещеры */
   for(const c of S.caves){if(c.x<S.camX-c.R-60||c.x>S.camX+W/z+c.R+60)continue;caveDraw(c)}
   /* контрольные точки */
@@ -2153,17 +2161,18 @@ function dunk(x,y,r,face,alpha,shadow){/* дунклеостей: броня н�
     ctx.fillStyle='#e9e2cf';ctx.beginPath();ctx.moveTo(r*.85,r*.18);ctx.lineTo(r*1.18,r*.08);ctx.lineTo(r*.95,r*.36);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(r*.85,r*.3);ctx.lineTo(r*1.12,r*.42);ctx.lineTo(r*.92,r*.46);ctx.closePath();ctx.fill();
     ctx.fillStyle='#ffd45a';ctx.beginPath();ctx.arc(r*.78,-r*.18,r*.07,0,7);ctx.fill()}
   ctx.restore()}
-const CFG2={n:2,B:B2,cpq:[0,1,4,2],caveq:[3,5,6,7,8],winQ:9,rare:null,cellExtras:false,bossR:6.5,
+const CFG2={n:2,B:B2,cpq:[0,1,4,2],caveq:[3,5,6,7,8],winQ:9,rare:null,cellExtras:false,bossR:6.2,
+  gain:[.13,.055,.045,.05],hunters:[[[1.8,3]],[[1.8,5],[3.2,3]],[[4.0,5]]],sense:[300,330,380],stalk:true,preyFast:true,baseDash:true,currents:true,actLab:['🎯','Бросок'],
   zones:[['🐚','Тёплое мелководье','Ешь тех, кто меньше тебя. Берегись ракоскорпиона!'],['🌿','Заросли','Хищники! В зарослях — редкие мутации'],['🌑','Тёмная глубина','Здесь охотятся первые акулы'],['⚔️','Дунклеостей','Кусай за хвост, когда он устанет']],
   mut:{jw:['🦷','Челюсти','Ешь добычу крупнее себя','Первые челюсти появились у панцирных рыб','Челюсти сильнее'],
     cy:['🛡️','Панцирь','Костяная броня: раз в полминуты держит один укус','Так защищались древние панцирные рыбы','Панцирь крепче'],
-    fl:['🐟','Парные плавники','Рывок — жёлтая кнопка. Быстрый разгон','Парные плавники помогают рыбе рулить и разгоняться','Двойной рывок'],
+    fl:['🐟','Парные плавники','Два броска подряд — догонишь любого','Парные плавники помогают рыбе рулить и разгоняться','Броски ещё быстрее'],
     se:['⚡','Чувство тока','В темноте видишь дальше','Акулы чувствуют слабый ток от мышц добычи','Чувство тока сильнее'],
     lu:['🫁','Лёгкие','У поверхности растёшь сам','Двоякодышащие рыбы дышат и жабрами, и лёгкими','Лёгкие сильнее'],
     lf:['🦴','Кистепёрые плавники','У дна хищники тебя не достают','В плавниках кистепёрых рыб есть косточки','Кистепёрые плавники сильнее']},
   pairs:n=>n===1?['jw','cy']:n===2?['fl','se']:['lu','lf'],
   bg:[['#2a93a6','#145f78'],['#1d7d6c','#0b4740'],['#061a22','#01070b'],['#1e2230','#06070d']],
-  T:{boss:'Дунклеостей',start:'Ешь тех, кто меньше тебя! От красных — уплывай',bitten:'Ой! Откусили кусочек — уплывай от красных!',eaten:'Тебя съели! Не страшно — ты у контрольной точки 💪',
+  T:{boss:'Дунклеостей',cur:'Течение! Оно несёт тебя быстро 🌊',start:'Добыча увёртливая! Подплыви ближе и жми «Бросок» 🎯',bitten:'Ой! Откусили кусочек — уплывай от красных!',eaten:'Тебя съели! Не страшно — ты у контрольной точки 💪',
     intro:'Дунклеостей! Голова в броне. Кусай за хвост, когда он устанет после броска!',pass:'Тсс… Это дунклеостей. Скоро встретимся',blind:'',spiked:'',win:'Победа! Дунклеостей уплыл. Ты — самая сильная рыба древнего моря!'},
   spot:G=>({x:G.x-G.face*G.r*1.35,y:G.y}),
   decor:c=>{ctx.strokeStyle='rgba(90,200,120,.35)';ctx.lineWidth=Math.max(3,c.r*.12);ctx.lineCap='round';for(let i=0;i<4;i++){ctx.beginPath();const bx=c.x+(i-1.5)*c.r*.35;ctx.moveTo(bx,c.y+c.r);for(let k=1;k<=6;k++)ctx.lineTo(bx+Math.sin(t*.02+c.ph+k*.7+i)*c.r*.18,c.y+c.r-k*c.r*.38);ctx.stroke()}},
