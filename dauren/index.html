@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Заказы для твоей мастерской</title>
+<meta name="claude:search" content="Страница-предложение для мастерской по металлу и лофт-мебели. Показывает разбор рынка: что продаётся зимой и весной, цены на изделия, кто покупает, и как студия будет находить мастерской клиентов и заявки. Тёмный стальной фон, оранжевые искры, полигональная фигура коня.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15181b;--bg2:#1d2125;--panel:#23282d;--line:#343b42;--ink:#eef0f1;--mute:#a7afb6;--hot:#ff7a2f;--hot2:#ffb347;--steel:#8d98a2}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(24px,5.4vw,48px)}
+h2{font-size:clamp(20px,3.8vw,34px);margin-bottom:10px}
+h3{font-size:16px;line-height:1.25}
+p{margin:0 0 12px}
+.band{padding-block:clamp(36px,6vw,80px);padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{font-size:clamp(14px,1.9vw,18px);color:var(--mute);max-width:36em}
+.hot{color:var(--hot)}
+.small{font-size:14px;color:var(--mute)}
+.est{display:inline-block;font-size:13px;color:var(--hot2);border:1px solid #6b4a2a;border-radius:20px;padding:1px 9px;margin-left:4px;white-space:nowrap;font-weight:600}
+
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,18px);border-bottom:1px solid var(--line)}
+.brand{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:.02em;font-size:15px}
+.brand b{color:var(--hot)}
+.top span{font-size:14px;color:var(--mute)}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 100%,#3a2416 0%,#1b1d20 45%,var(--bg) 75%)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{margin-bottom:18px}
+.horse{width:100%;max-width:520px;justify-self:center;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:6px 12px;font-size:13px;font-weight:600}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.horse{max-width:360px;margin-top:4px}}
+
+/* findings */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.when{font-size:14px;font-weight:700;color:var(--hot2);margin-bottom:8px}
+.big{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(24px,4.4vw,38px);line-height:1;color:var(--ink);margin:14px 0 4px}
+.big small{font-size:.45em;color:var(--mute);font-weight:600}
+.card p:last-child{margin-bottom:0}
+.card .txt{color:#cfd4d8}
+
+/* season */
+.season{background:var(--bg2)}
+.months,.row{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:12px;align-items:center}
+.mgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:11px;color:var(--mute);text-align:center}
+.mgrid i{font-style:normal}
+.mgrid i.w{color:#9fd0ff}
+.row{padding:9px 0;border-top:1px solid var(--line)}
+.row b{font-size:14px;font-weight:600;line-height:1.25}
+.track{position:relative;height:18px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),#2d3338 calc(100%/12 - 1px) calc(100%/12))}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:8px;background:linear-gradient(90deg,#c9531a,var(--hot))}
+.bar.cool{background:linear-gradient(90deg,#5d6b77,#8d98a2)}
+.bar.pre{background:repeating-linear-gradient(135deg,#ff7a2f 0 8px,#b6501c 8px 16px)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:18px;height:10px;border-radius:4px;margin-right:6px;vertical-align:middle;background:var(--hot)}
+.legend .l2::before{background:repeating-linear-gradient(135deg,#ff7a2f 0 4px,#b6501c 4px 8px)}
+.legend .l3::before{background:#8d98a2}
+@media(max-width:600px){.months,.row{grid-template-columns:minmax(0,1fr)}.months>div:first-child{display:none}.row{gap:4px;padding:6px 0}.mgrid{font-size:9px}.mgrid i b{display:none}}
+
+/* table */
+.tbl{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;background:var(--bg2)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+td.price{font-variant-numeric:tabular-nums;color:var(--ink)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-weight:400;font-size:13px}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before{display:none}.stack td:empty{display:none}}
+
+/* chain */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.chain span{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700}
+.chain em{font-style:normal;color:var(--hot);font-weight:700}
+
+/* buyers */
+.buy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:900px){.buy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.buy{grid-template-columns:minmax(0,1fr)}}
+.buy div{background:var(--bg2);border-radius:14px;padding:16px}
+.buy b{display:block;margin-bottom:4px}
+.buy p{margin:0;color:var(--mute);font-size:14px}
+
+/* offer */
+.offer{background:linear-gradient(180deg,#1f1611 0%,#18140f 100%)}
+.offer .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.offer .in{grid-template-columns:minmax(0,1fr)}}
+.svc{display:grid;gap:14px;margin-top:22px}
+.svc div{background:rgba(255,255,255,.04);border:1px solid #3d2d22;border-radius:16px;padding:18px 20px}
+.svc h3{margin-bottom:8px;color:var(--ink)}
+.svc ul{margin:0;padding-left:20px;color:#d8d0ca}
+.svc li{margin:3px 0}
+.svc p{color:#d8d0ca;margin:0}
+.req{background:#f3efe9;color:#1a1714;border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45);max-width:400px;justify-self:center;width:100%;margin-top:8px}
+.req .hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.req .dot{width:38px;height:38px;border-radius:50%;background:var(--hot);display:grid;place-items:center;color:#fff;font-weight:800;font-family:Unbounded,sans-serif;font-size:14px}
+.req h3{font-size:17px}
+.req .sub{font-size:13px;color:#6f675f}
+.req dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14px}
+.req dt{color:#6f675f}
+.req dd{margin:0;font-weight:700}
+.req .note{margin-top:14px;font-size:13px;color:#6f675f}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border-top:3px solid var(--hot);padding-top:16px}
+.step .n{font-family:Unbounded,sans-serif;font-size:30px;color:var(--hot);line-height:1;margin-bottom:10px}
+.step p{color:var(--mute);margin:6px 0 0}
+
+/* cta */
+.cta{background:var(--hot);color:#1b0f06;text-align:center}
+.cta h2{color:#1b0f06;margin-bottom:12px}
+.cta p{font-size:15px;max-width:30em;margin:0 auto}
+.foot{padding:22px max(5vw,18px);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.honest{margin-top:22px;font-size:14px;color:var(--mute);border-left:2px solid var(--line);padding-left:12px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">DIGITAL <b>FLOW</b></div>
+  <span>Предложение для мастерской по металлу</span>
+</header>
+
+<section class="band hero">
+  <div class="in">
+    <div>
+      <h1>Мы изучили твой рынок. Вот где деньги.</h1>
+      <p class="lead">Разобрали, что продаётся в металле и лофте в Алматы, сколько это стоит и кто покупает. И придумали, как приводить тебе заказы, чтобы ты занимался металлом, а не поиском клиентов.</p>
+      <div class="chips"><span>Лестницы и перила</span><span>Навесы и ворота</span><span>Лофт-мебель</span><span>Кони из металла</span></div>
+    </div>
+    <svg class="horse" id="horse" viewBox="0 0 400 420" role="img" aria-label="Полигональная голова коня из металла и искры сварки"></svg>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Что мы нашли</h2>
+    <p class="lead">Четыре направления, где у тебя больше всего шансов заработать.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="when">Сейчас, зимой</div>
+        <h3>Лестницы и перила</h3>
+        <div class="big">200–500 <small>тыс. ₸ за лестницу</small></div>
+        <p class="txt">Лестниц на металлокаркасе в объявлениях почти нет: мы нашли всего 8. Конкурентов мало, а работа идёт под крышей, когда заборы и навесы стоят.</p>
+      </div>
+      <div class="card">
+        <div class="when">С марта, а предзаказы уже сейчас</div>
+        <h3>Навесы и ворота</h3>
+        <div class="big">0,8–1,6 <small>млн ₸ навес на 2 машины</small></div>
+        <p class="txt">Самый большой чек. Ворота с установкой стоят 200–385 тыс. ₸. Можно замерить зимой, дать скидку 5–10% за предоплату <span class="est">оценка</span> и делать в марте.</p>
+      </div>
+      <div class="card">
+        <div class="when">Весь год</div>
+        <h3>Лофт-мебель комплектом</h3>
+        <div class="big">150–500 <small>тыс. ₸ за заказ</small> <span class="est">оценка</span></div>
+        <p class="txt">Одиночный стол фабрики продают по 12–28 тыс. ₸, с ними по цене не поспорить. Деньги в заказах для кафе, кофеен, барбершопов и офисов: 5–10 вещей под размер помещения.</p>
+      </div>
+      <div class="card">
+        <div class="when">Витрина и подарки</div>
+        <h3>Полигональные кони</h3>
+        <div class="big">30–500 <small>тыс. ₸ за фигуру</small> <span class="est">оценка</span></div>
+        <p class="txt">Металлические полигональные фигуры в Казахстане почти никто не продаёт. Настольная 30–60 тыс., голова на стену 40–80 тыс., большая для двора или ресторана 200–500 тыс. ₸. Хороший подарок компаниям к Наурызу.</p>
+      </div>
+    </div>
+    <p class="honest">Цифры без пометки взяты из объявлений на 19 декабря 2026. «Оценка» значит, что это наш расчёт. Сколько штук реально продают в месяц, площадки не показывают.</p>
+  </div>
+</section>
+
+<section class="band season">
+  <div class="in">
+    <h2>Что продавать в какой месяц</h2>
+    <p class="lead">Зимой берём лестницы и собираем предзаказы, весной запускаем навесы и ворота.</p>
+    <div style="margin-top:24px">
+      <div class="months"><div></div><div class="mgrid" id="mgrid"></div></div>
+      <div id="rows"></div>
+    </div>
+    <div class="legend"><span>Главный сезон</span><span class="l2">Предзаказы</span><span class="l3">Берут круглый год</span></div>
+    <p class="small" style="margin-top:10px">Сезоны примерные: как их называют мастера в объявлениях.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Сколько стоит на рынке</h2>
+    <p class="lead">Цены в Алматы по объявлениям. Многие мастера не пишут, за что цена: за метр или за всю работу.</p>
+    <div class="tbl">
+      <table class="stack">
+        <thead><tr><th>Изделие</th><th>Цена</th><th>Сезон</th></tr></thead>
+        <tbody id="prices"></tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:36px">Один дом — несколько заказов</h3>
+    <p class="small" style="margin-top:6px">Забор отдельно невыгоден. Выгодно вести одного хозяина дома по цепочке:</p>
+    <div class="chain"><span>Забор</span><em>→</em><span>Ворота</span><em>→</em><span>Навес</span><em>→</em><span>Беседка</span><em>→</em><span>Мангал</span></div>
+  </div>
+</section>
+
+<section class="band season">
+  <div class="in">
+    <h2>Кто покупает</h2>
+    <div class="buy" id="buy"></div>
+  </div>
+</section>
+
+<section class="band offer">
+  <div class="in">
+    <div>
+      <h2>Мы станем твоим менеджером по продажам</h2>
+      <p class="lead" style="color:#d8cdc4">Ты делаешь работу, мы приводим заказы. Четыре шага, и каждый усиливает следующий.</p>
+      <div class="svc">
+        <div>
+          <h3>1. Сайт с твоими работами</h3>
+          <p>Одна ссылка, где клиент видит лестницы, навесы, мебель и коней, цены «от» и кнопку WhatsApp. Первое, что спросит кафе или дизайнер: «Где посмотреть работы?» — и ты сразу отправляешь ссылку.</p>
+        </div>
+        <div>
+          <h3>2. Находим клиентов</h3>
+          <ul>
+            <li>Кафе, кофейни, барбершопы и офисы, которые скоро открываются: им нужна мебель до открытия.</li>
+            <li>Дизайнеров интерьера и строительные бригады, которые приводят заказы за процент.</li>
+            <li>Компании, которым нужны подарки партнёрам и сотрудникам.</li>
+            <li>Хозяев частных домов, чтобы собрать предзаказы на весну.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Готовим первые сообщения</h3>
+          <p>Короткие, по одному вопросу, без длинных текстов, со ссылкой на твой сайт. Ты отправляешь их со своего номера, и клиент говорит с тобой, а не с посредником.</p>
+        </div>
+        <div>
+          <h3>3. Умный помощник отвечает клиентам 24/7</h3>
+          <p>Ночью и в выходные, пока ты в цеху. Показывает фото твоих работ, называет цены «от» и присылает тебе готовую заявку.</p>
+        </div>
+        <div>
+          <h3>4. Ролики из цеха</h3>
+          <p>Сварка, искры, «было — стало», готовый конь рядом с человеком. Такие ролики люди смотрят охотно, и из Instagram и TikTok начинают приходить заявки сами.</p>
+        </div>
+      </div>
+    </div>
+    <div class="req" aria-label="Пример заявки">
+      <div class="hd">
+        <div class="dot">DF</div>
+        <div><h3>Новая заявка</h3><div class="sub">так она придёт тебе</div></div>
+      </div>
+      <dl>
+        <dt>Что нужно</dt><dd>Навес на 2 машины</dd>
+        <dt>Размер</dt><dd>примерно 6 × 5 м</dd>
+        <dt>Когда</dt><dd>замер в январе, работа в марте</dd>
+        <dt>Адрес</dt><dd>частный дом, Алматы</dd>
+        <dt>Телефон</dt><dd>+7 7•• ••• •• ••</dd>
+      </dl>
+      <p class="note">Пример. Остаётся позвонить и договориться о замере.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Как начнём</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Пришли фото работ и цены</h3><p>Лучшие работы и сколько примерно стоит каждое изделие.</p></div>
+      <div class="step"><div class="n">2</div><h3>Мы делаем сайт и запускаем поиск</h3><p>Собираем сайт с твоими работами, находим первых клиентов, готовим сообщения и настраиваем помощника.</p></div>
+      <div class="step"><div class="n">3</div><h3>Ты получаешь заявки</h3><p>Готовые: что нужно, размер, адрес, телефон. Звонишь, замеряешь, делаешь.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="in">
+    <h2>Ответь мне в WhatsApp — обсудим старт</h2>
+    <p>Начнём с лестниц и предзаказов на весну, пока у конкурентов тихо.</p>
+  </div>
+</section>
+
+<footer class="foot"><span>DIGITAL FLOW</span><span>Разбор рынка от 19 декабря 2026</span></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+// months Dec..Nov
+const M=['Дек','Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя'];
+$('mgrid').innerHTML=M.map((m,i)=>`<i class="${i<3?'w':''}">${m[0]}<b>${m.slice(1)}</b></i>`).join('');
+// [name, [[start,end,kind]...]] indexes in M; kind: hot | pre | cool
+const S=[
+ ['Лестницы и перила',[[0,2,'hot'],[3,11,'cool']]],
+ ['Навесы',[[0,2,'pre'],[3,11,'hot']]],
+ ['Ворота',[[0,2,'pre'],[3,11,'hot']]],
+ ['Заборы',[[3,11,'hot']]],
+ ['Беседки и мангалы',[[3,8,'hot']]],
+ ['Теплицы',[[0,2,'pre']]],
+ ['Лофт-мебель',[[0,11,'cool']]],
+ ['Кони к Наурызу',[[0,2,'hot']]]
+];
+$('rows').innerHTML=S.map(([n,segs])=>`<div class="row"><b>${n}</b><div class="track">${segs.map(([a,b,k])=>`<div class="bar ${k==='hot'?'':k}" style="left:${a/12*100}%;width:${(b-a+1)/12*100}%"></div>`).join('')}</div></div>`).join('');
+
+const P=[
+ ['Навесы','25–50 тыс. ₸ за м²; на 2 машины 0,8–1,6 млн ₸','весна–осень'],
+ ['Ворота','простые 35–45 тыс.; с установкой 200–385 тыс. ₸','весь год'],
+ ['Заборы','профлист 7–18 тыс. ₸ за п. м; ковка 14–50 тыс. ₸ за м²','весна–осень'],
+ ['Лестницы на металлокаркасе','200–500 тыс. ₸','весь год'],
+ ['Перила','7–40 тыс. ₸; ковка от 50 тыс. ₸ за п. м','весь год'],
+ ['Беседки','120–130 тыс.; под ключ 0,3–1 млн ₸','весна–лето'],
+ ['Мангалы','разборные 15–18 тыс.; на заказ 40–120 тыс. ₸','весна–лето'],
+ ['Теплицы','390–450 тыс. ₸','заказ зимой'],
+ ['Решётки на окна для детей','5–30 тыс. ₸','весь год'],
+ ['Стеллажи для склада','17,6–45 тыс. ₸ за секцию','весь год'],
+ ['Мебель для кафе под ключ','от 50–100 тыс.; комплекты до 300–500 тыс. ₸','весь год'],
+ ['Офисные столы и бенчи','79,9–245 тыс. ₸','весь год']
+];
+$('prices').innerHTML=P.map(([a,b,c])=>`<tr><td>${a}</td><td class="price">${b}</td><td>${c}</td></tr>`).join('');
+
+const B=[
+ ['Частные дома и дачи','заборы, ворота, навесы, беседки, мангалы, теплицы'],
+ ['Дома на отделке','лестницы и перила'],
+ ['Квартиры','решётки на окна для детей'],
+ ['Кафе, кофейни, барбершопы, офисы','лофт-мебель, стойки, стеллажи'],
+ ['Магазины и склады','стеллажи, рейлы, торговое оборудование'],
+ ['Компании','подарки партнёрам и сотрудникам, например кони к Наурызу']
+];
+$('buy').innerHTML=B.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+
+// low-poly horse head
+const pt={A:[185,70],B:[200,18],C:[225,75],D:[242,96],E:[300,170],F:[345,250],G:[356,300],H:[330,332],I:[290,322],J:[250,282],K:[190,255],T:[165,332],U:[172,404],V:[110,342],S:[40,404],R:[65,270],Q:[105,170],P:[160,90],X:[235,140],Y:[240,210],Z:[170,170],W:[120,260],N:[300,250],
+ m1:[128,92],m2:[74,168],m3:[30,262],m4:[6,392]};
+const tri=[
+ ['ABC','#c3ccd3'],['PAC','#9aa5ae'],['CDX','#b4bec6'],['PCX','#7f8a94'],['DEX','#d4dbe0'],['XEY','#a9b3bb'],['ENY','#8a96a0'],['EFN','#c6ced4'],
+ ['FGN','#9ea8b0'],['GHN','#6f7a84'],['HIN','#5a646d'],['IJN','#6a747d'],['JYN','#7c8892'],['JKY','#56606a'],['KZY','#68737c'],['ZXY','#94a0a9'],
+ ['PXZ','#717c86'],['PZQ','#5d6871'],['QZW','#4f5962'],['ZKW','#5b656e'],['QWR','#444d55'],['WKT','#525c65'],['WTV','#454e56'],['RWV','#3b434a'],
+ ['RVS','#343b42'],['VTU','#4b545c'],['VUS','#3a4249']
+];
+const mane=[['P','m1','Q'],['m1','m2','Q'],['Q','m2','R'],['m2','m3','R'],['R','m3','S'],['m3','m4','S']];
+const pts=k=>k.map(p=>pt[p].join(',')).join(' ');
+const split=s=>s.length===3?s.split(''):s;
+let g=`<defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".95"/><stop offset=".35" stop-color="#ff7a2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient></defs>`;
+g+=`<ellipse cx="200" cy="410" rx="190" ry="12" fill="#000" opacity=".35"/>`;
+g+=mane.map((t,i)=>`<polygon points="${pts(t)}" fill="${i%2?'#2a2f34':'#22272b'}" stroke="#15181b" stroke-width="1.2" stroke-linejoin="round"/>`).join('');
+g+=tri.map(([k,c])=>`<polygon points="${pts(split(k))}" fill="${c}" stroke="#1d2125" stroke-width="1.2" stroke-linejoin="round"/>`).join('');
+// warm reflection on the lower neck from the weld
+g+=`<polygon points="${pts(['V','T','U'])}" fill="#ff7a2f" opacity=".28"/><polygon points="${pts(['W','T','V'])}" fill="#ff7a2f" opacity=".16"/>`;
+g+=`<polygon points="232,132 248,134 244,143 230,141" fill="#15181b"/><polygon points="330,284 342,288 338,296" fill="#2b3137"/>`;
+// welding spark
+g+=`<circle cx="176" cy="372" r="58" fill="url(#glow)"/>`;
+const sp=[[-150,38],[-120,52],[-95,30],[-60,44],[-30,26],[-10,40],[15,30],[-170,24],[-135,20],[-75,22]];
+g+=sp.map(([a,l],i)=>{const r=a*Math.PI/180,x1=176+Math.cos(r)*10,y1=372+Math.sin(r)*10,x2=176+Math.cos(r)*(10+l),y2=372+Math.sin(r)*(10+l);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${i%3?'#ffb347':'#fff1c9'}" stroke-width="${i%2?2:1.4}" stroke-linecap="round"/>`}).join('');
+g+=`<circle cx="176" cy="372" r="5" fill="#fff6dd"/>`;
+$('horse').innerHTML=g;
+}
+</script>
+</body>
+</html>
