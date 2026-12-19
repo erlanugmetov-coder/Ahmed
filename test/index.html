@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DIGITAL FLOW — сайты, реклама и продвижение (тест)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Каталоги с заказом в WhatsApp и 3D-конструкторы под размер: шкафы, навесы, теплицы, бани, брусчатка, шторы, вывески, стеллажи. Пример на ваших товарах — бесплатно.">
+<meta property="og:title" content="DIGITAL FLOW — каталоги и 3D-конструкторы для бизнеса">
+<meta property="og:description" content="Клиент сам выбирает товар или собирает изделие под свой размер — заявка приходит вам в WhatsApp. Пример — бесплатно.">
+<meta property="og:image" content="https://dflowkz.com/shkaf/og.jpg">
+<meta name="theme-color" content="#1f2328">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/hero-900.webp" imagesrcset="img/hero-900.webp 900w, img/hero.webp 1672w" imagesizes="100vw">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4f0;--ink:#1f2328;--mute:#666b70;--line:#e3dfd8;--card:#fff;--acc:#b5732f;--wa:#1faa59;--dark:#1f2328}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{overflow-wrap:break-word;font-family:"Inter Tight","Golos Text",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.top{position:sticky;top:0;z-index:5;background:rgba(246,244,240,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:700 19px "Inter Tight",sans-serif;letter-spacing:.02em;text-decoration:none}
+.logo span{color:var(--acc)}
+.wa-s{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;background:var(--wa);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.hero{padding:48px 0 40px}
+.kick{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:12px}
+.hero h2{font-size:clamp(26px,5vw,48px);max-width:20ch}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);color:#3c4146;max-width:40ch;margin:18px 0 26px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border-radius:14px;background:var(--wa);color:#fff;font-weight:600;font-size:17px;text-decoration:none;max-width:420px}
+.cta svg,.wa-s svg{width:22px;height:22px;flex:none}
+.under{font-size:14px;color:var(--mute);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;max-width:760px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.facts b{display:block;font:700 22px "Inter Tight",sans-serif}
+.facts span{font-size:14px;color:var(--mute)}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{color:var(--mute);margin-top:10px;max-width:56ch}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1)}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:top;background:#eceae5;display:block}
+.card .b{padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:19px}
+.card small{color:var(--mute);font-size:14px;line-height:1.4}
+.card u{margin-top:auto;padding-top:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--acc)}
+.grid.cat{grid-template-columns:repeat(2,1fr);max-width:620px}
+.grid.cat img{aspect-ratio:4/5}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.more div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.more h3{font-size:20px;margin-bottom:6px}
+.more p{color:var(--mute);font-size:15px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;list-style:none;padding:0}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--dark);color:#fff;font:700 16px "Inter Tight",sans-serif;margin-bottom:12px}
+.steps b{display:block;font-size:17px;margin-bottom:4px}
+.steps span{color:var(--mute);font-size:15px}
+.price{background:var(--dark);color:#fff;border-radius:20px;padding:30px;margin-top:28px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+.price .p{font:700 clamp(34px,6vw,52px)/1 "Inter Tight",sans-serif;color:#f0b06a}
+.price p{color:#c9cdd1;margin-top:10px}
+.price ul{list-style:none;padding:0;display:grid;gap:8px;color:#e8eaec;font-size:15px}
+.price li::before{content:"✓  ";color:#5fd18f;font-weight:700}
+.price .cta{margin-top:20px}
+
+/* новый первый экран: большая картинка, заголовок текстом */
+.hv{position:relative;background:#141a24;color:#fff}
+.hv picture,.hv img{display:block;width:100%}
+.hv img{height:auto;aspect-ratio:1672/941;object-fit:cover}
+.hv .txt{padding:24px 20px 32px;background:#141a24}
+.hv h1{font-size:26px;line-height:1.12;max-width:20ch}
+.hv ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:10px}
+.hv li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:#dfe3e8;line-height:1.4}
+.hv li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#1faa59;transform:translateY(-2px)}
+.hv .cta{max-width:360px}
+@media (min-width:861px){
+ .hv{height:calc(100svh - 61px);min-height:560px;max-height:940px;overflow:hidden}
+ .hv picture,.hv img{position:absolute;inset:0;width:100%;height:100%}
+ .hv img{aspect-ratio:auto;object-position:60% 50%}
+ .hv:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,22,.86) 0%,rgba(10,14,22,.62) 34%,rgba(10,14,22,0) 62%),linear-gradient(0deg,rgba(10,14,22,.55) 0%,rgba(10,14,22,0) 40%)}
+ .hv .txt{position:absolute;z-index:1;left:0;right:0;bottom:0;background:none;padding:0 0 64px}
+ .hv .txt .in{max-width:1080px;margin:0 auto;padding:0 20px}
+ .hv h1{font-size:clamp(40px,4.6vw,60px);max-width:13ch}
+ .hv ul{margin:22px 0 28px;max-width:460px}
+ .hv li{font-size:18px;color:#eef1f4}
+}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer b{color:var(--ink)}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.more,.steps{grid-template-columns:1fr 1fr}.price{grid-template-columns:1fr}}
+@media (max-width:520px){body{font-size:15px}section{padding:40px 0}h2{font-size:24px}.sub{font-size:14px}.hero p.lead{font-size:15px}.cta{font-size:15px;height:auto;min-height:52px;padding:12px 18px;text-align:center}.facts{grid-template-columns:1fr;gap:8px}.facts div{display:flex;align-items:baseline;gap:10px;padding:12px 14px}.facts b{font-size:17px;flex:none}.facts span{font-size:14px}.more h3{font-size:17px}.more p,.steps span{font-size:14px}.price{padding:22px}.grid{gap:10px}.card h3{font-size:15px}.card small{font-size:13px}.card .b{padding:12px}.more,.steps{grid-template-columns:1fr}.cta{max-width:none}.wa-s .t{display:none}.wa-s{width:44px;padding:0;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">DIGITAL<span>·</span>FLOW</a>
+  <a class="wa-s" id="waTop" href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg><span class="t">WhatsApp</span></a>
+</div></header>
+
+<main>
+<section class="hv" aria-label="DIGITAL FLOW">
+  <picture><source type="image/webp" srcset="img/hero-900.webp 900w, img/hero.webp 1672w" sizes="100vw"><img src="img/hero.webp" alt="Ноутбук с сайтом ворот и 3D-настройкой размеров, телефон с заявкой в WhatsApp, на фоне горы Алматы" width="1672" height="941" fetchpriority="high"></picture>
+  <div class="txt"><div class="in">
+    <h1>Сайты, реклама и продвижение в интернете</h1>
+    <ul>
+      <li>Создаём эффективные сайты для вашего бизнеса</li>
+      <li>Настраиваем рекламу и приводим клиентов</li>
+      <li>Продвигаем ваш бренд в интернете</li>
+    </ul>
+    <a class="cta" id="waHv" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Написать в WhatsApp</a>
+  </div></div>
+</section>
+
+<section class="hero"><div class="wrap">
+  <div class="kick">Для производителей и оптовиков</div>
+  <h2>Каталоги и 3D-конструкторы, которые принимают заказы за вас</h2>
+  <p class="lead">Клиент сам выбирает товары или собирает изделие под свой размер — заявка приходит вам в WhatsApp уже со списком и размерами. Меньше переписки «сколько стоит?».</p>
+  <a class="cta" id="waHero" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Получить пример на своих товарах</a>
+  <p class="under">Пример на 1–2 ваших моделях или 10–15 товарах — бесплатно.</p>
+  <div class="facts">
+    <div><b>8</b><span>видов 3D под размер</span></div>
+    <div><b>WhatsApp</b><span>заявки сразу вам</span></div>
+    <div><b>Телефон</b><span>всё работает с экрана</span></div>
+  </div>
+</div></section>
+
+<section id="d3" style="padding-top:20px"><div class="wrap">
+  <h2>3D под размер клиента</h2>
+  <p class="sub">Клиент вводит размеры, видит изделие в 3D и сразу понимает, помещается ли. Вам приходит заявка с размерами — к замеру вы уже знаете, что он хочет.</p>
+  <div class="grid" id="g3"></div>
+</div></section>
+
+<section id="cat" style="padding-top:20px"><div class="wrap">
+  <h2>Каталоги с заказом в WhatsApp</h2>
+  <p class="sub">Для оптовиков и поставщиков: товары с фото и ценами, поиск, корзина. Магазин или кафе собирает заказ и одной кнопкой отправляет вам готовым списком.</p>
+  <div class="grid cat" id="gc"></div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <h2>Что ещё делаем</h2>
+  <div class="more">
+    <div><h3>Расчёт в PDF</h3><p>Клиент собрал изделие на сайте — получает лист с вашим логотипом, картинкой, расчётом и кнопкой записи на замер.</p></div>
+    <div><h3>Вертикальные ролики</h3><p>Из ваших фото и видео с объектов — для Instagram, TikTok и статуса WhatsApp.</p></div>
+    <div><h3>Обновления каждый месяц</h3><p>Поменялись цены, появились новые товары — пишете, и я обновляю сайт. Вам не нужно ничего делать самим.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <h2>Как работаем</h2>
+  <ol class="steps">
+    <li><b>Пишете в WhatsApp</b><span>Что продаёте и кому.</span></li>
+    <li><b>Бесплатный пример</b><span>На 1–2 ваших моделях или 10–15 товарах — смотрите, как работает.</span></li>
+    <li><b>Запуск</b><span>После оплаты — полная версия с вашими товарами, ценами и номером.</span></li>
+    <li><b>Поддержка</b><span>Обновляю цены, фото и товары каждый месяц.</span></li>
+  </ol>
+  <div class="price">
+    <div><div class="p">от 15 000 ₸</div><p>разово, стартовая цена до 31 декабря. Обновления — 5 000 ₸ в месяц. Можно частями.</p></div>
+    <div><ul><li>Ссылка для WhatsApp, Instagram и 2ГИС</li><li>Заявки приходят на ваш номер</li><li>Работает на телефоне и компьютере</li></ul>
+    <a class="cta" id="waPrice" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>DIGITAL FLOW</b> · Ерлан Нугметов · Алматы, работаю по всему Казахстану</p>
+  <p>WhatsApp: <a href="https://wa.me/77773666265">+7 777 366 62 65</a></p>
+</div></footer>
+
+<script>
+const PHONE="77773666265";
+const D3=[
+ ["shkaf","Шкафы-купе","для мебельщиков: шкаф по размеру стены"],
+ ["naves","Навесы, заборы, ворота","размер, крыша, материал, машины под навесом"],
+ ["teplica","Теплицы","длина, форма, поликарбонат, место на участке"],
+ ["uchastok","Бани и беседки","расстановка на участке с отступами"],
+ ["bruschatka","Брусчатка","двор и дорожки: м², штуки, поддоны"],
+ ["shtory","Шторы и жалюзи","на окно клиента, ткань и цвет"],
+ ["vyveska","Вывески","свой текст на фасаде днём и ночью"],
+ ["stellazhi","Стеллажи и шкафы","размер, полки, цвет — для склада и магазина"]];
+const CAT=[["avtomaslo","Автомасла и автохимия","пример каталога для оптовика"],["daniyar","Продукты для кафе","каталог поставщика: мясо, полуфабрикаты, овощи"]];
+const card=([k,t,s])=>`<a class="card" href="/${k}/" target="_blank" rel="noopener" data-k="${k}"><img src="../studio/img/${k}.jpg" alt="${t}" loading="lazy" width="560" height="560"><div class="b"><h3>${t}</h3><small>${s}</small><u>Открыть пример →</u></div></a>`;
+document.getElementById("g3").innerHTML=D3.map(card).join("");
+document.getElementById("gc").innerHTML=CAT.map(card).join("");
+const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+document.getElementById("waTop").href=wa("Здравствуйте! Посмотрел ваши работы на dflowkz.com/studio.");
+document.getElementById("waHero").href=wa("Здравствуйте! Хочу бесплатный пример на своих товарах. Я продаю: ");
+document.getElementById("waHv").href=wa("Здравствуйте! Посмотрел ваши работы, хочу обсудить сайт для своего бизнеса.");
+document.getElementById("waPrice").href=wa("Здравствуйте! Посмотрел ваши работы, хочу обсудить сайт для своего бизнеса.");
+/* счётчик открытий (без личных данных), свои заходы не считаем */
+const NS="dflow-kz",SL="studio-test",DT=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
+let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
+const hit=k=>{if(me)return;try{fetch("https://api.counterapi.dev/v1/"+NS+"/"+SL+"-"+k+"/up",{mode:"no-cors",keepalive:true}).catch(()=>{})}catch(e){}};
+hit("open");hit("open-"+DT);
+document.querySelectorAll(".cta,.wa-s").forEach(a=>a.addEventListener("click",()=>hit("wa")));
+</script>
+</body>
+</html>
