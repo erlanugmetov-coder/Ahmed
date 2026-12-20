@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:432px;height:768px;overflow:hidden;font-family:Inter,'Noto Color Emoji',sans-serif;background:#0F1115;color:#fff}
+.chip{position:absolute;left:20px;top:24px;font:800 12px Inter;letter-spacing:1px;padding:6px 10px;border-radius:8px;background:#C8FF2E;color:#0F1115}
+#hook{position:absolute;left:20px;right:20px;top:64px;font:900 28px/1.14 Montserrat}
+#hook em{color:#C8FF2E;font-style:normal}
+#chat{position:absolute;left:14px;right:14px;top:170px;bottom:70px}
+.m{position:absolute;max-width:300px;padding:11px 14px;border-radius:18px;font:600 15.5px/1.4 Inter}
+.m .who{display:block;font:800 11px Inter;letter-spacing:.6px;margin-bottom:3px;opacity:.75}
+.a{left:0;background:#1d2129;border:1px solid #2c323d;border-bottom-left-radius:4px}
+.a .who{color:#C8FF2E}
+.e{right:0;background:#C8FF2E;color:#0F1115;border-bottom-right-radius:4px}
+.typing{position:absolute;left:0;background:#1d2129;padding:12px 16px;border-radius:18px;font:800 18px Inter;color:#C8FF2E;letter-spacing:3px}
+#punch{position:absolute;left:18px;right:18px;top:262px;background:#fff;color:#0F1115;border-radius:24px;padding:24px 18px;text-align:center;font:900 29px/1.18 Montserrat;z-index:20;box-shadow:0 14px 50px rgba(0,0,0,.6)}
+#punch small{display:block;font:800 15px Inter;color:#5b6270;margin-top:12px}
+#robot{position:absolute;width:96px;height:120px;left:168px;top:118px;z-index:21}
+#dim{position:absolute;inset:0;background:rgba(15,17,21,.75);z-index:19}
+.note{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:500 10px Inter;color:#667}
+</style></head><body>
+<div class="chip">ЖИВОЙ МОМЕНТ · КАК БЫЛО</div>
+<div id="hook">Робот нашёл 575 продавцов.<br><em>Человек не успевает</em> 😅</div>
+<div id="chat"></div>
+<div id="dim"></div>
+<div id="robot"></div>
+<div id="punch">Найти — полдела.<small>звонит и пишет людям — человек 🤝</small></div>
+<div class="note">реальная переписка, сокращено · голос — ИИ</div>
+<script src="common.js"></script>
+<script>
+const $=id=>document.getElementById(id);$('robot').innerHTML=ROBOT;
+const msgs=[[2.0,'a','АРИ','Нашла ещё 8 продавцов в объявлениях 🔎'],[4.0,'a','АРИ','В базе уже 575 📋'],[6.2,'e','ЕРЛАН','Я пока даже не обзвонил всю базу 😅'],[8.4,'e','ЕРЛАН','Искать пока не нужно ✋'],[10.6,'a','АРИ','Охотник на паузе 💤 Жду команду «включи» 🤖']];
+const C=$('chat');
+msgs.forEach((m,i)=>C.insertAdjacentHTML('beforeend',`<div class="m ${m[1]}" id="m${i}"><span class="who">${m[2]}</span>${m[3]}</div>`));
+C.insertAdjacentHTML('beforeend','<div class="typing" id="ty">• • •</div>');
+const H=msgs.map((_,i)=>$('m'+i).offsetHeight);
+function render(t){
+ // stack: visible messages from top, scroll when overflow
+ let y=0;const ys=[];msgs.forEach((m,i)=>{ys.push(y);if(t>=m[0])y+=H[i]+12});
+ const avail=C.offsetHeight-10;const off=Math.max(0,y-avail);
+ msgs.forEach((m,i)=>{const k=pop(prog(t,m[0],0.35));const el=$('m'+i);el.style.top=(ys[i]-off)+'px';el.style.opacity=t>=m[0]?clamp(k*2):0;el.style.transform=`scale(${t>=m[0]?0.7+0.3*k:0.7})`;el.style.transformOrigin=m[1]=='a'?'left bottom':'right bottom'});
+ // typing before АРИ msgs
+ const ty=$('ty');const nxt=msgs.find(m=>m[1]=='a'&&t<m[0]&&t>m[0]-0.8);
+ if(nxt){ty.style.display='block';ty.style.top=(y-off)+'px';ty.style.opacity=0.5+0.5*Math.sin(t*12)}else ty.style.display='none';
+ // hook
+ $('hook').style.transform=`scale(${0.85+0.15*pop(prog(t,0,0.4))})`;$('hook').style.transformOrigin='left top';
+ // punch
+ const p=pop(prog(t,12.9,0.4));$('punch').style.opacity=clamp(p*2);$('punch').style.transform=`scale(${0.6+0.4*p})`;
+ $('dim').style.opacity=ease(prog(t,12.8,0.3));
+ const r=pop(prog(t,12.7,0.45));$('robot').style.opacity=clamp(r*2);$('robot').style.transform=`translateY(${(1-r)*40+Math.sin(t*3)*3}px)`;
+}
+render(0);
+</script></body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:432px;height:768px;overflow:hidden;font-family:Inter,'Noto Color Emoji',sans-serif;background:radial-gradient(circle at 50% 22%,#1b2210 0,#0F1115 55%);color:#fff}
+.chip{position:absolute;left:20px;top:24px;font:800 12px Inter;letter-spacing:1px;padding:6px 10px;border-radius:8px;background:#C8FF2E;color:#0F1115}
+#robot{position:absolute;width:120px;height:150px;left:156px;top:70px}
+#title{position:absolute;left:20px;right:20px;top:236px;text-align:center;font:900 30px/1.1 Montserrat}
+#title span{display:block;font:700 15px Inter;color:#8b93a1;margin-top:6px}
+.r{position:absolute;left:24px;right:24px;height:64px;border-radius:16px;background:#181c23;border:1px solid #2a303a;display:flex;align-items:center;gap:14px;padding:0 16px;font:700 16px/1.25 Inter}
+.r b{font:900 26px Montserrat;color:#C8FF2E;min-width:72px}
+.r.hi{background:#C8FF2E;color:#0F1115;border:none}.r.hi b{color:#0F1115}
+#end{position:absolute;left:24px;right:24px;top:640px;text-align:center;font:900 22px Montserrat;color:#C8FF2E}
+.note{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:500 10px Inter;color:#667}
+</style></head><body>
+<div class="chip">АРИ ПОДВОДИТ ИТОГИ · 14–20.12</div>
+<div id="robot"></div>
+<div id="title">Неделя студии<span>только реальные цифры</span></div>
+<div class="r" id="r0" style="top:324px"><b>+68</b>продавцов в базе (всего 575)</div>
+<div class="r" id="r1" style="top:398px"><b>10</b>тестовых страниц «покупатели для вас»</div>
+<div class="r" id="r2" style="top:472px"><b>💤</b>охотник на паузе — человек догоняет</div>
+<div class="r hi" id="r3" style="top:556px"><b>3</b>оплаты за сайты ✅</div>
+<div id="end">Следующий — ваш? Напишите «КАТАЛОГ» 👇</div>
+<div class="note">голос — ИИ</div>
+<script src="common.js"></script>
+<script>
+const $=id=>document.getElementById(id);$('robot').innerHTML=ROBOT;
+function render(t){
+ $('robot').style.transform=`scale(${pop(prog(t,0,0.5))}) translateY(${Math.sin(t*3)*4}px)`;
+ $('title').style.opacity=ease(prog(t,0.2,0.4));
+ [2.6,3.0,3.4,1.4].forEach((a,i)=>{const k=pop(prog(t,a,0.4));const el=$('r'+i);el.style.opacity=clamp(k*2);el.style.transform=`translateX(${(1-k)*-60}px) scale(${i==3?1+0.06*Math.max(0,1-Math.abs(t-1.8)*2):1})`});
+ const e=pop(prog(t,5.0,0.4));$('end').style.opacity=clamp(e*2);$('end').style.transform=`scale(${0.7+0.3*e})`;
+}
+render(0);
+</script></body></html>

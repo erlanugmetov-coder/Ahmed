@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:432px;height:768px;overflow:hidden;font-family:Inter,'Noto Color Emoji',sans-serif;background:#0F1115;color:#fff}
+.chip{position:absolute;left:20px;top:26px;font:800 13px Inter;letter-spacing:1px;padding:7px 11px;border-radius:9px;background:#C8FF2E;color:#0F1115;z-index:5}
+#hook{position:absolute;left:20px;right:20px;top:70px;font:900 30px/1.12 Montserrat;z-index:5}
+#hook em{color:#C8FF2E;font-style:normal}
+#ad{position:absolute;left:20px;right:20px;top:170px;background:#fff;color:#111;border-radius:18px;overflow:hidden}
+#ad .ph{height:110px;background:repeating-linear-gradient(45deg,#e9eaee 0 12px,#f3f4f6 12px 24px);display:flex;align-items:center;justify-content:center;font:600 14px Inter;color:#888}
+#ad .t{font:800 18px Inter;padding:12px 14px 2px}
+#ad .p{font:800 22px Inter;padding:0 14px}
+#ad .tx{font:500 15px/1.5 Inter;padding:8px 14px 16px;color:#333}
+.mk{position:absolute;background:#ff5a5a;color:#fff;font:800 16px Inter;padding:9px 13px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:8}
+#robot{position:absolute;width:110px;height:138px;z-index:9}
+#lens{position:absolute;width:90px;height:90px;border-radius:50%;border:6px solid #C8FF2E;background:rgba(200,255,46,.12);z-index:7}
+#phone{position:absolute;left:66px;top:150px;width:300px;height:533px;border:8px solid #2a2f38;border-radius:34px;overflow:hidden;background:#000;z-index:6}
+#phone img{position:absolute;inset:0;width:100%;height:100%}
+#say{position:absolute;right:16px;top:118px;background:#fff;color:#0F1115;font:900 21px Montserrat;padding:12px 16px;border-radius:18px 18px 4px 18px;z-index:12;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#cap{position:absolute;left:14px;right:120px;bottom:70px;text-align:center;font:800 19px/1.3 Inter;z-index:15;text-shadow:0 2px 6px #000}
+#cap span{background:rgba(15,17,21,.82);padding:4px 10px;border-radius:9px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#end{position:absolute;left:20px;right:20px;top:300px;background:#C8FF2E;color:#0F1115;border-radius:22px;padding:22px 16px;text-align:center;font:900 27px/1.2 Montserrat;z-index:20}
+.note{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:500 10px Inter;color:#667;z-index:30}
+</style></head><body>
+<div class="chip">АРИ ПРОВЕРЯЕТ БИЗНЕС 🔍</div>
+<div id="hook">Типичное<br><em>объявление</em> 🔍</div>
+<div id="ad"><div class="ph">фото товара нет</div><div class="t">Бытовая химия для кафе и офисов оптом</div><div class="p">Договорная</div>
+<div class="tx" id="adtx">Средство для посуды 5л-3900, губки 10шт-900, жидкое мыло 5л-3500, для пола 5л-4200, полотенца бумажные 6рул-2400, перчатки нитрил 100шт-3800, мешки 120л-1900, антижир 1л-1600, хлорка, освежители, салфетки... Цены уточняйте. Пишите в ватсап!!!</div></div>
+<div class="mk" id="m1" style="left:190px;top:318px">💬 «Договорная»?</div>
+<div class="mk" id="m2" style="left:236px;top:205px">📷 Фото нет</div>
+<div class="mk" id="m3" style="left:110px;top:560px">🧮 Пиши, жди, считай</div>
+<div id="lens"></div>
+<div id="robot"></div>
+<div id="phone"><img id="i1" src="cat2.png"><img id="i2" src="cart2.png"><img id="i3" src="chat2.png"></div>
+<div id="say">Я робот, если что 🤖</div>
+<div id="cap"><span id="capt"></span></div>
+<div id="end">Прайс → каталог.<br>Напишите «КАТАЛОГ» 👇</div>
+<div class="note">пример: вымышленный прайс · голос — ИИ</div>
+<script src="common.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+$('robot').innerHTML=ROBOT;
+const caps=[[0.3,5.3,'Цена «договорная», фото нет. Всё — одним текстом.'],[5.6,9.6,'Чтобы заказать — пиши, жди, считай сам.'],[10.4,14.3,'А каталогом: выбрал, нажал — заказ в WhatsApp.']];
+function render(t){
+ // hook
+ const hk=t<10.2?1:1-prog(t,10.2,0.3);$('hook').style.opacity=hk;$('hook').style.transform=`translateY(${(1-pop(prog(t,0,0.4)))*-30}px)`;
+ if(t>=10.2){$('hook').innerHTML='Тот же прайс —<br><em>каталогом</em>';$('hook').style.opacity=t<16.0?ease(prog(t,10.4,0.3)):1-prog(t,16.0,.3)}
+ else $('hook').innerHTML='Типичное<br><em>объявление</em> 🔍';
+ // ad card
+ const adIn=pop(prog(t,0.1,0.5));const adOut=ease(prog(t,10.0,0.4));
+ $('ad').style.transform=`scale(${(0.85+0.15*adIn)*(1-0.4*adOut)}) translateY(${adOut*-120}px)`;$('ad').style.opacity=clamp(adIn)*(1-adOut);
+ $('adtx').style.transform=`translateY(${-ease(prog(t,4.6,4))*0}px)`;
+ // markers
+ [[2.7,'m1'],[3.9,'m2'],[7.0,'m3']].forEach(([a,id])=>{const k=pop(prog(t,a,0.35));$(id).style.transform=`scale(${k}) rotate(${id=='m2'?-3:3}deg)`;$(id).style.opacity=clamp(k)*(1-adOut)});
+ // lens scanning 0.8-4.4
+ const ls=prog(t,0.8,3.6);const lv=t>0.7&&t<5.0;
+ $('lens').style.display=lv?'block':'none';
+ $('lens').style.left=(40+260*(0.5-0.5*Math.cos(ls*Math.PI*2)))+'px';$('lens').style.top=(330+120*ls)+'px';
+ // robot position
+ let rx=300,ry=610;
+ if(t>=10)rx=300+ease(prog(t,10,0.4))*10,ry=610;
+ $('robot').style.left=rx+'px';$('robot').style.top=(ry+Math.sin(t*3)*4)+'px';
+ $('robot').style.transform=`scale(${pop(prog(t,0,0.5))})`;
+ // phone
+ const ph=pop(prog(t,10.3,0.5));$('phone').style.opacity=clamp(ph*1.5)*(1-prog(t,16.0,0.3));$('phone').style.transform=`scale(${0.6+0.4*ph})`;
+ $('i2').style.opacity=t>=12.0?1:0;$('i3').style.opacity=t>=13.2?1:0;
+ // say
+ const sy=pop(prog(t,14.35,0.35));$('say').style.opacity=clamp(sy*2)*(1-prog(t,16.0,0.3));$('say').style.transform=`scale(${sy})`;$('say').style.top='600px';$('say').style.right='120px';
+ // captions
+ const c=caps.find(c=>t>=c[0]&&t<c[1]);$('capt').textContent=c?c[2]:'';$('cap').style.display=c?'block':'none';
+ // end
+ const e=pop(prog(t,16.1,0.4));$('end').style.opacity=clamp(e*2);$('end').style.transform=`scale(${0.6+0.4*e})`;
+}
+render(0);
+</script></body></html>
