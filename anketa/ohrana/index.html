@@ -1,0 +1,87 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Анкета охранного агентства — подбор тендеров</title><meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Анкета для подбора тендеров на охрану"><meta property="og:description" content="Ответы помогут подбирать только те лоты, куда вы реально проходите">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--alt:#f3f4f6;--ink:#16181d;--mute:#5a5f69;--line:#dfe2e7;--wa:#1fa855}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--alt);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif}
+.w{max-width:680px;margin:0 auto;padding:24px 16px 60px}
+h1{font:800 clamp(28px,7vw,40px)/1.1 "Inter Tight",sans-serif;margin:8px 0 8px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 18px}
+fieldset{border:0;background:var(--bg);border-radius:16px;padding:18px 16px 6px;margin:0 0 14px}
+legend{font:800 20px "Inter Tight",sans-serif;padding:0;float:left;width:100%;margin-bottom:4px}
+.why{clear:both;color:var(--mute);font-size:15px;margin:0 0 12px}
+.q{display:block;font-weight:600;margin:0 0 16px}
+small{display:block;color:var(--mute);font-weight:400;font-size:15px}
+input[type=text],textarea{display:block;width:100%;margin-top:6px;font:17px "Golos Text",sans-serif;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #9fdcb5;border-color:var(--wa)}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ch label{font-weight:400;display:flex;align-items:center;gap:6px;background:var(--alt);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.bar{position:sticky;top:0;background:var(--alt);padding:8px 0;z-index:2;font-size:15px;color:var(--mute)}
+.bar i{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.bar b{display:block;height:100%;width:0;background:var(--wa)}
+button{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--wa);color:#fff;font:700 19px "Golos Text",sans-serif;cursor:pointer;margin-top:6px}
+.note{color:var(--mute);font-size:15px;text-align:center;margin-top:10px}
+.err{color:#c1121f;text-align:center;font-weight:600}
+</style></head><body><div class="w">
+<div style="font:800 18px 'Inter Tight',sans-serif">DIGITAL FLOW</div>
+<h1>Анкета для подбора тендеров на охрану</h1>
+<p class="lead">В техзаданиях на охрану почти всегда есть требования к людям, лицензии, спецсредствам, пульту и опыту. Ответьте на то, что знаете — неизвестное можно пропустить. По ответам я буду проверять документы каждого лота и предлагать только те, куда вы проходите.</p>
+<div class="bar">Заполнено: <span id="pc">0</span> из <span id="tot"></span><i><b id="pb"></b></i></div>
+<form id="f"></form>
+<p class="note">Ответы откроются в WhatsApp готовым сообщением — останется нажать «Отправить».<br>Ерлан, DIGITAL FLOW · +7 777 366 62 65</p>
+</div>
+<script>
+{
+const S=[
+["Компания","",[["co","Название компании"],["nm","Ваше имя и должность"],["bin","БИН (для проверки ваших прошлых договоров на портале)","необязательно"]]],
+["Лицензия","Без нужного вида лицензии заявку отклоняют.",[
+ ["lic","На какие виды охранной деятельности есть лицензия?","",["физическая охрана","пультовая охрана","охрана с оружием","инкассация","охрана мероприятий","проектирование/монтаж сигнализации"]],
+ ["licd","Номер и дата лицензии, срок действия","необязательно"]]],
+["Люди","Заказчики требуют число охранников, обучение, медкомиссию, справки.",[
+ ["n","Сколько охранников можете выставить на новые объекты (сверх текущих)?"],
+ ["pp","Сколько человек на одном круглосуточном посту?","3 — сутки через двое, 4 — сутки через трое"],
+ ["cert","У охранников есть свидетельство о прохождении спецобучения (курсы охранника)?","",["у всех","у части","нет"]],
+ ["med","Есть медкомиссия, справки о несудимости, с психо- и нарко-учёта?","",["у всех","у части","нет"]],
+ ["sr","Старшие смен / начальник охраны объекта — есть опытные люди?"],
+ ["women","Есть охранницы-женщины (требуют в школах, роддомах, больницах)?","",["да","нет"]],
+ ["lang","Охранники владеют казахским и русским?","",["оба языка","только русский","только казахский"]]]],
+["Оружие и спецсредства","Часто в ТЗ: рации, металлодетекторы, спецсредства, служебное оружие.",[
+ ["arm","Служебное оружие","",["есть, с разрешениями","нет"]],
+ ["spec","Что есть из спецсредств и оборудования?","",["рации","металлодетекторы (ручные)","наручники/дубинки","газовые баллончики","фонари","видеорегистраторы на форме"]],
+ ["form","Есть единая форменная одежда?","",["да, для всех","частично","нет"]]]],
+["Пульт и реагирование","Для пультовой охраны и объектов с тревожной кнопкой требуют свой пульт и ГБР.",[
+ ["pult","Свой пульт централизованного наблюдения (ПЦН)?","",["есть","нет"]],
+ ["gbr","Группы быстрого реагирования: сколько машин и в каких городах?"],
+ ["time","За сколько минут ГБР приезжает на вызов в черте города?"],
+ ["kn","Тревожные кнопки, датчики — ставите своими силами?","",["да","нет"]]]],
+["Опыт","Часто просят опыт аналогичных работ и копии договоров.",[
+ ["exp","Сколько лет на рынке?"],
+ ["obj","Какие объекты охраняли или охраняете?","",["школы, сады","больницы, поликлиники","госучреждения","стадионы, спорткомплексы","ТЦ, офисы","промышленные объекты, склады","стоянки, автобазы","массовые мероприятия"]],
+ ["dog","Есть договоры и акты для подтверждения опыта? Крупнейший договор — на какую сумму?"],
+ ["gz","Уже участвовали в госзакупках? Выигрывали?","",["да, выигрывали","участвовали, не выигрывали","не участвовали"]]]],
+["Деньги","Государство платит после месяца работы, а зарплату охранникам платить сразу.",[
+ ["bg","Банковская гарантия — до какой суммы даёт банк?","обычно нужно 1% от суммы лота на заявку и ещё обеспечение договора"],
+ ["ob","На сколько месяцев зарплат хватает своих денег до первой оплаты от заказчика?"],
+ ["min","Минимальная цена поста в месяц, ниже которой не берёте","",null,"450 000 ₸"],
+ ["sz","Какие лоты интересны по размеру?","",["до 20 млн","20–50 млн","50–100 млн","больше 100 млн"]]]],
+["География и объекты","",[
+ ["city","В каких городах и районах можете выставить охрану?"],
+ ["mode","Какие режимы берёте?","",["круглосуточные посты","дневные посты","пропускной режим","охрана мероприятий"]],
+ ["no","Что точно не берёте?","далеко, мало постов, определённые объекты"]]],
+["Работа со мной","",[
+ ["sub","Кто подаёт заявки?","",["подаём сами — нужен только отбор и проверка","готовить и подавать от нашего имени","обсудим"]],
+ ["more","Что ещё важно учесть при отборе лотов?"]]]];
+const F=document.getElementById('f');let n=0;
+F.innerHTML=S.map(([t,why,qs])=>`<fieldset><legend>${t}</legend>${why?`<p class="why">${why}</p>`:''}${qs.map(([id,l,h,opts,val])=>{n++;return `<div class="q" id="w-${id}">${l}${h?`<small>${h}</small>`:''}${opts?`<div class="ch">${opts.map(o=>`<label><input type="${opts.length>3&&!['sub'].includes(id)?'checkbox':'radio'}" name="${id}" value="${o}">${o}</label>`).join('')}</div>`:(l.length>70||['obj','dog','more','no','gbr'].includes(id)?`<textarea id="${id}"></textarea>`:`<input type="text" id="${id}" value="${val||''}">`)}</div>`}).join('')}</fieldset>`).join('')+`<button type="submit">Отправить ответы в WhatsApp</button><p class="err" id="e" hidden>Заполните хотя бы название компании и города.</p>`;
+document.getElementById('tot').textContent=n;
+const val=id=>{const el=document.getElementById(id);if(el)return el.value.trim();return [...document.querySelectorAll(`input[name="${id}"]:checked`)].map(x=>x.value).join(', ')};
+const ids=S.flatMap(s=>s[2].map(q=>[q[0],q[1]]));
+const upd=()=>{const c=ids.filter(([i])=>val(i)).length;document.getElementById('pc').textContent=c;document.getElementById('pb').style.width=(c/n*100)+'%'};
+F.addEventListener('input',upd);F.addEventListener('change',upd);upd();
+F.addEventListener('submit',e=>{e.preventDefault();if(!val('co')||!val('city')){document.getElementById('e').hidden=false;return}
+ const t='Анкета для подбора тендеров (охрана)\n\n'+S.map(([t,,qs])=>'*'+t+'*\n'+qs.map(([i,l])=>'— '+l.replace(/\?$/,'')+': '+(val(i)||'—')).join('\n')).join('\n\n');
+ location.href='https://wa.me/77773666265?text='+encodeURIComponent(t)});
+}
+</script></body></html>
