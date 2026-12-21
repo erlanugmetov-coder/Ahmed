@@ -72,6 +72,8 @@ const S=[
  ["no","Что точно не берёте?","далеко, мало постов, определённые объекты"]]],
 ["Работа со мной","",[
  ["sub","Кто подаёт заявки?","",["подаём сами — нужен только отбор и проверка","готовить и подавать от нашего имени","обсудим"]],
+ ["cnt","Сколько заявок в месяц хотите подавать?","",["1–3","4–10","больше 10"]],
+ ["ecp","Если заявки готовлю я, как подписываем?","",["оформим ключ ЭЦП сотрудника компании на вас","подписываем сами, вы готовите","обсудим"]],
  ["more","Что ещё важно учесть при отборе лотов?"]]]];
 const F=document.getElementById('f');let n=0;
 F.innerHTML=S.map(([t,why,qs])=>`<fieldset><legend>${t}</legend>${why?`<p class="why">${why}</p>`:''}${qs.map(([id,l,h,opts,val])=>{n++;return `<div class="q" id="w-${id}">${l}${h?`<small>${h}</small>`:''}${opts?`<div class="ch">${opts.map(o=>`<label><input type="${opts.length>3&&!['sub'].includes(id)?'checkbox':'radio'}" name="${id}" value="${o}">${o}</label>`).join('')}</div>`:(l.length>70||['obj','dog','more','no','gbr'].includes(id)?`<textarea id="${id}"></textarea>`:`<input type="text" id="${id}" value="${val||''}">`)}</div>`}).join('')}</fieldset>`).join('')+`<button type="submit">Отправить ответы в WhatsApp</button><p class="err" id="e" hidden>Заполните хотя бы название компании и города.</p>`;
