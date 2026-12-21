@@ -1,0 +1,79 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Подключение решений по тендерам</title>
+<style>body{margin:0 auto;max-width:760px;padding:20px 16px 40px;font:18px/1.5 Arial,sans-serif;color:#111}h1{font-size:26px}ol li{margin:10px 0}a.b{display:block;text-align:center;background:#12163a;color:#C8FF2E;font-weight:700;text-decoration:none;border-radius:12px;padding:14px;margin:12px 0}button{width:100%;font:700 18px Arial;padding:14px;border:0;border-radius:12px;background:#1fa855;color:#fff}textarea{width:100%;box-sizing:border-box;height:160px;font:13px monospace;margin-top:8px}.n{background:#f4f4f4;border-radius:10px;padding:10px 12px;font-size:16px}</style></head><body>
+<h1>Подключение: решения по тендерам</h1>
+<ol>
+<li><b>Скопируй код:</b><br><button id="c">Скопировать код</button><textarea id="t" readonly>/**
+ * Решения по тендерам для страниц dflowkz.com/tender/...
+ * Хранит «Берём / Не берём / Вопрос» и комментарии в Google Таблице.
+ *
+ * Как включить (один раз, 5 минут):
+ * 1. script.google.com → «Новый проект» → удалить всё и вставить этот код → сохранить.
+ * 2. Вверху выбрать функцию setup → «Выполнить» → разрешить доступ (свой Google-аккаунт).
+ * 3. «Развернуть» → «Новое развертывание» → тип «Веб-приложение»:
+ *    «Запуск от имени» — Я, «У кого есть доступ» — Все → «Развернуть».
+ * 4. Скопировать ссылку вида https://script.google.com/macros/s/.../exec и прислать Claude.
+ * Таблица «Тендеры — решения» появится в твоём Google Диске.
+ */
+
+const TZ = &quot;Asia/Almaty&quot;;
+
+function book_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty(&quot;SHEET_ID&quot;);
+  if (id) return SpreadsheetApp.openById(id);
+  const ss = SpreadsheetApp.create(&quot;Тендеры — решения&quot;);
+  props.setProperty(&quot;SHEET_ID&quot;, ss.getId());
+  return ss;
+}
+
+function sheet_() {
+  const ss = book_();
+  let s = ss.getSheetByName(&quot;Решения&quot;);
+  if (!s) {
+    s = ss.getSheets()[0];
+    s.setName(&quot;Решения&quot;);
+    s.appendRow([&quot;Дата и время&quot;, &quot;Страница&quot;, &quot;Лот&quot;, &quot;Кто&quot;, &quot;Решение&quot;, &quot;Комментарий&quot;]);
+    s.setFrozenRows(1);
+  }
+  return s;
+}
+
+function setup() {
+  sheet_();
+  Logger.log(&quot;Таблица: &quot; + book_().getUrl());
+}
+
+function out_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// GET ?page=rbs-scorpion-bfe8 → все записи этой страницы
+function doGet(e) {
+  const page = String((e &amp;&amp; e.parameter &amp;&amp; e.parameter.page) || &quot;&quot;);
+  const rows = sheet_().getDataRange().getValues().slice(1);
+  const items = rows
+    .filter(r =&gt; String(r[1]) === page)
+    .map(r =&gt; ({
+      t: Utilities.formatDate(new Date(r[0]), TZ, &quot;dd.MM HH:mm&quot;),
+      lot: String(r[2]), who: String(r[3]), a: String(r[4]), c: String(r[5])
+    }));
+  return out_({ ok: true, items: items });
+}
+
+// POST {page, lot, who, a, c} → новая строка
+function doPost(e) {
+  let d = {};
+  try { d = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false }); }
+  const clip = (v, n) =&gt; String(v || &quot;&quot;).slice(0, n);
+  if (!d.page || !d.lot) return out_({ ok: false });
+  sheet_().appendRow([new Date(), clip(d.page, 60), clip(d.lot, 20), clip(d.who, 30), clip(d.a, 20), clip(d.c, 1000)]);
+  return out_({ ok: true });
+}
+</textarea></li>
+<li><b>Открой новый проект Google:</b><a class="b" href="https://script.new" target="_blank" rel="noopener">Открыть script.new</a>Удали всё, что там есть, вставь код и нажми 💾 «Сохранить».</li>
+<li>Вверху рядом с «Выполнить» выбери функцию <b>setup</b> → «Выполнить» → «Разрешить». Если пишет «небезопасно»: «Дополнительно» → «Перейти».</li>
+<li>Справа вверху <b>«Развернуть» → «Новое развертывание»</b> → шестерёнка → «Веб-приложение». «Запуск от имени»: <b>Я</b>. «У кого есть доступ»: <b>Все</b>. → «Развернуть».</li>
+<li>Скопируй ссылку <b>…/exec</b> и пришли её Claude в чат.</li></ol>
+<p class="n">Удобнее с ноутбука. Таблица «Тендеры — решения» появится у тебя в Google Диске.</p>
+<script>document.getElementById("c").onclick=async()=>{const t=document.getElementById("t");try{await navigator.clipboard.writeText(t.value)}catch(_){t.select();document.execCommand("copy")}document.getElementById("c").textContent="Скопировано ✓"}</script>
+</body></html>
