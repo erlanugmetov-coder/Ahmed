@@ -84,7 +84,7 @@ const val=id=>{const el=document.getElementById(id);if(el)return el.value.trim()
 const ids=S.flatMap(s=>s[2].map(q=>[q[0],q[1]]));
 const upd=()=>{const c=ids.filter(([i])=>val(i)).length;document.getElementById('pc').textContent=c;document.getElementById('pb').style.width=(c/n*100)+'%'};
 F.addEventListener('input',upd);F.addEventListener('change',upd);upd();
-F.addEventListener('submit',e=>{e.preventDefault();if(!val('co')||!val('city')){document.getElementById('e').hidden=false;return}
+F.addEventListener('submit',e=>{e.preventDefault();
  const t='Анкета для подбора тендеров (охрана)\n\n'+S.map(([t,,qs])=>'*'+t+'*\n'+qs.map(([i,l])=>'— '+l.replace(/\?$/,'')+': '+(val(i)||'—')).join('\n')).join('\n\n');
  location.href='https://wa.me/77773666265?text='+encodeURIComponent(t)});
 }
