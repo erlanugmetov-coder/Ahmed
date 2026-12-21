@@ -25,7 +25,7 @@ ul{margin:0;padding-left:1.2em}li{margin:3px 0}i{color:var(--g);font-style:norma
 .f{margin-top:24px;color:var(--g);font-size:14px}
 .wa{display:block;text-align:center;background:#1fa855;color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:15px;margin-top:16px;font-size:18px}
 @media print{.wa{display:none}body{padding:0}}
-.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.btns a{flex:1;min-width:90px;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:11px 8px;font-size:15px}.y{background:#0f7a3c;color:#fff}.n{background:#eee;color:#111}.q{background:#fff;color:#111;border:2px solid #ddd}.cm{width:100%;margin-top:10px;font:15px Arial;padding:8px;border:2px solid #ddd;border-radius:10px;box-sizing:border-box}.st{margin-top:8px;font-size:14px;color:#0f7a3c;font-weight:700}</style></head><body>
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.btns a{flex:1;min-width:90px;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:11px 8px;font-size:15px}.y{background:#0f7a3c;color:#fff}.n{background:#eee;color:#111}.q{background:#fff;color:#111;border:2px solid #ddd}.cm{width:100%;margin-top:10px;font:15px Arial;padding:8px;border:2px solid #ddd;border-radius:10px;box-sizing:border-box}.st{margin-top:8px;font-size:14px;color:#0f7a3c;font-weight:700}.urg{display:inline-block;color:#fff;font-weight:700;border-radius:8px;padding:4px 10px;margin-bottom:8px;font-size:16px}.u0{background:#c1121f;animation:bl 1.2s infinite}.u1{background:#e85d04}.u2{background:#a35d00}.ux{background:#888}@keyframes bl{50%{opacity:.55}}</style></head><body>
 <h1>Подборка тендеров: системы безопасности</h1>
 <p class="sub">ЗЦП · Алматы и область · обновлено 21.12.2026, 18:00 · время подачи алматинское</p>
 <div class="note">По каждому лоту открыты техзадания. Под лотом можно написать комментарий и нажать <b>Берём</b>, <b>Не берём</b> или <b>Вопрос</b>: мне придёт сообщение в WhatsApp. Ваше решение и мой ответ я отмечаю прямо здесь, под лотом. Страница обновляется, ссылка остаётся та же.</div>
@@ -37,4 +37,9 @@ for(const n in D){const e=document.getElementById("st-"+n);if(e)e.textContent=D[
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;e.preventDefault();
 const n=b.dataset.n,t=b.closest(".lot").querySelector("h2").textContent,c=document.querySelector('.cm[data-n="'+n+'"]').value.trim();
 location.href="https://wa.me/77773666265?text="+encodeURIComponent(b.dataset.a+": лот "+n+" ("+t+")"+(c?"\nКомментарий: "+c:""))});
+</script><script>
+(()=>{const now=new Date();document.querySelectorAll(".lot").forEach(l=>{const m=l.innerText.match(/подача до\s*(\d{1,2})\.(\d{2}),?\s*(\d{1,2}):(\d{2})/);if(!m)return;
+let y=now.getFullYear();const d=new Date(Date.UTC(y,+m[2]-1,+m[1],+m[3]-5,+m[4]));if(d-now<-180*864e5)d.setUTCFullYear(y+1);
+const h=(d-now)/36e5;let c,t;if(h<0){c="ux";t="Подача закончилась"}else if(h<24){c="u0";t="🔥 Срочно: осталось "+Math.max(1,Math.floor(h))+" ч"}else if(h<48){c="u1";t="⏰ Осталось "+Math.floor(h)+" ч"}else if(h<96){c="u2";t="Осталось "+Math.floor(h/24)+" дн."}else return;
+const b=document.createElement("div");b.className="urg "+c;b.textContent=t;l.insertBefore(b,l.firstChild);if(h<0)l.style.opacity=.5})})();
 </script></body></html>
