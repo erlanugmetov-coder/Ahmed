@@ -350,7 +350,7 @@ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const els=[...document.querySelectorAll("main > section:not(.hv)")];
 document.querySelectorAll(".grid .card,.more > div,.steps li").forEach(e=>els.push(e));
 const fmt=n=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0");
-const count=e=>{const to=+e.dataset.count;if(still||!to){return}const t0=performance.now(),d=1100;e.textContent=fmt(0);const f=n=>{const k=Math.min(1,(n-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=fmt(v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const count=e=>{const to=+e.dataset.count;if(still||!to){return}const t0=performance.now(),d=1100;e.textContent=fmt(0);const f=n=>{const k=Math.max(0,Math.min(1,(n-t0)/d)),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=fmt(v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 if(still||!("IntersectionObserver" in window))return;
 document.documentElement.classList.add("js-rv");
 els.forEach(e=>{e.classList.add("rv");const p=e.parentElement;if(e.matches(".card,.more > div,.steps li")){const i=[...p.children].indexOf(e);e.style.setProperty("--d",(i%4)*0.08+"s")}});
