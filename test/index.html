@@ -205,7 +205,7 @@ const fs="precision mediump float;uniform vec2 r;uniform float t;void main(){vec
 "float b=sin(p.x*2.9-t*.17+sin(p.y*1.5+t*.11))+sin(p.y*3.1+t*.21);"+
 "vec3 c=mix(vec3(.05,.07,.12),vec3(.10,.16,.30),smoothstep(-1.5,1.5,a));"+
 "c=mix(c,vec3(.23,.16,.31),smoothstep(.3,1.8,b)*.6);"+
-"c=mix(c,vec3(.78,.42,.17),smoothstep(.9,2.3,a+b*.5)*.42);"+
+"c=mix(c,vec3(.78,.42,.17),smoothstep(.7,2.3,a+b*.5)*.5);"+
 "gl_FragColor=vec4(c,1.);}";
 const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);return o};
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
@@ -218,10 +218,10 @@ const draw=s=>{size();gl.uniform1f(ut,s);gl.drawArrays(gl.TRIANGLES,0,3)};
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 draw(12);if(still)return;
 let on=true,raf=0,last=0;const t0=performance.now()-12000;
-const loop=n=>{raf=0;if(!on)return;if(n-last>33){last=n;draw((n-t0)/1000)}raf=requestAnimationFrame(loop)};
+const loop=n=>{raf=0;if(!on)return;if(n-last>33){last=n;draw((n-t0)/400)}raf=requestAnimationFrame(loop)};
 const go=()=>{if(on&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)};
 new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe(cv);
-document.addEventListener("visibilitychange",go);addEventListener("resize",()=>draw((performance.now()-t0)/1000));
+document.addEventListener("visibilitychange",go);addEventListener("resize",()=>draw((performance.now()-t0)/400));
 go();
 })();
 /* счётчик открытий (без личных данных), свои заходы не считаем */
