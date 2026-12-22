@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DIGITAL FLOW — сайты, реклама и продвижение (тест)</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="2026-12-22-v20">
+<meta name="build" content="2026-12-22-v21">
 <meta name="description" content="Каталоги с заказом в WhatsApp и 3D-конструкторы под размер: шкафы, навесы, теплицы, бани, брусчатка, шторы, вывески, стеллажи. Пример на ваших товарах — бесплатно.">
 <meta property="og:title" content="DIGITAL FLOW — каталоги и 3D-конструкторы для бизнеса">
 <meta property="og:description" content="Клиент сам выбирает товар или собирает изделие под свой размер — заявка приходит вам в WhatsApp. Пример — бесплатно.">
@@ -99,7 +99,7 @@ h2{font-size:clamp(30px,5vw,44px)}
 }
 
 /* было / стало */
-.ba{padding:44px 0 8px}
+.ba{}
 .ba .row{display:grid;gap:22px;align-items:center}
 .ba h2{max-width:16ch}
 .ba .sub{max-width:40ch}
@@ -126,7 +126,7 @@ h2{font-size:clamp(30px,5vw,44px)}
 .cmp input{position:absolute;inset:auto 0 0 0;width:100%;opacity:0;height:44px;margin:0;pointer-events:none}
 .cmp:has(input:focus-visible){outline:3px solid #1faa59;outline-offset:3px}
 .ba .note{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
-@media (min-width:861px){.ba{padding:72px 0 16px}.ba .row{grid-template-columns:1fr 1fr;gap:48px}.cmp{max-width:360px}}
+@media (min-width:861px){.ba .row{grid-template-columns:1fr 1fr;gap:48px}.cmp{max-width:360px}}
 
 /* появление блоков при прокрутке: прячем только если скрипт работает */
 .js-rv .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
@@ -140,7 +140,7 @@ h2{font-size:clamp(30px,5vw,44px)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pw .price{background:var(--dark)}.hv .cta,.price .cta,.hero .cta{background:var(--wa)}}
 .hero .cta{background:rgba(31,170,89,.92)}
 /* 3D-товар */
-.g3{padding:24px 0 8px}
+.g3{}
 .g3 .row{display:grid;gap:20px;align-items:center}
 .g3 .box{position:relative;border-radius:22px;overflow:hidden;background:#eef1f4;aspect-ratio:16/11;touch-action:pan-y;cursor:grab}
 .g3 .box img,.g3 .box canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
@@ -151,7 +151,7 @@ h2{font-size:clamp(30px,5vw,44px)}
 .g3 .box.on .tg,.g3 .box.on .hint{display:block}
 .g3 .box:not(.on){cursor:default}
 .g3 .cap{font-size:13px;color:var(--mute);margin-top:10px}
-@media (min-width:861px){.g3{padding:56px 0 16px}.g3 .row{grid-template-columns:1fr 1.3fr;gap:48px}}
+@media (min-width:861px){.g3 .row{grid-template-columns:1fr 1.3fr;gap:48px}}
 @media (prefers-reduced-motion:reduce){.js-rv .rv{transition:none;opacity:1;transform:none}}
 
 /* светлое жидкое стекло на трёх фактах */
@@ -159,8 +159,24 @@ h2{font-size:clamp(30px,5vw,44px)}
 .facts::before{content:"";position:absolute;inset:-18px -10px;z-index:-1;border-radius:36px;background:radial-gradient(38% 60% at 12% 35%,rgba(31,170,89,.42),transparent 70%),radial-gradient(40% 65% at 88% 70%,rgba(240,140,60,.42),transparent 70%),radial-gradient(45% 70% at 55% 20%,rgba(80,120,210,.32),transparent 70%);filter:blur(14px)}
 .facts div{position:relative;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 20px rgba(30,40,60,.07);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.facts div{background:#fff}}
-footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
-footer b{color:var(--ink)}
+
+/* разделы-«кадры»: каждый своим фоном, без линий между ними */
+main > section:not(.hv){padding:64px 0}
+.s-beige{background:#f6f4f0}
+.s-white{background:#ffffff}
+.s-grey{background:#e9ebee}
+.s-dark{background:#15181c;color:#f1f3f5}
+.s-dark .sub,.s-dark .cap{color:#a9b0b7}
+.s-dark .box{box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.s-white .more div,.s-white .card{background:#f6f4f0}
+.s-grey .steps li,.s-grey .card{background:#fff}
+.s-white .facts::before{opacity:1}
+main > section h2{font-size:clamp(28px,5.2vw,48px)}
+@media (min-width:861px){main > section:not(.hv){padding:104px 0}}
+@media (max-width:520px){main > section:not(.hv){padding:52px 0}main > section h2{font-size:27px}}
+footer{padding:44px 0 60px;background:#1a1d21;color:#aeb4ba;font-size:15px}
+footer b{color:#fff}
+footer a{color:#e8eaec}
 @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.more,.steps{grid-template-columns:1fr 1fr}.price{grid-template-columns:1fr}}
 @media (max-width:520px){body{font-size:15px}section{padding:40px 0}h2{font-size:24px}.sub{font-size:14px}.hero p.lead{font-size:15px}.cta{font-size:15px;height:auto;min-height:52px;padding:12px 18px;text-align:center}.facts{grid-template-columns:1fr;gap:8px}.facts div{display:flex;align-items:baseline;gap:10px;padding:12px 14px}.facts b{font-size:17px;flex:none}.facts span{font-size:14px}.more h3{font-size:17px}.more p,.steps span{font-size:14px}.price{padding:22px}.grid{gap:10px}.card h3{font-size:15px}.card small{font-size:13px}.card .b{padding:12px}.more,.steps{grid-template-columns:1fr}.cta{max-width:none}.wa-s .t{display:none}.wa-s{width:44px;padding:0;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
@@ -187,7 +203,7 @@ footer b{color:var(--ink)}
   </div></div>
 </section>
 
-<section class="ba" aria-label="Было и стало"><div class="wrap"><div class="row">
+<section class="ba s-beige" aria-label="Было и стало"><div class="wrap"><div class="row">
   <div>
     <h2>Было — только карточка на карте. Стало — свой сайт</h2>
     <p class="sub">Двигайте черту пальцем. Слева так бизнес выглядит без сайта: клиент видит адрес и телефон, а цену приходится спрашивать. Справа — сайт заборов Tumar, который мы сделали: фото работ, прайс и 3D-расчёт забора.</p>
@@ -217,7 +233,7 @@ footer b{color:var(--ink)}
   </div>
 </div></div></section>
 
-<section class="g3" aria-label="Товар в 3D"><div class="wrap"><div class="row">
+<section class="g3 s-dark" aria-label="Товар в 3D"><div class="wrap"><div class="row">
   <div>
     <h2>Товар в 3D: покрутите пальцем</h2>
     <p class="sub">Так клиент рассматривает изделие со всех сторон прямо на сайте и видит, как откатные ворота открываются.</p>
@@ -232,7 +248,7 @@ footer b{color:var(--ink)}
   </div>
 </div></div></section>
 
-<section class="hero"><div class="wrap">
+<section class="hero s-white"><div class="wrap">
   <div class="kick">Для производителей и оптовиков</div>
   <h2>Каталоги и 3D-конструкторы, которые принимают заказы за вас</h2>
   <p class="lead">Клиент сам выбирает товары или собирает изделие под свой размер — заявка приходит вам в WhatsApp уже со списком и размерами. Меньше переписки «сколько стоит?».</p>
@@ -245,19 +261,19 @@ footer b{color:var(--ink)}
   </div>
 </div></section>
 
-<section id="d3" style="padding-top:20px"><div class="wrap">
+<section id="d3" class="s-grey"><div class="wrap">
   <h2>3D под размер клиента</h2>
   <p class="sub">Клиент вводит размеры, видит изделие в 3D и сразу понимает, помещается ли. Вам приходит заявка с размерами — к замеру вы уже знаете, что он хочет.</p>
   <div class="grid" id="g3"></div>
 </div></section>
 
-<section id="cat" style="padding-top:20px"><div class="wrap">
+<section id="cat" class="s-beige"><div class="wrap">
   <h2>Каталоги с заказом в WhatsApp</h2>
   <p class="sub">Для оптовиков и поставщиков: товары с фото и ценами, поиск, корзина. Магазин или кафе собирает заказ и одной кнопкой отправляет вам готовым списком.</p>
   <div class="grid cat" id="gc"></div>
 </div></section>
 
-<section style="padding-top:20px"><div class="wrap">
+<section class="s-white"><div class="wrap">
   <h2>Что ещё делаем</h2>
   <div class="more">
     <div><h3>Расчёт в PDF</h3><p>Клиент собрал изделие на сайте — получает лист с вашим логотипом, картинкой, расчётом и кнопкой записи на замер.</p></div>
@@ -266,7 +282,7 @@ footer b{color:var(--ink)}
   </div>
 </div></section>
 
-<section style="padding-top:20px"><div class="wrap">
+<section class="s-grey"><div class="wrap">
   <h2>Как работаем</h2>
   <ol class="steps">
     <li><b>Пишете в WhatsApp</b><span>Что продаёте и кому.</span></li>
