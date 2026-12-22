@@ -73,7 +73,8 @@ h2{font-size:clamp(30px,5vw,44px)}
 .hv img{height:auto;aspect-ratio:1672/941;object-fit:cover}
 .hv .txt{position:relative;z-index:1;padding:24px 20px 32px}
 /* живой фон: медленный перелив в вечерних тонах картинки */
-.hv .lbw{position:absolute;left:0;right:0;top:calc(100vw * 941 / 1672);bottom:0;overflow:hidden}
+.hv .lbw{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden}
+.hv picture{position:relative;z-index:1}
 .hv .lb{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(120% 90% at 85% 20%,rgba(199,106,42,.28),transparent 60%),radial-gradient(90% 80% at 10% 90%,rgba(58,42,78,.6),transparent 65%),#101827;background-size:180% 180%;animation:lbm 18s ease-in-out infinite alternate}
 @keyframes lbm{0%{background-position:0% 0%}50%{background-position:100% 40%}100%{background-position:30% 100%}}
 @media (prefers-reduced-motion:reduce){.hv .lb{animation:none}}
@@ -86,7 +87,8 @@ h2{font-size:clamp(30px,5vw,44px)}
  .hv{height:calc(100svh - 61px);min-height:560px;max-height:940px;overflow:hidden}
  .hv picture,.hv img{position:absolute;inset:0;width:100%;height:100%}
  .hv img{aspect-ratio:auto;object-position:60% 50%}
- .hv .lbw{top:0;opacity:.84;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.88) 42%,rgba(0,0,0,.35) 58%,transparent 72%);mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.88) 42%,rgba(0,0,0,.35) 58%,transparent 72%)}
+ .hv picture{position:absolute;z-index:auto}
+ .hv .lbw{opacity:.84;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.88) 42%,rgba(0,0,0,.35) 58%,transparent 72%);mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.88) 42%,rgba(0,0,0,.35) 58%,transparent 72%)}
  .hv:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,22,.55) 0%,rgba(10,14,22,0) 40%)}
  .hv .txt{position:absolute;z-index:1;left:0;right:0;bottom:0;background:none;padding:0 0 64px}
  .hv .txt .in{max-width:1080px;margin:0 auto;padding:0 20px}
