@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DIGITAL FLOW — сайты, реклама и продвижение (тест)</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="2026-12-22-v21">
+<meta name="build" content="2026-12-22-v22">
 <meta name="description" content="Каталоги с заказом в WhatsApp и 3D-конструкторы под размер: шкафы, навесы, теплицы, бани, брусчатка, шторы, вывески, стеллажи. Пример на ваших товарах — бесплатно.">
 <meta property="og:title" content="DIGITAL FLOW — каталоги и 3D-конструкторы для бизнеса">
 <meta property="og:description" content="Клиент сам выбирает товар или собирает изделие под свой размер — заявка приходит вам в WhatsApp. Пример — бесплатно.">
@@ -371,7 +371,7 @@ c.tabIndex=-1;
 /* появление блоков и бегущие цифры */
 (function(){
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const els=[...document.querySelectorAll("main > section:not(.hv)")];
+const els=[...document.querySelectorAll("main > section:not(.hv) > .wrap")];
 document.querySelectorAll(".grid .card,.more > div,.steps li").forEach(e=>els.push(e));
 const fmt=n=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0");
 const count=e=>{const to=+e.dataset.count;if(still||!to){return}const t0=performance.now(),d=1100;e.textContent=fmt(0);const f=n=>{const k=Math.max(0,Math.min(1,(n-t0)/d)),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=fmt(v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
