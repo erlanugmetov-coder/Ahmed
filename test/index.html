@@ -73,7 +73,8 @@ h2{font-size:clamp(30px,5vw,44px)}
 .hv img{height:auto;aspect-ratio:1672/941;object-fit:cover}
 .hv .txt{position:relative;z-index:1;padding:24px 20px 32px}
 /* живой фон: медленный перелив в вечерних тонах картинки */
-.hv .lb{position:absolute;left:0;right:0;top:calc(100vw * 941 / 1672);bottom:0;width:100%;height:auto;display:block;background:radial-gradient(120% 90% at 85% 20%,rgba(199,106,42,.28),transparent 60%),radial-gradient(90% 80% at 10% 90%,rgba(58,42,78,.6),transparent 65%),#101827;background-size:180% 180%;animation:lbm 18s ease-in-out infinite alternate}
+.hv .lbw{position:absolute;left:0;right:0;top:calc(100vw * 941 / 1672);bottom:0;overflow:hidden}
+.hv .lb{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(120% 90% at 85% 20%,rgba(199,106,42,.28),transparent 60%),radial-gradient(90% 80% at 10% 90%,rgba(58,42,78,.6),transparent 65%),#101827;background-size:180% 180%;animation:lbm 18s ease-in-out infinite alternate}
 @keyframes lbm{0%{background-position:0% 0%}50%{background-position:100% 40%}100%{background-position:30% 100%}}
 @media (prefers-reduced-motion:reduce){.hv .lb{animation:none}}
 .hv h1{font-size:26px;line-height:1.12;max-width:20ch}
@@ -85,7 +86,7 @@ h2{font-size:clamp(30px,5vw,44px)}
  .hv{height:calc(100svh - 61px);min-height:560px;max-height:940px;overflow:hidden}
  .hv picture,.hv img{position:absolute;inset:0;width:100%;height:100%}
  .hv img{aspect-ratio:auto;object-position:60% 50%}
- .hv .lb{top:0;height:100%;opacity:.84;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.88) 42%,rgba(0,0,0,.35) 58%,transparent 72%);mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.88) 42%,rgba(0,0,0,.35) 58%,transparent 72%)}
+ .hv .lbw{top:0;opacity:.84;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.88) 42%,rgba(0,0,0,.35) 58%,transparent 72%);mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.88) 42%,rgba(0,0,0,.35) 58%,transparent 72%)}
  .hv:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,22,.55) 0%,rgba(10,14,22,0) 40%)}
  .hv .txt{position:absolute;z-index:1;left:0;right:0;bottom:0;background:none;padding:0 0 64px}
  .hv .txt .in{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -109,7 +110,7 @@ footer b{color:var(--ink)}
 <main>
 <section class="hv" aria-label="DIGITAL FLOW">
   <picture><source type="image/webp" srcset="img/hero-900.webp 900w, img/hero.webp 1672w" sizes="100vw"><img src="img/hero.webp" alt="Ноутбук с сайтом ворот и 3D-настройкой размеров, телефон с заявкой в WhatsApp, на фоне горы Алматы" width="1672" height="941" fetchpriority="high"></picture>
-  <canvas class="lb" aria-hidden="true"></canvas>
+  <div class="lbw" aria-hidden="true"><canvas class="lb"></canvas></div>
   <div class="txt"><div class="in">
     <h1>Сайты, реклама и продвижение в интернете</h1>
     <ul>
@@ -223,7 +224,7 @@ let on=true,raf=0,last=0;const t0=performance.now()-7200;
 const loop=n=>{raf=0;if(!on)return;if(n-last>33){last=n;draw((n-t0)/600)}raf=requestAnimationFrame(loop)};
 const go=()=>{if(on&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)};
 new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe(cv);
-document.addEventListener("visibilitychange",go);addEventListener("resize",()=>draw((performance.now()-t0)/600));
+document.addEventListener("visibilitychange",go);const rd=()=>draw((performance.now()-t0)/600);addEventListener("resize",rd);if(window.ResizeObserver)new ResizeObserver(rd).observe(cv);
 go();
 })();
 /* счётчик открытий (без личных данных), свои заходы не считаем */
