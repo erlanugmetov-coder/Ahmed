@@ -73,7 +73,9 @@ h2{font-size:clamp(30px,5vw,44px)}
 .hv img{height:auto;aspect-ratio:1672/941;object-fit:cover}
 .hv .txt{position:relative;z-index:1;padding:24px 20px 32px}
 /* живой фон: медленный перелив в вечерних тонах картинки */
-.hv .lb{position:absolute;left:0;right:0;top:calc(100vw * 941 / 1672);bottom:0;width:100%;height:auto;display:block;background:radial-gradient(120% 90% at 85% 20%,rgba(199,106,42,.28),transparent 60%),radial-gradient(90% 80% at 10% 90%,rgba(58,42,78,.6),transparent 65%),#101827}
+.hv .lb{position:absolute;left:0;right:0;top:calc(100vw * 941 / 1672);bottom:0;width:100%;height:auto;display:block;background:radial-gradient(120% 90% at 85% 20%,rgba(199,106,42,.28),transparent 60%),radial-gradient(90% 80% at 10% 90%,rgba(58,42,78,.6),transparent 65%),#101827;background-size:180% 180%;animation:lbm 18s ease-in-out infinite alternate}
+@keyframes lbm{0%{background-position:0% 0%}50%{background-position:100% 40%}100%{background-position:30% 100%}}
+@media (prefers-reduced-motion:reduce){.hv .lb{animation:none}}
 .hv h1{font-size:26px;line-height:1.12;max-width:20ch}
 .hv ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:10px}
 .hv li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:#dfe3e8;line-height:1.4}
@@ -216,12 +218,12 @@ const ur=gl.getUniformLocation(pr,"r"),ut=gl.getUniformLocation(pr,"t");
 const size=()=>{const w=Math.max(64,Math.min(360,Math.round(cv.clientWidth*.3))),h=Math.max(48,Math.round(w*cv.clientHeight/Math.max(1,cv.clientWidth)));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}gl.uniform2f(ur,w,h)};
 const draw=s=>{size();gl.uniform1f(ut,s);gl.drawArrays(gl.TRIANGLES,0,3)};
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-draw(12);if(/lbcheck/.test(location.search)){const s0=performance.now();setInterval(()=>draw(12+(performance.now()-s0)/400),100);return}if(still)return;
-let on=true,raf=0,last=0;const t0=performance.now()-12000;
-const loop=n=>{raf=0;if(!on)return;if(n-last>33){last=n;draw((n-t0)/400)}raf=requestAnimationFrame(loop)};
+draw(12);if(still)return;
+let on=true,raf=0,last=0;const t0=performance.now()-7200;
+const loop=n=>{raf=0;if(!on)return;if(n-last>33){last=n;draw((n-t0)/600)}raf=requestAnimationFrame(loop)};
 const go=()=>{if(on&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)};
 new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe(cv);
-document.addEventListener("visibilitychange",go);addEventListener("resize",()=>draw((performance.now()-t0)/400));
+document.addEventListener("visibilitychange",go);addEventListener("resize",()=>draw((performance.now()-t0)/600));
 go();
 })();
 /* счётчик открытий (без личных данных), свои заходы не считаем */
