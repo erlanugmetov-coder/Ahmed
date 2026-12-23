@@ -52,6 +52,9 @@ h2{font-size:22px;line-height:1.15;margin:0 0 12px;font-weight:900}
 .th{font-size:15px;font-weight:900;color:var(--mut);margin:18px 0 8px}
 .t.n{background:var(--red);border-color:#d84b4b;color:#fff}.t.n small{color:#fff}
 .t.used{visibility:hidden}
+.t.rc small{display:none}
+.ls.rvb{border-color:var(--yel);background:light-dark(#fff8e0,#2d2a14)}
+.ls.rvb .num{background:var(--yel);color:#3a2a00}
 .opt{display:block;width:100%;text-align:left;background:var(--tile);border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:12px 14px;margin:0 0 8px;font-size:18px;font-weight:800}
 .opt.on{border-color:var(--blue);background:light-dark(#e3eeff,#1b3a66)}
 .spk{border:0;background:var(--blue);color:#fff;border-radius:50%;width:72px;height:72px;font-size:32px;margin:6px 0 18px}
@@ -1222,10 +1225,27 @@ const foot=(l,dis)=>`<div class="foot"><div id="fb"></div><button class="go" id=
 const Q=s=>s.qs?s.qs[qi]:s;
 const opts=s=>s.o.map((o,k)=>`<button class="opt" data-o="${k}">${o}</button>`).join('');
 const label=s=>s.warm?'<span class="tag">🔁 Разминка</span>':s.rep?'<span class="tag">🔁 Вспомним прошлое</span>':'';
+const INT=[1,3,7,14];
+const DAY=()=>{const d=new Date();return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const RVT=['choose','build','listen'];
+function track(s,ok){if(!RVT.includes(s.t))return;const id=s._id||(L.n+':'+i);const rv=P.rv||(P.rv={});
+ if(!ok)rv[id]={b:0,due:DAY()+1};else if(rv[id]){const b=rv[id].b+1;if(b>=INT.length)delete rv[id];else rv[id]={b,due:DAY()+INT[b]}}save()}
+const dueIds=()=>Object.keys(P.rv||{}).filter(id=>P.rv[id].due<=DAY());
+function pickReview(){const done=LESSONS.filter(l=>P[l.n]&&P[l.n].done);const ids=dueIds().slice(0,8);
+ const pool=[];done.forEach(l=>l.S.forEach((x,si)=>{if(RVT.includes(x.t))pool.push(l.n+':'+si)}));
+ for(let k=pool.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[pool[k],pool[j]]=[pool[j],pool[k]]}
+ for(const id of pool){if(ids.length>=8)break;if(!ids.includes(id))ids.push(id)}
+ return ids.map(id=>{const [n,si]=id.split(':');const l=LESSONS.find(x=>x.n==n);if(!l||!l.S[+si])return null;const x=l.S[+si];return Object.assign({},x,{_id:id,_th:l.th||1,warm:0,rep:0,recall:x.t==='build'})}).filter(Boolean)}
+function startReview(){const st=pickReview();if(!st.length){P.rvLast=DAY();save();return home()}app.innerHTML='<p class="lt">Загрузка повторения… 🐕</p>';
+ Promise.all([...new Set(st.map(x=>x._th))].map(loadTh)).finally(()=>{streak=0;L={n:'rv',rv:1,title:'Повторение дня',th:0,S:st,text:[],card:null};S=st.concat([{t:'end'}]);N=st.length;i=0;score=0;
+ top.innerHTML=`<div class="bar"><i id="pb"></i></div><div class="sc" id="sc">⭐ 0</div>${muteBtn()}`;draw()})}
+const ttl=()=>L.rv?'🔁 Повторение дня · вспомни сам':`Урок ${pos(L)} · ${L.title}`;
 function home(){L=null;top.innerHTML=`<div style="flex:1"></div>${muteBtn()}`;
 const nx=LESSONS.find(l=>!(P[l.n]&&P[l.n].done));const POS=l=>LESSONS.indexOf(l)+1;
 const TH={1:'Тема 1 · Кто я 🧲',2:'Тема 2 · Мой день 🐕',3:'Тема 3 · Чьё это 🧦',4:'Тема 4 · Прямо сейчас ⏱️',5:'Тема 5 · Что вокруг 🏠',6:'Тема 6 · Вчера 🕰️',7:'Тема 7 · Завтра 🚀',8:'Тема 8 · Сравнения 🏆',9:'Тема 9 · Могу и должен 📋',10:'Тема 10 · Уже сделал ✅',11:'Финал 🎓'};let lastTh=0;
-app.innerHTML=`<div class="hero"><div class="pics">${IMG('steve1')}${IMG('al6')}${IMG('bob8')}</div><div>Английский · Курс 1</div><h1>Грамматика до автоматизма</h1><p>68 уроков по 5 минут. Учимся вместе с Рыжим Бобом и Стивом.</p></div>`+
+const doneN=LESSONS.filter(l=>P[l.n]&&P[l.n].done).length,dn=dueIds().length;
+if(!window.rvChk){window.rvChk=1;if(doneN&&P.rvLast!==DAY()){startReview();return}}
+app.innerHTML=`<div class="hero"><div class="pics">${IMG('steve1')}${IMG('al6')}${IMG('bob8')}</div><div>Английский · Курс 1</div><h1>Грамматика до автоматизма</h1><p>68 уроков по 5 минут. Учимся вместе с Рыжим Бобом и Стивом.</p></div>`+(doneN?`<button class="ls rvb" id="rvGo"><span class="num">🔁</span><span><b>Повторение дня</b><small>${dn?'ждут повторения: '+dn+' · ':''}8 заданий из пройденного</small></span></button>`:'')+
 LESSONS.map(l=>{const th=l.th||1;const hd=th!==lastTh?`<div class="th">${TH[th]}</div>`:'';lastTh=th;return hd+(()=>{const p=P[l.n],d=p&&p.done;return `<button class="ls ${d?'done':''} ${l===nx?'next':''}" data-l="${l.n}"><span class="num">${d?'✓':POS(l)}</span><span><b>${l.title}</b><small>${l.sub}${d?' · ⭐ '+p.best+'/'+p.of:''}</small></span></button>`})()}).join('')+
 `<p class="note">Тестовый режим: все уроки открыты. Голос временный.</p>`}
 function start(n){const l0=LESSONS.find(l=>l.n===n);app.innerHTML='<p class="lt">Загрузка урока… 🐕</p>';Promise.resolve(loadTh(l0.th||1)).finally(()=>start2(n))}
@@ -1236,19 +1256,20 @@ function upd(){const pb=document.getElementById('pb');if(!pb)return;pb.style.wid
 function textCard(){return `<div class="card"><button class="play" id="all">▶️ Слушать всё</button><div class="txt">${L.text.map(l=>l.split(' ').map(w=>/[A-Za-z]/.test(w)?`<span class="w" data-w="${w}">${w}</span>`:w).join(' ')).join('<br>')}</div><div class="tip" id="tip"></div></div>`}
 function cardHTML(){const c=L.card,re=c.k?new RegExp('\\b'+c.k+'\\b'):null;return `<div class="card"><b>🏆 Карточка: ${c.t}</b><table>${c.rows.map(r=>`<tr><td><span class="w" data-w="${r[0].split(' = ')[0].split(' → ').pop().replace(/[.…]/g,'')}">${re?r[0].replace(re,m=>`<span class="hl">${m}</span>`):r[0]}</span></td><td>${r[1]}</td></tr>`).join('')}</table><p style="margin:10px 0 0">${c.note}</p></div>`}
 function draw(){upd();const s=S[i];tries=0;pick=[];sel=null;qi=0;try{window.scrollTo(0,0)}catch(e){}
-app.innerHTML=`<p class="lt">Урок ${pos(L)} · ${L.title}</p>`;
+app.innerHTML=`<p class="lt">${ttl()}</p>`;
 if(s.t==='say')app.innerHTML+=who(s.b)+foot('Дальше');
 else if(s.t==='secret')app.innerHTML+=who(s.b.slice(0,1),1)+`<div class="row ans">${s.tiles.map((t,k)=>tile(t,k)).join('')}</div>`+bubbles(s.b.slice(1))+foot('Понятно!');
 else if(s.t==='choose')app.innerHTML+=label(s)+`<div class="q">Как сказать по-английски?</div><h2>${s.q}</h2>`+opts(s)+foot('Проверить',1);
 else if(s.t==='listen'){app.innerHTML+=label(s)+`<div class="q">Послушай и выбери перевод</div><button class="spk" id="spk" aria-label="Послушать">🔊</button>`+opts(s)+foot('Проверить',1);setTimeout(()=>say(s.say),300)}
 else if(s.t==='build')buildDraw();
 else if(s.t==='read'){const tx=L.text.join(' ');const rs=/Gulnur/.test(tx)?'tch8':/Dad/.test(tx)&&/pizza|sofa|slipper/.test(tx)?(/pizza/.test(tx)?'dad5':'dad6'):/Mom/.test(tx)?(/tea/.test(tx)?'mom5':/book|writ/.test(tx)?'mom6':'mom1'):/Dad/.test(tx)?'dad1':/Altai/.test(tx)?'al6':/Bob/.test(tx)?'bob8':'al6';app.innerHTML+=`<div class="who">${IMG(rs)}<div class="bx"><div class="bub">${s.intro} Нажми на слово — услышишь и увидишь перевод.</div></div></div>`+textCard()+`<div id="qa"></div>`;drawQ()}
+else if(L.rv){fx('win');P.rvLast=DAY();save();app.innerHTML+=`<div class="endpics">${IMG('steve6')}${IMG('fam'+(1+Math.floor(Math.random()*8)))}${IMG('bob6')}</div><div class="bub">🔁 Повторение пройдено! Мозг стал сильнее 💪🧠</div><p class="big">${score}/${N}</p><p>правильно с первого раза</p>`+(dueIds().length?`<p>Ещё ждут повторения: ${dueIds().length}</p>`:'')+`<div class="foot"><button class="go" id="toHome2">Открыть уроки ▶</button></div>`}
 else{fx('win');const p=P[L.n]||{};P[L.n]={done:1,best:Math.max(p.best||0,score),of:N};save();
 const nxt=LESSONS[LESSONS.indexOf(L)+1];
 app.innerHTML+=`<div class="endpics">${IMG('steve6')}${IMG('fam'+(1+Math.floor(Math.random()*8)))}${IMG('bob6')}</div><div class="bub">🎉 Урок ${pos(L)} пройден! Боб и Стив гордятся тобой 🐕🐶</div><p class="big">${score}/${N}</p><p>правильно с первого раза</p>`+cardHTML()+`<div class="foot">${nxt?`<button class="go" id="nextL">Следующий урок ▶</button>`:`<button class="go" id="toHome">🏆 Тема 1 пройдена! К урокам</button>`}<button class="go alt" id="toHome2">К списку уроков</button></div>`}}
 function drawQ(){const s=S[i],c=Q(s);tries=0;sel=null;document.getElementById('qa').innerHTML=(s.qs?`<div class="q">Вопрос ${qi+1} из ${s.qs.length}</div>`:'')+`<h2 style="font-size:24px">${c.q}</h2>`+opts(c)+foot('Проверить',1)}
 function buildDraw(){const s=S[i];
-app.innerHTML=`<p class="lt">Урок ${pos(L)} · ${L.title}</p>`+label(s)+`<div class="q">Собери из кубиков</div><h2>${s.q}</h2><div class="row ans" id="ans">${pick.map((k,n)=>tile(s.bank[k],k,s.bank[k][2]===1&&n>0?'g':'')).join('')}${s.qm&&pick.length?'<b style="font-size:26px">?</b>':''}</div><div class="row" id="bank">${s.bank.map((t,k)=>tile(t,k,pick.includes(k)?'used':'')).join('')}</div>`+foot('Проверить',!pick.length)}
+app.innerHTML=`<p class="lt">${ttl()}</p>`+label(s)+`<div class="q">${s.recall?'Вспомни сам — без подсказок 🧠':'Собери из кубиков'}</div><h2>${s.q}</h2><div class="row ans" id="ans">${pick.map((k,n)=>tile(s.bank[k],k,(s.bank[k][2]===1&&n>0?'g':'')+(s.recall?' rc':''))).join('')}${s.qm&&pick.length?'<b style="font-size:26px">?</b>':''}</div><div class="row" id="bank">${s.bank.map((t,k)=>tile(t,k,(pick.includes(k)?'used':'')+(s.recall?' rc':''))).join('')}</div>`+foot('Проверить',!pick.length)}
 function fb(c,h,im,big){document.getElementById('fb').innerHTML=`<div class="fb ${c}${big?' b3':''}">${im?IMG(im):''}<div>${h}</div></div>`}
 function next(){const g=document.getElementById('go'),s=S[i];g.disabled=false;if(s.qs&&qi<s.qs.length-1){g.textContent='Следующий вопрос';g.dataset.nq=1}else{g.textContent='Дальше';g.dataset.next=1}app.querySelectorAll('#bank .t,#ans .t,.opt').forEach(b=>b.disabled=true)}
 function check(){const s=S[i],go=document.getElementById('go');
@@ -1256,14 +1277,15 @@ if(go.dataset.nq){qi++;drawQ();return}
 if(go.dataset.next){i++;draw();return}
 let ok,right;
 if(s.t==='build'){ok=pick.map(k=>s.bank[k][0]).join('|')===s.a.join('|');right=sent(s.a,s.qm)}else{const c=Q(s);ok=sel===c.a;right=c.o[c.a]}
-if(ok){if(!tries){score++;streak++}else streak=0;fx('ok');const tier=streak>=5?3:streak>=3?2:1;const head=tier===3?`🏆 ${streak} подряд! Ты чемпион!`:tier===2?`🔥 ${streak} подряд!`:'✅ Верно!';fb('ok','<span style="font-size:20px">'+head+'</span>'+(s.t==='build'||s.t==='choose'?'<br><span style="font-weight:700">'+right+'</span>':''),pick1(tier===3?T3:tier===2?T2:T1),tier===3);if(tier===3)fx('win');if(s.t==='build'||s.t==='choose')setTimeout(()=>say(right),350);next()}
-else if(!tries){tries=1;streak=0;fx('bad');fb('hint','🤔 '+Q(s).h+'<br>Попробуй ещё раз.',HINT[hn++%3])}
+if(ok){if(!tries){score++;streak++;track(s,true)}else streak=0;fx('ok');const tier=streak>=5?3:streak>=3?2:1;const head=tier===3?`🏆 ${streak} подряд! Ты чемпион!`:tier===2?`🔥 ${streak} подряд!`:'✅ Верно!';fb('ok','<span style="font-size:20px">'+head+'</span>'+(s.t==='build'||s.t==='choose'?'<br><span style="font-weight:700">'+right+'</span>':''),pick1(tier===3?T3:tier===2?T2:T1),tier===3);if(tier===3)fx('win');if(s.t==='build'||s.t==='choose')setTimeout(()=>say(right),350);next()}
+else if(!tries){tries=1;streak=0;track(s,false);fx('bad');fb('hint','🤔 '+Q(s).h+'<br>Попробуй ещё раз.',HINT[hn++%3])}
 else{fx('bad');fb('bad',`Правильно: <b>${right}</b><br>${Q(s).why}`,'bob5');next()}
 upd()}
 document.addEventListener('click',e=>{
 if(e.target.closest('#mute')){muted=!muted;P.mute=muted?1:0;save();e.target.closest('#mute').textContent=muted?'🔇':'🔊';if(muted&&cur)cur.pause();return}
 if(e.target.closest('#back')||e.target.closest('#toHome')||e.target.closest('#toHome2')){fx('tap');home();return}
 if(e.target.closest('#nextL')){fx('tap');start(LESSONS[LESSONS.indexOf(L)+1].n);return}
+if(e.target.closest('#rvGo')){fx('tap');startReview();return}
 const ls=e.target.closest('.ls');if(ls){fx('tap');start(+ls.dataset.l);return}
 if(!L)return;const s=S[i];
 if(e.target.closest('#go')){fx('tap');if(s.t==='say'||s.t==='secret'){i++;draw()}else check();return}
