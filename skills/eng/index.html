@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Английский · Курс 1</title>
+<meta name="claude:search" content="Тренажёр английской грамматики для детей: to be (am, are, is) и Present Simple (he plays, don't, doesn't, Do you). Короткие уроки со списком, кубиками с русской подписью, озвучкой, мини-текстами про рыжего пса Боба и историей в конце. Игровой экран в стиле Duolingo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eaf4ff,#0e1a2b);--card:light-dark(#fff,#16263d);--ink:light-dark(#13233a,#eef4ff);--mut:light-dark(#5b6b82,#9fb0c8);--blue:#1f6fe5;--yel:#ffc928;--red:#ff6b6b;--ok:#22a45d;--tile:light-dark(#fff,#1d3352);--line:light-dark(#cfdcee,#2a4366)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:640px;margin:0 auto;padding:14px 16px 0;display:flex;gap:10px;align-items:center}
+.bar{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:9px;transition:width .3s}
+.sc{font-weight:900;color:var(--blue)}
+.ib{border:2px solid var(--line);background:var(--card);border-radius:12px;width:44px;height:44px;font-size:20px;padding:0;flex:none}
+main{max-width:640px;margin:0 auto;padding:16px}
+.lt{font-size:14px;font-weight:800;color:var(--mut);margin:0 0 10px}
+.hero{background:var(--blue);color:#fff;border-radius:22px;padding:20px;margin:0 0 16px}
+.hero h1{font-size:34px;line-height:1.05;margin:4px 0 6px;font-weight:900}
+.hero p{margin:0;opacity:.9}
+.ls{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:14px;margin:0 0 10px}
+.ls .num{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;background:var(--line)}
+.ls.done .num{background:var(--ok);color:#fff}
+.ls.next{border-color:var(--blue)}
+.ls.next .num{background:var(--blue);color:#fff}
+.ls b{display:block;font-size:19px}
+.ls small{color:var(--mut);font-weight:700}
+.bub{background:var(--card);border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 15px;margin:0 0 10px;max-width:92%;animation:pop .25s}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.tag{display:inline-block;background:var(--yel);color:#3a2a00;border-radius:10px;padding:2px 10px;font-weight:900;font-size:14px;margin:0 0 6px}
+.q{font-size:14px;color:var(--mut);font-weight:800;margin:6px 0}
+h2{font-size:22px;line-height:1.15;margin:0 0 12px;font-weight:900}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.ans{min-height:70px;border-bottom:3px dashed var(--line);padding:8px 0 12px;margin-bottom:18px}
+.t{background:var(--tile);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:6px 11px 4px;text-align:center;min-width:46px;min-height:46px;transition:transform .1s}
+.t:active{transform:translateY(2px)}
+.t b{display:block;font-size:18px;font-weight:900}
+.t small{display:block;font-size:12px;color:var(--mut)}
+.t.s{background:var(--yel);border-color:#d9a400;color:#3a2a00}.t.s small{color:#5c4500}
+.t.h{background:#8b5cf6;border-color:#6d3fd6;color:#fff}.t.h small{color:#fff}
+.t.g{margin-left:-10px;border-top-left-radius:4px;border-bottom-left-radius:4px}
+.th{font-size:15px;font-weight:900;color:var(--mut);margin:18px 0 8px}
+.t.n{background:var(--red);border-color:#d84b4b;color:#fff}.t.n small{color:#fff}
+.t.used{visibility:hidden}
+.opt{display:block;width:100%;text-align:left;background:var(--tile);border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:12px 14px;margin:0 0 8px;font-size:18px;font-weight:800}
+.opt.on{border-color:var(--blue);background:light-dark(#e3eeff,#1b3a66)}
+.spk{border:0;background:var(--blue);color:#fff;border-radius:50%;width:72px;height:72px;font-size:32px;margin:6px 0 18px}
+.foot{position:sticky;bottom:0;background:var(--bg);padding:12px 0 18px}
+.go{width:100%;border:0;border-radius:14px;padding:12px;font-size:17px;font-weight:900;background:var(--blue);color:#fff;border-bottom:5px solid #1452b0}
+.go.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:5px;margin-top:10px}
+.go:disabled{opacity:.4}
+.fb{border-radius:16px;padding:12px 15px;margin:0 0 12px;font-weight:800}
+.fb.ok{background:light-dark(#dcf5e6,#123d27);color:light-dark(#0f5c32,#8fe3b1)}
+.fb.bad{background:light-dark(#fde3e3,#4a1a1c);color:light-dark(#8a1c1f,#ffb3b5)}
+.fb.hint{background:light-dark(#fff4cc,#463a0c);color:light-dark(#6b5200,#ffe28a)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 14px}
+.card table{width:100%;border-collapse:collapse;font-size:18px}
+.card td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.card td+td{color:var(--mut);font-weight:700}
+.hl{background:var(--yel);color:#3a2a00;border-radius:6px;padding:0 4px;font-weight:900}
+.txt{font-size:20px;font-weight:800;line-height:1.9}
+.w{display:inline-block;cursor:pointer;border-bottom:2px dotted var(--line);line-height:1.3}
+.tip{min-height:26px;font-weight:800;color:var(--blue);margin:4px 0 8px}
+.play{border:0;background:var(--blue);color:#fff;border-radius:12px;padding:10px 14px;font-weight:900;margin:0 0 6px}
+.who{display:flex;gap:10px;align-items:flex-start}.who img{width:72px;height:72px;object-fit:contain;flex:none}.who .bx{flex:1;min-width:0}.nm{font-size:13px;font-weight:900;color:var(--mut);margin:0 0 4px}
+.fb{display:flex;gap:10px;align-items:center}.fb img{width:100px;height:100px;object-fit:contain;flex:none}
+.hero .pics{display:flex;justify-content:flex-end;gap:4px;margin:-6px 0 -6px}.hero .pics img{width:84px;height:84px;object-fit:contain}
+.endpics{display:flex;gap:6px;justify-content:center}.endpics img{width:100px;height:100px;object-fit:contain}
+.fb.b3 img{width:140px;height:140px}
+.fb.ok img{animation:popin .45s cubic-bezier(.3,1.6,.5,1),hop .5s ease-in-out .5s 2}
+.fb.hint img,.fb.bad img{animation:popin .35s ease-out,shake .5s ease-in-out .35s 1}
+.who img{animation:breathe 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.endpics img{animation:hop .55s ease-in-out infinite alternate}.endpics img+img{animation-delay:.28s}
+.hero .pics img{animation:breathe 3s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes popin{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes breathe{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.04) rotate(-2deg)}}
+.big{font-size:52px;font-weight:900;color:var(--blue);line-height:1;margin:6px 0 2px}
+.note{font-size:13px;color:var(--mut);text-align:center}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+</style>
+<div class="top" id="top"></div>
+<main><div id="app"></div></main>
+<script>
+{
+// Тема 1 «Кто я» — данные уроков. Флаги кубика: 2 = клей (жёлтый), 3 = not (красный)
+const A=['am','(есть)',2],R=['are','(есть)',2],IS=['is','(есть)',2],NOT=['not','не',3];
+const LESSONS=[
+{n:1,title:'I am',sub:'я есть',card:{t:'I am',rows:[['I am ten','мне десять'],['I am happy','я счастлив'],['I am hungry','я голодный'],['I am tired','я устал'],['I am strong','я сильный']],k:'am',note:'<b>I</b> всегда с клеем <b>am</b> 🧲'},
+ text:['I am Ginger Bob.','I am ginger.','I am hungry! 🐕','I am Steve.','I am black.','I am fast and happy! 🐶'],
+ S:[
+{t:'say',b:['Привет! 👋 Скажи по-русски: «Я — ученик».','Слышишь? Между «я» и «ученик» нет никакого слова. Только тире —','А англичане тире не говорят. Им нужно специальное слово-клей 🧲']},
+{t:'secret',tiles:[['I','я'],A,['ten','десять']],b:['🔑 Секрет: вместо тире англичане ставят <b>am</b>.','<b>I am ten</b> — мне десять.<br><b>I am happy</b> — я счастлив.','<b>I</b> и <b>am</b> всегда ходят вместе, как два носка 🧦']},
+{t:'choose',q:'Я счастлив',o:['I happy','I am happy','Am happy'],a:1,h:'Не забудь клей между I и happy!',why:'Я счастлив = I am happy. Без am нельзя.'},
+{t:'build',q:'Мне десять',bank:[['ten','десять'],A,['happy','счастливый'],['I','я']],a:['I','am','ten'],h:'Начни с I, потом клей am.',why:'Мне десять = I am ten (дословно: «я есть десять»).'},
+{t:'listen',say:'I am hungry',o:['Я голодный','Я счастлив','Мне десять'],a:0,h:'Послушай ещё раз последнее слово: hungry.',why:'I am hungry — я голодный.'},
+{t:'build',q:'Я сильный',bank:[A,['strong','сильный'],['I','я'],['ten','десять']],a:['I','am','strong'],h:'Сильный — strong. А что между I и strong?',why:'Я сильный = I am strong.'},
+{t:'say',b:['⚠️ Гав! Осторожно, ловушка. Я в неё уже падал… 🙈','По-русски «Я устал» — тут даже тире нет! Кажется, клей не нужен…','Но в английском клей нужен всё равно: <b>I am tired</b>. Хитро, да? 😏']},
+{t:'choose',q:'Я устал',o:['I tired','I am tired','I am tire'],a:1,h:'Ловушка! Клей нужен всегда.',why:'Я устал = I am tired. Без am — ошибка.'},
+{t:'choose',q:'Что пропало? I ___ happy',o:['ten','am','I'],a:1,h:'Между I и happy нужен клей…',why:'I am happy — клей am на месте.'},
+{t:'build',q:'Мне пять',bank:[['five','пять'],['I','я'],['hungry','голодный'],A],a:['I','am','five'],h:'Как «мне десять», только пять — five.',why:'Мне пять = I am five.'},
+{t:'read',intro:'📖 Мини-текст! Это пишут Рыжий Боб и его лучший друг Стив 🐕🐶',q:'Какого цвета Стив?',o:['Чёрный','Рыжий','Белый'],a:0,h:'Найди строчку I am black.',why:'I am black — Стив чёрный. А ещё быстрый и весёлый! 🐶'}]},
+
+{n:2,title:'you / we / they are',sub:'ты, мы, они',card:{t:'are',rows:[['I am','я'],['you are','ты'],['we are','мы'],['they are','они']],k:'are',note:'<b>am</b> — только для I. Все остальные здесь — <b>are</b> 🧲'},
+ text:['We are Ginger Bob and Steve.','We are friends.','We are five.','We are hungry! 🦴'],
+ S:[
+{t:'build',warm:1,q:'Я голодный',bank:[['hungry','голодный'],A,['I','я']],a:['I','am','hungry'],h:'I + клей + hungry.',why:'Я голодный = I am hungry.'},
+{t:'say',b:['Ты уже умеешь говорить про себя: <b>I am</b> 😎','А как сказать про друга? «<b>Ты</b> — сильный»?','Сюрприз: у других слов свой клей!']},
+{t:'secret',tiles:[['you','ты'],R,['strong','сильный']],b:['🔑 Секрет: у <b>I</b> клей <b>am</b>. А у <b>you, we, they</b> (ты, мы, они) — клей <b>are</b>.','<b>you are</b> — ты<br><b>we are</b> — мы<br><b>they are</b> — они']},
+{t:'choose',q:'Ты счастлив',o:['You am happy','You are happy','You happy'],a:1,h:'You — это не I. Какой у него клей?',why:'Ты счастлив = You are happy.'},
+{t:'build',q:'Мы друзья',bank:[['friends','друзья'],A,['we','мы'],R],a:['we','are','friends'],h:'Мы = we. А клей у we — are.',why:'Мы друзья = We are friends.'},
+{t:'listen',say:'They are hungry',o:['Они голодные','Мы голодные','Я голодный'],a:0,h:'Первое слово — they. Это кто?',why:'They are hungry — они голодные.'},
+{t:'say',b:['⚠️ Стоп! Тут все ошибаются. Даже я. Особенно я 😅','<b>am</b> — только для <b>I</b>. Он жадина и ни с кем не дружит 😤','Никогда не говори «you am» или «we am»!']},
+{t:'choose',q:'Мы устали',o:['We am tired','We are tired','We tired'],a:1,h:'am — только для I!',why:'Мы устали = We are tired.'},
+{t:'choose',q:'Где ошибка? They am strong',o:['They','am','strong'],a:1,h:'Какой клей у they?',why:'They + are: They are strong.'},
+{t:'build',q:'Они высокие',bank:[['tall','высокий'],['they','они'],R,A],a:['they','are','tall'],h:'Высокий — tall.',why:'Они высокие = They are tall.'},
+{t:'build',rep:1,q:'Я сильный',bank:[['strong','сильный'],R,['I','я'],A],a:['I','am','strong'],h:'Это про I — какой клей у I?',why:'Я сильный = I am strong.'},
+{t:'read',intro:'📖 Мини-текст! У Боба появился друг 🐕🐕',q:'Боб и Стив друзья?',o:['✅ Да','❌ Нет'],a:0,h:'Посмотри вторую строчку.',why:'We are friends — мы друзья.'}]},
+
+{n:3,title:'he / she / it is',sub:'он, она, оно',card:{t:'is',rows:[['I am','я'],['you / we / they are','ты, мы, они'],['he is','он'],['she is','она'],['it is','оно']],k:'is',note:'У <b>he, she, it</b> и у имён (Bob, Mom) клей — <b>is</b> 🧲'},
+ text:['Ginger Bob is ginger.','He is five.','He is big.','He is hungry.','Mom is happy too!','Gulnur apai is kind. 😊'],
+ S:[
+{t:'choose',warm:1,q:'Мы счастливы',o:['We am happy','We are happy','We is happy'],a:1,h:'Клей у we?',why:'We are happy.'},
+{t:'say',b:['Ты уже знаешь два клея: <b>am</b> и <b>are</b> 💪','А как сказать про Боба? «<b>Он</b> — рыжий»?','Встречай третий клей!']},
+{t:'secret',tiles:[['he','он'],IS,['ginger','рыжий']],b:['🔑 Секрет: у <b>he, she, it</b> (он, она, оно) клей — <b>is</b>.','<b>he is</b> — он<br><b>she is</b> — она<br><b>it is</b> — оно']},
+{t:'choose',q:'Она высокая',o:['She is tall','She are tall','She am tall'],a:0,h:'She — это «она». Клей для she?',why:'Она высокая = She is tall.'},
+{t:'build',q:'Он голодный',bank:[R,['hungry','голодный'],IS,['he','он']],a:['he','is','hungry'],h:'He — это «он». Его клей — is.',why:'Он голодный = He is hungry.'},
+{t:'listen',say:'She is ten',o:['Ей десять','Мне десять','Им десять'],a:0,h:'Первое слово — she. Это кто?',why:'She is ten — ей десять.'},
+{t:'say',b:['⚠️ Ловушка! Только не повторяй за мной 🙈','Если вместо he стоит имя — <b>Bob</b>, <b>Mom</b> — клей тоже <b>is</b>.','Bob = he, Mom = she. Значит: <b>Bob is</b>, <b>Mom is</b>.']},
+{t:'choose',q:'Боб голодный',o:['Bob are hungry','Bob am hungry','Bob is hungry'],a:2,h:'Bob — это he. Какой клей у he?',why:'Боб голодный = Bob is hungry.'},
+{t:'build',q:'Мама уставшая',bank:[['tired','уставший'],R,['Mom','мама'],IS],a:['Mom','is','tired'],h:'Мама — это she. Значит клей…',why:'Мама уставшая = Mom is tired.'},
+{t:'choose',q:'Где ошибка? She are happy',o:['She','are','happy'],a:1,h:'Клей у she — is.',why:'She is happy.'},
+{t:'choose',rep:1,q:'Они сильные',o:['They is strong','They are strong','They am strong'],a:1,h:'They — какой клей?',why:'They are strong.'},
+{t:'read',intro:'📖 Мини-текст про Рыжего Боба и Гульнур апай — учительницу Алтая 🐕',q:'Бобу пять лет?',o:['✅ Да','❌ Нет'],a:0,h:'Посмотри вторую строчку: five.',why:'He is five — ему пять.'}]},
+
+{n:4,title:'not',sub:'не',card:{t:'not',rows:[['I am not tired','я не устал'],['you are not = you aren\'t','ты не'],['he is not = he isn\'t','он не'],['they are not = they aren\'t','они не']],k:'not',note:'<b>not</b> всегда стоит <b>после</b> клея'},
+ text:['Bob is not small.','He is big!','He is not tired.','He is not sad.','He is happy!'],
+ S:[
+{t:'build',warm:1,q:'Она сильная',bank:[IS,['strong','сильный'],['she','она'],R],a:['she','is','strong'],h:'She + её клей.',why:'She is strong.'},
+{t:'say',b:['Ты уже знаешь все три клея: <b>am, are, is</b> 🏆','А как сказать «Я <b>НЕ</b> голодный»?','Тут нужен маленький красный кубик 🟥']},
+{t:'secret',tiles:[['I','я'],A,NOT,['hungry','голодный']],b:['🔑 Секрет: <b>not</b> — это «не». Ставим его <b>сразу после клея</b>.','<b>I am not hungry</b> — я не голодный.<br><b>He is not tall</b> — он не высокий.']},
+{t:'choose',q:'Я не уставший',o:['I not tired','I am not tired','I am tired not'],a:1,h:'Клей, потом not.',why:'I am not tired.'},
+{t:'build',q:'Он не голодный',bank:[['hungry','голодный'],NOT,['he','он'],R,IS],a:['he','is','not','hungry'],h:'He + клей is + not + …',why:'He is not hungry.'},
+{t:'build',q:'Мы не устали',bank:[['tired','уставший'],['we','мы'],R,NOT,A],a:['we','are','not','tired'],h:'Клей у we — are. Потом not.',why:'We are not tired.'},
+{t:'say',b:['😳 Я вчера тут ошибся… ⚠️ Ловушка!','По-русски «я НЕ есть…» — «не» стоит раньше. А в английском <b>not</b> идёт <b>после</b> клея!','❌ I not am ✅ I am not']},
+{t:'choose',q:'Она не высокая',o:['She not is tall','She is not tall','She is tall not'],a:1,h:'not — после клея is.',why:'She is not tall.'},
+{t:'say',b:['😎 Англичане любят говорить быстро и склеивают:','<b>is not</b> → <b>isn\'t</b><br><b>are not</b> → <b>aren\'t</b>','Это одно и то же, просто короче.']},
+{t:'listen',say:'Bob isn\'t hungry',o:['Боб не голодный','Боб голодный','Боб устал'],a:0,h:'isn\'t = is not. Слышишь «не»?',why:'Bob isn\'t hungry — Боб не голодный.'},
+{t:'choose',rep:1,q:'Они высокие',o:['They is tall','They are tall','They am tall'],a:1,h:'They — клей are.',why:'They are tall.'},
+{t:'read',intro:'📖 Мини-текст: какой Боб на самом деле? 🐕',q:'Боб маленький?',o:['✅ Да','❌ Нет'],a:1,h:'Первая строчка: Bob is not small…',why:'Bob is not small. He is big! — Боб большой.'}]},
+
+{n:5,title:'Are you…? Is he…?',sub:'вопросы',card:{t:'вопрос',rows:[['You are happy.','ты счастлив.'],['Are you happy?','ты счастлив?'],['Is he tall?','он высокий?'],['Yes, he is. / No, he isn\'t.','да / нет']],k:'Are',note:'В вопросе клей <b>прыгает вперёд</b> 🦘'},
+ text:['— Bob, are you hungry?','— Yes, I am!','— Are you tired?','— No, I am not.','— Are you happy?','— Yes! 🐕'],
+ S:[
+{t:'choose',warm:1,q:'Он не устал',o:['He not is tired','He is not tired','He are not tired'],a:1,h:'Клей he — is, потом not.',why:'He is not tired.'},
+{t:'say',b:['А теперь давай спрашивать! 🤔','Как спросить «Ты голодный?»','По-русски мы просто меняем голос. А в английском — двигаем кубик!']},
+{t:'secret',tiles:[R,['you','ты'],['hungry','голодный']],b:['🔑 Секрет: в вопросе клей <b>прыгает вперёд</b> 🦘','<b>You are hungry.</b> — ты голодный.<br><b>Are you hungry?</b> — ты голодный?','<b>He is tall.</b> → <b>Is he tall?</b>']},
+{t:'choose',q:'Он голодный?',o:['He is hungry?','Is he hungry?','Are he hungry?'],a:1,h:'Клей he — is. И он прыгает вперёд.',why:'Is he hungry?'},
+{t:'build',qm:1,q:'Ты устал?',bank:[['tired','уставший'],['you','ты'],R,IS],a:['are','you','tired'],h:'Сначала клей, потом you.',why:'Are you tired?'},
+{t:'build',qm:1,q:'Она счастлива?',bank:[['she','она'],['happy','счастливый'],IS,R],a:['is','she','happy'],h:'Клей she — is. Он идёт первым.',why:'Is she happy?'},
+{t:'say',b:['😱 Ой-ой! Я тут сам попался. ⚠️ Ловушка!','Клей прыгает вперёд, но <b>не меняется</b>!','they are → <b>Are</b> they…? ❌ Is they']},
+{t:'choose',q:'Они друзья?',o:['Is they friends?','Are they friends?','They are friends?'],a:1,h:'Клей they — are.',why:'Are they friends?'},
+{t:'listen',say:'Are you ten?',o:['Тебе десять?','Мне десять.','Им десять?'],a:0,h:'Первое слово — are, второе — you.',why:'Are you ten? — тебе десять?'},
+{t:'say',b:['Как ответить коротко? 😎','<b>Yes, I am.</b> — да.<br><b>No, I am not.</b> — нет.','<b>Yes, he is.</b> / <b>No, he isn\'t.</b>']},
+{t:'choose',q:'Is Bob hungry? — Да!',o:['Yes, he is.','Yes, he am.','Yes, is he.'],a:0,h:'Bob = he. Клей he — is.',why:'Yes, he is.'},
+{t:'read',intro:'📖 Мини-текст: интервью с Бобом 🎤🐕',q:'Боб устал?',o:['✅ Да','❌ Нет'],a:1,h:'Найди строчку про tired.',why:'Are you tired? — No, I am not. Боб не устал!'}]},
+
+{n:6,title:'Проверка + история',sub:'всё вместе',card:{t:'Тема 1',rows:[['I am','я'],['you / we / they are','ты, мы, они'],['he / she / it is','он, она, оно'],['… not','не (после клея)'],['Are you…? Is he…?','вопрос: клей вперёд']],k:'',note:'Школьное название этих клеев — <b>глагол to be</b> 🎓'},
+ text:['I am Altai. I am ten.','Berik aga is very tall.','He is funny! 😄','Is he strict? No, he is not!','Kate and Dan are hungry.','Berik aga is not hungry.','He is happy!'],
+ S:[
+{t:'say',b:['🏁 Проверка! Тут всё, что ты прошёл в этой теме.','Потом — большая история про весёлого учителя 😄']},
+{t:'choose',q:'Мне десять',o:['I is ten','I am ten','I are ten'],a:1,h:'Клей у I?',why:'I am ten.'},
+{t:'build',q:'Мы сильные',bank:[['we','мы'],IS,['strong','сильный'],R],a:['we','are','strong'],h:'Клей у we?',why:'We are strong.'},
+{t:'choose',q:'Мама счастлива',o:['Mom are happy','Mom is happy','Mom happy'],a:1,h:'Mom = she.',why:'Mom is happy.'},
+{t:'build',q:'Я не голодный',bank:[NOT,['hungry','голодный'],['I','я'],A,IS],a:['I','am','not','hungry'],h:'not — после клея.',why:'I am not hungry.'},
+{t:'listen',say:'They aren\'t tired',o:['Они не устали','Они устали','Мы не устали'],a:0,h:'aren\'t = are not.',why:'They aren\'t tired — они не устали.'},
+{t:'build',qm:1,q:'Он высокий?',bank:[['tall','высокий'],['he','он'],R,IS],a:['is','he','tall'],h:'Клей прыгает вперёд.',why:'Is he tall?'},
+{t:'choose',q:'Are you happy? — Нет',o:['No, I am not.','No, I is not.','No, am I not.'],a:0,h:'Про себя — клей am.',why:'No, I am not.'},
+{t:'say',b:['🎉 Проверка пройдена!','А теперь — 📖 большая история «Весёлый учитель».','Алтай учится в школе. Его учитель — Берик аға… Читай сам! Нажимай на слова, если что-то непонятно.']},
+{t:'read',intro:'📖 История Алтая «Весёлый учитель» 🤖 Эту историю сочинил сам Алтай!',qs:[
+ {q:'Алтаю десять лет?',o:['✅ Да','❌ Нет'],a:0,h:'Первая строчка.',why:'I am ten — Алтаю десять.'},
+ {q:'Берик аға маленький?',o:['✅ Да','❌ Нет'],a:1,h:'Найди строчку про tall.',why:'He is very tall — он очень высокий.'},
+ {q:'Кто голодный?',o:['Берик аға','Кейт и Дэн','Алтай'],a:1,h:'Найди слово hungry.',why:'Kate and Dan are hungry.'},
+ {q:'Берик аға голодный?',o:['✅ Да','❌ Нет'],a:1,h:'Berik aga is not…',why:'Berik aga is not hungry — Берик аға не голодный. Он весёлый! 😄'}]}]}
+];
+const TR={I:'я',am:'(есть)',are:'(есть)',is:'(есть)',you:'ты',we:'мы',they:'они',he:'он',she:'она',it:'оно',Ginger:'Рыжий',Bob:'Боб',ginger:'рыжий',five:'пять (лет)',ten:'десять (лет)',happy:'счастливый',hungry:'голодный',tired:'уставший',big:'большой',small:'маленький',sad:'грустный',not:'не',and:'и',Steve:'Стив',black:'чёрный',fast:'быстрый',friends:'друзья',Mom:'мама',too:'тоже',Yes:'да',No:'нет',Altai:'Алтай',Berik:'Берик',aga:'аға — уважительное обращение к мужчине',strict:'строгий',funny:'весёлый, смешной',our:'наш',teacher:'учитель',very:'очень',tall:'высокий',green:'зелёный',OK:'в порядке',Kate:'Кейт',Dan:'Дэн',He:'он',We:'мы',Are:'(есть)',Is:'(есть)',"isn't":'не (is not)',"aren't":'не (are not)'};
+// Тема 2 «Мой день». Флаги: 1 = хвостик (-s/-es, приклеивается), 2 = клей, 3 = отрицание (красный), 4 = помощник do/does (фиолетовый)
+const SX=['s','хвостик',1],ES=['es','хвостик',1],DONT=["don't",'не',3],DOESNT=["doesn't",'не',3],DO=['do','(вопрос)',4],DOES=['does','(вопрос)',4];
+const LESSONS2=[
+{n:7,th:2,title:'I play',sub:'действия',card:{t:'действие',rows:[['I play','я играю'],['you read','ты читаешь'],['we eat','мы едим'],['they sleep','они спят'],['I am happy','я счастлив (клей!)']],k:'',note:'Есть действие → клей <b>не нужен</b>: I play, а не I am play'},
+ text:['I am Ginger Bob.','I run.','I swim.','I eat.','I sleep.','I am happy! 🐕','— And I am Altai!','I play the piano. 🎹','I draw robots. 🤖'],
+ S:[
+{t:'choose',warm:1,q:'Они голодные',o:['They is hungry','They are hungry','They am hungry'],a:1,h:'Клей у they?',why:'They are hungry.'},
+{t:'say',b:['Ты уже мастер клея: <b>I am happy</b> 🧲','А как сказать «Я <b>играю</b>»?','Тут сюрприз: клей не нужен совсем!']},
+{t:'secret',tiles:[['I','я'],['play','играю']],b:['🔑 Секрет: если есть <b>действие</b> (играю, читаю, ем) — клей не нужен.','<b>I play</b> — я играю.<br><b>We read</b> — мы читаем.','Клей нужен, только когда действия нет: I am happy.']},
+{t:'choose',q:'Я читаю',o:['I read','I am read','Read I'],a:0,h:'Читаю — это действие. Клей нужен?',why:'Я читаю = I read.'},
+{t:'build',q:'Мы играем в футбол',bank:[['football','футбол'],['we','мы'],R,['play','играем']],a:['we','play','football'],h:'Действие есть — клей лишний.',why:'We play football.'},
+{t:'listen',say:'They swim',o:['Они плавают','Они спят','Мы плаваем'],a:0,h:'Последнее слово — swim.',why:'They swim — они плавают.'},
+{t:'build',q:'Ты пьёшь чай',bank:[['tea','чай'],['drink','пьёшь'],['you','ты'],R],a:['you','drink','tea'],h:'You + действие + tea.',why:'You drink tea.'},
+{t:'say',b:['⚠️ Гав! Осторожно, ловушка. Я в неё уже падал… 🙈','Клей и действие не дружат! 🙅','<b>I am play</b> — это как сказать «я есть играю» 🤪<br>Правильно: <b>I play</b>.']},
+{t:'choose',q:'Я люблю пиццу',o:['I am like pizza','I like pizza','I pizza like'],a:1,h:'Люблю — действие. Клей не нужен.',why:'I like pizza.'},
+{t:'choose',q:'Где ошибка? We are swim',o:['We','are','swim'],a:1,h:'Есть действие swim…',why:'Действие есть — клей лишний: We swim.'},
+{t:'build',rep:1,q:'Я не уставший',bank:[NOT,['tired','уставший'],['I','я'],A],a:['I','am','not','tired'],h:'Тут нет действия — нужен клей.',why:'I am not tired.'},
+{t:'read',intro:'📖 Мини-текст: что умеет Рыжий Боб 🐕',q:'Боб плавает?',o:['✅ Да','❌ Нет'],a:0,h:'Найди слово swim.',why:'I swim — Боб плавает.'}]},
+
+{n:8,th:2,title:'хвостик -s',sub:'he plays',card:{t:'хвостик -s',rows:[['I / you / we / they play','я, ты, мы, они играют'],['he plays','он играет'],['she plays','она играет'],['Bob plays','Боб играет']],k:'plays',note:'У <b>he, she, it</b> и имён действие получает хвостик <b>-s</b>'},
+ text:['Ginger Bob runs.','He swims.','He eats.','He sleeps.','He likes pizza! 🍕','Altai plays the piano.','He draws robots.','Mom writes books. 📚','She loves Dad and Altai. ❤️'],
+ S:[
+{t:'choose',warm:1,q:'Мы читаем',o:['We read','We are read','Read we'],a:0,h:'Действие — клей не нужен.',why:'We read.'},
+{t:'say',b:['Ты умеешь: <b>I play</b> — я играю 👍','А как сказать «<b>Он</b> играет»?','Смотри, у he есть свой секрет… 🤫']},
+{t:'secret',tiles:[['he','он'],['play','играет'],SX],b:['🔑 Секрет: у <b>he, she, it</b> (он, она, оно) действие получает жёлтый <b>хвостик -s</b>.','I play → he play<b>s</b><br>I read → she read<b>s</b>']},
+{t:'choose',q:'Она читает',o:['She read','She reads','She is read'],a:1,h:'Она = she. А у she нужен хвостик…',why:'She reads.'},
+{t:'build',q:'Он играет в футбол',bank:[['football','футбол'],['he','он'],SX,['play','играет'],IS],a:['he','play','s','football'],h:'He — прицепи хвостик к play.',why:'He plays football.'},
+{t:'build',q:'Я играю в шахматы',bank:[['chess','шахматы'],['I','я'],['play','играю'],SX],a:['I','play','chess'],h:'У I хвостика нет!',why:'I play chess.'},
+{t:'say',b:['⚠️ Стоп! Тут все ошибаются. Даже я. Особенно я 😅','Хвостик только у <b>he, she, it</b> и имён (Bob, Mom).','У <b>I, you, we, they</b> — без хвостика.']},
+{t:'choose',q:'Мы бегаем',o:['We runs','We run','We is run'],a:1,h:'We — это не he/she/it.',why:'We run.'},
+{t:'build',q:'Мама пьёт чай',bank:[['tea','чай'],SX,['Mom','мама'],['drink','пьёт'],IS],a:['Mom','drink','s','tea'],h:'Мама = she. Значит…',why:'Mom drinks tea.'},
+{t:'listen',say:'Bob eats pizza',o:['Боб ест пиццу','Боб любит пиццу','Я ем пиццу'],a:0,h:'Второе слово — eats.',why:'Bob eats pizza — Боб ест пиццу.'},
+{t:'choose',rep:1,q:'Она не высокая',o:['She is not tall','She not is tall','She are not tall'],a:0,h:'Клей she — is, потом not.',why:'She is not tall.'},
+{t:'read',intro:'📖 Мини-текст: день Рыжего Боба 🐕',q:'Боб любит пиццу?',o:['✅ Да','❌ Нет'],a:0,h:'Последняя строчка.',why:'He likes pizza! — Боб любит пиццу 🍕'}]},
+
+{n:9,th:2,title:'хвостики -es и -ies',sub:'watches, goes, flies',card:{t:'-es / -ies',rows:[['play → plays','играет'],['watch → watches','смотрит'],['go → goes','идёт'],['wash → washes','моет'],['fly → flies','летает']],k:'',note:'После <b>ch, sh, o</b> — хвостик <b>-es</b>. Буква <b>y</b> после согласной → <b>-ies</b>'},
+ text:['Every morning Bob goes to school.','He goes with me.','Does he watch TV? No!','He is happy!'],
+ S:[
+{t:'build',warm:1,q:'Он бегает',bank:[['run','бегает'],SX,['he','он'],IS],a:['he','run','s'],h:'He + run + хвостик.',why:'He runs.'},
+{t:'say',b:['Иногда хвостик -s не помещается 😅','Попробуй сказать «watchs» — язык сломаешь!','Поэтому у таких слов хвостик чуть длиннее.']},
+{t:'secret',tiles:[['she','она'],['watch','смотрит'],ES,['TV','телевизор']],b:['🔑 Секрет: если слово кончается на <b>ch, sh, o</b> — хвостик <b>-es</b>.','watch → watch<b>es</b><br>wash → wash<b>es</b><br>go → go<b>es</b>']},
+{t:'choose',q:'Он идёт в школу',o:['He gos to school','He goes to school','He go to school'],a:1,h:'go кончается на o — хвостик -es.',why:'He goes to school.'},
+{t:'build',q:'Она смотрит телевизор',bank:[['TV','телевизор'],ES,['she','она'],['watch','смотрит'],SX],a:['she','watch','es','TV'],h:'watch кончается на ch — какой хвостик?',why:'She watches TV.'},
+{t:'say',b:['И ещё один фокус 🎩','Если слово кончается на <b>y</b>, а перед ней согласная — y превращается в <b>ies</b>:','fly → fl<b>ies</b> (летает)<br>cry → cr<b>ies</b> (плачет)']},
+{t:'choose',q:'Оно летает',o:['It flys','It flies','It fly'],a:1,h:'fly → y превращается в ies.',why:'It flies.'},
+{t:'listen',say:'Bob goes to school',o:['Боб идёт в школу','Боб смотрит телевизор','Боб спит'],a:0,h:'goes — идёт.',why:'Bob goes to school.'},
+{t:'say',b:['⚠️ Ловушка! Только не повторяй за мной 🙈','У <b>I, you, we, they</b> — никаких хвостиков, даже длинных!','I go, we watch, they fly.']},
+{t:'choose',q:'Мы смотрим телевизор',o:['We watches TV','We watch TV','We watchs TV'],a:1,h:'We — без хвостика.',why:'We watch TV.'},
+{t:'choose',rep:1,q:'Ты счастлив?',o:['You are happy?','Are you happy?','Is you happy?'],a:1,h:'Клей прыгает вперёд.',why:'Are you happy?'},
+{t:'build',q:'Он идёт в школу',bank:[['to school','в школу'],ES,['he','он'],['go','идёт'],SX],a:['he','go','es','to school'],h:'go кончается на o.',why:'He goes to school.'},
+{t:'read',intro:'📖 Мини-текст: куда ходит Боб? 🐕',q:'Боб ходит в школу?',o:['✅ Да','❌ Нет'],a:0,h:'Первая строчка.',why:'Bob goes to school.'}]},
+
+{n:10,th:2,title:"don't",sub:'не (с действием)',card:{t:"don't",rows:[["I don't play",'я не играю'],["you don't read",'ты не читаешь'],["we don't swim",'мы не плаваем'],["they don't sleep",'они не спят'],['I am not tired','с клеем — not']],k:"don't",note:"С действием «не» = <b>don't</b>. С клеем — <b>not</b>"},
+ text:['I am Ginger Bob.',"I don't swim.","I don't read.","I don't like broccoli!",'I like pizza! 🍕'],
+ S:[
+{t:'choose',warm:1,q:'Она читает',o:['She read','She reads','She is read'],a:1,h:'She — хвостик!',why:'She reads.'},
+{t:'say',b:['Как сказать «Я <b>НЕ</b> люблю брокколи»? 🥦','Помнишь not? Он дружит с клеем: I am not tired.','А с действием у not есть напарник!']},
+{t:'secret',tiles:[['I','я'],DONT,['like','люблю'],['broccoli','брокколи']],b:["🔑 Секрет: с действием «не» — это <b>don't</b>.","<b>I don't like</b> — я не люблю.<br><b>We don't swim</b> — мы не плаваем."]},
+{t:'choose',q:'Я не плаваю',o:['I not swim',"I don't swim",'I am not swim'],a:1,h:"Действие — нужен don't.",why:"I don't swim."},
+{t:'build',q:'Мы не спим',bank:[['sleep','спим'],['we','мы'],DONT,NOT,R],a:['we',"don't",'sleep'],h:"Действие sleep — значит don't.",why:"We don't sleep."},
+{t:'say',b:['😳 Я вчера тут ошибся… ⚠️ Ловушка!',"Клей → <b>not</b>: I am not tired.<br>Действие → <b>don't</b>: I don't play."]},
+{t:'choose',q:'Я не уставший',o:["I don't tired",'I am not tired','I not tired'],a:1,h:'Уставший — это не действие. Нужен клей.',why:'I am not tired.'},
+{t:'choose',q:'Они не играют',o:["They don't play",'They are not play','They not play'],a:0,h:'Играть — действие.',why:"They don't play."},
+{t:'listen',say:"I don't like milk",o:['Я не люблю молоко','Я люблю молоко','Ты не любишь молоко'],a:0,h:"don't — это «не».",why:"I don't like milk."},
+{t:'build',q:'Ты не пьёшь чай',bank:[['tea','чай'],['drink','пьёшь'],DONT,['you','ты'],NOT],a:['you',"don't",'drink','tea'],h:"You + don't + действие.",why:"You don't drink tea."},
+{t:'build',rep:1,q:'Он смотрит телевизор',bank:[['TV','телевизор'],['watch','смотрит'],ES,['he','он'],SX],a:['he','watch','es','TV'],h:'watch — длинный хвостик.',why:'He watches TV.'},
+{t:'read',intro:'📖 Мини-текст: чего Боб НЕ делает 🐕',q:'Боб читает?',o:['✅ Да','❌ Нет'],a:1,h:"I don't read…",why:"I don't read — Боб не читает."}]},
+
+{n:11,th:2,title:"doesn't",sub:'он не…',card:{t:"doesn't",rows:[["I / you / we / they don't play",'не играют'],["he doesn't play",'он не играет'],["she doesn't swim",'она не плавает'],["Bob doesn't read",'Боб не читает']],k:"doesn't",note:"doesn't забирает хвостик: he doesn't <b>play</b>, а не plays"},
+ text:["Ginger Bob doesn't go to school.","He doesn't read.","He doesn't watch TV.",'He sleeps!','Funny Bob! 😄'],
+ S:[
+{t:'choose',warm:1,q:'Мы не играем',o:["We don't play",'We not play','We are not play'],a:0,h:"Действие — don't.",why:"We don't play."},
+{t:'say',b:['А как сказать «<b>Он</b> не играет»? 🤔','Помнишь, у he всегда что-то особенное?']},
+{t:'secret',tiles:[['he','он'],DOESNT,['play','играет']],b:["🔑 Секрет: у <b>he, she, it</b> вместо don't — <b>doesn't</b>.","Хвостик -s прыгает в doesn't, а play остаётся <b>без хвостика</b>!","he play<b>s</b> → he doe<b>s</b>n't play"]},
+{t:'choose',q:'Она не плавает',o:["She doesn't swim","She doesn't swims","She don't swim"],a:0,h:'Хвостик уже в doesn\'t.',why:"She doesn't swim."},
+{t:'build',q:'Он не спит',bank:[['sleep','спит'],SX,DOESNT,['he','он'],DONT],a:['he',"doesn't",'sleep'],h:"He → doesn't. Хвостик не нужен.",why:"He doesn't sleep."},
+{t:'say',b:['😱 Ой-ой! Я тут сам попался. ⚠️ Ловушка!','Хвостик один на двоих — doesn\'t его уже забрал 😼',"❌ He doesn't plays<br>✅ He doesn't play"]},
+{t:'choose',q:"Где ошибка? Bob doesn't likes milk",o:['Bob',"doesn't",'likes'],a:2,h:'Хвостик уже забрали.',why:"Bob doesn't like milk."},
+{t:'listen',say:"She doesn't eat pizza",o:['Она не ест пиццу','Она ест пиццу','Я не ем пиццу'],a:0,h:"doesn't — «не».",why:"She doesn't eat pizza."},
+{t:'build',q:'Мама не смотрит телевизор',bank:[['TV','телевизор'],['Mom','мама'],['watch','смотрит'],ES,DOESNT],a:['Mom',"doesn't",'watch','TV'],h:'Хвостик не нужен!',why:"Mom doesn't watch TV."},
+{t:'choose',rep:1,q:'Он идёт в школу',o:['He goes to school','He go to school','He gos to school'],a:0,h:'go → goes.',why:'He goes to school.'},
+{t:'read',intro:'📖 Мини-текст: ленивый день Боба 😴',q:'Боб смотрит телевизор?',o:['✅ Да','❌ Нет'],a:1,h:"He doesn't watch TV.",why:"Боб не смотрит телевизор — он спит!"}]},
+
+{n:12,th:2,title:'Do you…? Does he…?',sub:'вопросы',card:{t:'вопросы',rows:[['Do you play?','ты играешь?'],["Yes, I do. / No, I don't.",'да / нет'],['Does he play?','он играет?'],["Yes, he does. / No, he doesn't.",'да / нет'],['Are you happy?','с клеем — клей вперёд']],k:'',note:'С действием вопрос начинают помощники <b>Do</b> и <b>Does</b>'},
+ text:['— Bob, do you like school?',"— No, I don't.",'— Do you like pizza?','— Yes, I do! 🍕','— Does Steve like pizza?','— Yes, he does!'],
+ S:[
+{t:'choose',warm:1,q:'Он не плавает',o:["He doesn't swim","He doesn't swims","He don't swim"],a:0,h:"doesn't забирает хвостик.",why:"He doesn't swim."},
+{t:'say',b:['Помнишь вопрос с клеем? <b>Are you happy?</b> — клей прыгает вперёд 🦘','А если клея нет, а есть действие? «Ты играешь?»','Тогда зовём помощника!']},
+{t:'secret',tiles:[DO,['you','ты'],['play','играешь']],b:['🔑 Секрет: помощник <b>Do</b> встаёт вперёд — и получается вопрос.','<b>Do you play?</b> — ты играешь?','Для he, she, it помощник — <b>Does</b>: <b>Does he play?</b>']},
+{t:'choose',q:'Ты плаваешь?',o:['Do you swim?','Are you swim?','You swim?'],a:0,h:'Действие — зовём Do.',why:'Do you swim?'},
+{t:'build',qm:1,q:'Он спит?',bank:[['sleep','спит'],['he','он'],DOES,DO,SX],a:['does','he','sleep'],h:'He → помощник Does.',why:'Does he sleep?'},
+{t:'say',b:['⚠️ Гав! Осторожно, ловушка. Я в неё уже падал… 🙈','Does тоже забирает хвостик 😼',"❌ Does he plays?<br>✅ Does he play?"]},
+{t:'choose',q:'Она читает?',o:['Does she reads?','Does she read?','Do she read?'],a:1,h:'Хвостик уже в Does.',why:'Does she read?'},
+{t:'say',b:['Как коротко ответить? 😎',"<b>Yes, I do.</b> / <b>No, I don't.</b>","<b>Yes, he does.</b> / <b>No, he doesn't.</b>"]},
+{t:'choose',q:'Do you like pizza? — Да!',o:['Yes, I do.','Yes, I am.','Yes, I like.'],a:0,h:'Вопрос с Do — ответ с do.',why:'Yes, I do.'},
+{t:'listen',say:'Does Bob swim?',o:['Боб плавает?','Боб плавает.','Ты плаваешь?'],a:0,h:'Начинается с Does — это вопрос.',why:'Does Bob swim? — Боб плавает?'},
+{t:'choose',rep:1,q:'Ты голодный?',o:['Do you hungry?','Are you hungry?','You hungry?'],a:1,h:'Голодный — не действие. Нужен клей!',why:'Are you hungry?'},
+{t:'read',intro:'📖 Мини-текст: интервью с Бобом 🎤🐕',q:'Боб любит школу?',o:['✅ Да','❌ Нет'],a:1,h:"No, I don't.",why:"Do you like school? — No, I don't."}]},
+
+{n:13,th:2,title:'always / never',sub:'как часто',card:{t:'как часто',rows:[['always','всегда'],['often','часто'],['sometimes','иногда'],['never','никогда'],['I always play','перед действием'],['I am always happy','после клея']],k:'',note:'Перед действием, но <b>после</b> клея'},
+ text:['Ginger Bob always waits.','He often runs.','He sometimes sleeps.','He never reads! 📚','He is always happy!','Altai often plays with Steve. 🐶'],
+ S:[
+{t:'choose',warm:1,q:'Она играет?',o:['Does she play?','Does she plays?','Is she play?'],a:0,h:'Does + действие без хвостика.',why:'Does she play?'},
+{t:'say',b:['Как часто Боб ест пиццу? 🍕','Каждый день? Иногда? Никогда?','Для этого есть 4 волшебных слова.']},
+{t:'secret',tiles:[['I','я'],['always','всегда'],['play','играю']],b:['🔑 <b>always</b> — всегда<br><b>often</b> — часто<br><b>sometimes</b> — иногда<br><b>never</b> — никогда','Ставим их <b>перед действием</b>: I always play.']},
+{t:'choose',q:'Я всегда играю',o:['I play always','I always play','I am always play'],a:1,h:'always — перед действием.',why:'I always play.'},
+{t:'build',q:'Он часто читает',bank:[['read','читает'],SX,['he','он'],['often','часто'],['always','всегда']],a:['he','often','read','s'],h:'Часто — often. Хвостик не забудь!',why:'He often reads.'},
+{t:'listen',say:'We never swim',o:['Мы никогда не плаваем','Мы часто плаваем','Мы иногда плаваем'],a:0,h:'never — никогда.',why:'We never swim.'},
+{t:'say',b:['⚠️ Стоп! Тут все ошибаются. Даже я. Особенно я 😅','<b>never</b> уже значит «не». Второе «не» не нужно!',"❌ I don't never swim<br>✅ I never swim"]},
+{t:'choose',q:'Я никогда не пью молоко',o:['I never drink milk',"I don't never drink milk","I never don't drink milk"],a:0,h:'never уже содержит «не».',why:'I never drink milk.'},
+{t:'say',b:['А с клеем — наоборот: слово идёт <b>после</b> клея.','<b>I am always happy</b> 😊']},
+{t:'choose',q:'Боб всегда голодный',o:['Bob always is hungry','Bob is always hungry','Bob always hungry'],a:1,h:'Клей is, потом always.',why:'Bob is always hungry.'},
+{t:'build',q:'Она иногда плавает',bank:[['swim','плавает'],['sometimes','иногда'],['she','она'],SX,['never','никогда']],a:['she','sometimes','swim','s'],h:'Иногда — sometimes.',why:'She sometimes swims.'},
+{t:'read',intro:'📖 Мини-текст: привычки Боба 🐕',q:'Боб читает?',o:['✅ Да','❌ Нет'],a:1,h:'He never reads!',why:'He never reads — Боб никогда не читает 📚'}]},
+
+{n:14,th:2,title:'Проверка + история',sub:'Рыжий Боб',card:{t:'Тема 2',rows:[['I play / he plays','действие + хвостик'],["I don't / he doesn't",'не'],['Do you…? / Does he…?','вопрос'],['always, often, sometimes, never','как часто']],k:'',note:'Школьное название: <b>Present Simple</b> — то, что бывает всегда и регулярно 🎓'},
+ text:['Ginger Bob is ginger. He is big.','He waits for me every morning.','He walks with me to school.',"He doesn't go inside.",'He sits and waits.',"Does he like school? No, he doesn't.",'He likes pizza! 🍕','Good boy, Bob! 🐕'],
+ S:[
+{t:'say',b:['🏁 Проверка темы 2!','А потом — 📖 настоящая история про Рыжего Боба 🐕']},
+{t:'choose',q:'Они играют',o:['They plays','They play','They are play'],a:1,h:'They — без хвостика и без клея.',why:'They play.'},
+{t:'build',q:'Она пьёт чай',bank:[['tea','чай'],['drink','пьёт'],['she','она'],SX,IS],a:['she','drink','s','tea'],h:'She — хвостик.',why:'She drinks tea.'},
+{t:'choose',q:'Он смотрит телевизор',o:['He watchs TV','He watches TV','He watch TV'],a:1,h:'watch — длинный хвостик.',why:'He watches TV.'},
+{t:'build',q:'Я не люблю молоко',bank:[['milk','молоко'],DONT,['like','люблю'],['I','я'],NOT],a:['I',"don't",'like','milk'],h:"Действие — don't.",why:"I don't like milk."},
+{t:'choose',q:'Мама не плавает',o:["Mom don't swim","Mom doesn't swim","Mom doesn't swims"],a:1,h:"Mom = she → doesn't.",why:"Mom doesn't swim."},
+{t:'build',qm:1,q:'Ты бегаешь?',bank:[['run','бегаешь'],['you','ты'],DO,DOES,R],a:['do','you','run'],h:'You → помощник Do.',why:'Do you run?'},
+{t:'choose',q:'Он всегда счастлив',o:['He always is happy','He is always happy','He always happy'],a:1,h:'Клей, потом always.',why:'He is always happy.'},
+{t:'say',b:['🎉 Проверка пройдена!','А теперь — 📖 история «Рыжий Боб».','Это настоящая история: один рыжий пёс каждый день провожает Алтая до школы 🐕']},
+{t:'read',intro:'📖 История «Рыжий Боб» 🐕',qs:[
+ {q:'Боб ждёт каждое утро?',o:['✅ Да','❌ Нет'],a:0,h:'Вторая строчка.',why:'He waits for me every morning.'},
+ {q:'Боб заходит в школу?',o:['✅ Да','❌ Нет'],a:1,h:"He doesn't go inside.",why:"He doesn't go inside — он не заходит."},
+ {q:'Что любит Боб?',o:['Школу','Пиццу','Телевизор'],a:1,h:'Найди слово likes.',why:'He likes pizza! 🍕'},
+ {q:'Что делает Боб у школы?',o:['Сидит и ждёт','Играет в футбол','Спит дома'],a:0,h:'He sits and…',why:'He sits and waits.'}]}]}
+];
+const TR2={run:'бегать',runs:'бегает',swim:'плавать',swims:'плавает',eat:'есть',eats:'ест',sleep:'спать',sleeps:'спит',play:'играть',plays:'играет',read:'читать',reads:'читает',like:'любить',likes:'любит',drink:'пить',watch:'смотреть',go:'идти',goes:'идёт',pizza:'пицца',broccoli:'брокколи',milk:'молоко',tea:'чай',TV:'телевизор',school:'школа',to:'в / к',with:'с',me:'меня / мной',for:'для',every:'каждое',morning:'утро',Every:'каждое',waits:'ждёт',walks:'идёт пешком',sits:'сидит',inside:'внутрь',Good:'хороший',boy:'мальчик',Funny:'смешной',always:'всегда',often:'часто',sometimes:'иногда',never:'никогда',Does:'(вопрос)',does:'(вопрос)',do:'(вопрос)',"don't":'не',"doesn't":'не',Steve:'Стив',He:'он',Ginger:'Рыжий'};
+// Темы 3–5
+const ING=['ing','хвостик',1],AN=['an','(один)',2],AA=['a','(один)',2];
+const LESSONS3=[
+// ===== ТЕМА 3. Чьё это =====
+{n:15,th:3,title:'my / your',sub:'мой, твой',card:{t:'my / your',rows:[['my dog','моя собака'],['my bag','моя сумка'],['your cat','твоя кошка'],['your ball','твой мяч']],k:'',note:'<b>my</b> — мой, моя, моё. <b>your</b> — твой, твоя, твоё. Не меняются!'},
+ text:['My name is Bob.','My nose is big.','My tail is long.','Your pizza is my pizza! 🍕'],
+ S:[
+{t:'choose',warm:1,q:'Он часто играет',o:['He often plays','He plays often','He often play'],a:0,h:'often — перед действием, хвостик не забудь.',why:'He often plays.'},
+{t:'say',b:['Как сказать «<b>моя</b> собака»? 🐕','По-русски: мой, моя, моё, мои — целых четыре слова!','А в английском — всего одно. Повезло, да? 😎']},
+{t:'secret',tiles:[['my','мой'],['dog','собака']],b:['🔑 Секрет: <b>my</b> — мой, моя, моё. Одно слово на всё!','<b>your</b> — твой, твоя, твоё.','my dog, my bag, your cat']},
+{t:'choose',q:'Моя кошка',o:['My cat','I cat','Me cat'],a:0,h:'Мой, моя — это my.',why:'My cat.'},
+{t:'build',q:'Твой мяч',bank:[['ball','мяч'],['your','твой'],['you','ты'],['my','мой']],a:['your','ball'],h:'Твой — your (а you — это «ты»).',why:'Your ball.'},
+{t:'build',q:'Моя собака рыжая',bank:[['dog','собака'],IS,['my','моя'],['ginger','рыжая'],['I','я']],a:['my','dog','is','ginger'],h:'My dog + клей + ginger.',why:'My dog is ginger.'},
+{t:'listen',say:'Your bag is big',o:['Твоя сумка большая','Моя сумка большая','Ты большой'],a:0,h:'Первое слово — your.',why:'Your bag is big — твоя сумка большая.'},
+{t:'say',b:['⚠️ Ловушка! Только не повторяй за мной 🙈','<b>I</b> — это «я», а <b>my</b> — «мой».','❌ I name is Bob<br>✅ My name is Bob — меня зовут Боб (дословно: моё имя — Боб)']},
+{t:'choose',q:'Меня зовут Алтай',o:['I name is Altai','My name is Altai','Me name is Altai'],a:1,h:'Дословно: «моё имя — Алтай».',why:'My name is Altai.'},
+{t:'choose',q:'Где ошибка? You bag is red',o:['You','bag','red'],a:0,h:'Твоя — это не you.',why:'Your bag is red.'},
+{t:'choose',rep:1,q:'Она пьёт чай',o:['She drinks tea','She drink tea','She is drink tea'],a:0,h:'She — хвостик.',why:'She drinks tea.'},
+{t:'read',intro:'📖 Мини-текст: Боб рассказывает о себе 🐕',q:'Какой хвост у Боба?',o:['Длинный','Короткий','Рыжий нос'],a:0,h:'My tail is…',why:'My tail is long — хвост длинный.'}]},
+
+{n:16,th:3,title:'his / her / our / their',sub:'его, её, наш, их',card:{t:'чей?',rows:[['I → my','мой'],['you → your','твой'],['he → his','его'],['she → her','её'],['we → our','наш'],['they → their','их']],k:'',note:'Каждый человек — свой «чей» 🔑'},
+ text:['Bob and Steve are friends.','Steve is black.','His tail is short.','Their ball is red.','Our dogs are happy! 🐕🐕'],
+ S:[
+{t:'choose',warm:1,q:'Моё имя Алтай',o:['My name is Altai','I name is Altai','Me name Altai'],a:0,h:'Мой — my.',why:'My name is Altai.'},
+{t:'say',b:['my — мой, your — твой. А «<b>его</b> собака»? «<b>Её</b> кошка»?','У каждого человека — своё слово «чей» 🔑']},
+{t:'secret',tiles:[['his','его'],['dog','собака']],b:['🔑 Секрет: <b>his</b> — его, <b>her</b> — её,','<b>our</b> — наш, <b>their</b> — их.','he → his, she → her, we → our, they → their']},
+{t:'choose',q:'Его кошка',o:['He cat','His cat','Her cat'],a:1,h:'Его — his.',why:'His cat.'},
+{t:'build',q:'Её сумка красная',bank:[['bag','сумка'],['her','её'],IS,['red','красная'],['his','его']],a:['her','bag','is','red'],h:'Её — her.',why:'Her bag is red.'},
+{t:'listen',say:'Our cat is small',o:['Наша кошка маленькая','Их кошка маленькая','Моя кошка маленькая'],a:0,h:'our — наш.',why:'Our cat is small.'},
+{t:'build',q:'Их мяч большой',bank:[['ball','мяч'],['their','их'],['they','они'],IS,['big','большой']],a:['their','ball','is','big'],h:'Их — their (а they — «они»).',why:'Their ball is big.'},
+{t:'say',b:['😳 Я вчера тут ошибся… ⚠️ Ловушка!','По-русски «его» и «её» звучат похоже. В английском — совсем разные:','<b>his</b> — его (про мальчика)<br><b>her</b> — её (про девочку)']},
+{t:'choose',q:'Это Кейт. Её собака большая.',o:['His dog is big','Her dog is big','She dog is big'],a:1,h:'Кейт — девочка.',why:'Her dog is big.'},
+{t:'choose',q:'Где ошибка? Kate likes she cat',o:['Kate','likes','she'],a:2,h:'Её кошка — не she.',why:'Kate likes her cat.'},
+{t:'choose',rep:1,q:'Ты играешь?',o:['Do you play?','Are you play?','You play?'],a:0,h:'Действие — помощник Do.',why:'Do you play?'},
+{t:'read',intro:'📖 Мини-текст: у Боба есть друг 🐕🐕',q:'Какой хвост у Стива?',o:['Короткий','Длинный','Красный'],a:0,h:'His tail is short.',why:'His tail is short — у Стива короткий хвост.'}]},
+
+{n:17,th:3,title:"Bob's",sub:'чей? через \'s',card:{t:"'s",rows:[["Bob's ball",'мяч Боба'],["Mom's bag",'сумка мамы'],["Altai's cat",'кошка Алтая'],["Kate's book",'книга Кейт']],k:'',note:"Хозяин + <b>'s</b> + вещь"},
+ text:["Bob's ball is red.","It is not Steve's ball.","Steve is sad.","Bob gives Steve his ball.",'Good boy! 🐕'],
+ S:[
+{t:'choose',warm:1,q:'Их кошка',o:['They cat','Their cat','There cat'],a:1,h:'Их — their.',why:'Their cat.'},
+{t:'say',b:['Как сказать «мяч <b>Боба</b>»? ⚽','По-русски меняем конец слова: Боб → Боба.','В английском — маленький значок с хвостиком!']},
+{t:'secret',tiles:[["Bob's",'Боба'],['ball','мяч']],b:["🔑 Секрет: хозяин + <b>'s</b> + вещь.","<b>Bob's ball</b> — мяч Боба<br><b>Mom's bag</b> — сумка мамы","Сначала хозяин, потом вещь!"]},
+{t:'choose',q:'Сумка мамы',o:["Mom's bag","Bag's Mom","Mom bag's"],a:0,h:"Сначала хозяин + 's.",why:"Mom's bag."},
+{t:'build',q:'Кошка Алтая',bank:[['cat','кошка'],["Altai's",'Алтая'],['Altai','Алтай']],a:["Altai's",'cat'],h:"Хозяин с 's — первым.",why:"Altai's cat."},
+{t:'listen',say:"Kate's dog is ginger",o:['Собака Кейт рыжая','Кейт рыжая','Собака рыжая'],a:0,h:"Kate's — чья?",why:"Kate's dog is ginger — собака Кейт рыжая."},
+{t:'say',b:['😱 Ой-ой! Я тут сам попался. ⚠️ Ловушка!','По-русски «мяч Боба» — вещь первая. В английском — наоборот!',"❌ ball Bob's<br>✅ Bob's ball"]},
+{t:'choose',q:'Телефон папы',o:["phone Dad's","Dad's phone","Dad phone's"],a:1,h:'Хозяин первым.',why:"Dad's phone."},
+{t:'build',q:'Мяч Боба красный',bank:[['ball','мяч'],["Bob's",'Боба'],IS,['red','красный'],['his','его']],a:["Bob's",'ball','is','red'],h:"Bob's ball + клей + red.",why:"Bob's ball is red."},
+{t:'choose',rep:1,q:'Он не плавает',o:["He doesn't swim","He don't swim","He doesn't swims"],a:0,h:"He → doesn't.",why:"He doesn't swim."},
+{t:'read',intro:'📖 Мини-текст: чей мяч? ⚽🐕',q:'Чей красный мяч?',o:['Боба','Стива','Алтая'],a:0,h:"Bob's ball is red.",why:"Bob's ball — мяч Боба."}]},
+
+{n:18,th:3,title:'a / an',sub:'один',card:{t:'a / an',rows:[['a dog','(одна) собака'],['a cat','(одна) кошка'],['an apple','(одно) яблоко'],['an egg','(одно) яйцо'],['I am a student','я ученик']],k:'',note:'Перед гласным звуком (a, e, i, o, u) — <b>an</b>'},
+ text:['Bob is a dog.','He is a ginger dog.','He eats an apple.','He is a funny dog! 😄','Mom is a writer. ✍️'],
+ S:[
+{t:'choose',warm:1,q:'Мяч Алтая',o:["Altai's ball","ball Altai's","Altai ball"],a:0,h:"Хозяин + 's первым.",why:"Altai's ball."},
+{t:'say',b:['Англичане любят считать 🔢','Перед одной вещью они говорят маленькое слово <b>a</b> — «один».','По-русски мы его не говорим, а они — всегда!']},
+{t:'secret',tiles:[AA,['dog','собака']],b:['🔑 Секрет: перед одной вещью — <b>a</b>: a dog, a cat.','<b>I am a student</b> — я ученик.','Если слово начинается с гласной (a, e, i, o, u) — <b>an</b>: an apple, an egg. Так легче говорить!','А ещё есть <b>the</b> — «тот самый», когда понятно, о чём речь: <b>the</b> park, <b>the</b> sun ☀️']},
+{t:'choose',q:'Собака',o:['a dog','an dog','dog a'],a:0,h:'dog — с согласной.',why:'a dog.'},
+{t:'choose',q:'Яблоко',o:['a apple','an apple','apple'],a:1,h:'apple — с гласной a.',why:'an apple.'},
+{t:'build',q:'Я ученик',bank:[['student','ученик'],AA,A,['I','я'],AN],a:['I','am','a','student'],h:'I am + a + student.',why:'I am a student.'},
+{t:'listen',say:'He eats an egg',o:['Он ест яйцо','Он ест яблоко','Она ест яйцо'],a:0,h:'egg — яйцо.',why:'He eats an egg.'},
+{t:'say',b:['⚠️ Гав! Осторожно, ловушка. Я в неё уже падал… 🙈','По-русски «Боб — собака». Англичане обязательно добавят a:','❌ Bob is dog<br>✅ Bob is <b>a</b> dog']},
+{t:'choose',q:'Боб — собака',o:['Bob is dog','Bob is a dog','Bob is an dog'],a:1,h:'Одна собака — a.',why:'Bob is a dog.'},
+{t:'build',q:'Она ест апельсин',bank:[['orange','апельсин'],AN,['eat','ест'],SX,['she','она'],AA],a:['she','eat','s','an','orange'],h:'orange — с гласной o.',why:'She eats an orange.'},
+{t:'choose',rep:1,q:'Её кошка',o:['His cat','Her cat','She cat'],a:1,h:'Её — her.',why:'Her cat.'},
+{t:'read',intro:'📖 Мини-текст: кто такой Боб? 🐕',q:'Что ест Боб?',o:['Яблоко','Пиццу','Яйцо'],a:0,h:'He eats an apple.',why:'He eats an apple — Боб ест яблоко 🍎'}]},
+
+{n:19,th:3,title:'много: -s',sub:'dogs, cats',card:{t:'много',rows:[['a dog → dogs','собаки'],['a cat → cats','кошки'],['a box → boxes','коробки'],['They are dogs','они собаки']],k:'',note:'Много — хвостик <b>-s</b>, а <b>a</b> уходит'},
+ text:['Bob and Steve are dogs.','They like cats.','Cats don\'t like dogs! 😹'],
+ S:[
+{t:'choose',warm:1,q:'Яйцо',o:['a egg','an egg','egg an'],a:1,h:'egg — с гласной.',why:'an egg.'},
+{t:'say',b:['Одна собака — a dog 🐕','А если собак много? 🐕🐕🐕']},
+{t:'secret',tiles:[['dog','собака'],SX],b:['🔑 Секрет: много — добавляем хвостик <b>-s</b>: dog<b>s</b>, cat<b>s</b>.','И <b>a</b> уходит — ведь их уже не одна!','Слова на s, x, ch, sh — хвостик <b>-es</b>: box → box<b>es</b>.']},
+{t:'choose',q:'Кошки',o:['a cats','cats','cat'],a:1,h:'Много — хвостик, без a.',why:'cats.'},
+{t:'build',q:'Две собаки',bank:[['two','две'],['dog','собака'],SX,AA],a:['two','dog','s'],h:'two + dog + хвостик.',why:'two dogs.'},
+{t:'listen',say:'Three boxes are big',o:['Три коробки большие','Одна коробка большая','Три собаки большие'],a:0,h:'boxes — коробки.',why:'Three boxes are big — три коробки большие.'},
+{t:'say',b:['⚠️ Стоп! Тут все ошибаются. Даже я. Особенно я 😅','Много — значит клей <b>are</b>, а не is!','❌ Cats is funny ✅ Cats are funny']},
+{t:'choose',q:'Кошки смешные',o:['Cats is funny','Cats are funny','Cat are funny'],a:1,h:'Много — клей are.',why:'Cats are funny.'},
+{t:'build',q:'Они собаки',bank:[['they','они'],R,['dog','собака'],SX,AA,IS],a:['they','are','dog','s'],h:'Много собак — без a, с хвостиком.',why:'They are dogs.'},
+{t:'choose',rep:1,q:'Мяч мамы',o:["Mom's ball","ball Mom's","Mom ball"],a:0,h:"Хозяин + 's.",why:"Mom's ball."},
+{t:'read',intro:'📖 Мини-текст: собаки и кошки 🐕🐈',q:'Кошки любят собак?',o:['✅ Да','❌ Нет'],a:1,h:"Cats don't like dogs!",why:"Cats don't like dogs — кошки не любят собак 😹"}]},
+
+{n:20,th:3,title:'children, men',sub:'хитрое много',card:{t:'хитрое много',rows:[['a child → children','дети'],['a man → men','мужчины'],['a woman → women','женщины'],['a tooth → teeth','зубы'],['a foot → feet','ноги (ступни)'],['a mouse → mice','мыши']],k:'',note:'Эти слова не любят хвостик — они меняются целиком 🎭'},
+ text:['Bob sees two mice.','Mice are small.','Bob is big.','But mice are fast!','Bob is sad. 🐭🐭🐕'],
+ S:[
+{t:'choose',warm:1,q:'Три кошки',o:['three cat','three cats','three a cats'],a:1,h:'Много — хвостик.',why:'three cats.'},
+{t:'say',b:['Почти все слова любят хвостик -s.','Но есть хитрецы 🎭 — они не хотят хвостик, а меняются целиком!']},
+{t:'secret',tiles:[['children','дети']],b:['🔑 Секрет: a child (ребёнок) → <b>children</b> (дети)','a man → <b>men</b><br>a woman → <b>women</b>','a tooth → <b>teeth</b><br>a foot → <b>feet</b><br>a mouse → <b>mice</b> 🐭']},
+{t:'choose',q:'Дети',o:['childs','children','childrens'],a:1,h:'child — хитрец.',why:'children.'},
+{t:'choose',q:'Зубы',o:['tooths','teeth','teeths'],a:1,h:'oo → ee.',why:'teeth.'},
+{t:'listen',say:'Two men are tall',o:['Двое мужчин высокие','Две женщины высокие','Двое детей высокие'],a:0,h:'men — мужчины.',why:'Two men are tall.'},
+{t:'say',b:['⚠️ Ловушка! Только не повторяй за мной 🙈','Хитрецу хвостик уже не нужен!','❌ childrens, mices, feets<br>✅ children, mice, feet']},
+{t:'choose',q:'Мыши маленькие',o:['Mices are small','Mice are small','Mouses are small'],a:1,h:'mouse → mice.',why:'Mice are small.'},
+{t:'build',q:'Дети счастливы',bank:[['children','дети'],R,['happy','счастливы'],IS,['child','ребёнок']],a:['children','are','happy'],h:'Много — клей are.',why:'Children are happy.'},
+{t:'choose',rep:1,q:'Я ученик',o:['I am student','I am a student','I am an student'],a:1,h:'Один ученик — a.',why:'I am a student.'},
+{t:'read',intro:'📖 Мини-текст: Боб и мыши 🐭🐭🐕',q:'Боб поймал мышей?',o:['✅ Да','❌ Нет'],a:1,h:'But mice are fast! Bob is sad.',why:'Мыши быстрые, Боб их не поймал 😄'}]},
+
+{n:21,th:3,title:'Проверка + история',sub:'Чей это носок?',card:{t:'Тема 3',rows:[['my, your, his, her, our, their','чей'],["Bob's ball","'s — хозяин"],['a dog / an apple','один'],['dogs, boxes','много'],['children, men, mice','хитрое много']],k:'',note:'Школьные названия: <b>possessive adjectives</b>, <b>articles</b>, <b>plurals</b> 🎓'},
+ text:['Look! A sock!','Is it my sock? No.','Is it Dad\'s sock? No.','Is it Kate\'s sock? No.','It is Bob\'s sock!','Bob loves socks. 🧦🐕'],
+ S:[
+{t:'say',b:['🏁 Проверка темы 3!','Потом — 📖 история «Чей это носок?» 🧦']},
+{t:'choose',q:'Моя сумка',o:['I bag','My bag','Me bag'],a:1,h:'Мой — my.',why:'My bag.'},
+{t:'build',q:'Его собака большая',bank:[['dog','собака'],['his','его'],['her','её'],IS,['big','большая']],a:['his','dog','is','big'],h:'Его — his.',why:'His dog is big.'},
+{t:'choose',q:'Кошка Кейт',o:["Kate's cat","cat Kate's","Kate cat"],a:0,h:"Хозяин + 's.",why:"Kate's cat."},
+{t:'choose',q:'Яблоко',o:['a apple','an apple','apples a'],a:1,h:'apple — гласная.',why:'an apple.'},
+{t:'build',q:'Кошки смешные',bank:[['cat','кошка'],SX,R,IS,['funny','смешные']],a:['cat','s','are','funny'],h:'Много — хвостик и are.',why:'Cats are funny.'},
+{t:'choose',q:'Дети',o:['childs','children','childrens'],a:1,h:'Хитрец!',why:'children.'},
+{t:'choose',q:'Их мяч',o:['Their ball','They ball','There ball'],a:0,h:'Их — their.',why:'Their ball.'},
+{t:'say',b:['🎉 Проверка пройдена!','📖 История «Чей это носок?» 🧦','В доме пропал носок… Кто виноват? 🕵️']},
+{t:'read',intro:'📖 История «Чей это носок?» 🧦',qs:[
+ {q:'Это носок папы?',o:['✅ Да','❌ Нет'],a:1,h:"Is it Dad's sock? No.",why:'Нет, не папин.'},
+ {q:'Чей это носок?',o:['Кейт','Боба','Папы'],a:1,h:"It is Bob's sock!",why:"Bob's sock — носок Боба!"},
+ {q:'Что любит Боб?',o:['Носки','Мышей','Яблоки'],a:0,h:'Bob loves socks.',why:'Bob loves socks 🧦'}]}]},
+
+// ===== ТЕМА 4. Прямо сейчас =====
+{n:22,th:4,title:'I am playing',sub:'прямо сейчас',card:{t:'-ing',rows:[['I am playing','я играю (сейчас)'],['you are reading','ты читаешь (сейчас)'],['he is sleeping','он спит (сейчас)'],['they are eating','они едят (сейчас)']],k:'',note:'Сейчас = клей + действие с хвостиком <b>-ing</b>'},
+ text:['Look! Bob is running.','He is jumping.','Now he is eating my sandwich! 😱','Bob! Stop!','Altai is cutting a robot out of paper. ✂️🤖','Mom is writing a new book.'],
+ S:[
+{t:'choose',warm:1,q:'Я играю (каждый день)',o:['I play','I am play','I plays'],a:0,h:'Каждый день — просто I play.',why:'I play.'},
+{t:'say',b:['Ты знаешь: <b>I play</b> — я играю. Вообще, каждый день ⚽','А если прямо <b>сейчас</b>, в эту секунду? 👀','Англичане говорят по-другому!']},
+{t:'secret',tiles:[['I','я'],A,['play','играю'],ING],b:['🔑 Секрет: прямо сейчас = клей + действие + хвостик <b>-ing</b>.','<b>I am playing</b> — я играю (сейчас).<br><b>He is sleeping</b> — он спит (сейчас).','Клей вернулся! Он работает в паре с -ing 🤝']},
+{t:'choose',q:'Я читаю (сейчас)',o:['I reading','I am reading','I am read'],a:1,h:'Клей + read + ing.',why:'I am reading.'},
+{t:'build',q:'Он спит (сейчас)',bank:[['sleep','спит'],['he','он'],IS,ING,SX],a:['he','is','sleep','ing'],h:'He + is + sleep + ing.',why:'He is sleeping.'},
+{t:'listen',say:'They are eating',o:['Они едят','Они едят каждый день','Мы едим'],a:0,h:'eating — едят прямо сейчас.',why:'They are eating — они едят (сейчас).'},
+{t:'say',b:['😳 Я вчера тут ошибся… ⚠️ Ловушка!','Без клея -ing не работает!','❌ I playing<br>✅ I am playing']},
+{t:'choose',q:'Мы играем (сейчас)',o:['We playing','We are playing','We is playing'],a:1,h:'Клей у we — are.',why:'We are playing.'},
+{t:'build',q:'Она пьёт чай (сейчас)',bank:[['tea','чай'],['drink','пьёт'],ING,['she','она'],IS,R],a:['she','is','drink','ing','tea'],h:'She + is + drink + ing.',why:'She is drinking tea.'},
+{t:'choose',rep:1,q:'Дети',o:['children','childs','childrens'],a:0,h:'Хитрое много.',why:'children.'},
+{t:'read',intro:'📖 Мини-текст: что творит Боб прямо сейчас! 😱',q:'Что ест Боб?',o:['Мой бутерброд','Пиццу','Яблоко'],a:0,h:'my sandwich…',why:'He is eating my sandwich! — мой бутерброд 😱'}]},
+
+{n:23,th:4,title:'running, making',sub:'хитрое -ing',card:{t:'хитрое -ing',rows:[['play → playing','обычно'],['run → running','короткое слово: буква ×2'],['swim → swimming','буква ×2'],['make → making','e убегает'],['dance → dancing','e убегает']],k:'',note:'Короткое слово — последняя буква удваивается. Немая <b>e</b> — убегает'},
+ text:['Bob is swimming in the river.','Steve is running.','Kate is dancing.','Dad is making pizza. 🍕','Everybody is happy!'],
+ S:[
+{t:'choose',warm:1,q:'Он ест (сейчас)',o:['He eating','He is eating','He eats now is'],a:1,h:'Клей + eat + ing.',why:'He is eating.'},
+{t:'say',b:['Почти всегда просто добавляем -ing: play → playing.','Но есть два фокуса 🎩']},
+{t:'secret',tiles:[['running','бежит']],b:['🎩 Фокус 1: короткое слово (run, swim, sit) — последняя буква удваивается:','run → ru<b>nn</b>ing<br>swim → swi<b>mm</b>ing<br>sit → si<b>tt</b>ing','🎩 Фокус 2: немая <b>e</b> в конце убегает: make → mak<b>ing</b>, dance → danc<b>ing</b>']},
+{t:'choose',q:'бежит (сейчас): run →',o:['runing','running','runeing'],a:1,h:'Короткое слово — буква удваивается.',why:'running.'},
+{t:'choose',q:'делает (сейчас): make →',o:['makeing','making','makking'],a:1,h:'Немая e убегает.',why:'making.'},
+{t:'build',q:'Он плавает (сейчас)',bank:[['swimming','плавает'],['swiming','плавает?'],['he','он'],IS],a:['he','is','swimming'],h:'swim — короткое, буква ×2.',why:'He is swimming.'},
+{t:'listen',say:'Kate is dancing',o:['Кейт танцует','Кейт бегает','Кейт сидит'],a:0,h:'dancing — танцует.',why:'Kate is dancing.'},
+{t:'say',b:['😱 Ой-ой! Я тут сам попался. ⚠️ Ловушка!','play кончается на y — но тут никаких фокусов!','play → play<b>ing</b>, read → read<b>ing</b>, eat → eat<b>ing</b>']},
+{t:'choose',q:'читает (сейчас): read →',o:['readding','reading','reeding'],a:1,h:'Тут фокусов нет.',why:'reading.'},
+{t:'choose',q:'сидит (сейчас): sit →',o:['siting','sitting','siteing'],a:1,h:'sit — короткое.',why:'sitting.'},
+{t:'choose',rep:1,q:'Мыши',o:['mouses','mice','mices'],a:1,h:'Хитрое много.',why:'mice.'},
+{t:'read',intro:'📖 Мини-текст: суббота в семье 🍕',q:'Что делает папа?',o:['Делает пиццу','Танцует','Плавает'],a:0,h:'Dad is making…',why:'Dad is making pizza 🍕'}]},
+
+{n:24,th:4,title:"isn't playing",sub:'не (сейчас)',card:{t:'не сейчас',rows:[['I am not sleeping','я не сплю'],["he isn't playing",'он не играет'],["they aren't eating",'они не едят']],k:'',note:'not — после клея, как в теме 1'},
+ text:["Bob isn't sleeping.","He isn't eating.","He isn't playing.",'He is waiting.','Waiting for what? 🤔','For me! 🐕'],
+ S:[
+{t:'choose',warm:1,q:'Она танцует (сейчас)',o:['She is danceing','She is dancing','She dancing'],a:1,h:'e убегает.',why:'She is dancing.'},
+{t:'say',b:['Как сказать «Я <b>не</b> сплю (сейчас)»? 😴','Хорошая новость: ты это уже умеешь! Помнишь not после клея?']},
+{t:'secret',tiles:[['I','я'],A,NOT,['sleeping','сплю']],b:['🔑 Секрет: not — после клея, как раньше.','<b>I am not sleeping</b> — я не сплю.<br><b>He isn\'t playing</b> — он не играет.']},
+{t:'choose',q:'Я не играю (сейчас)',o:['I am not playing',"I don't playing",'I not playing'],a:0,h:'Клей + not + -ing.',why:'I am not playing.'},
+{t:'build',q:'Она не спит (сейчас)',bank:[['sleeping','спит'],['she','она'],IS,NOT,DOESNT],a:['she','is','not','sleeping'],h:"Тут клей — значит not, не doesn't.",why:"She is not sleeping."},
+{t:'listen',say:"They aren't eating",o:['Они не едят','Они едят','Мы не едим'],a:0,h:"aren't — не.",why:"They aren't eating."},
+{t:'say',b:['⚠️ Гав! Осторожно, ловушка. Я в неё уже падал… 🙈',"don't и doesn't — для «всегда». С -ing — только not!","❌ He doesn't playing<br>✅ He isn't playing"]},
+{t:'choose',q:'Он не читает (сейчас)',o:["He doesn't reading","He isn't reading","He not reading"],a:1,h:'С -ing — клей + not.',why:"He isn't reading."},
+{t:'build',q:'Мы не бежим (сейчас)',bank:[['running','бежим'],['we','мы'],R,NOT,DONT],a:['we','are','not','running'],h:'We + are + not.',why:'We are not running.'},
+{t:'choose',rep:1,q:'Её мяч',o:['Her ball','She ball','His ball'],a:0,h:'Её — her.',why:'Her ball.'},
+{t:'read',intro:'📖 Мини-текст: что делает Боб? 🤔',q:'Что делает Боб?',o:['Ждёт','Спит','Ест'],a:0,h:'He is waiting.',why:'He is waiting — Боб ждёт. Меня! 🐕'}]},
+
+{n:25,th:4,title:'Are you playing?',sub:'вопросы (сейчас)',card:{t:'вопрос сейчас',rows:[['Are you playing?','ты играешь (сейчас)?'],['Is he sleeping?','он спит?'],['Yes, he is. / No, he isn\'t.','да / нет'],['What are you doing?','что ты делаешь?']],k:'',note:'Клей прыгает вперёд 🦘'},
+ text:['— Bob, what are you doing?','— I am digging!','— Are you looking for a bone?','— No, I am not.','— I am looking for my ball! ⚽'],
+ S:[
+{t:'choose',warm:1,q:'Он не спит (сейчас)',o:["He isn't sleeping","He doesn't sleeping","He not sleeping"],a:0,h:'Клей + not.',why:"He isn't sleeping."},
+{t:'say',b:['Как спросить «Ты играешь <b>сейчас</b>?» 🤔','Помнишь Are you happy? Клей прыгает вперёд 🦘','Тут то же самое!']},
+{t:'secret',tiles:[R,['you','ты'],['playing','играешь']],b:['🔑 Секрет: клей вперёд — и вопрос готов.','<b>Are you playing?</b><br><b>Is he sleeping?</b>','Ответ: Yes, I am. / No, he isn\'t.']},
+{t:'choose',q:'Он спит?',o:['Is he sleeping?','Does he sleeping?','He is sleeping?'],a:0,h:'Клей вперёд.',why:'Is he sleeping?'},
+{t:'build',qm:1,q:'Ты читаешь?',bank:[['reading','читаешь'],['you','ты'],R,DO,IS],a:['are','you','reading'],h:'Are + you + reading.',why:'Are you reading?'},
+{t:'say',b:['Самый частый вопрос в мире 🌍','<b>What are you doing?</b> — Что ты делаешь?','what — что. Ставим его в самое начало.']},
+{t:'choose',q:'Что ты делаешь?',o:['What are you doing?','What you doing?','What do you doing?'],a:0,h:'What + are + you + doing.',why:'What are you doing?'},
+{t:'listen',say:'Is Bob eating?',o:['Боб ест?','Боб ест.','Боб ел?'],a:0,h:'Начинается с Is — вопрос.',why:'Is Bob eating? — Боб ест?'},
+{t:'say',b:['⚠️ Стоп! Тут все ошибаются. Даже я. Особенно я 😅','С -ing — никаких Do и Does!','❌ Do you playing?<br>✅ Are you playing?']},
+{t:'choose',q:'Они плавают (сейчас)?',o:['Do they swimming?','Are they swimming?','Is they swimming?'],a:1,h:'Клей they — are.',why:'Are they swimming?'},
+{t:'choose',rep:1,q:'Кошки смешные',o:['Cats is funny','Cats are funny','Cat are funny'],a:1,h:'Много — are.',why:'Cats are funny.'},
+{t:'read',intro:'📖 Мини-текст: Боб копает яму 🕳️🐕',q:'Что ищет Боб?',o:['Кость','Мяч','Носок'],a:1,h:'I am looking for my ball!',why:'Боб ищет мяч ⚽'}]},
+
+{n:26,th:4,title:'сейчас или всегда?',sub:'I play / I am playing',card:{t:'сейчас или всегда',rows:[['I play football','вообще, всегда'],['I am playing football','прямо сейчас'],['every day, always, often','→ I play'],['now, look!','→ I am playing']],k:'',note:'Каждый день — I play. Прямо сейчас — I am playing ⏱️'},
+ text:['Bob always sleeps at home.','But now he is not at home.','He is running in the park!','Every day he waits for me.','Now he is playing with Steve. 🐕🐕'],
+ S:[
+{t:'choose',warm:1,q:'Ты играешь (сейчас)?',o:['Are you playing?','Do you playing?','You playing?'],a:0,h:'Клей вперёд.',why:'Are you playing?'},
+{t:'say',b:['Ты знаешь два «играю»:','<b>I play</b> и <b>I am playing</b>. Какое когда? 🤔']},
+{t:'secret',tiles:[['now','сейчас'],['every day','каждый день']],b:['🔑 Секрет: смотри на подсказку!','<b>every day, always, often</b> → I play (всегда, вообще)','<b>now, look!</b> → I am playing (прямо сейчас) ⏱️']},
+{t:'choose',q:'Каждый день я играю в футбол',o:['I play football every day','I am playing football every day'],a:0,h:'every day — это «вообще».',why:'I play football every day.'},
+{t:'choose',q:'Смотри! Боб бежит!',o:['Look! Bob runs!','Look! Bob is running!'],a:1,h:'Look! — прямо сейчас.',why:'Look! Bob is running!'},
+{t:'choose',q:'Сейчас я читаю',o:['Now I read','Now I am reading'],a:1,h:'now — сейчас.',why:'Now I am reading.'},
+{t:'say',b:['⚠️ Ловушка! Только не повторяй за мной 🙈','По-русски «я играю» — одинаково. А в английском — разные!','Всегда ищи подсказку: every day или now?']},
+{t:'choose',q:'Мама всегда пьёт чай',o:['Mom always drinks tea','Mom is always drinking tea'],a:0,h:'always — это «вообще».',why:'Mom always drinks tea.'},
+{t:'listen',say:'She is sleeping now',o:['Она спит сейчас','Она всегда спит','Она не спит'],a:0,h:'now — сейчас.',why:'She is sleeping now.'},
+{t:'choose',q:'Где ошибка? Look! The cat sleeps!',o:['Look','cat','sleeps'],a:2,h:'Look! — значит прямо сейчас.',why:'Look! The cat is sleeping!'},
+{t:'choose',rep:1,q:'Сумка Кейт',o:["Kate's bag","bag Kate's","Kate bag"],a:0,h:"'s.",why:"Kate's bag."},
+{t:'read',intro:'📖 Мини-текст: обычно и сейчас 🐕',qs:[
+ {q:'Где Боб обычно спит?',o:['Дома','В парке','В школе'],a:0,h:'always sleeps at home',why:'Bob always sleeps at home.'},
+ {q:'Что Боб делает сейчас?',o:['Бегает в парке','Спит дома','Ждёт меня'],a:0,h:'now… running in the park',why:'He is running in the park!'}]}]},
+
+{n:27,th:4,title:'Проверка + история',sub:'Что делают все дома?',card:{t:'Тема 4',rows:[['I am playing','сейчас'],['running, making','хитрое -ing'],["he isn't playing",'не'],['Are you playing?','вопрос'],['I play / I am playing','всегда / сейчас']],k:'',note:'Школьное название: <b>Present Continuous</b> 🎓'},
+ text:['It is Sunday.','Mom is reading a book.','Dad is sleeping on the sofa.','Kate is dancing.','And Bob? Bob is eating Dad\'s slippers! 😱','Dad isn\'t sleeping now! 😂'],
+ S:[
+{t:'say',b:['🏁 Проверка темы 4!','Потом — 📖 история «Воскресенье дома» 🏠']},
+{t:'choose',q:'Я играю (сейчас)',o:['I playing','I am playing','I am play'],a:1,h:'Клей + -ing.',why:'I am playing.'},
+{t:'build',q:'Они едят (сейчас)',bank:[['eat','едят'],ING,['they','они'],R,IS],a:['they','are','eat','ing'],h:'They + are + eat + ing.',why:'They are eating.'},
+{t:'choose',q:'бежит: run →',o:['runing','running','runeing'],a:1,h:'Короткое — ×2.',why:'running.'},
+{t:'choose',q:'Он не спит (сейчас)',o:["He doesn't sleeping","He isn't sleeping","He not sleep"],a:1,h:'Клей + not.',why:"He isn't sleeping."},
+{t:'build',qm:1,q:'Она танцует?',bank:[['dancing','танцует'],['she','она'],IS,DOES],a:['is','she','dancing'],h:'Клей вперёд.',why:'Is she dancing?'},
+{t:'choose',q:'Каждый день я читаю',o:['I read every day','I am reading every day'],a:0,h:'every day.',why:'I read every day.'},
+{t:'choose',q:'Смотри! Кошка спит!',o:['Look! The cat sleeps!','Look! The cat is sleeping!'],a:1,h:'Look!',why:'Look! The cat is sleeping!'},
+{t:'say',b:['🎉 Проверка пройдена!','📖 История «Воскресенье дома» 🏠','Все отдыхают… кроме одного рыжего хулигана 🐕']},
+{t:'read',intro:'📖 История «Воскресенье дома» 🏠',qs:[
+ {q:'Что делает мама?',o:['Читает книгу','Танцует','Спит'],a:0,h:'Mom is reading…',why:'Mom is reading a book.'},
+ {q:'Где спит папа?',o:['На диване','В кровати','В парке'],a:0,h:'on the sofa',why:'Dad is sleeping on the sofa.'},
+ {q:'Что ест Боб?',o:['Тапки папы','Пиццу','Книгу мамы'],a:0,h:"Dad's slippers",why:"Bob is eating Dad's slippers! 😱"},
+ {q:'Папа сейчас спит?',o:['✅ Да','❌ Нет'],a:1,h:"Dad isn't sleeping now!",why:'Уже не спит 😂'}]}]},
+
+// ===== ТЕМА 5. Что вокруг =====
+{n:28,th:5,title:'there is / there are',sub:'есть, находится',card:{t:'there is / are',rows:[['There is a cat.','есть (одна) кошка'],['There are two cats.','есть две кошки'],['There is a ball in my bag.','в моей сумке есть мяч']],k:'',note:'Одна вещь — <b>There is</b>. Много — <b>There are</b>'},
+ text:['There is a park near my school.','There are big trees.','There is a dog in the park.','It is Bob! 🐕'],
+ S:[
+{t:'choose',warm:1,q:'Она читает (сейчас)',o:['She reads now','She is reading','She reading'],a:1,h:'Сейчас — клей + -ing.',why:'She is reading.'},
+{t:'say',b:['Как сказать «В парке <b>есть</b> собака»? 🌳🐕','По-русски — просто «есть». У англичан — волшебная пара слов!']},
+{t:'secret',tiles:[['there','(там)'],IS,AA,['dog','собака']],b:['🔑 Секрет: <b>There is</b> — есть (одна вещь).','<b>There is a dog.</b> — есть собака.<br><b>There are two dogs.</b> — есть две собаки.','Много — there <b>are</b>.']},
+{t:'choose',q:'Есть кошка',o:['There is a cat','There are a cat','Is there cat'],a:0,h:'Одна — there is.',why:'There is a cat.'},
+{t:'build',q:'Есть три яблока',bank:[['there','(там)'],R,IS,['three','три'],['apples','яблока']],a:['there','are','three','apples'],h:'Много — there are.',why:'There are three apples.'},
+{t:'listen',say:'There is a ball in my bag',o:['В моей сумке есть мяч','Мой мяч в сумке','В сумке два мяча'],a:0,h:'There is a ball…',why:'There is a ball in my bag.'},
+{t:'say',b:['😳 Я вчера тут ошибся… ⚠️ Ловушка!','По-русски «В комнате есть стол» — место в начале. А у англичан <b>there is</b> — первым!','✅ There is a table in the room.']},
+{t:'choose',q:'В парке есть собака',o:['In the park is dog','There is a dog in the park','Dog is there park'],a:1,h:'There is — первым.',why:'There is a dog in the park.'},
+{t:'choose',q:'Есть две кошки',o:['There is two cats','There are two cats','There two cats'],a:1,h:'Много — are.',why:'There are two cats.'},
+{t:'choose',rep:1,q:'Каждый день я плаваю',o:['I swim every day','I am swimming every day'],a:0,h:'every day.',why:'I swim every day.'},
+{t:'read',intro:'📖 Мини-текст: парк у школы 🌳',q:'Кто в парке?',o:['Боб','Кошка','Мама'],a:0,h:'It is Bob!',why:'В парке Боб 🐕'}]},
+
+{n:29,th:5,title:'some / any',sub:'немного, сколько-нибудь',card:{t:'some / any',rows:[['There is some milk.','есть немного молока'],['There are some apples.','есть несколько яблок'],["There isn't any milk.",'молока нет'],['Is there any milk?','есть молоко?']],k:'',note:'<b>some</b> — когда есть. <b>any</b> — в «не» и вопросах'},
+ text:['Is there any pizza?','No, there isn\'t any pizza.','Is there any milk?','Yes, there is some milk.','But Bob is drinking it! 🥛🐕'],
+ S:[
+{t:'choose',warm:1,q:'Есть три кошки',o:['There is three cats','There are three cats'],a:1,h:'Много — are.',why:'There are three cats.'},
+{t:'say',b:['Сколько молока в холодильнике? 🥛','Немножко? Нисколько? Англичане используют два волшебных слова.']},
+{t:'secret',tiles:[['some','немного']],b:['🔑 <b>some</b> — немного, несколько (когда есть): There is <b>some</b> milk.','<b>any</b> — в «не» и в вопросах:','There isn\'t <b>any</b> milk.<br>Is there <b>any</b> milk?']},
+{t:'choose',q:'Есть немного сока',o:['There is some juice','There is any juice'],a:0,h:'Есть — some.',why:'There is some juice.'},
+{t:'choose',q:'Сока нет',o:["There isn't some juice","There isn't any juice"],a:1,h:'«не» — any.',why:"There isn't any juice."},
+{t:'build',qm:1,q:'Есть хлеб?',bank:[IS,['there','(там)'],['any','сколько-нибудь'],['some','немного'],['bread','хлеб']],a:['is','there','any','bread'],h:'Вопрос — any.',why:'Is there any bread?'},
+{t:'listen',say:'There are some eggs',o:['Есть несколько яиц','Яиц нет','Есть одно яйцо'],a:0,h:'some — несколько.',why:'There are some eggs.'},
+{t:'say',b:['😱 Ой-ой! Я тут сам попался. ⚠️ Ловушка!','В вопросе и с «не» — <b>any</b>, а не some!','❌ Is there some milk? (так говорят редко)<br>✅ Is there any milk?']},
+{t:'choose',q:'Где ошибка? There aren\'t some apples',o:["aren't",'some','apples'],a:1,h:'С «не» — any.',why:"There aren't any apples."},
+{t:'choose',rep:1,q:'Он не играет (сейчас)',o:["He isn't playing","He doesn't playing"],a:0,h:'Клей + not.',why:"He isn't playing."},
+{t:'read',intro:'📖 Мини-текст: что в холодильнике? 🧊',q:'Есть пицца?',o:['✅ Да','❌ Нет'],a:1,h:"No, there isn't any pizza.",why:'Пиццы нет 😢'}]},
+
+{n:30,th:5,title:'have got / has got',sub:'у меня есть',card:{t:'have got',rows:[['I have got a dog','у меня есть собака'],['you / we / they have got','у тебя / нас / них есть'],['he / she has got','у него / неё есть'],["I haven't got a cat",'у меня нет кошки'],['Have you got a pen?','у тебя есть ручка?']],k:'',note:'У he, she, it — <b>has</b> got'},
+ text:['I have got a friend.','He has got four legs.','He has got a long tail.','He hasn\'t got a phone. 😄','It is Bob! 🐕'],
+ S:[
+{t:'choose',warm:1,q:'Молока нет',o:["There isn't any milk","There isn't some milk"],a:0,h:'«не» — any.',why:"There isn't any milk."},
+{t:'say',b:['Как сказать «<b>У меня есть</b> собака»? 🐕','По-русски — «у меня есть». А англичане говорят «я имею»!']},
+{t:'secret',tiles:[['I','я'],['have','имею'],['got','(получил)'],AA,['dog','собака']],b:['🔑 Секрет: <b>I have got</b> — у меня есть.','<b>He has got</b> — у него есть (у he, she, it — has).','<b>I haven\'t got</b> — у меня нет.']},
+{t:'choose',q:'У меня есть кошка',o:['I have got a cat','I am got a cat','Me have got a cat'],a:0,h:'I have got.',why:'I have got a cat.'},
+{t:'build',q:'У неё есть собака',bank:[['she','она'],['has','имеет'],['have','имею'],['got','(есть)'],AA,['dog','собака']],a:['she','has','got','a','dog'],h:'She — has.',why:'She has got a dog.'},
+{t:'listen',say:"I haven't got a bike",o:['У меня нет велосипеда','У меня есть велосипед','У него нет велосипеда'],a:0,h:"haven't — нет.",why:"I haven't got a bike."},
+{t:'say',b:['⚠️ Гав! Осторожно, ловушка. Я в неё уже падал… 🙈','have → <b>has</b> у he, she, it (как хвостик -s!).','❌ He have got<br>✅ He has got']},
+{t:'choose',q:'У Боба есть мяч',o:['Bob have got a ball','Bob has got a ball'],a:1,h:'Bob = he → has.',why:'Bob has got a ball.'},
+{t:'choose',q:'У тебя есть ручка?',o:['Have you got a pen?','Do you got a pen?','You have got a pen?'],a:0,h:'Have — вперёд.',why:'Have you got a pen?'},
+{t:'choose',rep:1,q:'Есть немного хлеба',o:['There is some bread','There is any bread'],a:0,h:'Есть — some.',why:'There is some bread.'},
+{t:'read',intro:'📖 Мини-текст: загадка 🤔',q:'У Боба есть телефон?',o:['✅ Да','❌ Нет'],a:1,h:"He hasn't got a phone.",why:'Нет телефона 😄'}]},
+
+{n:31,th:5,title:'this / that / these / those',sub:'этот, тот',card:{t:'этот / тот',rows:[['this','этот (близко, один)'],['these','эти (близко, много)'],['that','тот (далеко, один)'],['those','те (далеко, много)']],k:'',note:'Близко — this/these 👇 Далеко — that/those 👉'},
+ text:['This is my ball.','That is Bob\'s ball.','These are my socks.','Those are Bob\'s socks...','Wait! Those are MY socks! 🧦😠'],
+ S:[
+{t:'choose',warm:1,q:'У него есть кошка',o:['He has got a cat','He have got a cat'],a:0,h:'He — has.',why:'He has got a cat.'},
+{t:'say',b:['Вещь рядом с тобой или далеко? 👇👉','Англичане всегда это показывают словами!']},
+{t:'secret',tiles:[['this','этот'],['that','тот']],b:['🔑 <b>this</b> — этот (близко) 👇<br><b>that</b> — тот (далеко) 👉','Много: <b>these</b> — эти, <b>those</b> — те.','This is my cat. — Это моя кошка.']},
+{t:'choose',q:'Эта книга (в руках)',o:['This book','That book','These book'],a:0,h:'Близко, одна.',why:'This book.'},
+{t:'choose',q:'Те собаки (далеко)',o:['These dogs','Those dogs','That dogs'],a:1,h:'Далеко, много.',why:'Those dogs.'},
+{t:'build',q:'Это моя сумка',bank:[['this','это'],['that','то'],IS,['my','моя'],['bag','сумка']],a:['this','is','my','bag'],h:'Близко — this.',why:'This is my bag.'},
+{t:'listen',say:'These apples are red',o:['Эти яблоки красные','То яблоко красное','Те яблоки красные'],a:0,h:'these — эти.',why:'These apples are red.'},
+{t:'say',b:['⚠️ Стоп! Тут все ошибаются. Даже я. Особенно я 😅','these и those — <b>много</b>, значит клей <b>are</b>!','❌ These is my socks<br>✅ These are my socks']},
+{t:'choose',q:'Это мои носки',o:['These is my socks','These are my socks','This are my socks'],a:1,h:'Много — these are.',why:'These are my socks.'},
+{t:'choose',rep:1,q:'Есть две кошки',o:['There is two cats','There are two cats'],a:1,h:'Много — are.',why:'There are two cats.'},
+{t:'read',intro:'📖 Мини-текст: чьи носки? 🧦',q:'Чьи носки на самом деле?',o:['Боба','Мои','Папы'],a:1,h:'Those are MY socks!',why:'Это мои носки! 🧦😠'}]},
+
+{n:32,th:5,title:'in / on / under',sub:'где?',card:{t:'где?',rows:[['in the box','в коробке'],['on the table','на столе'],['under the bed','под кроватью'],['next to the door','рядом с дверью']],k:'',note:'in — в, on — на, under — под, next to — рядом'},
+ text:['Where is Bob?','Is he in the kitchen? No.','Is he on the sofa? No.','Is he under the bed?','Yes! He is under the bed with my sock! 🧦🐕'],
+ S:[
+{t:'choose',warm:1,q:'Это мои книги',o:['These are my books','This is my books','These is my books'],a:0,h:'Много — these are.',why:'These are my books.'},
+{t:'say',b:['Где Боб? 🕵️ Опять что-то утащил…','Чтобы искать, нужны слова «где»!']},
+{t:'secret',tiles:[['in','в'],['on','на'],['under','под']],b:['🔑 <b>in</b> — в 📦<br><b>on</b> — на 🔝<br><b>under</b> — под ⬇️<br><b>next to</b> — рядом ↔️','The cat is <b>on</b> the table. — Кошка на столе.']},
+{t:'choose',q:'Мяч в коробке',o:['The ball is in the box','The ball is on the box','The ball is under the box'],a:0,h:'в — in.',why:'The ball is in the box.'},
+{t:'build',q:'Кошка под столом',bank:[['the cat','кошка'],IS,['under','под'],['on','на'],['the table','стол']],a:['the cat','is','under','the table'],h:'под — under.',why:'The cat is under the table.'},
+{t:'listen',say:'The book is on the bed',o:['Книга на кровати','Книга под кроватью','Книга в кровати'],a:0,h:'on — на.',why:'The book is on the bed.'},
+{t:'say',b:['⚠️ Ловушка! Только не повторяй за мной 🙈','По-русски «рядом с» — два слова. В английском тоже: <b>next to</b>.','❌ next the door ✅ next to the door']},
+{t:'choose',q:'Боб рядом с дверью',o:['Bob is next the door','Bob is next to the door','Bob is near to door'],a:1,h:'next to.',why:'Bob is next to the door.'},
+{t:'choose',q:'Где Боб?',o:['Where is Bob?','Where Bob is?','Where are Bob?'],a:0,h:'Вопрос — клей вперёд.',why:'Where is Bob?'},
+{t:'choose',rep:1,q:'У меня нет велосипеда',o:["I haven't got a bike","I don't got a bike"],a:0,h:"haven't got.",why:"I haven't got a bike."},
+{t:'read',intro:'📖 Мини-текст: где Боб? 🕵️',q:'Где был Боб?',o:['Под кроватью','На диване','На кухне'],a:0,h:'under the bed',why:'Под кроватью — с моим носком 🧦'}]},
+
+{n:33,th:5,title:'Проверка + история',sub:'Комната после урагана',card:{t:'Тема 5',rows:[['There is / There are','есть'],['some / any','немного / нисколько'],['have got / has got','у меня есть'],['this, that, these, those','этот, тот'],['in, on, under, next to','где']],k:'',note:'Ты умеешь описать любую комнату! 🏠'},
+ text:['My room is a mess!','There are socks on the bed.','There is a pizza under the desk.','There aren\'t any books on the shelf.','They are on the floor.','And who is that in the box?','It is Bob! He has got my sock! 🧦🐕'],
+ S:[
+{t:'say',b:['🏁 Проверка темы 5!','Потом — 📖 история «Комната после урагана» 🌪️']},
+{t:'choose',q:'Есть кошка',o:['There is a cat','There are a cat'],a:0,h:'Одна — is.',why:'There is a cat.'},
+{t:'choose',q:'Сока нет',o:["There isn't any juice","There isn't some juice"],a:0,h:'«не» — any.',why:"There isn't any juice."},
+{t:'build',q:'У неё есть кошка',bank:[['she','она'],['has','имеет'],['have','имею'],['got','(есть)'],AA,['cat','кошка']],a:['she','has','got','a','cat'],h:'She — has.',why:'She has got a cat.'},
+{t:'choose',q:'Те собаки',o:['These dogs','Those dogs','That dogs'],a:1,h:'Далеко, много.',why:'Those dogs.'},
+{t:'choose',q:'Кошка на столе',o:['The cat is on the table','The cat is in the table','The cat is under the table'],a:0,h:'на — on.',why:'The cat is on the table.'},
+{t:'choose',q:'Это мои носки',o:['These are my socks','This is my socks'],a:0,h:'Много — these are.',why:'These are my socks.'},
+{t:'say',b:['🎉 Проверка пройдена!','📖 История «Комната после урагана» 🌪️','Кто-то устроил беспорядок… Угадай кто 🐕']},
+{t:'read',intro:'📖 История «Комната после урагана» 🌪️',qs:[
+ {q:'Где носки?',o:['На кровати','Под столом','В коробке'],a:0,h:'socks on the bed',why:'There are socks on the bed.'},
+ {q:'Где пицца?',o:['Под столом','На полке','На кровати'],a:0,h:'under the desk',why:'There is a pizza under the desk.'},
+ {q:'Книги на полке?',o:['✅ Да','❌ Нет'],a:1,h:"There aren't any books on the shelf.",why:'Нет, они на полу.'},
+ {q:'Кто в коробке?',o:['Боб','Кошка','Стив'],a:0,h:'It is Bob!',why:'Боб с моим носком 🧦🐕'}]}]}
+];
+const TR3={my:'мой',your:'твой',his:'его',her:'её',our:'наш',their:'их',name:'имя',nose:'нос',tail:'хвост',long:'длинный',short:'короткий',This:'это',this:'этот',is:'(есть)',red:'красный',gives:'даёт',a:'(один)',an:'(один)',apple:'яблоко',funny:'смешной',has:'имеет',two:'два',friends:'друзья',dogs:'собаки',cats:'кошки',Cats:'кошки',sees:'видит',mice:'мыши',The:'(тот самый)',the:'(тот самый)',fast:'быстрый',But:'но',There:'(есть)',there:'(есть)',sock:'носок',socks:'носки',on:'на',floor:'пол',it:'это',It:'это',Dad:'папа',"Dad's":'папин',"Bob's":'Боба',"Steve's":'Стива',"Kate's":'Кейт',loves:'обожает',Look:'смотри',running:'бежит',jumping:'прыгает',Now:'сейчас',now:'сейчас',eating:'ест',sandwich:'бутерброд',Stop:'стоп',swimming:'плавает',in:'в',river:'река',dancing:'танцует',making:'делает',Everybody:'все',"isn't":'не',sleeping:'спит',playing:'играет',waiting:'ждёт',Waiting:'ждёт',what:'что',What:'что',For:'для',are:'(есть)',doing:'делаешь',digging:'копаю',looking:'ищешь',bone:'кость',ball:'мяч',always:'всегда',at:'в / дома',home:'дом',park:'парк',Every:'каждый',day:'день',It:'это',Sunday:'воскресенье',reading:'читает',book:'книга',sofa:'диван',And:'и',slippers:'тапки',near:'рядом с',big:'большие',trees:'деревья',dog:'собака',Is:'(есть)?',any:'сколько-нибудь',some:'немного',pizza:'пицца',No:'нет',Yes:'да',milk:'молоко',drinking:'пьёт',have:'имею',got:'(есть)',friend:'друг',four:'четыре',legs:'ноги',"hasn't":'не имеет',phone:'телефон',That:'то',These:'эти',Those:'те',Wait:'подожди',MY:'МОИ',Where:'где',kitchen:'кухня',under:'под',bed:'кровать',with:'с',room:'комната',mess:'беспорядок',desk:'стол',"aren't":'не',books:'книги',shelf:'полка',They:'они',who:'кто',box:'коробка',school:'школа',too:'тоже'};
+// Темы 6–10 + финал
+const ED=['ed','хвостик',1],ER=['er','хвостик',1],EST=['est','хвостик',1],DIDNT=["didn't",'не',3],DID=['did','(вопрос)',4],WILL=['will','(будет)',4],WONT=["won't",'не будет',3],WAS=['was','(был)',2],WERE=['were','(были)',2],HAVE=['have','(уже)',4],HAS=['has','(уже)',4];
+const LESSONS4=[
+// ===== ТЕМА 6. Вчера =====
+{n:34,th:6,title:'was / were',sub:'был, были',card:{t:'was / were',rows:[['I was tired','я был уставший'],['he / she / it was','был, была'],['you / we / they were','был(и)'],['now: I am → yesterday: I was','сейчас → вчера']],k:'',note:'Клей в прошлом: am / is → <b>was</b>, are → <b>were</b>'},
+ text:['Yesterday Bob was sad.','It was cold.','His friends were at home.','But today he is happy!','The sun is shining! ☀️🐕'],
+ S:[
+{t:'choose',warm:1,q:'Кошка под столом',o:['The cat is under the table','The cat is on the table'],a:0,h:'под — under.',why:'The cat is under the table.'},
+{t:'say',b:['До сих пор мы говорили про сейчас и всегда.','А как сказать «Вчера я <b>был</b> уставший»? 🕰️','У клея есть машина времени!']},
+{t:'secret',tiles:[['I','я'],WAS,['tired','уставший']],b:['🔑 Секрет: клей в прошлом:','am, is → <b>was</b><br>are → <b>were</b>','<b>I was tired.</b> — я был уставший.<br><b>They were happy.</b> — они были счастливы.']},
+{t:'choose',q:'Я был голодный',o:['I was hungry','I were hungry','I am hungry'],a:0,h:'am → was.',why:'I was hungry.'},
+{t:'build',q:'Они были дома',bank:[['they','они'],WERE,WAS,['at home','дома']],a:['they','were','at home'],h:'are → were.',why:'They were at home.'},
+{t:'listen',say:'She was happy',o:['Она была счастлива','Она счастлива','Они были счастливы'],a:0,h:'was — была.',why:'She was happy.'},
+{t:'say',b:['😳 Я вчера тут ошибся… ⚠️ Ловушка!','<b>I</b> → was (как I am → was).','<b>you</b> → were, даже если ты один!']},
+{t:'choose',q:'Ты был уставший',o:['You was tired','You were tired'],a:1,h:'you → were.',why:'You were tired.'},
+{t:'choose',q:'Вчера было холодно',o:['Yesterday it was cold','Yesterday it were cold','Yesterday it is cold'],a:0,h:'it → was.',why:'Yesterday it was cold.'},
+{t:'build',q:'Мы были в школе',bank:[['we','мы'],WERE,WAS,['at school','в школе']],a:['we','were','at school'],h:'we → were.',why:'We were at school.'},
+{t:'choose',rep:1,q:'Есть немного молока',o:['There is some milk','There is any milk'],a:0,h:'some.',why:'There is some milk.'},
+{t:'read',intro:'📖 Мини-текст: вчера и сегодня ☀️',q:'Каким был Боб вчера?',o:['Грустным','Весёлым','Голодным'],a:0,h:'Yesterday Bob was sad.',why:'Вчера Боб был грустным.'}]},
+
+{n:35,th:6,title:"wasn't / Were you…?",sub:'не был, вопросы',card:{t:'was / were: не и вопрос',rows:[["I wasn't tired",'я не был уставший'],["they weren't at home",'их не было дома'],['Were you hungry?','ты был голодный?'],['Was he sad?','он был грустный?']],k:'',note:'Всё как с am / is / are — только в прошлом'},
+ text:['— Bob, were you at home yesterday?','— No, I wasn\'t.','— Were you in the park?','— Yes, I was!','— Was Steve with you?','— Yes, he was! 🐕🐕'],
+ S:[
+{t:'choose',warm:1,q:'Мы были счастливы',o:['We was happy','We were happy'],a:1,h:'we → were.',why:'We were happy.'},
+{t:'say',b:['Хорошая новость: was и were работают как am, is, are! 🎉','not — после, а в вопросе — вперёд.']},
+{t:'secret',tiles:[WAS,NOT],b:["🔑 <b>was not</b> = <b>wasn't</b><br><b>were not</b> = <b>weren't</b>",'Вопрос — клей вперёд:','<b>Were you</b> at home? <b>Was he</b> sad?']},
+{t:'choose',q:'Я не был уставший',o:["I wasn't tired","I didn't tired","I not was tired"],a:0,h:'was + not.',why:"I wasn't tired."},
+{t:'build',qm:1,q:'Ты был дома?',bank:[WERE,['you','ты'],['at home','дома'],WAS,DO],a:['were','you','at home'],h:'you → were. Вперёд!',why:'Were you at home?'},
+{t:'listen',say:"They weren't hungry",o:['Они не были голодные','Они были голодные','Мы не были голодные'],a:0,h:"weren't — не были.",why:"They weren't hungry."},
+{t:'say',b:['Короткий ответ — как раньше:','<b>Yes, I was.</b> / <b>No, I wasn\'t.</b>','<b>Yes, they were.</b> / <b>No, they weren\'t.</b>']},
+{t:'choose',q:'Was Bob happy? — Да!',o:['Yes, he was.','Yes, he is.','Yes, was he.'],a:0,h:'Вопрос с was — ответ с was.',why:'Yes, he was.'},
+{t:'say',b:['😱 Ой-ой! Я тут сам попался. ⚠️ Ловушка!','Was — для I, he, she, it. Were — для you, we, they.','❌ Was they…? ✅ Were they…?']},
+{t:'choose',q:'Они были в парке?',o:['Was they in the park?','Were they in the park?'],a:1,h:'they → were.',why:'Were they in the park?'},
+{t:'choose',rep:1,q:'У меня есть собака',o:['I have got a dog','I has got a dog'],a:0,h:'I → have.',why:'I have got a dog.'},
+{t:'read',intro:'📖 Мини-текст: где был Боб? 🕵️',q:'Где был Боб вчера?',o:['Дома','В парке','В школе'],a:1,h:'Were you in the park? — Yes!',why:'Боб был в парке с Стивом.'}]},
+
+{n:36,th:6,title:'played',sub:'хвостик -ed',card:{t:'-ed',rows:[['play → played','играл'],['watch → watched','смотрел'],['walk → walked','гулял'],['dance → danced','танцевал'],['I played / he played','у всех одинаково!']],k:'',note:'Прошлое действие — хвостик <b>-ed</b>. Для всех одинаково 🎉'},
+ text:['Yesterday Bob played with Steve.','They jumped and walked.','Bob watched a cat.','The cat watched Bob.','Then the cat jumped! 🐈💨'],
+ S:[
+{t:'choose',warm:1,q:'Ты был дома?',o:['Were you at home?','Was you at home?','Did you at home?'],a:0,h:'you → were.',why:'Were you at home?'},
+{t:'say',b:['Как сказать «Вчера я <b>играл</b>»? ⚽🕰️','Помнишь хвостик -s? У прошлого — свой хвостик!']},
+{t:'secret',tiles:[['I','я'],['play','играл'],ED],b:['🔑 Секрет: прошлое действие = хвостик <b>-ed</b>.','play → play<b>ed</b><br>watch → watch<b>ed</b>','И приятный сюрприз: <b>у всех одинаково!</b> I played, he played, they played 🎉']},
+{t:'choose',q:'Я смотрел телевизор',o:['I watched TV','I watch TV','I am watched TV'],a:0,h:'Прошлое — -ed.',why:'I watched TV.'},
+{t:'build',q:'Она гуляла',bank:[['she','она'],['walk','гуляла'],ED,SX,WAS],a:['she','walk','ed'],h:'walk + ed. Клей не нужен.',why:'She walked.'},
+{t:'listen',say:'We played football',o:['Мы играли в футбол','Мы играем в футбол','Мы будем играть'],a:0,h:'played — играли.',why:'We played football.'},
+{t:'say',b:['⚠️ Гав! Осторожно, ловушка. Я в неё уже падал… 🙈','У прошлого нет хвостика -s, даже у he!','❌ He playeds ❌ He was played<br>✅ He played']},
+{t:'choose',q:'Он прыгал',o:['He jumped','He jumpeds','He was jump'],a:0,h:'Просто -ed.',why:'He jumped.'},
+{t:'say',b:['🎩 Мелочь: если слово кончается на <b>e</b> — добавляем только <b>-d</b>:','dance → dance<b>d</b><br>like → like<b>d</b>']},
+{t:'choose',q:'Кейт танцевала',o:['Kate danceed','Kate danced','Kate dancing'],a:1,h:'dance + d.',why:'Kate danced.'},
+{t:'choose',rep:1,q:'Это моя книга',o:['This is my book','These is my book'],a:0,h:'Одна, близко — this.',why:'This is my book.'},
+{t:'read',intro:'📖 Мини-текст: вчера в парке 🌳',q:'Кто прыгнул в конце?',o:['Кошка','Боб','Стив'],a:0,h:'Then the cat jumped!',why:'Кошка прыгнула и убежала 🐈💨'}]},
+
+{n:37,th:6,title:'went, ate, saw',sub:'хитрое прошлое 1',card:{t:'хитрое прошлое 1',rows:[['go → went','пошёл'],['eat → ate','съел'],['see → saw','увидел'],['have → had','имел, было'],['do → did','сделал']],k:'',note:'Хитрецы не берут -ed — их надо запомнить 🎭'},
+ text:['Yesterday Bob went to the shop.','He saw a big sausage.','He ate the sausage!','The shop man was angry. 😠','Bob had a very good day. 🌭🐕'],
+ S:[
+{t:'choose',warm:1,q:'Мы играли',o:['We played','We plaied','We was play'],a:0,h:'-ed.',why:'We played.'},
+{t:'say',b:['Почти все действия любят -ed.','Но самые частые слова — хитрецы 🎭 Они меняются целиком!']},
+{t:'secret',tiles:[['went','пошёл']],b:['🔑 go → <b>went</b> (пошёл)<br>eat → <b>ate</b> (съел)<br>see → <b>saw</b> (увидел)','have → <b>had</b> (имел)<br>do → <b>did</b> (сделал)','Их надо просто запомнить. Скоро сами будут вылетать! 🚀']},
+{t:'choose',q:'Я пошёл в школу',o:['I goed to school','I went to school','I go to school'],a:1,h:'go — хитрец.',why:'I went to school.'},
+{t:'choose',q:'Она съела яблоко',o:['She eated an apple','She ate an apple','She eats an apple'],a:1,h:'eat → ate.',why:'She ate an apple.'},
+{t:'build',q:'Мы увидели кошку',bank:[['we','мы'],['saw','увидели'],['see','видеть'],ED,AA,['cat','кошку']],a:['we','saw','a','cat'],h:'see → saw.',why:'We saw a cat.'},
+{t:'listen',say:'He had a dog',o:['У него была собака','У него есть собака','Он видел собаку'],a:0,h:'had — было, имел.',why:'He had a dog.'},
+{t:'say',b:['⚠️ Стоп! Тут все ошибаются. Даже я. Особенно я 😅','Хитрецу хвостик не нужен!','❌ wented, ated, goed<br>✅ went, ate']},
+{t:'choose',q:'Где ошибка? Bob goed home',o:['Bob','goed','home'],a:1,h:'go — хитрец.',why:'Bob went home.'},
+{t:'choose',q:'Я сделал домашку',o:['I did my homework','I doed my homework','I done my homework'],a:0,h:'do → did.',why:'I did my homework.'},
+{t:'choose',rep:1,q:'Он не был голодный',o:["He wasn't hungry","He weren't hungry"],a:0,h:'he → was.',why:"He wasn't hungry."},
+{t:'read',intro:'📖 Мини-текст: Боб и колбаса 🌭',q:'Что съел Боб?',o:['Колбасу','Яблоко','Пиццу'],a:0,h:'He ate the sausage!',why:'Боб съел колбасу 🌭'}]},
+
+{n:38,th:6,title:'made, took, came',sub:'хитрое прошлое 2',card:{t:'хитрое прошлое 2',rows:[['make → made','сделал'],['take → took','взял'],['come → came','пришёл'],['get → got','получил'],['drink → drank','выпил'],['swim → swam','плавал']],k:'',note:'Ещё 6 хитрецов в копилку 🎭'},
+ text:['Kate made a cake.','Bob came into the kitchen.','He took the cake!','Kate got very angry. 😠','Bob swam in the river with the cake! 🎂🐕','Altai made a paper robot.','Bob ate it! 😱'],
+ S:[
+{t:'choose',warm:1,q:'Он пошёл домой',o:['He went home','He goed home','He go home'],a:0,h:'go → went.',why:'He went home.'},
+{t:'say',b:['Ещё 6 хитрецов 🎭 Ты уже знаешь их «сейчас»-форму.','Посмотри, как они меняются в прошлом!']},
+{t:'secret',tiles:[['made','сделал']],b:['🔑 make → <b>made</b><br>take → <b>took</b><br>come → <b>came</b>','get → <b>got</b><br>drink → <b>drank</b><br>swim → <b>swam</b>']},
+{t:'choose',q:'Мама сделала пиццу',o:['Mom maked pizza','Mom made pizza','Mom make pizza'],a:1,h:'make → made.',why:'Mom made pizza.'},
+{t:'choose',q:'Он взял мяч',o:['He took the ball','He taked the ball','He take the ball'],a:0,h:'take → took.',why:'He took the ball.'},
+{t:'build',q:'Они пришли домой',bank:[['they','они'],['came','пришли'],['come','приходить'],ED,['home','домой']],a:['they','came','home'],h:'come → came.',why:'They came home.'},
+{t:'listen',say:'I drank some milk',o:['Я выпил молоко','Я пью молоко','Я купил молоко'],a:0,h:'drank — выпил.',why:'I drank some milk.'},
+{t:'say',b:['⚠️ Ловушка! Только не повторяй за мной 🙈','swim → swam (плавал), а swimming — это «сейчас»!','❌ Yesterday I swimming<br>✅ Yesterday I swam']},
+{t:'choose',q:'Вчера я плавал',o:['Yesterday I swam','Yesterday I swimming','Yesterday I swimmed'],a:0,h:'swim → swam.',why:'Yesterday I swam.'},
+{t:'choose',q:'Я получил подарок',o:['I getted a present','I got a present','I get a present yesterday'],a:1,h:'get → got.',why:'I got a present.'},
+{t:'choose',rep:1,q:'Кейт танцевала',o:['Kate danced','Kate danceed'],a:0,h:'e + d.',why:'Kate danced.'},
+{t:'read',intro:'📖 Мини-текст: пропал торт! 🎂',q:'Где Боб плавал?',o:['В реке','В бассейне','В ванне'],a:0,h:'in the river',why:'Bob swam in the river — с тортом! 🎂🐕'}]},
+
+{n:39,th:6,title:"didn't",sub:'не (в прошлом)',card:{t:"didn't",rows:[["I didn't play",'я не играл'],["he didn't go",'он не пошёл'],["they didn't eat",'они не ели'],["I wasn't tired",'с клеем — wasn\'t']],k:"didn't",note:"didn't забирает прошлое: didn't <b>go</b>, а не didn't went"},
+ text:["Bob didn't eat the pizza.","He didn't take Kate's cake.","He didn't break the vase.",'Really? 🤨',"Then who did it? 🍕🎂🏺"],
+ S:[
+{t:'choose',warm:1,q:'Мама сделала торт',o:['Mom made a cake','Mom maked a cake'],a:0,h:'make → made.',why:'Mom made a cake.'},
+{t:'say',b:['Как сказать «Я <b>НЕ</b> играл»? 🙅','Помнишь don\'t и doesn\'t? У прошлого — свой!']},
+{t:'secret',tiles:[['I','я'],DIDNT,['play','играл']],b:["🔑 Секрет: прошлое «не» = <b>didn't</b>.","<b>I didn't play</b> — я не играл.<br><b>He didn't go</b> — он не пошёл.","didn't — у всех одинаково 🎉"]},
+{t:'choose',q:'Я не смотрел телевизор',o:["I didn't watch TV","I didn't watched TV","I not watched TV"],a:0,h:"didn't + обычное слово.",why:"I didn't watch TV."},
+{t:'build',q:'Он не пошёл в школу',bank:[['he','он'],DIDNT,['go','пошёл'],['went','пошёл'],['to school','в школу']],a:['he',"didn't",'go','to school'],h:"didn't забирает прошлое — go, не went.",why:"He didn't go to school."},
+{t:'say',b:['😳 Я вчера тут ошибся… ⚠️ Ловушка!',"didn't уже показывает прошлое. Второй раз не надо!","❌ didn't went, didn't played<br>✅ didn't go, didn't play"]},
+{t:'choose',q:'Она не ела пиццу',o:["She didn't ate pizza","She didn't eat pizza","She doesn't ate pizza"],a:1,h:'Прошлое уже в didn\'t.',why:"She didn't eat pizza."},
+{t:'listen',say:"We didn't see Bob",o:['Мы не видели Боба','Мы видели Боба','Мы не видим Боба'],a:0,h:"didn't — не (в прошлом).",why:"We didn't see Bob."},
+{t:'choose',q:'Я не был голодный',o:["I didn't hungry","I wasn't hungry"],a:1,h:'Голодный — не действие! Клей.',why:"I wasn't hungry."},
+{t:'choose',q:'Где ошибка? Bob didn\'t ate my sock',o:['Bob',"didn't",'ate'],a:2,h:"После didn't — обычное слово.",why:"Bob didn't eat my sock."},
+{t:'choose',rep:1,q:'Вчера я плавал',o:['Yesterday I swam','Yesterday I swimming'],a:0,h:'swim → swam.',why:'Yesterday I swam.'},
+{t:'read',intro:'📖 Мини-текст: Боб ни при чём? 🤨',q:'Как думаешь, кто всё сделал?',o:['Боб 😄','Кошка','Папа'],a:0,h:'Подумай 😄',why:'Конечно Боб! 🐕'}]},
+
+{n:40,th:6,title:'Did you…?',sub:'вопросы (прошлое)',card:{t:'Did…?',rows:[['Did you play?','ты играл?'],['Did he go?','он пошёл?'],["Yes, I did. / No, I didn't.",'да / нет'],['Were you happy?','с клеем — Were / Was']],k:'',note:'Помощник прошлого — <b>Did</b>. После него — обычное слово'},
+ text:['— Bob, did you eat my sandwich?',"— No, I didn't!",'— Did you take my sock?',"— No, I didn't!",'— Did you go into the kitchen?','— ...Yes, I did. 😇'],
+ S:[
+{t:'choose',warm:1,q:'Он не пошёл',o:["He didn't go","He didn't went"],a:0,h:"didn't + go.",why:"He didn't go."},
+{t:'say',b:['Как спросить «Ты <b>играл</b>?» 🤔','Do и Does — помощники «всегда». У прошлого — свой помощник!']},
+{t:'secret',tiles:[DID,['you','ты'],['play','играл']],b:['🔑 Секрет: <b>Did</b> встаёт вперёд — и вопрос о прошлом готов.','<b>Did you play?</b> — ты играл?<br><b>Did he go?</b> — он пошёл?',"Ответ: <b>Yes, I did.</b> / <b>No, I didn't.</b>"]},
+{t:'choose',q:'Ты видел Боба?',o:['Did you see Bob?','Did you saw Bob?','Do you saw Bob?'],a:0,h:'Did + обычное слово.',why:'Did you see Bob?'},
+{t:'build',qm:1,q:'Она пошла в парк?',bank:[DID,['she','она'],['go','пошла'],['went','пошла'],['to the park','в парк']],a:['did','she','go','to the park'],h:'Did + she + go.',why:'Did she go to the park?'},
+{t:'choose',q:'Did you eat my cake? — Нет!',o:["No, I didn't.","No, I don't.","No, I wasn't."],a:0,h:'Вопрос с Did — ответ с did.',why:"No, I didn't."},
+{t:'listen',say:'Did Bob swim?',o:['Боб плавал?','Боб плавает?','Боб плавал.'],a:0,h:'Did — прошлое, вопрос.',why:'Did Bob swim? — Боб плавал?'},
+{t:'say',b:['😱 Ой-ой! Я тут сам попался. ⚠️ Ловушка!','Did забирает прошлое — дальше обычное слово!','❌ Did you went?<br>✅ Did you go?']},
+{t:'choose',q:'Он съел яблоко?',o:['Did he ate an apple?','Did he eat an apple?','Was he eat an apple?'],a:1,h:'После Did — eat.',why:'Did he eat an apple?'},
+{t:'choose',q:'Ты был голодный?',o:['Did you hungry?','Were you hungry?'],a:1,h:'Голодный — не действие. Клей!',why:'Were you hungry?'},
+{t:'choose',rep:1,q:'Я не смотрел телевизор',o:["I didn't watch TV","I didn't watched TV"],a:0,h:"didn't + watch.",why:"I didn't watch TV."},
+{t:'read',intro:'📖 Мини-текст: допрос Боба 🕵️🐕',q:'Боб ходил на кухню?',o:['✅ Да','❌ Нет'],a:0,h:'Yes, I did.',why:'Признался! 😇'}]},
+
+{n:41,th:6,title:'yesterday / ago',sub:'когда?',card:{t:'когда?',rows:[['yesterday','вчера'],['last week','на прошлой неделе'],['last summer','прошлым летом'],['two days ago','два дня назад'],['an hour ago','час назад']],k:'',note:'Эти слова — сигнал: <b>нужно прошлое</b> 🕰️'},
+ text:['Two days ago Bob found a bone.','Last week he found a ball.','Yesterday he found my phone! 📱','An hour ago he found... my homework.','Now my homework is in the garden. 😱'],
+ S:[
+{t:'choose',warm:1,q:'Ты ел?',o:['Did you eat?','Did you ate?'],a:0,h:'Did + eat.',why:'Did you eat?'},
+{t:'say',b:['Как понять, что нужно прошлое? 🕵️','Ищи слова-сигналы!']},
+{t:'secret',tiles:[['yesterday','вчера'],['ago','назад']],b:['🔑 <b>yesterday</b> — вчера<br><b>last week</b> — на прошлой неделе<br><b>last summer</b> — прошлым летом','<b>two days ago</b> — два дня назад<br><b>ago</b> идёт <b>после</b> времени!']},
+{t:'choose',q:'Три дня назад',o:['ago three days','three days ago','three ago days'],a:1,h:'ago — в конце.',why:'three days ago.'},
+{t:'choose',q:'Вчера я играл в футбол',o:['Yesterday I play football','Yesterday I played football','Yesterday I am playing football'],a:1,h:'yesterday — сигнал прошлого.',why:'Yesterday I played football.'},
+{t:'build',q:'На прошлой неделе мы ходили в парк',bank:[['last week','на прошлой неделе'],['we','мы'],['went','ходили'],['go','ходить'],['to the park','в парк']],a:['last week','we','went','to the park'],h:'go → went.',why:'Last week we went to the park.'},
+{t:'listen',say:'I saw Bob an hour ago',o:['Я видел Боба час назад','Я вижу Боба','Я увижу Боба через час'],a:0,h:'ago — назад.',why:'I saw Bob an hour ago.'},
+{t:'say',b:['⚠️ Гав! Осторожно, ловушка. Я в неё уже падал… 🙈','Сигнал прошлого есть — значит прошлое везде!','❌ Yesterday I go<br>✅ Yesterday I went']},
+{t:'choose',q:'Где ошибка? Last summer I swim in the sea',o:['Last summer','swim','sea'],a:1,h:'last summer — прошлое.',why:'Last summer I swam in the sea.'},
+{t:'choose',rep:1,q:'Вчера было холодно',o:['Yesterday it was cold','Yesterday it is cold'],a:0,h:'was.',why:'Yesterday it was cold.'},
+{t:'read',intro:'📖 Мини-текст: находки Боба 🦴📱',q:'Где теперь моя домашка?',o:['В саду','В сумке','У Боба в миске'],a:0,h:'in the garden',why:'В саду 😱'}]},
+
+{n:42,th:6,title:'Проверка + история',sub:'Самый неудачный день',card:{t:'Тема 6',rows:[['I was / they were','клей в прошлом'],['played, watched','-ed'],['went, ate, saw, made, took…','хитрецы'],["I didn't go",'не'],['Did you go?','вопрос'],['yesterday, ago, last week','сигналы']],k:'',note:'Школьное название: <b>Past Simple</b> 🎓'},
+ text:['Yesterday was a bad day.','I woke up late.','I didn\'t have breakfast.','It was rainy and I didn\'t have an umbrella.','At school I forgot my homework.',"But Gulnur apai wasn't angry. 😊",'But when I came home, Bob was there.','He jumped and wagged his tail.','And the bad day was good again! 🐕❤️'],
+ S:[
+{t:'say',b:['🏁 Проверка темы 6!','Потом — 📖 история «Самый неудачный день» 🌧️']},
+{t:'choose',q:'Мы были дома',o:['We was at home','We were at home'],a:1,h:'we → were.',why:'We were at home.'},
+{t:'build',q:'Он смотрел телевизор',bank:[['TV','телевизор'],['he','он'],['watch','смотрел'],ED,SX,WAS],a:['he','watch','ed','TV'],h:'watch + ed.',why:'He watched TV.'},
+{t:'choose',q:'Я пошёл домой',o:['I goed home','I went home','I go home'],a:1,h:'go → went.',why:'I went home.'},
+{t:'choose',q:'Она не ела',o:["She didn't eat","She didn't ate","She not ate"],a:0,h:"didn't + eat.",why:"She didn't eat."},
+{t:'build',qm:1,q:'Ты видел кошку?',bank:[DID,['you','ты'],['see','видел'],['saw','видел'],AA,['cat','кошку']],a:['did','you','see','a','cat'],h:'Did + see.',why:'Did you see a cat?'},
+{t:'choose',q:'Два дня назад',o:['two days ago','ago two days'],a:0,h:'ago — в конце.',why:'two days ago.'},
+{t:'choose',q:'Ты был голодный?',o:['Did you hungry?','Were you hungry?'],a:1,h:'Клей!',why:'Were you hungry?'},
+{t:'say',b:['🎉 Проверка пройдена!','📖 История «Самый неудачный день» 🌧️','Бывают такие дни… Но у кого-то есть Рыжий Боб 🐕']},
+{t:'read',intro:'📖 История «Самый неудачный день» 🌧️',qs:[
+ {q:'Алтай завтракал?',o:['✅ Да','❌ Нет'],a:1,h:"I didn't have breakfast.",why:'Нет, не успел.'},
+ {q:'Какая была погода?',o:['Дождливая','Солнечная','Снежная'],a:0,h:'It was rainy',why:'Был дождь 🌧️'},
+ {q:'Что он забыл в школе?',o:['Домашку','Зонтик','Обед'],a:0,h:'I forgot my homework.',why:'Домашку 😩'},
+ {q:'Кто сделал день хорошим?',o:['Боб','Мама','Учитель'],a:0,h:'Bob was there.',why:'Рыжий Боб 🐕❤️'}]}]},
+
+// ===== ТЕМА 7. Завтра =====
+{n:43,th:7,title:'will',sub:'будет',card:{t:'will',rows:[['I will play','я буду играть / поиграю'],['he will go','он пойдёт'],['it will be cold','будет холодно'],['will — у всех одинаково','🎉']],k:'will',note:'<b>will</b> + обычное слово = будущее 🚀'},
+ text:['Tomorrow will be a great day.','It will be sunny.','Bob and I will go to the park.','We will play with a ball.','Bob will be very happy! 🐕☀️'],
+ S:[
+{t:'choose',warm:1,q:'Вчера я играл',o:['Yesterday I played','Yesterday I play'],a:0,h:'Прошлое — -ed.',why:'Yesterday I played.'},
+{t:'say',b:['Прошлое ты знаешь. Сейчас — тоже 💪','А как сказать про <b>завтра</b>? 🚀']},
+{t:'secret',tiles:[['I','я'],WILL,['play','играть']],b:['🔑 Секрет: <b>will</b> + обычное слово = будущее.','<b>I will play</b> — я буду играть.<br><b>It will be cold</b> — будет холодно.','will у всех одинаковый — никаких хвостиков 🎉']},
+{t:'choose',q:'Я пойду в парк',o:['I will go to the park','I will went to the park','I will goes to the park'],a:0,h:'will + go.',why:'I will go to the park.'},
+{t:'build',q:'Она будет читать',bank:[['she','она'],WILL,['read','читать'],SX,ING],a:['she','will','read'],h:'will + read, без хвостиков.',why:'She will read.'},
+{t:'listen',say:'It will be sunny tomorrow',o:['Завтра будет солнечно','Сегодня солнечно','Вчера было солнечно'],a:0,h:'will be — будет.',why:'It will be sunny tomorrow.'},
+{t:'say',b:['⚠️ Стоп! Тут все ошибаются. Даже я. Особенно я 😅','После will — <b>никаких хвостиков</b>, даже у he!','❌ He will plays<br>✅ He will play']},
+{t:'choose',q:'Боб будет спать',o:['Bob will sleeps','Bob will sleep','Bob will sleeping'],a:1,h:'will + sleep.',why:'Bob will sleep.'},
+{t:'choose',q:'Будет холодно',o:['It will cold','It will be cold','It be cold'],a:1,h:'Будет = will be.',why:'It will be cold.'},
+{t:'build',q:'Мы будем играть в футбол',bank:[['we','мы'],WILL,['play','играть'],['football','футбол'],R],a:['we','will','play','football'],h:'We + will + play.',why:'We will play football.'},
+{t:'choose',rep:1,q:'Я не играл',o:["I didn't play","I didn't played"],a:0,h:"didn't + play.",why:"I didn't play."},
+{t:'read',intro:'📖 Мини-текст: планы на завтра ☀️',q:'Какая будет погода?',o:['Солнечная','Дождливая','Холодная'],a:0,h:'It will be sunny.',why:'Будет солнечно ☀️'}]},
+
+{n:44,th:7,title:"won't / Will you…?",sub:'не будет, вопросы',card:{t:"won't / Will…?",rows:[["I won't go",'я не пойду'],["it won't rain",'дождя не будет'],['Will you come?','ты придёшь?'],["Yes, I will. / No, I won't.",'да / нет']],k:'',note:"<b>will not</b> = <b>won't</b>. В вопросе will — вперёд"},
+ text:['— Bob, will you be good tomorrow?','— Yes, I will!',"— Will you eat my socks?","— No, I won't!",'— Promise?','— ...Maybe. 🧦😇'],
+ S:[
+{t:'choose',warm:1,q:'Будет холодно',o:['It will be cold','It will cold'],a:0,h:'will be.',why:'It will be cold.'},
+{t:'say',b:['Как сказать «Я <b>не</b> пойду» и «Ты придёшь?» 🤔','Всё как с клеем: not — после, вопрос — вперёд.']},
+{t:'secret',tiles:[['I','я'],WONT,['go','пойду']],b:["🔑 <b>will not</b> = <b>won't</b> (не будет).","<b>I won't go</b> — я не пойду.","Вопрос: <b>Will you come?</b> — ты придёшь?<br>Ответ: Yes, I will. / No, I won't."]},
+{t:'choose',q:'Я не буду спать',o:["I won't sleep","I will not sleeping","I don't will sleep"],a:0,h:"won't + sleep.",why:"I won't sleep."},
+{t:'build',qm:1,q:'Ты придёшь?',bank:[WILL,['you','ты'],['come','придёшь'],DO,['came','пришёл']],a:['will','you','come'],h:'Will — вперёд.',why:'Will you come?'},
+{t:'listen',say:"It won't rain",o:['Дождя не будет','Будет дождь','Дождь идёт'],a:0,h:"won't — не будет.",why:"It won't rain."},
+{t:'say',b:['⚠️ Ловушка! Только не повторяй за мной 🙈',"won't звучит как want (хотеть), но это другое слово!",'won\'t — «не будет», want — «хотеть»']},
+{t:'choose',q:'Will Bob be good? — Нет!',o:["No, he won't.","No, he doesn't.","No, he isn't."],a:0,h:'Вопрос с will — ответ с will.',why:"No, he won't."},
+{t:'choose',q:'Он не пойдёт в школу',o:["He won't go to school","He won't goes to school","He not will go to school"],a:0,h:"won't + go.",why:"He won't go to school."},
+{t:'choose',rep:1,q:'Ты видел Боба?',o:['Did you see Bob?','Did you saw Bob?'],a:0,h:'Did + see.',why:'Did you see Bob?'},
+{t:'read',intro:'📖 Мини-текст: обещание Боба 🤞',q:'Боб точно не будет есть носки?',o:['Точно','Может быть 😄'],a:1,h:'...Maybe.',why:'Maybe — может быть 😇🧦'}]},
+
+{n:45,th:7,title:'going to',sub:'собираюсь',card:{t:'going to',rows:[["I am going to play",'я собираюсь играть'],["he is going to swim",'он собирается плавать'],["they are going to eat",'они собираются есть'],['Look! It is going to rain','вот-вот пойдёт дождь']],k:'going to',note:'Клей + <b>going to</b> + обычное слово = план 📋'},
+ text:['Bob is going to have a birthday.','We are going to make a cake.','Steve is going to come.','Bob is going to eat the cake.','And then he is going to sleep. 🎂😴','Altai is going to write a new story about a robot. 🤖'],
+ S:[
+{t:'choose',warm:1,q:'Я не пойду',o:["I won't go","I won't went"],a:0,h:"won't + go.",why:"I won't go."},
+{t:'say',b:['Есть ещё один способ сказать про будущее 📋','Когда у тебя уже есть <b>план</b>: «Я собираюсь…»']},
+{t:'secret',tiles:[['I','я'],A,['going to','собираюсь'],['play','играть']],b:['🔑 Секрет: клей + <b>going to</b> + обычное слово = план.','<b>I am going to play</b> — я собираюсь играть.<br><b>She is going to swim</b> — она собирается плавать.']},
+{t:'choose',q:'Я собираюсь читать',o:['I am going to read','I going to read','I am going read'],a:0,h:'Клей + going to + read.',why:'I am going to read.'},
+{t:'build',q:'Он собирается плавать',bank:[['he','он'],IS,R,['going to','собирается'],['swim','плавать']],a:['he','is','going to','swim'],h:'He + is + going to + swim.',why:'He is going to swim.'},
+{t:'listen',say:'We are going to eat pizza',o:['Мы собираемся есть пиццу','Мы едим пиццу','Мы ели пиццу'],a:0,h:'going to — собираемся.',why:'We are going to eat pizza.'},
+{t:'say',b:['😳 Я вчера тут ошибся… ⚠️ Ловушка!','Без клея going to не работает!','❌ I going to play<br>✅ I <b>am</b> going to play']},
+{t:'choose',q:'Они собираются танцевать',o:['They going to dance','They are going to dance','They is going to dance'],a:1,h:'Клей у they — are.',why:'They are going to dance.'},
+{t:'choose',q:'Где ошибка? She is going to plays',o:['She','is','plays'],a:2,h:'После to — обычное слово.',why:'She is going to play.'},
+{t:'choose',rep:1,q:'Будет солнечно',o:['It will be sunny','It will sunny'],a:0,h:'will be.',why:'It will be sunny.'},
+{t:'read',intro:'📖 Мини-текст: день рождения Боба 🎂',q:'Что Боб собирается делать после торта?',o:['Спать','Бегать','Плавать'],a:0,h:'he is going to sleep',why:'Спать 😴'}]},
+
+{n:46,th:7,title:'will или going to?',sub:'решение или план',card:{t:'will или going to',rows:[['I am going to visit Grandma','план (решил заранее)'],['Oh, the phone! I will answer','решил прямо сейчас'],['It will be sunny (I think)','думаю, будет']],k:'',note:'План заранее — <b>going to</b>. Решил сейчас или думаю — <b>will</b>'},
+ text:['On Sunday we are going to visit Grandma.','Bob is going to come too.','— Oh no, it is raining!','— Don\'t worry, I will take an umbrella.','— And Bob?','— Bob will get wet! 🌧️🐕😂'],
+ S:[
+{t:'choose',warm:1,q:'Я собираюсь плавать',o:['I am going to swim','I going to swim'],a:0,h:'Клей + going to.',why:'I am going to swim.'},
+{t:'say',b:['Два будущих: <b>will</b> и <b>going to</b>. Какое когда? 🤔']},
+{t:'secret',tiles:[['going to','план'],WILL],b:['🔑 <b>going to</b> — план, решил заранее 📋<br>I am going to visit Grandma on Sunday.','<b>will</b> — решил прямо сейчас ⚡ или просто думаешь:<br>Oh, the phone! I will answer it.<br>I think it will rain.']},
+{t:'choose',q:'(Звонят в дверь) — Я открою!',o:["I will open it!","I am going to open it!"],a:0,h:'Решил прямо сейчас.',why:'I will open it!'},
+{t:'choose',q:'(Билеты уже куплены) Летом мы едем в Лондон',o:['We will go to London','We are going to go to London'],a:1,h:'План заранее.',why:'We are going to go to London.'},
+{t:'choose',q:'Думаю, завтра будет холодно',o:['I think it will be cold','I think it is going to cold'],a:0,h:'Думаю — will.',why:'I think it will be cold.'},
+{t:'say',b:['⚠️ Не бойся ошибиться!','Даже если перепутаешь will и going to — тебя всё равно поймут 😊','Главное — не забывать клей перед going to.']},
+{t:'listen',say:'I will help you',o:['Я помогу тебе','Я помогал тебе','Я помогаю тебе'],a:0,h:'will — будущее.',why:'I will help you.'},
+{t:'choose',q:'(Решили вчера) Мы будем делать торт',o:['We are going to make a cake','We will make a cake'],a:0,h:'Решили заранее — план.',why:'We are going to make a cake.'},
+{t:'choose',rep:1,q:'Он пришёл домой',o:['He came home','He comed home'],a:0,h:'come → came.',why:'He came home.'},
+{t:'read',intro:'📖 Мини-текст: в гости к бабушке 🌧️',q:'Что будет с Бобом?',o:['Он промокнет','Он останется дома','Он возьмёт зонт'],a:0,h:'Bob will get wet!',why:'Боб промокнет 😂'}]},
+
+{n:47,th:7,title:'Проверка + история',sub:'Мой план на каникулы',card:{t:'Тема 7',rows:[['I will play','будущее'],["I won't / Will you…?",'не / вопрос'],['I am going to play','план'],['will или going to','решил сейчас / план']],k:'',note:'Школьное название: <b>Future Simple</b> и <b>be going to</b> 🎓'},
+ text:['Next week is the holiday!','I am going to sleep a lot.','I am going to play football every day.','Mom says I will read books.','Hmm... maybe I will.','And Bob? Bob is going to be with me all the time! 🐕⚽'],
+ S:[
+{t:'say',b:['🏁 Проверка темы 7!','Потом — 📖 история «Мой план на каникулы» 🏖️']},
+{t:'choose',q:'Я буду играть',o:['I will play','I will plays','I will playing'],a:0,h:'will + play.',why:'I will play.'},
+{t:'choose',q:'Дождя не будет',o:["It won't rain","It doesn't will rain"],a:0,h:"won't.",why:"It won't rain."},
+{t:'build',qm:1,q:'Ты придёшь?',bank:[WILL,['you','ты'],['come','придёшь'],DO],a:['will','you','come'],h:'Will — вперёд.',why:'Will you come?'},
+{t:'choose',q:'Она собирается плавать',o:['She going to swim','She is going to swim'],a:1,h:'Клей!',why:'She is going to swim.'},
+{t:'choose',q:'(Звонят в дверь) — Я открою!',o:['I will open it!','I am going to open it!'],a:0,h:'Решил сейчас.',why:'I will open it!'},
+{t:'build',q:'Мы собираемся есть пиццу',bank:[['pizza','пиццу'],['we','мы'],R,['going to','собираемся'],['eat','есть'],IS],a:['we','are','going to','eat','pizza'],h:'We + are + going to + eat.',why:'We are going to eat pizza.'},
+{t:'say',b:['🎉 Проверка пройдена!','📖 История «Мой план на каникулы» 🏖️']},
+{t:'read',intro:'📖 История «Мой план на каникулы» 🏖️',qs:[
+ {q:'Что Алтай собирается делать каждый день?',o:['Играть в футбол','Читать','Спать до обеда'],a:0,h:'play football every day',why:'Играть в футбол ⚽'},
+ {q:'Кто говорит, что Алтай будет читать?',o:['Мама','Боб','Папа'],a:0,h:'Mom says…',why:'Мама 📚'},
+ {q:'Где будет Боб?',o:['Всё время с Алтаем','Дома','В парке'],a:0,h:'with me all the time',why:'Всё время рядом 🐕'}]}]},
+
+// ===== ТЕМА 8. Сравнения =====
+{n:48,th:8,title:'bigger',sub:'больше',card:{t:'-er',rows:[['big → bigger','больше'],['small → smaller','меньше'],['fast → faster','быстрее'],['tall → taller','выше'],['Bob is bigger than Steve','Боб больше, чем Стив']],k:'',note:'Сравниваем: хвостик <b>-er</b> + <b>than</b> (чем)'},
+ text:['Bob is bigger than Steve.','Steve is smaller than Bob.','But Steve is faster!','Bob is slower.','But Bob is funnier! 😄'],
+ S:[
+{t:'choose',warm:1,q:'Я буду читать',o:['I will read','I will reading'],a:0,h:'will + read.',why:'I will read.'},
+{t:'say',b:['Кто больше — Боб или Стив? 🐕🐕','Чтобы сравнивать, нужен новый хвостик!']},
+{t:'secret',tiles:[['big','большой'],ER],b:['🔑 Секрет: сравниваем — хвостик <b>-er</b>.','small → small<b>er</b> (меньше)<br>fast → fast<b>er</b> (быстрее)','«чем» — <b>than</b>: Bob is bigger <b>than</b> Steve.','🎩 big → bi<b>gg</b>er (короткое — буква ×2)']},
+{t:'choose',q:'выше: tall →',o:['taller','more tall','tallest'],a:0,h:'-er.',why:'taller.'},
+{t:'build',q:'Боб быстрее, чем кошка',bank:[['Bob','Боб'],IS,['fast','быстрый'],ER,['than','чем'],['a cat','кошка']],a:['Bob','is','fast','er','than','a cat'],h:'fast + er + than.',why:'Bob is faster than a cat.'},
+{t:'listen',say:'My bag is smaller than your bag',o:['Моя сумка меньше твоей','Моя сумка больше твоей','Твоя сумка маленькая'],a:0,h:'smaller — меньше.',why:'My bag is smaller than your bag.'},
+{t:'say',b:['🎩 Фокус: y в конце → <b>ier</b>:','funny → funn<b>ier</b><br>happy → happ<b>ier</b>']},
+{t:'choose',q:'смешнее: funny →',o:['funnyer','funnier','more funny'],a:1,h:'y → ier.',why:'funnier.'},
+{t:'say',b:['😱 Ой-ой! Я тут сам попался. ⚠️ Ловушка!','«чем» — это <b>than</b>, а не then и не that!','❌ bigger that Steve ✅ bigger than Steve']},
+{t:'choose',q:'Я выше, чем ты',o:['I am taller that you','I am taller than you','I am more tall than you'],a:1,h:'than — чем.',why:'I am taller than you.'},
+{t:'choose',rep:1,q:'Он собирается плавать',o:['He is going to swim','He going to swim'],a:0,h:'Клей!',why:'He is going to swim.'},
+{t:'read',intro:'📖 Мини-текст: Боб против Стива 🐕🆚🐕',q:'Кто быстрее?',o:['Стив','Боб'],a:0,h:'But Steve is faster!',why:'Стив быстрее.'}]},
+
+{n:49,th:8,title:'the biggest',sub:'самый',card:{t:'-est',rows:[['big → the biggest','самый большой'],['small → the smallest','самый маленький'],['fast → the fastest','самый быстрый'],['funny → the funniest','самый смешной']],k:'',note:'Самый = <b>the</b> + хвостик <b>-est</b>'},
+ text:['In the park there are three dogs.','Rex is the biggest.','Steve is the fastest.','Bob is the funniest.','And who is the happiest? Bob, of course! 🐕'],
+ S:[
+{t:'choose',warm:1,q:'Боб больше, чем Стив',o:['Bob is bigger than Steve','Bob is bigger that Steve'],a:0,h:'than.',why:'Bob is bigger than Steve.'},
+{t:'say',b:['Больше — bigger. А <b>самый</b> большой? 🏆']},
+{t:'secret',tiles:[['the','самый'],['big','большой'],EST],b:['🔑 Секрет: самый = <b>the</b> + хвостик <b>-est</b>.','<b>the biggest</b> — самый большой<br><b>the fastest</b> — самый быстрый','Фокусы те же: bi<b>gg</b>est, funn<b>iest</b>']},
+{t:'choose',q:'самый высокий',o:['the tallest','the taller','tallest the'],a:0,h:'the + est.',why:'the tallest.'},
+{t:'build',q:'Боб самый смешной',bank:[['Bob','Боб'],IS,['the','самый'],['funniest','смешной'],['funnier','смешнее']],a:['Bob','is','the','funniest'],h:'the + funniest.',why:'Bob is the funniest.'},
+{t:'listen',say:'This is the smallest cat',o:['Это самая маленькая кошка','Это маленькая кошка','Это кошка меньше'],a:0,h:'the smallest — самая маленькая.',why:'This is the smallest cat.'},
+{t:'say',b:['⚠️ Гав! Осторожно, ловушка. Я в неё уже падал… 🙈','Перед самым — всегда <b>the</b>!','❌ He is fastest ✅ He is <b>the</b> fastest']},
+{t:'choose',q:'Он самый быстрый',o:['He is fastest','He is the fastest','He is the faster'],a:1,h:'the + est.',why:'He is the fastest.'},
+{t:'choose',q:'Сравни: Стив быстрее / Стив самый быстрый',o:['faster / the fastest','fastest / the faster'],a:0,h:'er — сравнение, est — самый.',why:'faster / the fastest.'},
+{t:'choose',rep:1,q:'Я пойду в парк',o:['I will go to the park','I will went to the park'],a:0,h:'will + go.',why:'I will go to the park.'},
+{t:'read',intro:'📖 Мини-текст: три собаки в парке 🐕🐕🐕',q:'Кто самый большой?',o:['Рекс','Стив','Боб'],a:0,h:'Rex is the biggest.',why:'Рекс самый большой.'}]},
+
+{n:50,th:8,title:'more / the most',sub:'длинные слова',card:{t:'more / the most',rows:[['interesting → more interesting','интереснее'],['→ the most interesting','самый интересный'],['beautiful → more beautiful','красивее'],['→ the most beautiful','самый красивый']],k:'',note:'Длинное слово — не хвостик, а <b>more</b> / <b>the most</b>'},
+ text:['Football is interesting.','Computer games are more interesting.','But the most interesting thing...','is a walk with Bob! 🐕🌳'],
+ S:[
+{t:'choose',warm:1,q:'самый маленький',o:['the smallest','the smaller'],a:0,h:'the + est.',why:'the smallest.'},
+{t:'say',b:['Попробуй сказать «interestinger» 😵 Язык сломаешь!','Длинным словам хвостик не нужен — у них есть помощники.']},
+{t:'secret',tiles:[['more','более'],['interesting','интересный']],b:['🔑 Длинное слово: <b>more</b> — более, <b>the most</b> — самый.','<b>more interesting</b> — интереснее<br><b>the most interesting</b> — самый интересный']},
+{t:'choose',q:'интереснее',o:['interestinger','more interesting','most interesting'],a:1,h:'Длинное — more.',why:'more interesting.'},
+{t:'build',q:'Это самая красивая кошка',bank:[['this','это'],IS,['the most','самая'],['more','более'],['beautiful','красивая'],['cat','кошка']],a:['this','is','the most','beautiful','cat'],h:'the most + beautiful.',why:'This is the most beautiful cat.'},
+{t:'listen',say:'English is more interesting than maths',o:['Английский интереснее математики','Математика интереснее английского','Английский самый интересный'],a:0,h:'more interesting than…',why:'English is more interesting than maths.'},
+{t:'say',b:['⚠️ Стоп! Тут все ошибаются. Даже я. Особенно я 😅','Не используй и more, и хвостик сразу!','❌ more bigger ✅ bigger<br>❌ the most fastest ✅ the fastest']},
+{t:'choose',q:'больше',o:['more bigger','bigger','more big'],a:1,h:'Короткое — хвостик.',why:'bigger.'},
+{t:'choose',q:'самый интересный',o:['the most interesting','the interestingest','most interesting the'],a:0,h:'Длинное — the most.',why:'the most interesting.'},
+{t:'choose',rep:1,q:'Он не придёт',o:["He won't come","He won't comes"],a:0,h:"won't + come.",why:"He won't come."},
+{t:'read',intro:'📖 Мини-текст: что интереснее всего? 🤔',q:'Что самое интересное?',o:['Прогулка с Бобом','Футбол','Компьютерные игры'],a:0,h:'the most interesting thing… a walk with Bob',why:'Прогулка с Бобом 🐕'}]},
+
+{n:51,th:8,title:'better / the best',sub:'хитрые сравнения',card:{t:'хитрецы',rows:[['good → better → the best','хороший → лучше → лучший'],['bad → worse → the worst','плохой → хуже → худший']],k:'',note:'Хитрецы 🎭 — их надо запомнить'},
+ text:['My pizza is good.','Mom\'s pizza is better.','Grandma\'s pizza is the best!','But Bob says...','his food is the best food in the world! 🐕🍖'],
+ S:[
+{t:'choose',warm:1,q:'интереснее',o:['more interesting','interestinger'],a:0,h:'more.',why:'more interesting.'},
+{t:'say',b:['Два самых частых слова — хитрецы 🎭','good (хороший) и bad (плохой) меняются целиком!']},
+{t:'secret',tiles:[['better','лучше']],b:['🔑 good → <b>better</b> → <b>the best</b><br>(хороший → лучше → лучший)','bad → <b>worse</b> → <b>the worst</b><br>(плохой → хуже → худший)']},
+{t:'choose',q:'лучше',o:['gooder','better','more good'],a:1,h:'Хитрец.',why:'better.'},
+{t:'choose',q:'самый плохой',o:['the baddest','the worst','the most bad'],a:1,h:'bad → the worst.',why:'the worst.'},
+{t:'build',q:'Ты лучший друг',bank:[['you','ты'],R,['the best','лучший'],['better','лучше'],['friend','друг']],a:['you','are','the best','friend'],h:'the best.',why:'You are the best friend.'},
+{t:'listen',say:'Today is worse than yesterday',o:['Сегодня хуже, чем вчера','Сегодня лучше, чем вчера','Сегодня самый плохой день'],a:0,h:'worse — хуже.',why:'Today is worse than yesterday.'},
+{t:'say',b:['⚠️ Ловушка! Только не повторяй за мной 🙈','❌ gooder, more good, the goodest<br>✅ better, the best']},
+{t:'choose',q:'Пицца мамы лучше',o:["Mom's pizza is gooder","Mom's pizza is better","Mom's pizza is more good"],a:1,h:'good → better.',why:"Mom's pizza is better."},
+{t:'choose',rep:1,q:'Мы собираемся играть',o:['We are going to play','We going to play'],a:0,h:'Клей!',why:'We are going to play.'},
+{t:'read',intro:'📖 Мини-текст: чья пицца лучше? 🍕',q:'Чья пицца самая лучшая?',o:['Бабушки','Мамы','Моя'],a:0,h:"Grandma's pizza is the best!",why:'Бабушкина 👵🍕'}]},
+
+{n:52,th:8,title:'Проверка + история',sub:'Чемпионат животных',card:{t:'Тема 8',rows:[['bigger than','больше, чем'],['the biggest','самый большой'],['more / the most interesting','длинные слова'],['better, the best / worse, the worst','хитрецы']],k:'',note:'Школьное название: <b>comparatives</b> и <b>superlatives</b> 🎓'},
+ text:['Today is the Animal Championship! 🏆','The elephant is the biggest.','The cheetah is the fastest.','The giraffe is the tallest.','The parrot is the noisiest.','And the winner of "The Best Friend" is...','Ginger Bob! 🐕🥇'],
+ S:[
+{t:'say',b:['🏁 Проверка темы 8!','Потом — 📖 история «Чемпионат животных» 🏆']},
+{t:'choose',q:'быстрее',o:['faster','more fast','fastest'],a:0,h:'-er.',why:'faster.'},
+{t:'choose',q:'Я выше, чем ты',o:['I am taller than you','I am taller that you'],a:0,h:'than.',why:'I am taller than you.'},
+{t:'build',q:'Боб самый смешной',bank:[['Bob','Боб'],IS,['the','самый'],['funniest','смешной'],['funnier','смешнее']],a:['Bob','is','the','funniest'],h:'the + iest.',why:'Bob is the funniest.'},
+{t:'choose',q:'самый интересный',o:['the most interesting','the interestingest'],a:0,h:'Длинное — the most.',why:'the most interesting.'},
+{t:'choose',q:'лучше',o:['better','gooder'],a:0,h:'Хитрец.',why:'better.'},
+{t:'choose',q:'самый плохой',o:['the worst','the baddest'],a:0,h:'Хитрец.',why:'the worst.'},
+{t:'say',b:['🎉 Проверка пройдена!','📖 История «Чемпионат животных» 🏆']},
+{t:'read',intro:'📖 История «Чемпионат животных» 🏆',qs:[
+ {q:'Кто самый быстрый?',o:['Гепард','Слон','Жираф'],a:0,h:'cheetah is the fastest',why:'Гепард 🐆'},
+ {q:'Кто самый высокий?',o:['Жираф','Слон','Попугай'],a:0,h:'giraffe is the tallest',why:'Жираф 🦒'},
+ {q:'Кто выиграл «Лучший друг»?',o:['Рыжий Боб','Попугай','Гепард'],a:0,h:'Ginger Bob!',why:'Рыжий Боб 🐕🥇'}]}]},
+
+// ===== ТЕМА 9. Могу и должен =====
+{n:53,th:9,title:'can',sub:'могу, умею',card:{t:'can',rows:[['I can swim','я умею плавать'],["he can't fly",'он не умеет летать'],['Can you dance?','ты умеешь танцевать?'],["Yes, I can. / No, I can't.",'да / нет']],k:'',note:'<b>can</b> + обычное слово. Без хвостиков, у всех одинаково'},
+ text:['Bob can run fast.','He can swim.','He can jump high.',"But he can't read.","And he can't fly. 🐕✈️❌",'Altai can play the piano. 🎹',"Steve can't! 🐶"],
+ S:[
+{t:'choose',warm:1,q:'самый лучший',o:['the best','the goodest'],a:0,h:'Хитрец.',why:'the best.'},
+{t:'say',b:['Что ты <b>умеешь</b>? Плавать? Танцевать? 🏊💃','Для этого есть маленькое сильное слово!']},
+{t:'secret',tiles:[['I','я'],['can','умею'],['swim','плавать']],b:['🔑 <b>can</b> — могу, умею.','<b>I can swim</b> — я умею плавать.<br><b>He can\'t fly</b> — он не умеет летать.','Вопрос: <b>Can you…?</b>']},
+{t:'choose',q:'Я умею танцевать',o:['I can dance','I can to dance','I can dancing'],a:0,h:'can + dance.',why:'I can dance.'},
+{t:'build',q:'Она не умеет плавать',bank:[['she','она'],["can't",'не умеет'],['swim','плавать'],SX,DOESNT],a:['she',"can't",'swim'],h:"can't + swim.",why:"She can't swim."},
+{t:'choose',q:'Ты умеешь кататься на велосипеде?',o:['Can you ride a bike?','Do you can ride a bike?','You can ride a bike?'],a:0,h:'Can — вперёд.',why:'Can you ride a bike?'},
+{t:'listen',say:"Bob can't read",o:['Боб не умеет читать','Боб умеет читать','Боб не хочет читать'],a:0,h:"can't — не умеет.",why:"Bob can't read."},
+{t:'say',b:['😳 Я вчера тут ошибся… ⚠️ Ловушка!','После can — <b>никаких хвостиков и to</b>!','❌ He cans swim ❌ He can swims ❌ I can to swim<br>✅ He can swim']},
+{t:'choose',q:'Он умеет прыгать',o:['He cans jump','He can jumps','He can jump'],a:2,h:'can + jump.',why:'He can jump.'},
+{t:'choose',q:'Can you swim? — Да!',o:['Yes, I can.','Yes, I do.','Yes, I am.'],a:0,h:'Вопрос с can — ответ с can.',why:'Yes, I can.'},
+{t:'choose',rep:1,q:'Боб больше, чем Стив',o:['Bob is bigger than Steve','Bob is more big than Steve'],a:0,h:'-er.',why:'Bob is bigger than Steve.'},
+{t:'read',intro:'📖 Мини-текст: что умеет Боб 🐕',q:'Боб умеет летать?',o:['✅ Да','❌ Нет'],a:1,h:"he can't fly",why:'Не умеет ✈️❌'}]},
+
+{n:54,th:9,title:'must',sub:'должен',card:{t:'must',rows:[['I must go','я должен идти'],['You must be quiet','ты должен вести себя тихо'],["You mustn't run here",'здесь нельзя бегать']],k:'',note:"<b>must</b> — должен. <b>mustn't</b> — нельзя!"},
+ text:['Rules for Bob:','You must sit.','You must wait.',"You mustn't eat socks!","You mustn't sleep on my bed!",'Bob: Rules? What rules? 😇','Gulnur apai says: You must read every day! 📚'],
+ S:[
+{t:'choose',warm:1,q:'Я не умею летать',o:["I can't fly","I don't can fly"],a:0,h:"can't.",why:"I can't fly."},
+{t:'say',b:['В школе, дома, на дороге — везде есть правила 📋','Как сказать «должен» и «нельзя»?']},
+{t:'secret',tiles:[['you','ты'],['must','должен'],['sit','сидеть']],b:['🔑 <b>must</b> — должен.','<b>You must sit.</b> — ты должен сидеть.',"<b>mustn't</b> — нельзя!<br><b>You mustn't run here.</b> — здесь нельзя бегать."]},
+{t:'choose',q:'Я должен идти',o:['I must go','I must to go','I must going'],a:0,h:'must + go.',why:'I must go.'},
+{t:'build',q:'Нельзя есть носки!',bank:[['you','ты'],["mustn't",'нельзя'],['must','должен'],['eat','есть'],['socks','носки']],a:['you',"mustn't",'eat','socks'],h:"Нельзя — mustn't.",why:"You mustn't eat socks!"},
+{t:'listen',say:'You must be quiet',o:['Ты должен вести себя тихо','Ты тихий','Нельзя шуметь'],a:0,h:'must — должен.',why:'You must be quiet.'},
+{t:'say',b:['😱 Ой-ой! Я тут сам попался. ⚠️ Ловушка!',"mustn't — это <b>нельзя</b>, а не «не обязательно»!","You mustn't = нельзя ⛔"]},
+{t:'choose',q:'В классе нельзя бегать',o:["You mustn't run in class","You must run in class","You don't must run in class"],a:0,h:"Нельзя — mustn't.",why:"You mustn't run in class."},
+{t:'choose',q:'Он должен спать',o:['He musts sleep','He must sleep','He must sleeps'],a:1,h:'Без хвостиков.',why:'He must sleep.'},
+{t:'choose',rep:1,q:'Ты умеешь плавать?',o:['Can you swim?','Do you can swim?'],a:0,h:'Can — вперёд.',why:'Can you swim?'},
+{t:'read',intro:'📖 Мини-текст: правила для Боба 📋',q:'Что Бобу нельзя?',o:['Есть носки','Сидеть','Ждать'],a:0,h:"You mustn't eat socks!",why:'Носки есть нельзя 🧦⛔'}]},
+
+{n:55,th:9,title:'should',sub:'стоит, следует',card:{t:'should',rows:[['You should sleep','тебе стоит поспать'],["You shouldn't eat so much",'тебе не стоит столько есть'],['Should I go?','мне стоит пойти?']],k:'',note:'<b>should</b> — совет. Мягче, чем must 🙂'},
+ text:['Bob is tired.','He should sleep.','Bob is hungry.','He should eat.','Bob ate ten sausages.',"He shouldn't eat so much! 🌭🌭🌭😵"],
+ S:[
+{t:'choose',warm:1,q:'Нельзя бегать здесь',o:["You mustn't run here","You must run here"],a:0,h:"mustn't.",why:"You mustn't run here."},
+{t:'say',b:['must — строгий: «должен!» 😠','А если просто дать <b>совет</b>? 🙂']},
+{t:'secret',tiles:[['you','ты'],['should','стоит'],['sleep','поспать']],b:['🔑 <b>should</b> — стоит, следует (совет).','<b>You should sleep.</b> — тебе стоит поспать.',"<b>You shouldn't eat so much.</b> — тебе не стоит столько есть."]},
+{t:'choose',q:'Тебе стоит прочитать эту книгу',o:['You should read this book','You should to read this book','You should reads this book'],a:0,h:'should + read.',why:'You should read this book.'},
+{t:'build',q:'Ему не стоит есть так много',bank:[['he','он'],["shouldn't",'не стоит'],['eat','есть'],SX,['so much','так много']],a:['he',"shouldn't",'eat','so much'],h:"shouldn't + eat.",why:"He shouldn't eat so much."},
+{t:'listen',say:'You should drink water',o:['Тебе стоит пить воду','Ты должен пить воду','Ты пьёшь воду'],a:0,h:'should — совет.',why:'You should drink water.'},
+{t:'say',b:['Как выбрать? 🤔','<b>must</b> — правило, приказ ⛔<br><b>should</b> — добрый совет 🙂']},
+{t:'choose',q:'(Совет другу) Тебе стоит отдохнуть',o:['You should rest','You must rest'],a:0,h:'Совет.',why:'You should rest.'},
+{t:'choose',q:'(Правило в бассейне) Ты должен принять душ',o:['You must take a shower','You should take a shower'],a:0,h:'Правило.',why:'You must take a shower.'},
+{t:'choose',rep:1,q:'Я должен идти',o:['I must go','I must to go'],a:0,h:'must + go.',why:'I must go.'},
+{t:'read',intro:'📖 Мини-текст: советы для Боба 🌭',q:'Сколько сосисок съел Боб?',o:['Десять','Две','Одну'],a:0,h:'ten sausages',why:'Десять 😵'}]},
+
+{n:56,th:9,title:'have to',sub:'приходится',card:{t:'have to',rows:[['I have to go to school','мне надо идти в школу'],['He has to wake up early','ему приходится рано вставать'],["You don't have to come",'тебе не обязательно приходить']],k:'',note:"<b>have to</b> — надо, приходится. <b>don't have to</b> — не обязательно"},
+ text:['Every morning I have to wake up early.','I have to go to school.','Bob doesn\'t have to go to school.',"He doesn't have to do homework.",'Lucky Bob! 🐕😴'],
+ S:[
+{t:'choose',warm:1,q:'Тебе стоит поспать',o:['You should sleep','You should to sleep'],a:0,h:'should + sleep.',why:'You should sleep.'},
+{t:'say',b:['Иногда что-то <b>приходится</b> делать, даже если не хочешь 😩','Например, вставать в школу!']},
+{t:'secret',tiles:[['I','я'],['have to','надо'],['go','идти']],b:['🔑 <b>have to</b> — надо, приходится.','<b>I have to go.</b> — мне надо идти.<br><b>He has to</b> — у he, she, it.',"<b>don't have to</b> — <b>не обязательно</b>."]},
+{t:'choose',q:'Мне надо делать домашку',o:['I have to do homework','I have do homework','I has to do homework'],a:0,h:'have to.',why:'I have to do homework.'},
+{t:'build',q:'Ей приходится рано вставать',bank:[['she','она'],['has to','приходится'],['have to','надо'],['wake up','вставать'],['early','рано']],a:['she','has to','wake up','early'],h:'She — has to.',why:'She has to wake up early.'},
+{t:'listen',say:"You don't have to come",o:['Тебе не обязательно приходить','Тебе нельзя приходить','Ты должен прийти'],a:0,h:"don't have to — не обязательно.",why:"You don't have to come."},
+{t:'say',b:['⚠️ Главная ловушка темы!',"<b>mustn't</b> — нельзя ⛔<br><b>don't have to</b> — не обязательно 🤷","You mustn't go = тебе нельзя идти<br>You don't have to go = можешь не идти"]},
+{t:'choose',q:'(Суббота!) Мне не обязательно идти в школу',o:["I don't have to go to school","I mustn't go to school"],a:0,h:'Не обязательно.',why:"I don't have to go to school."},
+{t:'choose',q:'Боб не обязан делать домашку',o:["Bob doesn't have to do homework","Bob mustn't do homework"],a:0,h:'Не обязательно.',why:"Bob doesn't have to do homework."},
+{t:'choose',rep:1,q:'Он не умеет летать',o:["He can't fly","He doesn't can fly"],a:0,h:"can't.",why:"He can't fly."},
+{t:'read',intro:'📖 Мини-текст: счастливчик Боб 😴',q:'Бобу надо в школу?',o:['✅ Да','❌ Нет'],a:1,h:"Bob doesn't have to go to school.",why:'Не надо. Везёт же! 🐕'}]},
+
+{n:57,th:9,title:'Проверка + история',sub:'Школа роботов',card:{t:'Тема 9',rows:[['can / can\'t','умею / не умею'],["must / mustn't",'должен / нельзя'],["should / shouldn't",'стоит / не стоит'],["have to / don't have to",'надо / не обязательно']],k:'',note:'Школьное название: <b>modal verbs</b> 🎓'},
+ text:['Welcome to the Robot School! 🤖','Here robots can fly.','But they mustn\'t fly in class.','They have to charge every night.','They should be kind to people.',"They don't have to eat. 🍕❌",'Robo-Bolt says: You can be the best robots! 🤖🏆'],
+ S:[
+{t:'say',b:['🏁 Проверка темы 9!','Потом — 📖 история «Школа роботов» 🤖']},
+{t:'choose',q:'Я умею плавать',o:['I can swim','I can to swim','I can swims'],a:0,h:'can + swim.',why:'I can swim.'},
+{t:'choose',q:'Здесь нельзя бегать',o:["You mustn't run here","You don't have to run here"],a:0,h:'Нельзя.',why:"You mustn't run here."},
+{t:'build',q:'Тебе стоит поспать',bank:[['you','ты'],['should','стоит'],['must','должен'],['sleep','поспать']],a:['you','should','sleep'],h:'Совет.',why:'You should sleep.'},
+{t:'choose',q:'Ему приходится рано вставать',o:['He has to wake up early','He have to wake up early'],a:0,h:'He — has to.',why:'He has to wake up early.'},
+{t:'choose',q:'Тебе не обязательно приходить',o:["You don't have to come","You mustn't come"],a:0,h:'Не обязательно.',why:"You don't have to come."},
+{t:'choose',q:'Ты умеешь танцевать?',o:['Can you dance?','Do you can dance?'],a:0,h:'Can — вперёд.',why:'Can you dance?'},
+{t:'say',b:['🎉 Проверка пройдена!','📖 История «Школа роботов» 🤖 Её директор — робот Робо-Болт!']},
+{t:'read',intro:'📖 История Алтая «Школа роботов» 🤖 Её тоже сочинил Алтай!',qs:[
+ {q:'Роботы умеют летать?',o:['✅ Да','❌ Нет'],a:0,h:'robots can fly',why:'Умеют.'},
+ {q:'Где роботам нельзя летать?',o:['В классе','На улице','Дома'],a:0,h:"mustn't fly in class",why:'В классе ⛔'},
+ {q:'Роботам надо есть?',o:['✅ Да','❌ Нет'],a:1,h:"They don't have to eat.",why:'Не обязательно 🍕❌'}]}]},
+
+// ===== ТЕМА 10. Уже сделал =====
+{n:58,th:10,title:'I have done',sub:'уже сделал',card:{t:'have + done',rows:[['I have finished','я закончил (уже)'],['we have eaten','мы поели'],['they have gone','они ушли'],['play → played, eat → eaten','третья форма']],k:'',note:'<b>have</b> + третья форма = результат важен сейчас ✅'},
+ text:['Mom: Have you done your homework?','Me: Yes, I have finished it!','Mom: And where is it?','Me: Hmm... Bob has eaten it. 🐕📄','Mom: Again?! 😂','Altai has written three robot stories.','Just like Mom! 📚'],
+ S:[
+{t:'choose',warm:1,q:'Мне надо идти',o:['I have to go','I have go'],a:0,h:'have to.',why:'I have to go.'},
+{t:'say',b:['Последнее время курса! 🏁','Как сказать «Я <b>уже</b> сделал» — когда важно, что дело сделано прямо сейчас ✅']},
+{t:'secret',tiles:[['I','я'],HAVE,['finished','закончил']],b:['🔑 Секрет: <b>have</b> + третья форма действия.','Обычные слова: + <b>-ed</b> (как в прошлом): finish → <b>finished</b>, play → <b>played</b>','Хитрецы — своя форма: eat → <b>eaten</b>, go → <b>gone</b>, do → <b>done</b>, see → <b>seen</b>']},
+{t:'choose',q:'Я закончил',o:['I have finished','I have finish','I finished have'],a:0,h:'have + finished.',why:'I have finished.'},
+{t:'build',q:'Мы поели',bank:[['we','мы'],HAVE,['eaten','поели'],['ate','съели'],HAS],a:['we','have','eaten'],h:'eat → eaten.',why:'We have eaten.'},
+{t:'listen',say:'They have gone',o:['Они ушли','Они идут','Они пойдут'],a:0,h:'gone — ушли.',why:'They have gone.'},
+{t:'say',b:['⚠️ Гав! Осторожно, ловушка. Я в неё уже падал… 🙈','У хитрецов третья форма — не такая, как прошлое!','eat → ate → <b>eaten</b><br>go → went → <b>gone</b><br>❌ I have ate ✅ I have eaten']},
+{t:'choose',q:'Я сделал домашку',o:['I have did my homework','I have done my homework','I have do my homework'],a:1,h:'do → done.',why:'I have done my homework.'},
+{t:'choose',q:'Я видел этот фильм',o:['I have saw this film','I have seen this film'],a:1,h:'see → seen.',why:'I have seen this film.'},
+{t:'build',q:'Они закончили',bank:[['they','они'],HAVE,HAS,['finished','закончили']],a:['they','have','finished'],h:'They — have.',why:'They have finished.'},
+{t:'choose',rep:1,q:'Тебе стоит пить воду',o:['You should drink water','You should to drink water'],a:0,h:'should + drink.',why:'You should drink water.'},
+{t:'read',intro:'📖 Мини-текст: где домашка? 📄🐕',q:'Что случилось с домашкой?',o:['Боб её съел','Она в сумке','Мама её взяла'],a:0,h:'Bob has eaten it.',why:'Боб съел. Опять 😂'}]},
+
+{n:59,th:10,title:'he has done',sub:'у he, she — has',card:{t:'has',rows:[['he has eaten','он поел'],['she has gone','она ушла'],['Bob has found a bone','Боб нашёл кость'],["I haven't / he hasn't",'не (ещё)'],['Have you…? / Has he…?','вопрос']],k:'',note:'У he, she, it — <b>has</b> (как хвостик -s!)'},
+ text:['Oh no! Bob has run away!','Has he gone to the park?',"No, he hasn't.",'Has he gone to the shop?','Yes! He has found the sausages! 🌭🐕'],
+ S:[
+{t:'choose',warm:1,q:'Я сделал домашку',o:['I have done my homework','I have did my homework'],a:0,h:'done.',why:'I have done my homework.'},
+{t:'say',b:['Помнишь хвостик -s у he? И has got у he?','Тут то же самое 😉']},
+{t:'secret',tiles:[['he','он'],HAS,['eaten','поел']],b:['🔑 У <b>he, she, it</b> — <b>has</b>.','<b>He has eaten.</b> — он поел.',"Не: <b>haven't / hasn't</b>. Вопрос: <b>Have you…? Has he…?</b>"]},
+{t:'choose',q:'Она ушла',o:['She have gone','She has gone','She has went'],a:1,h:'She — has gone.',why:'She has gone.'},
+{t:'build',q:'Боб нашёл кость',bank:[['Bob','Боб'],HAS,HAVE,['found','нашёл'],AA,['bone','кость']],a:['Bob','has','found','a','bone'],h:'Bob = he → has.',why:'Bob has found a bone.'},
+{t:'choose',q:'Я ещё не поел',o:["I haven't eaten","I hasn't eaten","I don't have eaten"],a:0,h:"I → haven't.",why:"I haven't eaten."},
+{t:'build',qm:1,q:'Ты закончил?',bank:[HAVE,['you','ты'],['finished','закончил'],DID,HAS],a:['have','you','finished'],h:'Have — вперёд.',why:'Have you finished?'},
+{t:'listen',say:"He hasn't done his homework",o:['Он не сделал домашку','Он сделал домашку','Он делает домашку'],a:0,h:"hasn't — не.",why:"He hasn't done his homework."},
+{t:'say',b:['⚠️ Стоп! Тут все ошибаются. Даже я. Особенно я 😅','У has хвостик уже есть — у действия его нет!','❌ He has eatens ✅ He has eaten']},
+{t:'choose',q:'Has Bob eaten? — Да!',o:['Yes, he has.','Yes, he did.','Yes, he is.'],a:0,h:'Вопрос с has — ответ с has.',why:'Yes, he has.'},
+{t:'choose',rep:1,q:'Мне не обязательно идти',o:["I don't have to go","I mustn't go"],a:0,h:'Не обязательно.',why:"I don't have to go."},
+{t:'read',intro:'📖 Мини-текст: Боб сбежал! 🏃🐕',q:'Куда убежал Боб?',o:['В магазин','В парк','В школу'],a:0,h:'gone to the shop? Yes!',why:'В магазин за сосисками 🌭'}]},
+
+{n:60,th:10,title:'ever / never',sub:'когда-нибудь',card:{t:'ever / never',rows:[['Have you ever been to London?','ты когда-нибудь был в Лондоне?'],['I have never seen a whale','я никогда не видел кита'],['been — был (где-то)','go → been']],k:'',note:'<b>ever</b> — когда-нибудь (в вопросе). <b>never</b> — никогда'},
+ text:['Have you ever seen a dog in a hat?','I have! 🎩🐕','Bob has never worn a hat before.','But today is his birthday!','Now he has a hat, a cake and a lot of friends! 🎂'],
+ S:[
+{t:'choose',warm:1,q:'Она ушла',o:['She has gone','She have gone'],a:0,h:'She — has.',why:'She has gone.'},
+{t:'say',b:['Ты когда-нибудь видел кита? 🐋','Самый частый вопрос про жизненный опыт!']},
+{t:'secret',tiles:[HAVE,['you','ты'],['ever','когда-нибудь'],['seen','видел']],b:['🔑 <b>Have you ever…?</b> — ты когда-нибудь…?','<b>I have never…</b> — я никогда не…','Где-то был — <b>been</b>: Have you ever <b>been</b> to London?']},
+{t:'choose',q:'Ты когда-нибудь был в Лондоне?',o:['Have you ever been to London?','Did you ever went to London?','Have you ever go to London?'],a:0,h:'Have + ever + been.',why:'Have you ever been to London?'},
+{t:'build',q:'Я никогда не видел кита',bank:[['I','я'],HAVE,['never','никогда'],['seen','видел'],AA,['whale','кита'],DONT],a:['I','have','never','seen','a','whale'],h:'have + never + seen.',why:'I have never seen a whale.'},
+{t:'listen',say:'She has never eaten sushi',o:['Она никогда не ела суши','Она часто ест суши','Она ела суши вчера'],a:0,h:'never — никогда.',why:'She has never eaten sushi.'},
+{t:'say',b:['⚠️ Ловушка! Только не повторяй за мной 🙈','never уже значит «не»!',"❌ I haven't never seen ✅ I have never seen"]},
+{t:'choose',q:'Я никогда не летал на самолёте',o:['I have never flown on a plane',"I haven't never flown on a plane"],a:0,h:'never уже «не».',why:'I have never flown on a plane.'},
+{t:'choose',q:'Have you ever eaten snails? — Нет, никогда!',o:['No, never!','No, I didn\'t ever!','No, I am never!'],a:0,h:'Коротко — No, never!',why:'No, never! 🐌'},
+{t:'choose',rep:1,q:'Боб нашёл кость',o:['Bob has found a bone','Bob have found a bone'],a:0,h:'Bob — has.',why:'Bob has found a bone.'},
+{t:'read',intro:'📖 Мини-текст: собака в шляпе 🎩',q:'Почему Боб в шляпе?',o:['У него день рождения','Холодно','Он идёт в школу'],a:0,h:'today is his birthday',why:'День рождения 🎂'}]},
+
+{n:61,th:10,title:'already / yet',sub:'уже / ещё',card:{t:'already / yet',rows:[['I have already eaten','я уже поел'],["I haven't eaten yet",'я ещё не поел'],['Have you finished yet?','ты уже закончил?']],k:'',note:'<b>already</b> — уже (в середине). <b>yet</b> — ещё / уже? (в конце)'},
+ text:['— Bob, have you eaten yet?','— Yes, I have already eaten!','— Have you had a walk yet?',"— No, I haven't walked yet.",'— OK, let\'s go! 🐕🌳','— Gulnur apai: Altai, have you finished?','— Yes, I have already finished! ✅'],
+ S:[
+{t:'choose',warm:1,q:'Ты когда-нибудь был в Лондоне?',o:['Have you ever been to London?','Did you ever been to London?'],a:0,h:'Have + ever + been.',why:'Have you ever been to London?'},
+{t:'say',b:['Уже сделал? Ещё нет? ⏳','Два маленьких слова для этого.']},
+{t:'secret',tiles:[['already','уже'],['yet','ещё']],b:['🔑 <b>already</b> — уже. Ставим между have и действием:<br>I have <b>already</b> eaten.','<b>yet</b> — ещё (с «не») и уже? (в вопросе). Ставим <b>в конец</b>:<br>I haven\'t eaten <b>yet</b>. Have you finished <b>yet</b>?']},
+{t:'choose',q:'Я уже закончил',o:['I have already finished','I have finished already yet','I already have finish'],a:0,h:'have + already + finished.',why:'I have already finished.'},
+{t:'build',q:'Я ещё не поел',bank:[['I',"я"],["haven't",'не'],['eaten','поел'],['yet','ещё'],['already','уже']],a:['I',"haven't",'eaten','yet'],h:'yet — в конце.',why:"I haven't eaten yet."},
+{t:'listen',say:'Have you done it yet?',o:['Ты уже сделал это?','Ты сделал это вчера?','Ты делаешь это?'],a:0,h:'yet в вопросе — уже?',why:'Have you done it yet?'},
+{t:'say',b:['😳 Я вчера тут ошибся… ⚠️ Ловушка!','yet — <b>в конце</b>, already — <b>в середине</b>.','❌ I haven\'t yet eaten ✅ I haven\'t eaten yet']},
+{t:'choose',q:'Она ещё не пришла',o:["She hasn't come yet","She hasn't yet come","She hasn't come already"],a:0,h:'yet — в конце.',why:"She hasn't come yet."},
+{t:'choose',q:'Боб уже нашёл мяч',o:['Bob has already found the ball','Bob has found yet the ball'],a:0,h:'already — в середине.',why:'Bob has already found the ball.'},
+{t:'choose',rep:1,q:'Я никогда не видел кита',o:['I have never seen a whale',"I haven't never seen a whale"],a:0,h:'never.',why:'I have never seen a whale.'},
+{t:'read',intro:'📖 Мини-текст: Боб и прогулка 🌳',q:'Боб уже гулял?',o:['✅ Да','❌ Нет'],a:1,h:"I haven't walked yet.",why:'Ещё нет — пошли гулять! 🐕'}]},
+
+{n:62,th:10,title:'Perfect или Past?',sub:'когда — важно!',card:{t:'Perfect или Past',rows:[['I have seen Bob','видел (когда — неважно)'],['I saw Bob yesterday','видел вчера (время есть!)'],['yesterday, ago, last…','→ Past (saw)'],['ever, never, already, yet','→ Perfect (have seen)']],k:'',note:'Есть «когда» — Past. Нет «когда», важен результат — Perfect'},
+ text:['I have lost my sock. 🧦','I saw it yesterday on the bed.','Bob has eaten something.','He ate something an hour ago...','Hmm. I think I know where my sock is! 🐕😂'],
+ S:[
+{t:'choose',warm:1,q:'Я ещё не поел',o:["I haven't eaten yet","I haven't yet eaten"],a:0,h:'yet — в конце.',why:"I haven't eaten yet."},
+{t:'say',b:['I saw или I have seen? Оба — «я видел» 🤔','Как выбрать? Ищи слово <b>КОГДА</b>!']},
+{t:'secret',tiles:[['yesterday','вчера'],['ever','когда-нибудь']],b:['🔑 Есть точное время (<b>yesterday, ago, last week</b>) → Past: I <b>saw</b> Bob yesterday.','Времени нет, важен результат или опыт (<b>ever, never, already, yet</b>) → Perfect: I <b>have seen</b> Bob.']},
+{t:'choose',q:'Я видел Боба вчера',o:['I saw Bob yesterday','I have seen Bob yesterday'],a:0,h:'yesterday — время есть.',why:'I saw Bob yesterday.'},
+{t:'choose',q:'Я уже видел этот фильм',o:['I already saw this film yesterday','I have already seen this film'],a:1,h:'already — Perfect.',why:'I have already seen this film.'},
+{t:'choose',q:'Он пришёл час назад',o:['He has come an hour ago','He came an hour ago'],a:1,h:'ago — Past.',why:'He came an hour ago.'},
+{t:'say',b:['⚠️ Главная ловушка!','Perfect <b>не дружит</b> с yesterday и ago!','❌ I have eaten yesterday<br>✅ I ate yesterday']},
+{t:'choose',q:'Где ошибка? I have finished it two days ago',o:['have finished','two days ago','it'],a:0,h:'ago — нужен Past.',why:'I finished it two days ago.'},
+{t:'listen',say:'Have you ever been to Paris?',o:['Ты когда-нибудь был в Париже?','Ты был в Париже вчера?','Ты поедешь в Париж?'],a:0,h:'ever — опыт.',why:'Have you ever been to Paris?'},
+{t:'choose',rep:1,q:'Боб уже нашёл мяч',o:['Bob has already found the ball','Bob already has find the ball'],a:0,h:'has + already + found.',why:'Bob has already found the ball.'},
+{t:'read',intro:'📖 Мини-текст: где мой носок? 🧦',q:'Где, скорее всего, носок?',o:['Его съел Боб','На кровати','В сумке'],a:0,h:'Bob has eaten something…',why:'Боб опять 😂'}]},
+
+{n:63,th:10,title:'Проверка + история',sub:'Я никогда не…',card:{t:'Тема 10',rows:[['I have done / he has done','уже сделал'],["haven't / Have you…?",'не / вопрос'],['ever / never','опыт'],['already / yet','уже / ещё'],['have seen или saw?','без времени / с временем']],k:'',note:'Школьное название: <b>Present Perfect</b> 🎓'},
+ text:['I have never been to London.','I have never seen a real robot.','I have never eaten snails. 🐌','But I have already learned a lot of English!','And Bob? Bob has never learned English.',"He doesn't have to. He is a dog! 🐕😂"],
+ S:[
+{t:'say',b:['🏁 Проверка темы 10!','Потом — 📖 история «Я никогда не…» ✨']},
+{t:'choose',q:'Я закончил',o:['I have finished','I have finish'],a:0,h:'finished.',why:'I have finished.'},
+{t:'choose',q:'Она ушла',o:['She has gone','She have gone','She has went'],a:0,h:'has gone.',why:'She has gone.'},
+{t:'build',qm:1,q:'Ты когда-нибудь видел кита?',bank:[HAVE,['you','ты'],['ever','когда-нибудь'],['seen','видел'],AA,['whale','кита'],DID],a:['have','you','ever','seen','a','whale'],h:'Have + you + ever + seen.',why:'Have you ever seen a whale?'},
+{t:'choose',q:'Я ещё не поел',o:["I haven't eaten yet","I haven't yet eaten"],a:0,h:'yet — в конце.',why:"I haven't eaten yet."},
+{t:'choose',q:'Я видел Боба вчера',o:['I saw Bob yesterday','I have seen Bob yesterday'],a:0,h:'yesterday — Past.',why:'I saw Bob yesterday.'},
+{t:'choose',q:'Я никогда не ел улиток',o:['I have never eaten snails',"I haven't never eaten snails"],a:0,h:'never.',why:'I have never eaten snails.'},
+{t:'say',b:['🎉 Проверка пройдена!','📖 История «Я никогда не…» ✨']},
+{t:'read',intro:'📖 История «Я никогда не…» ✨',qs:[
+ {q:'Алтай был в Лондоне?',o:['✅ Да','❌ Нет'],a:1,h:'I have never been to London.',why:'Никогда не был.'},
+ {q:'Что Алтай уже сделал?',o:['Выучил много английского','Съел улиток','Увидел робота'],a:0,h:'I have already learned…',why:'Выучил много английского! 🎉'},
+ {q:'Почему Бобу не надо учить английский?',o:['Он собака','Он уже знает','Он устал'],a:0,h:'He is a dog!',why:'Он собака 🐕😂'}]}]},
+
+// ===== ФИНАЛ =====
+{n:64,th:11,title:'Большая проверка 1',sub:'темы 1–5',card:{t:'Курс 1 · часть 1',rows:[['am / is / are','клей'],['he plays / doesn\'t / Does…?','всегда'],['my, his, \'s, a, dogs','чьё, сколько'],['I am playing','сейчас'],['there is, some, have got','вокруг']],k:'',note:'Ты прошёл половину финала! 💪'},
+ text:['My name is Altai.','I have got a dog. His name is Bob.','Bob is ginger and he is funny.','Every day he walks with me to school.','Now he is sleeping under my bed. 🐕💤'],
+ S:[
+{t:'say',b:['🏆 Большая проверка, часть 1!','Темы 1–5. Подсказки есть, но постарайся без них 😉']},
+{t:'choose',q:'Они счастливы',o:['They is happy','They are happy','They am happy'],a:1,h:'they → are.',why:'They are happy.'},
+{t:'choose',q:'Она не играет',o:["She doesn't play","She don't play","She doesn't plays"],a:0,h:"doesn't + play.",why:"She doesn't play."},
+{t:'build',qm:1,q:'Он смотрит телевизор?',bank:[['TV','телевизор'],DOES,['he','он'],['watch','смотрит'],ES,DO],a:['does','he','watch','TV'],h:'Does + he + watch. Хвостик не нужен!',why:'Does he watch TV?'},
+{t:'choose',q:'Сумка Кейт',o:["Kate's bag","bag Kate's"],a:0,h:"'s.",why:"Kate's bag."},
+{t:'choose',q:'Яблоко',o:['a apple','an apple'],a:1,h:'Гласная.',why:'an apple.'},
+{t:'choose',q:'Дети',o:['childs','children'],a:1,h:'Хитрец.',why:'children.'},
+{t:'choose',q:'Смотри! Боб бежит!',o:['Look! Bob runs!','Look! Bob is running!'],a:1,h:'Сейчас.',why:'Look! Bob is running!'},
+{t:'choose',q:'Молока нет',o:["There isn't any milk","There isn't some milk"],a:0,h:'any.',why:"There isn't any milk."},
+{t:'choose',q:'У него есть кошка',o:['He has got a cat','He have got a cat'],a:0,h:'has.',why:'He has got a cat.'},
+{t:'read',intro:'📖 Текст: Алтай и Боб 🐕',q:'Где сейчас Боб?',o:['Спит под кроватью','Гуляет','В школе'],a:0,h:'under my bed',why:'Спит под кроватью 💤'}]},
+
+{n:65,th:11,title:'Большая проверка 2',sub:'темы 6–10',card:{t:'Курс 1 пройден! 🎓',rows:[['I was / I played / I went','вчера'],['I will / I am going to','завтра'],['bigger / the best','сравнения'],['can, must, should, have to','могу, должен'],['I have done','уже сделал']],k:'',note:'🎉 Поздравляю! Ты прошёл весь Курс 1 — уровень A2! Рыжий Боб гордится тобой 🐕🏆'},
+ text:['Last year I didn\'t know English.','Now I can speak a little.','I have learned 65 lessons!','Next year I am going to learn more.','I will be better and better.','And Bob will be with me. Always! 🐕❤️'],
+ S:[
+{t:'say',b:['🏆 Большая проверка, часть 2!','Темы 6–10. Последний урок курса! 🎓']},
+{t:'choose',q:'Вчера я пошёл в парк',o:['Yesterday I went to the park','Yesterday I go to the park'],a:0,h:'go → went.',why:'Yesterday I went to the park.'},
+{t:'choose',q:'Ты видел Боба?',o:['Did you see Bob?','Did you saw Bob?'],a:0,h:'Did + see.',why:'Did you see Bob?'},
+{t:'choose',q:'Я буду играть',o:['I will play','I will plays'],a:0,h:'will + play.',why:'I will play.'},
+{t:'choose',q:'Мы собираемся плавать',o:['We are going to swim','We going to swim'],a:0,h:'Клей!',why:'We are going to swim.'},
+{t:'choose',q:'Боб больше, чем Стив',o:['Bob is bigger than Steve','Bob is more big that Steve'],a:0,h:'-er + than.',why:'Bob is bigger than Steve.'},
+{t:'choose',q:'лучший',o:['the best','the goodest'],a:0,h:'Хитрец.',why:'the best.'},
+{t:'choose',q:'Здесь нельзя бегать',o:["You mustn't run here","You don't have to run here"],a:0,h:'Нельзя.',why:"You mustn't run here."},
+{t:'choose',q:'Я никогда не был в Лондоне',o:['I have never been to London',"I didn't never go to London"],a:0,h:'have never been.',why:'I have never been to London.'},
+{t:'choose',q:'Я видел этот фильм вчера',o:['I saw this film yesterday','I have seen this film yesterday'],a:0,h:'yesterday — Past.',why:'I saw this film yesterday.'},
+{t:'read',intro:'📖 Последний текст курса 🎓',q:'Что будет с Бобом?',o:['Он всегда будет рядом','Он уйдёт','Он выучит английский'],a:0,h:'Bob will be with me. Always!',why:'Всегда рядом 🐕❤️'}]}
+];
+const TR4={Yesterday:'вчера',yesterday:'вчера',was:'был',were:'были',cold:'холодно',today:'сегодня',sun:'солнце',shining:'светит',played:'играл',jumped:'прыгнул',walked:'гулял',watched:'смотрел',Then:'потом',went:'пошёл',shop:'магазин',saw:'увидел',sausage:'колбаса',ate:'съел',angry:'сердитый',had:'имел',good:'хороший',made:'сделал',cake:'торт',came:'пришёл',into:'в',took:'взял',got:'получил',swam:'плавал',"didn't":'не',break:'разбить',vase:'ваза',Really:'правда',who:'кто',did:'сделал',found:'нашёл',week:'неделя',Last:'прошлый',last:'прошлый',ago:'назад',hour:'час',homework:'домашка',garden:'сад',bad:'плохой',woke:'проснулся',late:'поздно',breakfast:'завтрак',rainy:'дождливый',umbrella:'зонт',forgot:'забыл',when:'когда',wagged:'вилял',again:'снова',Tomorrow:'завтра',will:'будет',great:'отличный',sunny:'солнечный',"won't":'не будет',Promise:'обещаешь',Maybe:'может быть',going:'собираюсь',birthday:'день рождения',visit:'навестить',Grandma:'бабушка',raining:'идёт дождь',worry:'волнуйся',take:'взять',wet:'мокрый',holiday:'каникулы',lot:'много',says:'говорит',all:'всё',time:'время',bigger:'больше',than:'чем',smaller:'меньше',faster:'быстрее',slower:'медленнее',funnier:'смешнее',biggest:'самый большой',fastest:'самый быстрый',funniest:'самый смешной',happiest:'самый счастливый',course:'конечно',interesting:'интересный',more:'более',most:'самый',thing:'вещь',walk:'прогулка',better:'лучше',best:'лучший',food:'еда',world:'мир',elephant:'слон',cheetah:'гепард',giraffe:'жираф',tallest:'самый высокий',parrot:'попугай',noisiest:'самый шумный',winner:'победитель',can:'может',"can't":'не может',high:'высоко',fly:'летать',Rules:'правила',must:'должен',"mustn't":'нельзя',sit:'сидеть',wait:'ждать',should:'стоит',"shouldn't":'не стоит',sausages:'сосиски',much:'много',early:'рано',Lucky:'везунчик',Welcome:'добро пожаловать',Robot:'робот',robots:'роботы',Here:'здесь',class:'класс',charge:'заряжаться',night:'ночь',kind:'добрый',people:'люди',Have:'(уже?)',done:'сделал',finished:'закончил',eaten:'съел',Again:'опять',run:'бежать',away:'прочь',gone:'ушёл',sausages:'сосиски',ever:'когда-нибудь',seen:'видел',hat:'шляпа',worn:'носил',before:'раньше',friends:'друзья',yet:'ещё',already:'уже',lost:'потерял',something:'что-то',think:'думаю',know:'знаю',been:'был',real:'настоящий',robot:'робот',snails:'улитки',learned:'выучил',English:'английский',speak:'говорить',little:'немного',lessons:'уроков',Next:'следующий',year:'год',learn:'учить',Always:'всегда',piano:'пианино',draw:'рисовать',draws:'рисует',robots:'роботы',robot:'робот',writes:'пишет',books:'книги',writer:'писатель',cutting:'вырезает',out:'из',paper:'бумага',writing:'пишет',new:'новый',write:'написать',story:'история',stories:'истории',written:'написал',three:'три',Just:'точно',like:'как',Gulnur:'Гульнур',apai:'апай — уважительное обращение к учительнице',kind:'добрый, добрая',says:'говорит',loves:'любит',Altai:'Алтай',play:'играю',She:'она',Robo:'робо','Robo Bolt':'Робо-Болт (робот-директор)',"of":"(чего-то)","that":"тот, что","wasn't":"не был","cat":"кошка","man":"человек, мужчина","days":"дни","up":"вверх (woke up — проснулся)","be":"быть","tomorrow":"завтра","make":"делать","come":"прийти","then":"потом","about":"о, про","Oh":"ой","no":"нет","get":"стать (get wet — промокнуть)","football":"футбол","Hmm":"хм","maybe":"может быть","Rex":"Рекс","Football":"футбол","Computer":"компьютерные","games":"игры","Mom's":"мамина","Grandma's":"бабушкина","Animal":"животных","Championship":"чемпионат","jump":"прыгать","rules":"правила","so":"так","wake":"просыпаться","where":"где","haven't":"не (ещё)","let's":"давай","London":"Лондон"};
+// Тема 5, дополнительные уроки про маленькие слова (id 66–68, стоят после урока 32)
+const LESSONS5=[
+{n:66,th:5,title:'at / in / on — где?',sub:'в школе, дома, на столе',card:{t:'где?',rows:[['in the box','внутри: в коробке'],['on the table','на поверхности: на столе'],['at school','в месте, где что-то делаем: в школе'],['at home','дома'],['at the door','у двери']],k:'',note:'<b>in</b> — внутри, <b>on</b> — на, <b>at</b> — в месте, где что-то происходит'},
+ text:['Altai is at school.','Bob is at the door.','Steve is in the park.','Dad is at home.','Mom is in the kitchen.','Her tea is on the table. ☕'],
+ S:[
+{t:'choose',warm:1,q:'Кошка под столом',o:['The cat is under the table','The cat is on the table','The cat is in the table'],a:0,h:'под — under.',why:'The cat is under the table.'},
+{t:'say',b:['Ты уже знаешь <b>in</b> и <b>on</b> 📦','А как сказать «Алтай <b>в школе</b>»? In school? 🤔','Тут живёт третье маленькое слово!']},
+{t:'secret',tiles:[['Altai','Алтай'],IS,['at','в (месте)'],['school','школа']],b:['🔑 <b>at</b> — место, где что-то делаем: <b>at school</b> (учимся), <b>at home</b> (живём), <b>at the door</b> (стоим у двери).','<b>in</b> — внутри: in the box, in the kitchen.<br><b>on</b> — на поверхности: on the table.']},
+{t:'choose',q:'Я дома',o:['I am at home','I am in home','I am on home'],a:0,h:'Дома — всегда at home.',why:'I am at home.'},
+{t:'build',q:'Мы в школе',bank:[['we','мы'],R,['at','в (месте)'],['in','внутри'],['school','школа']],a:['we','are','at','school'],h:'Школа — место, где учимся. Значит…',why:'We are at school.'},
+{t:'choose',q:'Книга на столе',o:['The book is on the table','The book is at the table','The book is in the table'],a:0,h:'На поверхности — on.',why:'The book is on the table.'},
+{t:'listen',say:'Bob is at the door',o:['Боб у двери','Боб в комнате','Боб на диване'],a:0,h:'at the door — у двери.',why:'Bob is at the door — Боб у двери.'},
+{t:'say',b:['😱 Ой! Я сказал «I am in home» — так нельзя!','⚠️ Ловушка: «дома» — всегда <b>at home</b> 🏠, а «в школе» — <b>at school</b> 🏫']},
+{t:'choose',q:'Мама дома',o:['Mom is at home','Mom is in home','Mom is on home'],a:0,h:'Дома — at home.',why:'Mom is at home.'},
+{t:'choose',q:'Мяч в коробке',o:['The ball is in the box','The ball is at the box','The ball is on the box'],a:0,h:'Внутри — in.',why:'The ball is in the box.'},
+{t:'choose',rep:1,q:'Есть кошка',o:['There is a cat','There are a cat'],a:0,h:'Одна — there is.',why:'There is a cat.'},
+{t:'read',intro:'📖 Мини-текст: где все? 🏫🏠',q:'Где Алтай?',o:['В школе','Дома','В парке'],a:0,h:'Altai is at school.',why:'Altai is at school — Алтай в школе.'}]},
+
+{n:67,th:5,title:'at / on / in — когда?',sub:'лесенка времени',card:{t:'когда?',rows:[["at 7 o'clock",'в 7 часов (точное время)'],['at night','ночью'],['on Monday','в понедельник (день)'],['on my birthday','в мой день рождения'],['in May','в мае'],['in summer','летом'],['in 2026','в 2026 году']],k:'',note:'Лесенка 🪜 <b>at</b> — точка, <b>on</b> — день, <b>in</b> — большой кусок времени'},
+ text:["Altai gets up at 7 o'clock.",'On Monday he plays the piano. 🎹','In summer he swims in the river.','At night Bob sleeps... on my bed! 😄'],
+ S:[
+{t:'choose',warm:1,q:'Алтай в школе',o:['Altai is at school','Altai is in school','Altai is on school'],a:0,h:'Школа — at.',why:'Altai is at school.'},
+{t:'say',b:['А теперь про время ⏱️','«В пять часов», «в понедельник», «в мае» — по-русски везде «в».','А в английском — три разных слова! Но есть лесенка 🪜']},
+{t:'secret',tiles:[['at','в (точно)'],["7 o'clock",'7 часов']],b:["🔑 Лесенка времени 🪜<br><b>at</b> — точное время: at 7 o'clock, at night.",'<b>on</b> — день: on Monday, on my birthday.','<b>in</b> — большой кусок времени: in May, in summer, in 2026.']},
+{t:'choose',q:'в 5 часов',o:["at 5 o'clock","on 5 o'clock","in 5 o'clock"],a:0,h:'Точное время — at.',why:"at 5 o'clock."},
+{t:'choose',q:'в понедельник',o:['on Monday','in Monday','at Monday'],a:0,h:'День — on.',why:'on Monday.'},
+{t:'choose',q:'в мае',o:['in May','on May','at May'],a:0,h:'Месяц — большой кусок. Значит…',why:'in May.'},
+{t:'build',q:'Я играю в футбол в субботу',bank:[['I','я'],['play','играю'],['football','футбол'],['on','в (день)'],['in','в (большое время)'],['Saturday','суббота']],a:['I','play','football','on','Saturday'],h:'Суббота — это день.',why:'I play football on Saturday.'},
+{t:'listen',say:'We swim in summer',o:['Мы плаваем летом','Мы плаваем в понедельник','Мы плаваем ночью'],a:0,h:'summer — лето.',why:'We swim in summer — мы плаваем летом.'},
+{t:'say',b:['😳 Я вчера тут ошибся…','⚠️ Ловушка: «в субботу» — это <b>день</b>, значит <b>on</b>, а не in!','✅ on Saturday']},
+{t:'choose',q:'Ночью Боб спит',o:['At night Bob sleeps','In night Bob sleeps','On night Bob sleeps'],a:0,h:'Ночью — at night, это надо запомнить.',why:'At night Bob sleeps.'},
+{t:'choose',rep:1,q:'Мама дома',o:['Mom is at home','Mom is in home'],a:0,h:'at home.',why:'Mom is at home.'},
+{t:'read',intro:'📖 Мини-текст: неделя Алтая 📅',q:'Когда Алтай играет на пианино?',o:['В понедельник','Летом','Ночью'],a:0,h:'On Monday…',why:'On Monday he plays the piano 🎹'}]},
+
+{n:68,th:5,title:'for / to / with',sub:'для, куда, с кем',card:{t:'для, куда, с кем',rows:[['a gift for Mom','подарок для мамы'],['I go to school','иду в школу (куда?)'],['I play with Steve','играю со Стивом']],k:'',note:'<b>for</b> — для, <b>to</b> — куда, <b>with</b> — с кем'},
+ text:['This is a gift for Mom. 🎁','Altai goes to school with Bob and Steve.','Bob has got a ball for Steve.','Steve plays with the ball. ⚽'],
+ S:[
+{t:'choose',warm:1,q:'в понедельник',o:['on Monday','in Monday','at Monday'],a:0,h:'День — on.',why:'on Monday.'},
+{t:'say',b:['Ещё три маленьких слова — и ты их всех победил 🏆','для, куда и с кем 🎁🚶🤝']},
+{t:'secret',tiles:[AA,['gift','подарок'],['for','для'],['Mom','мама']],b:['🔑 <b>for</b> — для: a gift for Mom.','<b>to</b> — куда: I go to school.<br><b>with</b> — с кем: I play with Steve.']},
+{t:'choose',q:'Я играю со Стивом',o:['I play with Steve','I play for Steve','I play to Steve'],a:0,h:'С кем — with.',why:'I play with Steve.'},
+{t:'choose',q:'Это для тебя',o:['This is for you','This is with you','This is to you'],a:0,h:'Для — for.',why:'This is for you.'},
+{t:'build',q:'Алтай идёт в школу',bank:[['Altai','Алтай'],['go','идёт'],ES,['to','куда'],['at','в (месте)'],['school','школа']],a:['Altai','go','es','to','school'],h:'Куда идёт? Значит to.',why:'Altai goes to school.'},
+{t:'listen',say:'Mom drinks tea with Dad',o:['Мама пьёт чай с папой','Мама пьёт чай для папы','Папа пьёт чай'],a:0,h:'with — с.',why:'Mom drinks tea with Dad.'},
+{t:'say',b:['⚠️ Гав! Осторожно, ловушка. Я в неё уже падал… 🙈','«Иду <b>в</b> школу» — это <b>куда?</b> Значит <b>to</b>!','✅ I go to school<br>А «я <b>в</b> школе» — I am <b>at</b> school.']},
+{t:'choose',q:'Мы идём в парк',o:['We go to the park','We go in the park','We go at the park'],a:0,h:'Куда — to.',why:'We go to the park.'},
+{t:'choose',q:'Подарок для Стива',o:['a gift for Steve','a gift with Steve','a gift to Steve'],a:0,h:'Для — for.',why:'a gift for Steve.'},
+{t:'choose',rep:1,q:'в мае',o:['in May','on May','at May'],a:0,h:'Месяц — in.',why:'in May.'},
+{t:'read',intro:'📖 Мини-текст: подарки 🎁',q:'Что есть у Боба для Стива?',o:['Мяч','Носок','Пицца'],a:0,h:'a ball for Steve',why:'Bob has got a ball for Steve ⚽'}]}
+];
+const TR5={at:'в, у (место / точное время)',door:'дверь',kitchen:'кухня',table:'стол',Her:'её',gets:'встаёт (gets up)',"o'clock":'часов',On:'в (день)',Monday:'понедельник',In:'в (большое время)',summer:'лето',At:'в (точное время)',night:'ночь',bed:'кровать',gift:'подарок',for:'для',to:'куда, к, в',with:'с',goes:'идёт',ball:'мяч',plays:'играет',This:'это'};
+LESSONS.push(...LESSONS2,...LESSONS3,...LESSONS4);LESSONS.splice(LESSONS.findIndex(l=>l.n===32)+1,0,...LESSONS5);Object.assign(TR,TR2,TR3,TR4,TR5);
+
+const AU={},SFX={"tap": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//tQwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAAEEwBmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmaZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzP////////////////////////////////8AAAAATGF2YzYwLjMxAAAAAAAAAAAAAAAAJAVqAAAAAAAABBOBqKrxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7UMQAAAowRz5VhIABfBWoizbQAAOqxFdFdFdAOg+mG67cEhACEzrONTzk83ObQEtH9l4GAQBAAgIAgKCRhtdGjRo25mgQBAEMuf4IOnOnznL+c5f3dPu5cHwfB8HwQBCIAGD74fgQgQwwC4EYOCaVR+UmaoBk32vQz4sJgEwDUOXGDERATMluGfgkMgjoIT4HqJ8I1+I0SI9Rw/47hhhLiRHr/49TIvF4xLv/5dMi8XkS6Xf6gaEoSBr/iUJA0JQke/9JVQAAGHB1WkpisFH/+1LEBQIKxC0PHfwAAU4F4WHPcQAIAwYCOA8GBXg0Rgp4NIYMOBHGCRhaxiTY0waTGF3mJYBO48EGmAwgPRgQYDYJAMZgDwBadUKLo4zq92vt/3ej/avq//71f+v0/+/3AQijZs5yH2CCQTM1S0z0BjIYSMLpAwYSjz0mDtNoTMRmglF44EhUBo8Msb+TWvSvfdajyvYwBXUbWhO5WyjcSsW+lzva5SHTPXW1PqTN/eqjflzKAAAlKlVg7Cn476mhgOg2GAyAkYIwDBgdhImCaP/7UsQOAAogLQ815IAB9h0lozTQAG8asIOhgiBWCAC9AcCQA18QGbHDfaNp07ahYnVFEbUIqb4vp93r6f2bkKV2JUrvMNd/p/JIEAQQgCIAAwguGHE3NOsYzGjgYYwpktII7uIUdnEdddrwd5JE0ct4wA3jgPGJr48DIejDuRODi+PQ8blAzUXjYyNvy+al9MzN1qmNH+gbqND5gaIrRrZL/qNJoyZ5M+Iiyh/yofD4JiACTolJf8YcCIeB8TlwMo8+0r//wyIKABa6JEtmcOJY//tSxASDx7ws6lxhAAAAADSAAAAESARJLmgoS4CAiREFQ2CoKwawVLHgafLKDv4lW7OiV31HuIlHv/WdEuVnfxF54RP+s7vEqztMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=", "ok": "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yEppxxkAIcCahBEM03Lf9f///bf///Rp/q/zX/6lfL//6kBrwdNahhYGZEMGgmpty0eDPmDDAnhicomicmiRKGIhAnpgEgNwYAMBXgEBSBk4XQGA1Um5wPCaN3ZV1t//6Ud//V7df9H//V93zftGgIAAOtjiLQ2tnGl0Sf/7UsQvAAoIPQwN/yxBGockNC9w3OtmCW4iAICoEoEB+BqKpj4HCGLigcEEZjcBBAZQqZK60hn64h0NX2vZb7nfbs9lP6P9n5C3////2IO///cceOCmpF+AEfNEMOCfP04MEHAWzDegjM204NHO7UiNFFXMTSGMHA9MCQcAgEl7mAySckVnv//9X///p7v//b9/u/pFIArbaBBvf+/7hbnY6zBNMLCAFUyuDAnCnMIBSoylEfzTJNOYgIIQIkJkIV/PLJ5yptgBQm39HZllIRIV//tSxEGBCMg/Dg1/rAEmB2N1n3GEXV79Hp+w3plG1f/TqhWAQADJIkUkNXRQVWzB7eM3TgJgEwEC6Ybo1xvOgrnXJpvKgYkKlllAWtP7KgWDdde/Z+nX//Zv/4pq/j9SkUsfd//1iQKEHf3/5Tw5J2yF9wAMMahNA+OD/MIgToxoYlzpvgEPRFo/kKgc6yIsFYNQJMfbyH5XU2n0+lV5Q3+v8t0jk5Wj6fZ1f7//R/V66igAAmZZIO/+/vUzKnecVeyIoQkcR5gyg2GM8pyfGxb/+1LEV4AIhDUfoXtm4SyHocmvcYDBzlmHcl6ZbIhiINmCwMW1UGcmmq02I/q9ineR6t/6d97Pb/CTee//0dn/+h8v/v5zENzjxoYGBEmONGlbnK2GE6ISY+jZh7cN3h+vO2m8yUGgELy9C12mP3DlJbpM9Dlfq7bX1///P7f6+70f/5G7s6oBuIAC222xEWN26kUfeTuxFVSRFr8kfh011jGwfukWr5llKh7coGsI2QMUsYBNBvn2NxGkHQkhamLgmTLSCEH+jD/WzkWTnZkMev/7UsRtgQloPREs+4wBFgdhga9xgIYVDZwMDYnEAkEB4LmgohFawYLBg6TlCQjNkB8UMitoUKk6ROoSFzZAwRvRyQRRyQW2m2owu9TEcUfIliLKRGkQZwI8CSex5hj2Wmu8zV4l2U0R9tZGAGoSEm8lgJ0WAEioTkq0vG61q7zMS69csPJaJJZKxsSURk+dXMWD6E9gPmnmYlz62h0BRYUwwaKOJEirDbKLHLGLLNKaaca31hvlTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVV//tSxIMAEvjxQay9MQlLjay8Z7BPVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=", "bad": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//tQwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAANAAALbAAkJCQkJCQkNjY2NjY2NjZJSUlJSUlJSVtbW1tbW1ttbW1tbW1tbX9/f39/f39/kpKSkpKSkqSkpKSkpKSktra2tra2trbJycnJycnJ29vb29vb29vt7e3t7e3t7f////////8AAAAATGF2YzYwLjMxAAAAAAAAAAAAAAAAJASSAAAAAAAAC2wofxReAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7UMQAAAp0Ry5VtIABYZWm5zrQAAKWg19RMzBTDDw1xyN+gDemw1pGMyIDEAIumu9QNCWiuoOu9r7vhgKAgCAIBgUIGG10aNGjbmHgQBAEHROH+CG7l35d3T7un7qgGH8mCHAZ/SCHSABgAABAhAgAACOMM1irMCd8ASIGCuRBjEGOwegkCFd7Vj8wvCIwfCL//wmoK74KyJ8Jl+JcSI9Rw/47hhhLiRHr/49TIvF4xLv/5dMi8XkS6Xf6gaEoSBoAAAAXeJ+92rkMCMIQw9T/+1LEB4IIoBsp/eAAIUSDYRXfbAhdjIzWcMjIY8wzgYQMAoYBoBwYAcyF5nZivLtzV3atSu16f3nXgO8l6W7kpoqb/6/+xOpdyepAIGnaiHGVknKfa0Y9p+pmViRGJ4EKdGeGrBIQhiMJEIEoDD1711siqp1s/n55y9FDXKqzytrXl1MJjkbUTt33P1YorwP6ctFqtUHQOEzCozaqALs5hRh1GG8TWZbfe5/Zm9nZX8Z8OZ68GcqlU01NZps9eq5xbbZN7+zFOKbFi+nVqt0a+//7UsQaAgkgGwyvcyIBU4NhId/sAJGt8CyVfZbYk25YWvvo2X1LFWoJkgkFAwvK4w7icw3pSpOBdDEzEeIQs4WNAaMgAGQUTjcyfXepV7V0irlIlEMYlRhKE9akfqXCPUQOua1yaiLNj+rcIhZyBSTJT5jTfFkC64qZUlFzyF8AACEANeJQfpGKhD/JyIYEAD9EeuiJUEiMIAFMG50AbaWel5JxRFDmUR9miecMU6xdg5isW3yCm1Zjc9DbnJ6LjXNta+z0TblEfPW3tFa1lcwo//tSxCkCCeQZCQ3/YADzg2Hlz+wAimUDaZ9lhhPQ+gatWEOG8QJk5kYQJlunhkTqyK9gdSY9jWbPuu2O/MP8h/0/+j/rV7BZd3p3HtLqbwEIQYEYABGCxBwBg9R0Ead6DuGEnhHIGBrjAHQCUwDIBKLQqBA4AgdercnI2JVn6vdJ0LsaWc/6ms5VS38c0L9ahy9zpnV96aqP67klBv2OU0AAAERggEBCSQwHUojWxC6MEszozewojBJEKMWcE4wFwHfMCEBnwMB2YNYDv/+zASD/+1LEQQAKKBsKtfAAAlDCIq89AAAEMAkAVV4N4yBP8cAIgbfbxBAUod+9+LeVRmxk27f5fPGxODsPqtXv+ThotyTPE+921Pt/J9nPJGhOOab3p//6kEUyuxfN7s/1f/f/1TQqOaMis3Y3N0HZX////9X///5oaOaKACmvGw3Gw3FwlCAIAAPl+zuUswhLHp+IOcZ4sGOkBQk8Sw83qpHw8wkQChf/n3jR2yggJZJ/nAvJgDGF1xibIVq//mRB5qA2LRZnxQyKGpuDP//MIHjCS//7UsQsABNU2XO5vbQRTgNhQ74AAEcFDHxgxgDaVCnBpYl///hAegeWYLVl5Ubo7KbHd2f///3tZqzddjwN3j1bLetdx////+ms27dJXq1r3/MhAWDgfOGC+hdRhv4lsaN3sdGE+kEBjJIggYW+EbGCmgCxgPwEGYEcBdmA7gJxgFIAcOAAqSN3rao//cFgu5D/vX9N5umr/Zv89b0drU1I46Zt+gWSE7ditlUAAGNvM7TmN5KdMPpX6zKRgQE92YDXQpMwggeMoOEZedVJ0bV9//tSxBKCCCgbDw7/gAE2g2EF7mBICr6qbu30UP/v7unXZRxet1nXvkdWvs0ak+pd+lAB0Mgw9yhzNoZlNA82k2lCjKp/MVEQw2JzlYyADhr8n7bmPdbQp4quUfitEklKXWt3jjJccj1OSttm+y141a0MuySKddf6p0c1DXXo3AACQVWlDPRVOIk42uKGTcVDQOIDUzWDAgylAqDgAtBssSxit9KrnHat6HUa/pdzdF7Orf3NYYs7nktTqrLfpU7/v/ihASIYfICZHecYXBHNGLL/+1LEKQIIdBsPLnuAARqDYWHf7AABex5/yaU8GRoZihIYeKgILEgBm85LI5GqQs8ayxpRT7O36qfilyLGahYnc79evlv6KKvQ/ytiIyoAATQoiY//2tlMOOM9fOZfnM2BBOJEUVjO7LqWHpa9KLlDGdnndVbbddm73zNNMg7+Ldu+y72fptV/39+kBEQGZQbnDJLmyAAxZkwIHCe6Fxr8GmZAIY5A5hoGAADIZuhmEmGU3sqsF6KC/2ar/ad0t9qlLs+tu2Z16Eftdq0S2A0W6f/7UsRBgAeYGSvtdwAhGQNhVd/wAAADVgEgDCIwzJi5jPa1VAweoJcNrwTJFow0vMGFjAwku2nw39ign2qVJ0/mvU7bzP6ONqWpDSbHs2ffE3NPut+77/6uwSQeMHUKAwxiCTWE/zNS4Uk8VoNIKz64FJZtALlQ6+5NYC2v19dbe/T8WSmv5NbSnWlaRtF+TT7RpJAqtfp2N/o+n3UAA1HzMwMP/1O4xfPPTzP84NSPMYABwNBxdjvyzsWsGOuqsSSV9zE54xYYub001Ot3UU/S//tSxF4CCJAbDS7/YAEMgyGh7eBArZ/45eeanHIR3d2K8gLSqjKZscm4yRrjAnmW+GIeJeZ0UChKl0JmozTY30J4Yvq379/89Mp6/p1tdXVWOc7vlVjLMY1OS/b9vcJzHKoAJAGB0FmYu5C5wc+QGrsdcZIQqBhoA4CIDkwQwMzAjAFBoBYGAPalLKlsriiV+fhgi23OJZXp/yWihG1j/s8j3po7f2Fdj9vfqSQd4NRsNh+PwMBwKBAEIWkWSFr8hTbBiM3mOD9gdBxX/3LB/uD/+1LEeAIILBsNDXdAAP0DYeW/aACv55MA6AASL6CCwBj4GiMAZIZ5ufZMDOBALGgMcaAzgT5upmcDYoQMuLAYBhfkDHlf/wGAYARAOUIgHIA2p//gDGAMqDEnIIBgQoGJEgHD///xSh0nxQAoAcA7yGEQ///8g5Fzc1JsnyCFxA4TH//AbxOBIIGaQQwwwwgDAgDAYCANwU3wV1LxpBWfEmBavC1IDi/C7DtGFHr/k0LqCsifDm/9IyHsOIxNf/zImiWhdTJMkf/8yLxJVF4xLv/7UsSVgAlMGwq14AACaKfqtzFAApd///ol0yNklGReBX/6wVYoGoqdTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//tSxIEAC0EPUVjWgBAAADSDgAAEqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo=", "win": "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ytCfR0XkBLe73X45FJK08Vzjftb1/ZRendtKJRYWYxe8xSAAAp79/v/5/c6k28AyCThV4MGCIdAIGAMDAlQLM08diAMFpAQTlBghWJBE12IP5G8K8JpsXaHGDOdKIxWhaV0vTASnwNY61jhvVNNMvS0nY0XWSXq2iWlhRigq2mYQtZfkgMBNWw1/P33D//tSxMwBCAw9F6LrykEdh2Hgff1Ieq8xAY4AjYtfAobQ+IgCswHwBgNJeS5TBMgB4H7iziEa1Gvw3KM0o80KCWLmErIwCMcUh5IrTXyNTPTVoa6qq18Lci50rfKqCw9bWvRzd3ualaoTR+lZJSJwpjUBqBwNeaICAgAgBwwA5MCNALTVmUoowVcANExA8nHgCv2WQxN1FOQnvUnGD05FfptoAR+pPFZxbwEXUi4Dga5ihUwP0qkGqjhwstpy6YRa9D+yOGqVPljwGVlqTfzDeO//+1LE5gEKNDsLDn8uAUwHoZW/5cC8zoIczEYWZCLmk6Jp+aeq6mGIMYZLBAB3BRtmQaQeYmYJKlhgIAXGBAAAtR9FMG8FfqdTVW7bRq0Nr9WpvSn9O//r9G+x7lEe99EWz9yBD5C4XC0SiQNgH/tuhHFBv6GCDXIAJXNCAsEwVmCSoEEiF8QOR41+A3BSlOkR489Ic9CjBVVApjAn//pdg4tjCsB80GXYeJhjX///6KD8uO+7jqXmw6FGjILC6X///+D3tYijBIDRzBoCx0NUbf/7UsTxgUxIPQauf04Ba4ehIc/lwEuf////l8P1pyksZo3QAg8nexJVViH/////96n7L6liWXbbWYhAzpQp2Zl3Xq///////8+8/D8M+29WZVTyq7elN6mrS7//tCQSAxUkw8ABBAAAp/HCZ+C0gYXhNh7+AUwJ8Fl+SNEu/47SwT4dxS/8kTE1MqX/6STmJieMv/8ySMVo1sl//+k5iixkp////6K2MkgKSYWI//8JgJVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tSxPCBC/g9Bgr/TgFQh6Imt+AAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+1LE9IAX7T9RuayAETepI9ca0ABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ=="},LOADED={};
+const loadTh=th=>LOADED[th]||(LOADED[th]=fetch('a'+th+'.json').then(r=>r.json()).then(d=>Object.assign(AU,d)).catch(()=>{LOADED[th]=null}));
+const K='eng-k1-v1';
+let P={};try{P=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}};
+let qi=0,muted=!!P.mute,cur=null,L=null,S=[],i=0,score=0,tries=0,pick=[],sel=null,N=0;
+const app=document.getElementById('app'),top=document.getElementById('top');
+const key=w=>w.replace(/[^A-Za-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const say=w=>{if(muted)return;const d=AU[key(w)]||AU[key(w).toLowerCase()];if(!d)return;try{if(cur)cur.pause();cur=new Audio('data:audio/mpeg;base64,'+d);cur.play().catch(()=>{})}catch(e){}};
+const fx=k=>{if(muted)return;try{const a=new Audio('data:audio/mpeg;base64,'+SFX[k]);a.volume=.6;a.play().catch(()=>{})}catch(e){}};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const muteBtn=()=>`<button class="ib" id="mute" aria-label="Звук">${muted?'🔇':'🔊'}</button>`;
+const CL={1:'s',2:'s',3:'n',4:'h'};
+const tile=(t,k,cls='')=>`<button class="t ${CL[t[2]]||''} ${cls}" data-k="${k}" data-w="${t[2]===1?'':t[0]}"><b>${t[2]===1?'-'+t[0]:t[0]}</b><small>${t[1]}</small></button>`;
+const SUF=['s','es','ing','ed','er','est'];
+const sent=(a,qm)=>cap(a.reduce((r,w)=>SUF.includes(w)?r+w:(r?r+' ':'')+w,''))+(qm?'?':'');
+const IMG=k=>`<img src="s/${k}.webp" alt="">`;
+const bubbles=b=>b.map(x=>`<div class="bub">${x}</div>`).join('');
+const who=(b,isSecret)=>{const bob=b.some(x=>x.includes('⚠️'));const tch=!bob&&isSecret&&L&&L.n%2===0;const st=bob?'bob3':tch?'tch2':(isSecret?'steve3':(['steve8','steve2','steve4'][i%3]));return `<div class="who">${IMG(st)}<div class="bx"><p class="nm">${bob?'Рыжий Боб':tch?'Гульнур апай':'Стив'}</p>${bubbles(b)}</div></div>`};
+const T1=['steve2','steve3','steve4','bob2','bob6','bob1','bobj3','bobj4','stevej6','stevej4','al1','al4','dad1','dad2','dad4','mom1','mom2','mom4','tch1','tch3','tch6'],T2=['bobj1','bobj2','bobj8','bobj6','stevej1','stevej2','stevej3','stevej5','al5'],T3=['duo1','duo2','duo3','duo4','stevej7','stevej8','bobj5','bobj7','al8','dad8','fam1','fam3','mom8','tch7'],HINT=['bob4','al2','al7'];let hn=0;let streak=0;const pick1=a=>a[Math.floor(Math.random()*a.length)];
+const foot=(l,dis)=>`<div class="foot"><div id="fb"></div><button class="go" id="go" ${dis?'disabled':''}>${l}</button></div>`;
+const Q=s=>s.qs?s.qs[qi]:s;
+const opts=s=>s.o.map((o,k)=>`<button class="opt" data-o="${k}">${o}</button>`).join('');
+const label=s=>s.warm?'<span class="tag">🔁 Разминка</span>':s.rep?'<span class="tag">🔁 Вспомним прошлое</span>':'';
+function home(){L=null;top.innerHTML=`<div style="flex:1"></div>${muteBtn()}`;
+const nx=LESSONS.find(l=>!(P[l.n]&&P[l.n].done));const POS=l=>LESSONS.indexOf(l)+1;
+const TH={1:'Тема 1 · Кто я 🧲',2:'Тема 2 · Мой день 🐕',3:'Тема 3 · Чьё это 🧦',4:'Тема 4 · Прямо сейчас ⏱️',5:'Тема 5 · Что вокруг 🏠',6:'Тема 6 · Вчера 🕰️',7:'Тема 7 · Завтра 🚀',8:'Тема 8 · Сравнения 🏆',9:'Тема 9 · Могу и должен 📋',10:'Тема 10 · Уже сделал ✅',11:'Финал 🎓'};let lastTh=0;
+app.innerHTML=`<div class="hero"><div class="pics">${IMG('steve1')}${IMG('al6')}${IMG('bob8')}</div><div>Английский · Курс 1</div><h1>Грамматика до автоматизма</h1><p>68 уроков по 5 минут. Учимся вместе с Рыжим Бобом и Стивом.</p></div>`+
+LESSONS.map(l=>{const th=l.th||1;const hd=th!==lastTh?`<div class="th">${TH[th]}</div>`:'';lastTh=th;return hd+(()=>{const p=P[l.n],d=p&&p.done;return `<button class="ls ${d?'done':''} ${l===nx?'next':''}" data-l="${l.n}"><span class="num">${d?'✓':POS(l)}</span><span><b>${l.title}</b><small>${l.sub}${d?' · ⭐ '+p.best+'/'+p.of:''}</small></span></button>`})()}).join('')+
+`<p class="note">Тестовый режим: все уроки открыты. Голос временный.</p>`}
+function start(n){const l0=LESSONS.find(l=>l.n===n);app.innerHTML='<p class="lt">Загрузка урока… 🐕</p>';Promise.resolve(loadTh(l0.th||1)).finally(()=>start2(n))}
+function start2(n){streak=0;L=LESSONS.find(l=>l.n===n);S=L.S.concat([{t:'end'}]);N=L.S.reduce((n,x)=>n+(['say','secret'].includes(x.t)?0:(x.qs?x.qs.length:1)),0);i=0;score=0;
+top.innerHTML=`<button class="ib" id="back" aria-label="К урокам">✕</button><div class="bar"><i id="pb"></i></div><div class="sc" id="sc">⭐ 0</div>${muteBtn()}`;draw()}
+const pos=l=>LESSONS.indexOf(l)+1;
+function upd(){const pb=document.getElementById('pb');if(!pb)return;pb.style.width=(i/(S.length-1)*100)+'%';document.getElementById('sc').textContent='⭐ '+score}
+function textCard(){return `<div class="card"><button class="play" id="all">▶️ Слушать всё</button><div class="txt">${L.text.map(l=>l.split(' ').map(w=>/[A-Za-z]/.test(w)?`<span class="w" data-w="${w}">${w}</span>`:w).join(' ')).join('<br>')}</div><div class="tip" id="tip"></div></div>`}
+function cardHTML(){const c=L.card,re=c.k?new RegExp('\\b'+c.k+'\\b'):null;return `<div class="card"><b>🏆 Карточка: ${c.t}</b><table>${c.rows.map(r=>`<tr><td><span class="w" data-w="${r[0].split(' = ')[0].split(' → ').pop().replace(/[.…]/g,'')}">${re?r[0].replace(re,m=>`<span class="hl">${m}</span>`):r[0]}</span></td><td>${r[1]}</td></tr>`).join('')}</table><p style="margin:10px 0 0">${c.note}</p></div>`}
+function draw(){upd();const s=S[i];tries=0;pick=[];sel=null;qi=0;try{window.scrollTo(0,0)}catch(e){}
+app.innerHTML=`<p class="lt">Урок ${pos(L)} · ${L.title}</p>`;
+if(s.t==='say')app.innerHTML+=who(s.b)+foot('Дальше');
+else if(s.t==='secret')app.innerHTML+=who(s.b.slice(0,1),1)+`<div class="row ans">${s.tiles.map((t,k)=>tile(t,k)).join('')}</div>`+bubbles(s.b.slice(1))+foot('Понятно!');
+else if(s.t==='choose')app.innerHTML+=label(s)+`<div class="q">Как сказать по-английски?</div><h2>${s.q}</h2>`+opts(s)+foot('Проверить',1);
+else if(s.t==='listen'){app.innerHTML+=label(s)+`<div class="q">Послушай и выбери перевод</div><button class="spk" id="spk" aria-label="Послушать">🔊</button>`+opts(s)+foot('Проверить',1);setTimeout(()=>say(s.say),300)}
+else if(s.t==='build')buildDraw();
+else if(s.t==='read'){const tx=L.text.join(' ');const rs=/Gulnur/.test(tx)?'tch8':/Dad/.test(tx)&&/pizza|sofa|slipper/.test(tx)?(/pizza/.test(tx)?'dad5':'dad6'):/Mom/.test(tx)?(/tea/.test(tx)?'mom5':/book|writ/.test(tx)?'mom6':'mom1'):/Dad/.test(tx)?'dad1':/Altai/.test(tx)?'al6':/Bob/.test(tx)?'bob8':'al6';app.innerHTML+=`<div class="who">${IMG(rs)}<div class="bx"><div class="bub">${s.intro} Нажми на слово — услышишь и увидишь перевод.</div></div></div>`+textCard()+`<div id="qa"></div>`;drawQ()}
+else{fx('win');const p=P[L.n]||{};P[L.n]={done:1,best:Math.max(p.best||0,score),of:N};save();
+const nxt=LESSONS[LESSONS.indexOf(L)+1];
+app.innerHTML+=`<div class="endpics">${IMG('steve6')}${IMG('fam'+(1+Math.floor(Math.random()*8)))}${IMG('bob6')}</div><div class="bub">🎉 Урок ${pos(L)} пройден! Боб и Стив гордятся тобой 🐕🐶</div><p class="big">${score}/${N}</p><p>правильно с первого раза</p>`+cardHTML()+`<div class="foot">${nxt?`<button class="go" id="nextL">Следующий урок ▶</button>`:`<button class="go" id="toHome">🏆 Тема 1 пройдена! К урокам</button>`}<button class="go alt" id="toHome2">К списку уроков</button></div>`}}
+function drawQ(){const s=S[i],c=Q(s);tries=0;sel=null;document.getElementById('qa').innerHTML=(s.qs?`<div class="q">Вопрос ${qi+1} из ${s.qs.length}</div>`:'')+`<h2 style="font-size:24px">${c.q}</h2>`+opts(c)+foot('Проверить',1)}
+function buildDraw(){const s=S[i];
+app.innerHTML=`<p class="lt">Урок ${pos(L)} · ${L.title}</p>`+label(s)+`<div class="q">Собери из кубиков</div><h2>${s.q}</h2><div class="row ans" id="ans">${pick.map((k,n)=>tile(s.bank[k],k,s.bank[k][2]===1&&n>0?'g':'')).join('')}${s.qm&&pick.length?'<b style="font-size:26px">?</b>':''}</div><div class="row" id="bank">${s.bank.map((t,k)=>tile(t,k,pick.includes(k)?'used':'')).join('')}</div>`+foot('Проверить',!pick.length)}
+function fb(c,h,im,big){document.getElementById('fb').innerHTML=`<div class="fb ${c}${big?' b3':''}">${im?IMG(im):''}<div>${h}</div></div>`}
+function next(){const g=document.getElementById('go'),s=S[i];g.disabled=false;if(s.qs&&qi<s.qs.length-1){g.textContent='Следующий вопрос';g.dataset.nq=1}else{g.textContent='Дальше';g.dataset.next=1}app.querySelectorAll('#bank .t,#ans .t,.opt').forEach(b=>b.disabled=true)}
+function check(){const s=S[i],go=document.getElementById('go');
+if(go.dataset.nq){qi++;drawQ();return}
+if(go.dataset.next){i++;draw();return}
+let ok,right;
+if(s.t==='build'){ok=pick.map(k=>s.bank[k][0]).join('|')===s.a.join('|');right=sent(s.a,s.qm)}else{const c=Q(s);ok=sel===c.a;right=c.o[c.a]}
+if(ok){if(!tries){score++;streak++}else streak=0;fx('ok');const tier=streak>=5?3:streak>=3?2:1;const head=tier===3?`🏆 ${streak} подряд! Ты чемпион!`:tier===2?`🔥 ${streak} подряд!`:'✅ Верно!';fb('ok','<span style="font-size:20px">'+head+'</span>'+(s.t==='build'||s.t==='choose'?'<br><span style="font-weight:700">'+right+'</span>':''),pick1(tier===3?T3:tier===2?T2:T1),tier===3);if(tier===3)fx('win');if(s.t==='build'||s.t==='choose')setTimeout(()=>say(right),350);next()}
+else if(!tries){tries=1;streak=0;fx('bad');fb('hint','🤔 '+Q(s).h+'<br>Попробуй ещё раз.',HINT[hn++%3])}
+else{fx('bad');fb('bad',`Правильно: <b>${right}</b><br>${Q(s).why}`,'bob5');next()}
+upd()}
+document.addEventListener('click',e=>{
+if(e.target.closest('#mute')){muted=!muted;P.mute=muted?1:0;save();e.target.closest('#mute').textContent=muted?'🔇':'🔊';if(muted&&cur)cur.pause();return}
+if(e.target.closest('#back')||e.target.closest('#toHome')||e.target.closest('#toHome2')){fx('tap');home();return}
+if(e.target.closest('#nextL')){fx('tap');start(LESSONS[LESSONS.indexOf(L)+1].n);return}
+const ls=e.target.closest('.ls');if(ls){fx('tap');start(+ls.dataset.l);return}
+if(!L)return;const s=S[i];
+if(e.target.closest('#go')){fx('tap');if(s.t==='say'||s.t==='secret'){i++;draw()}else check();return}
+if(e.target.closest('#spk')){say(s.say);return}
+if(e.target.closest('#all')){say(L.text.join(' '));return}
+const o=e.target.closest('.opt');if(o&&!o.disabled){fx('tap');sel=+o.dataset.o;app.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',b===o));document.getElementById('go').disabled=false;if(s.t==='choose')say(o.textContent);return}
+const w=e.target.closest('.w');if(w){say(w.dataset.w);const tp=document.getElementById('tip');if(tp){const k=key(w.dataset.w);tp.textContent=TR[k]?k+' — '+TR[k]:''}return}
+const t=e.target.closest('.t');if(!t||t.disabled)return;
+if(s.t==='build'){fx('tap');const k=+t.dataset.k;const keep=document.getElementById('fb').innerHTML;
+if(t.closest('#ans'))pick=pick.filter(x=>x!==k);else{pick.push(k);if(s.bank[k][2]!==1)setTimeout(()=>say(s.bank[k][0]),60)}
+buildDraw();document.getElementById('fb').innerHTML=keep;return}
+say(t.dataset.w)});
+home();
+}
+</script>
+<!-- dflowkz.com (23.12): курс Ерлана из artifact «Английский · Курс 1», без изменений; ниже — общие кнопки сайта -->
+<script>/* статистика Umami: без cookies и личных данных; ?me — не считать мои визиты */try{if(/[?&]me\b/.test(location.search))localStorage.setItem("umami.disabled","1")}catch(e){}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="6d2b6a17-7912-4605-9b28-60060411b79f" data-domains="dflowkz.com"></script>
+<script>/* единая кнопка «← В начало» — вверху слева, одинаковая во всех играх */
+(function(){var root=document.querySelector(".top");if(!root||document.querySelector(".df-home"))return;
+var w=document.createElement("div");w.style.cssText="box-sizing:border-box;padding:12px 0 6px";var a=document.createElement("a");a.className="df-home";a.href="../";a.textContent="← В начало";a.setAttribute("aria-label","В начало — все игры");a.style.cssText="display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;background:#fff;color:#1f2937;border:2px solid rgba(0,0,0,.14);border-radius:999px;padding:7px 14px;font:800 14px/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent;pointer-events:auto";w.appendChild(a);
+function fit(){var r=root.getBoundingClientRect(),rs=getComputedStyle(root);w.style.marginLeft=(r.left+window.scrollX+parseFloat(rs.paddingLeft||0))+"px"}
+root.parentNode.insertBefore(w,root);fit();addEventListener("resize",fit)})();</script>
+<script>/* df-active: честное время — секунды идут, только когда игра на экране и ребёнок что-то нажимал за последнюю минуту */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');window.__dfLastAct=Date.now();
+function bump(){window.__dfLastAct=Date.now()}['pointerdown','keydown','touchstart','wheel'].forEach(function(e){document.addEventListener(e,bump,{capture:true,passive:true})});
+function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+setInterval(function(){if(/[?&]new\b/.test(location.search)||document.hidden||Date.now()-window.__dfLastAct>=60000)return;try{var a=JSON.parse(localStorage.getItem('skills-active')||'{}')||{},k=key(new Date());a[k]=a[k]||{};a[k][id]=(a[k][id]||0)+1;
+  for(var x in a){if(x<key(new Date(Date.now()-30*864e5)))delete a[x]}localStorage.setItem('skills-active',JSON.stringify(a))}catch(e){}},1000)})();</script>
+<script>/* df-home-timer: честный отсчёт 5 минут в кнопке «← В начало» (по активному времени) */
+(function(){var id=(location.pathname.split('/').filter(Boolean).pop()||'');var NEED=300,SHORT=false;
+function key(d){function p(n){return String(n).padStart(2,'0')}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function paint(a,bg,c,bc){a.style.background=bg;a.style.color=c;a.style.borderColor=bc}
+function tick(){var a=document.querySelector('.df-home');if(!a)return;if(SHORT||window.DF_SHORT)a.style.padding='7px 10px';var log={},act={},k=key(new Date());
+  try{log=JSON.parse(localStorage.getItem('skills-log')||'{}')||{};act=JSON.parse(localStorage.getItem('skills-active')||'{}')||{}}catch(e){}
+  if((log[k]||{})[id]){a.textContent='← В начало';paint(a,'#fff','#1f2937','rgba(0,0,0,.14)');return}
+  var s=((act[k]||{})[id])||0,left=NEED-s;
+  if(left<=0){a.textContent=(SHORT||window.DF_SHORT)?'✓ В начало':'✓ 5 минут! В начало';paint(a,'#2fa35a','#fff','#1e7340');return}
+  var idle=Date.now()-(window.__dfLastAct||0)>=60000,t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  a.textContent=((SHORT||window.DF_SHORT)?'← ':'← В начало · ')+(idle?'⏸ пауза':'⏳ '+t);paint(a,'#fff','#1f2937','rgba(0,0,0,.14)')}
+tick();setInterval(tick,1000)})();</script>
+<script src="../bug.js"></script>
+</body>
+</html>
