@@ -3,32 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DIGITAL FLOW — каталоги и 3D-конструкторы для бизнеса</title>
+<title>DIGITAL FLOW — сайты, реклама и ИИ-инструменты для бизнеса</title>
+<meta name="build" content="2026-12-23-v26">
 <meta name="description" content="Каталоги с заказом в WhatsApp и 3D-конструкторы под размер: шкафы, навесы, теплицы, бани, брусчатка, шторы, вывески, стеллажи. Пример на ваших товарах — бесплатно.">
 <meta property="og:title" content="DIGITAL FLOW — каталоги и 3D-конструкторы для бизнеса">
 <meta property="og:description" content="Клиент сам выбирает товар или собирает изделие под свой размер — заявка приходит вам в WhatsApp. Пример — бесплатно.">
 <meta property="og:image" content="https://dflowkz.com/shkaf/og.jpg">
 <meta name="theme-color" content="#1f2328">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/hero-900.webp" imagesrcset="img/hero-900.webp 900w, img/hero.webp 1672w" imagesizes="100vw">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4f0;--ink:#1f2328;--mute:#666b70;--line:#e3dfd8;--card:#fff;--acc:#b5732f;--wa:#1faa59;--dark:#1f2328}
+:root{--bg:#eceef1;--ink:#1f2328;--mute:#666b70;--line:#dfe2e6;--card:#fff;--acc:#4a5058;--wa:#1faa59;--dark:#1f2328}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:"Inter Tight","Golos Text",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1,h2,h3{overflow-wrap:break-word;font-family:"Inter Tight","Golos Text",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
 p{text-wrap:pretty}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 section{padding:56px 0}
-.top{position:sticky;top:0;z-index:5;background:rgba(246,244,240,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{font:700 19px "Inter Tight",sans-serif;letter-spacing:.02em;text-decoration:none}
 .logo span{color:var(--acc)}
 .wa-s{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;background:var(--wa);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 .hero{padding:48px 0 40px}
-.kick{font-size:14px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
-.hero h1{font-size:clamp(36px,7vw,64px);max-width:18ch}
+.kick{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:12px}
+.hero h2{font-size:clamp(26px,5vw,48px);max-width:20ch}
 .hero p.lead{font-size:clamp(17px,2.2vw,20px);color:#3c4146;max-width:40ch;margin:18px 0 26px}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border-radius:14px;background:var(--wa);color:#fff;font-weight:600;font-size:17px;text-decoration:none;max-width:420px}
 .cta svg,.wa-s svg{width:22px;height:22px;flex:none}
@@ -64,10 +66,127 @@ h2{font-size:clamp(30px,5vw,44px)}
 .price ul{list-style:none;padding:0;display:grid;gap:8px;color:#e8eaec;font-size:15px}
 .price li::before{content:"✓  ";color:#5fd18f;font-weight:700}
 .price .cta{margin-top:20px}
-footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
-footer b{color:var(--ink)}
+
+/* новый первый экран: большая картинка, заголовок текстом */
+.hv{position:relative;color:#fff;padding:0!important;background:radial-gradient(120% 90% at 85% 20%,rgba(199,106,42,.28),transparent 60%),radial-gradient(90% 80% at 10% 90%,rgba(58,42,78,.6),transparent 65%),#101827;background-size:180% 180%;animation:lbm 18s ease-in-out infinite alternate}
+.hv picture,.hv img{display:block;width:100%}
+.hv img{height:auto;aspect-ratio:1672/941;object-fit:cover}
+.hv .txt{position:relative;z-index:1;padding:24px 20px 32px}
+/* живой фон: медленный перелив в вечерних тонах картинки */
+.hv .lbw{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden}
+.hv picture{position:relative;z-index:1}
+.hv .lb{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(120% 90% at 85% 20%,rgba(199,106,42,.28),transparent 60%),radial-gradient(90% 80% at 10% 90%,rgba(58,42,78,.6),transparent 65%),#101827;background-size:180% 180%;animation:lbm 18s ease-in-out infinite alternate}
+@keyframes lbm{0%{background-position:0% 0%}50%{background-position:100% 40%}100%{background-position:30% 100%}}
+@media (prefers-reduced-motion:reduce){.hv,.hv .lb{animation:none}}
+.hv h1{font-size:26px;line-height:1.12;max-width:20ch}
+.hv ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:10px}
+.hv li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:#dfe3e8;line-height:1.4}
+.hv li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#1faa59;transform:translateY(-2px)}
+.hv .cta{max-width:360px}
+@media (min-width:861px){
+ .hv{height:calc(100svh - 61px);min-height:560px;max-height:940px;overflow:hidden}
+ .hv picture,.hv img{position:absolute;inset:0;width:100%;height:100%}
+ .hv img{aspect-ratio:auto;object-position:60% 50%}
+ .hv picture{position:absolute;z-index:auto}
+ .hv .lbw{opacity:.84;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.88) 42%,rgba(0,0,0,.35) 58%,transparent 72%);mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.88) 42%,rgba(0,0,0,.35) 58%,transparent 72%)}
+ .hv:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,22,.55) 0%,rgba(10,14,22,0) 40%)}
+ .hv .txt{position:absolute;z-index:1;left:0;right:0;bottom:0;background:none;padding:0 0 64px}
+ .hv .txt .in{max-width:1080px;margin:0 auto;padding:0 20px}
+ .hv h1{font-size:clamp(38px,4vw,56px);max-width:13ch}
+ .hv ul{margin:22px 0 28px;max-width:540px}
+ .hv li{font-size:18px;color:#eef1f4}
+}
+
+/* было / стало */
+.ba{}
+.ba .row{display:grid;gap:22px;align-items:center}
+.ba h2{max-width:16ch}
+.ba .sub{max-width:40ch}
+.cmp{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:720/1276;border-radius:26px;overflow:hidden;border:6px solid #1d2126;background:#1d2126;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--x:50%}
+.cmp .af{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cmp .bf{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0);background:#eef0f2;color:#22262b;font:400 4cqw/1.35 "Golos Text",sans-serif;pointer-events:none}
+.bf .map{height:32%;background:linear-gradient(90deg,transparent 47%,#fff 47%,#fff 53%,transparent 53%),linear-gradient(0deg,transparent 30%,#fff 30%,#fff 35%,transparent 35%),linear-gradient(0deg,transparent 70%,#fbe7b5 70%,#fbe7b5 76%,transparent 76%),linear-gradient(90deg,transparent 18%,#fff 18%,#fff 21%,transparent 21%),#dfe6d8;position:relative}
+.bf .pin{position:absolute;left:50%;top:44%;width:8cqw;height:8cqw;margin:-8cqw 0 0 -4cqw;background:#e2453c;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 0 0 1.4cqw rgba(226,69,60,.18)}
+.bf .card{position:absolute;left:0;right:0;top:27%;bottom:0;background:#fff;border-radius:6cqw 6cqw 0 0;padding:6cqw 6cqw 0}
+.bf .grab{width:12cqw;height:1.2cqw;border-radius:9px;background:#d5d8dc;margin:-2cqw auto 4cqw}
+.bf b{display:block;font:600 6.4cqw/1.15 "Inter Tight",sans-serif}
+.bf .g{color:#7a8088}
+.bf .st{margin-top:1.5cqw}.bf .st i{font-style:normal;color:#e0a100}
+.bf .btns{display:flex;gap:2.4cqw;margin:4cqw 0}
+.bf .btns span{flex:1;text-align:center;border-radius:3cqw;padding:2.6cqw 0;background:#f1f2f4;font-weight:500}
+.bf .ln{border-top:1px solid #eceef0;padding:2.6cqw 0}
+.bf .q{margin-top:3cqw;background:#f1f2f4;border-radius:4cqw 4cqw 4cqw 1cqw;padding:2.6cqw 3.4cqw;width:fit-content;max-width:85%}
+.bf .a{margin:2cqw 0 0 auto;background:#e4f5e9;border-radius:4cqw 4cqw 1cqw 4cqw;padding:2.6cqw 3.4cqw;width:fit-content;max-width:85%}
+.cmp .tag{position:absolute;top:3.5cqw;padding:1.4cqw 3.2cqw;border-radius:99px;font:600 4cqw/1 "Golos Text",sans-serif;pointer-events:none;z-index:2}
+.cmp .t1{left:3.5cqw;background:rgba(34,38,43,.78);color:#fff}
+.cmp .t2{right:3.5cqw;background:#1faa59;color:#fff}
+.cmp .ln2{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none;z-index:3}
+.cmp .kn{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:#1d2126;display:flex;align-items:center;justify-content:center;font:600 18px/1 sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);pointer-events:none;z-index:4}
+.cmp input{position:absolute;inset:auto 0 0 0;width:100%;opacity:0;height:44px;margin:0;pointer-events:none}
+.cmp:has(input:focus-visible){outline:3px solid #1faa59;outline-offset:3px}
+.ba .note{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
+@media (min-width:861px){.ba .row{grid-template-columns:1fr 1fr;gap:48px}.cmp{max-width:360px}}
+
+/* появление блоков при прокрутке: прячем только если скрипт работает */
+.js-rv .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.js-rv .rv.in{opacity:1;transform:none}
+/* жидкое стекло */
+.hv .cta,.price .cta,.hero .cta{position:relative;background:rgba(31,170,89,.72);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 16px rgba(0,0,0,.12),0 8px 24px rgba(31,170,89,.28);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);overflow:hidden}
+.hv .cta::after,.price .cta::after,.hero .cta::after{content:"";position:absolute;inset:0 0 50% 0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0));pointer-events:none}
+.pw{position:relative;margin-top:28px}
+.pw::before{content:"";position:absolute;inset:-10px 4% -16px;border-radius:40px;background:radial-gradient(40% 60% at 18% 30%,rgba(40,44,50,.45),transparent 70%),radial-gradient(40% 60% at 82% 70%,rgba(120,126,134,.5),transparent 70%),radial-gradient(50% 70% at 55% 10%,rgba(190,195,202,.55),transparent 70%);filter:blur(18px);z-index:0}
+.pw .price{position:relative;z-index:1;margin-top:0;background:rgba(24,28,34,.76);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pw .price{background:var(--dark)}.hv .cta,.price .cta,.hero .cta{background:var(--wa)}}
+.hero .cta{background:rgba(31,170,89,.92)}
+/* жидкий логотип: ртуть внутри букв */
+.ll{position:relative;width:min(100%,430px);aspect-ratio:6.2/1;margin:0 0 18px}
+.ll span{display:block;font:700 clamp(30px,10.4vw,64px)/1 "Inter Tight",sans-serif;letter-spacing:-.01em;white-space:nowrap;background:linear-gradient(100deg,#8d939b 0%,#f4f6f8 18%,#6d737b 34%,#e9ecef 52%,#7b8189 70%,#ffffff 86%,#8d939b 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:llm 7s ease-in-out infinite alternate}
+.ll canvas{position:absolute;inset:-12% -4%;width:108%;height:124%;display:none}
+.ll.gl span{visibility:hidden}.ll.gl canvas{display:block}
+@keyframes llm{to{background-position:100% 0}}
+@media (min-width:861px){.ll{width:min(100%,560px);margin-bottom:22px}.ll span{font-size:83px}}
+@media (max-width:520px){.ll span{font-size:min(10.4vw,62px)}}
+@media (prefers-reduced-motion:reduce){.ll span{animation:none}}
+/* 3D-товар */
+.g3{}
+.g3 .row{display:grid;gap:20px;align-items:center}
+.g3 .box{position:relative;border-radius:22px;overflow:hidden;background:#eef1f4;aspect-ratio:16/11;touch-action:pan-y;cursor:grab}
+.g3 .box img,.g3 .box canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.g3 .box canvas{opacity:0;transition:opacity .5s}
+.g3 .box.on canvas{opacity:1}
+.g3 .hint{display:none;position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.85);border-radius:99px;padding:6px 12px;font-size:13px;color:#2b2f33;pointer-events:none}
+.g3 .tg{position:absolute;right:12px;bottom:12px;border:0;border-radius:99px;padding:10px 16px;font:600 14px/1 "Golos Text",sans-serif;background:#1f2328;color:#fff;cursor:pointer;display:none}
+.g3 .box.on .tg,.g3 .box.on .hint{display:block}
+.g3 .box:not(.on){cursor:default}
+.g3 .cap{font-size:13px;color:var(--mute);margin-top:10px}
+@media (min-width:861px){.g3 .row{grid-template-columns:1fr 1.3fr;gap:48px}}
+@media (prefers-reduced-motion:reduce){.js-rv .rv{transition:none;opacity:1;transform:none}}
+
+/* светлое жидкое стекло на трёх фактах */
+.facts{position:relative;isolation:isolate}
+.facts::before{content:"";position:absolute;inset:-18px -10px;z-index:-1;border-radius:36px;background:radial-gradient(38% 60% at 12% 35%,rgba(60,64,70,.22),transparent 70%),radial-gradient(40% 65% at 88% 70%,rgba(110,116,124,.26),transparent 70%),radial-gradient(45% 70% at 55% 20%,rgba(160,166,174,.3),transparent 70%);filter:blur(14px)}
+.facts div{position:relative;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 20px rgba(30,40,60,.07);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.facts div{background:#fff}}
+
+/* разделы-«кадры»: каждый своим фоном, без линий между ними */
+main > section:not(.hv){padding:64px 0}
+.s-white{background:#ffffff}
+.s-grey{background:#eceef1}
+.s-grey + .s-grey,.s-white + .s-white{padding-top:0!important}
+.s-dark{background:#15181c;color:#f1f3f5}
+.s-dark .sub,.s-dark .cap{color:#a9b0b7}
+.s-dark .box{box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.s-white .more div,.s-white .card,.s-white .steps li{background:#f4f5f7}
+.s-grey .card{background:#fff}
+.s-white .facts::before{opacity:1}
+main > section h2{font-size:clamp(28px,5.2vw,48px)}
+@media (min-width:861px){main > section:not(.hv){padding:104px 0}}
+@media (max-width:520px){main > section:not(.hv){padding:52px 0}main > section h2{font-size:27px}}
+footer{padding:44px 0 60px;background:#1a1d21;color:#aeb4ba;font-size:15px}
+footer b{color:#fff}
+footer a{color:#e8eaec}
 @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.more,.steps{grid-template-columns:1fr 1fr}.price{grid-template-columns:1fr}}
-@media (max-width:520px){section{padding:44px 0}.facts{grid-template-columns:1fr 1fr 1fr;gap:8px}.facts div{padding:10px}.facts b{font-size:18px}.facts span{font-size:12.5px}.grid{gap:10px}.card h3{font-size:17px}.card .b{padding:12px}.more,.steps{grid-template-columns:1fr}.cta{max-width:none}.wa-s .t{display:none}.wa-s{width:44px;padding:0;justify-content:center}}
+@media (max-width:520px){body{font-size:15px}section{padding:40px 0}h2{font-size:24px}.sub{font-size:14px}.hero p.lead{font-size:15px}.cta{font-size:15px;height:auto;min-height:52px;padding:12px 18px;text-align:center}.facts{grid-template-columns:1fr;gap:8px}.facts div{display:flex;align-items:baseline;gap:10px;padding:12px 14px}.facts b{font-size:17px;flex:none}.facts span{font-size:14px}.more h3{font-size:17px}.more p,.steps span{font-size:14px}.price{padding:22px}.grid{gap:10px}.card h3{font-size:15px}.card small{font-size:13px}.card .b{padding:12px}.more,.steps{grid-template-columns:1fr}.cta{max-width:none}.wa-s .t{display:none}.wa-s{width:44px;padding:0;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
@@ -78,32 +197,93 @@ footer b{color:var(--ink)}
 </div></header>
 
 <main>
-<section class="hero"><div class="wrap">
-  <div class="kick">Для производителей и оптовиков</div>
-  <h1>Каталоги и 3D-конструкторы, которые принимают заказы за вас</h1>
-  <p class="lead">Клиент сам выбирает товары или собирает изделие под свой размер — заявка приходит вам в WhatsApp уже со списком и размерами. Меньше переписки «сколько стоит?».</p>
-  <a class="cta" id="waHero" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Получить пример на своих товарах</a>
-  <p class="under">Пример на 1–2 ваших моделях или 10–15 товарах — бесплатно.</p>
-  <div class="facts">
-    <div><b>8</b><span>видов 3D под размер</span></div>
-    <div><b>WhatsApp</b><span>заявки сразу вам</span></div>
-    <div><b>Телефон</b><span>всё работает с экрана</span></div>
-  </div>
-</div></section>
+<section class="hv" aria-label="DIGITAL FLOW">
+  <picture><source type="image/webp" srcset="img/hero-900.webp 900w, img/hero.webp 1672w" sizes="100vw"><img src="img/hero.webp" alt="Ноутбук с сайтом ворот и 3D-настройкой размеров, телефон с заявкой в WhatsApp, на фоне горы Алматы" width="1672" height="941" fetchpriority="high"></picture>
+  <div class="lbw" aria-hidden="true"><canvas class="lb"></canvas></div>
+  <div class="txt"><div class="in">
+    <div class="ll" aria-hidden="true"><span>DIGITAL·FLOW</span><canvas></canvas></div>
+    <h1>Сайты, реклама и <span style="white-space:nowrap">ИИ-инструменты</span> <span style="white-space:nowrap">для бизнеса</span></h1>
+    <ul>
+      <li>Создаём эффективные сайты для вашего бизнеса</li>
+      <li>Настраиваем рекламу и приводим клиентов</li>
+      <li>Продвигаем ваш бренд в интернете</li>
+      <li>Подключаем ИИ: чат-бот отвечает клиентам днём и ночью</li>
+    </ul>
+    <a class="cta" id="waHv" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Написать в WhatsApp</a>
+  </div></div>
+</section>
 
-<section id="d3" style="padding-top:20px"><div class="wrap">
+<section class="ba s-grey" aria-label="Было и стало"><div class="wrap"><div class="row">
+  <div>
+    <h2>Было — только карточка на карте. Стало — свой сайт</h2>
+    <p class="sub">Двигайте черту пальцем. Слева так бизнес выглядит без сайта: клиент видит адрес и телефон, а цену приходится спрашивать. Справа — сайт заборов Tumar, который мы сделали: фото работ, прайс и 3D-расчёт забора.</p>
+  </div>
+  <div>
+    <div class="cmp" id="cmp">
+      <img class="af" src="img/stalo.webp" alt="Сайт заборов Tumar на телефоне" width="720" height="1276" loading="lazy">
+      <div class="bf" aria-hidden="true">
+        <div class="map"><span class="pin"></span></div>
+        <div class="card">
+          <div class="grab"></div>
+          <b>Заборы и ворота</b>
+          <div class="g">Металлоконструкции · Алматы</div>
+          <div class="st"><i>★★★★☆</i> <span class="g">4,3 · 9 отзывов</span></div>
+          <div class="btns"><span>Позвонить</span><span>Маршрут</span></div>
+          <div class="ln"><span class="g">Цены:</span> не указаны</div>
+          <div class="ln"><span class="g">Фото:</span> 2</div>
+          <div class="q">Сколько стоит забор 30 метров?</div>
+          <div class="a">Звоните, расскажем</div>
+        </div>
+      </div>
+      <span class="tag t1">Было</span><span class="tag t2">Стало</span>
+      <span class="ln2"></span><span class="kn">‹ ›</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Сравнить: было и стало">
+    </div>
+    <p class="note">Карточка слева нарисована для примера</p>
+  </div>
+</div></div></section>
+
+<section id="d3" class="s-grey"><div class="wrap">
   <h2>3D под размер клиента</h2>
   <p class="sub">Клиент вводит размеры, видит изделие в 3D и сразу понимает, помещается ли. Вам приходит заявка с размерами — к замеру вы уже знаете, что он хочет.</p>
   <div class="grid" id="g3"></div>
 </div></section>
 
-<section id="cat" style="padding-top:20px"><div class="wrap">
+<section id="cat" class="s-grey"><div class="wrap">
   <h2>Каталоги с заказом в WhatsApp</h2>
   <p class="sub">Для оптовиков и поставщиков: товары с фото и ценами, поиск, корзина. Магазин или кафе собирает заказ и одной кнопкой отправляет вам готовым списком.</p>
   <div class="grid cat" id="gc"></div>
 </div></section>
 
-<section style="padding-top:20px"><div class="wrap">
+<section class="g3 s-dark" aria-label="Товар в 3D"><div class="wrap"><div class="row">
+  <div>
+    <h2>Товар в 3D: покрутите пальцем</h2>
+    <p class="sub">Так клиент рассматривает изделие со всех сторон прямо на сайте и видит, как откатные ворота открываются.</p>
+  </div>
+  <div>
+    <div class="box" id="g3box">
+      <img src="img/vorota.webp" alt="Откатные ворота между двумя столбами" width="960" height="600" loading="lazy">
+      <span class="hint">Покрутите пальцем</span>
+      <button class="tg" type="button">Открыть ворота</button>
+    </div>
+    <p class="cap">Пример 3D-модели, собранный для показа. Это не модель Tumar.</p>
+  </div>
+</div></div></section>
+
+<section class="hero s-white"><div class="wrap">
+  <div class="kick">Для производителей и оптовиков</div>
+  <h2>Каталоги и 3D-конструкторы, которые принимают заказы за вас</h2>
+  <p class="lead">Клиент сам выбирает товары или собирает изделие под свой размер — заявка приходит вам в WhatsApp уже со списком и размерами. Меньше переписки «сколько стоит?».</p>
+  <a class="cta" id="waHero" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Получить пример на своих товарах</a>
+  <p class="under">Пример на 1–2 ваших моделях или 10–15 товарах — бесплатно.</p>
+  <div class="facts">
+    <div><b data-count="8">8</b><span>видов 3D под размер</span></div>
+    <div><b>WhatsApp</b><span>заявки сразу вам</span></div>
+    <div><b>Телефон</b><span>всё работает с экрана</span></div>
+  </div>
+</div></section>
+
+<section class="s-white"><div class="wrap">
   <h2>Что ещё делаем</h2>
   <div class="more">
     <div><h3>Расчёт в PDF</h3><p>Клиент собрал изделие на сайте — получает лист с вашим логотипом, картинкой, расчётом и кнопкой записи на замер.</p></div>
@@ -112,7 +292,7 @@ footer b{color:var(--ink)}
   </div>
 </div></section>
 
-<section style="padding-top:20px"><div class="wrap">
+<section class="s-white"><div class="wrap">
   <h2>Как работаем</h2>
   <ol class="steps">
     <li><b>Пишете в WhatsApp</b><span>Что продаёте и кому.</span></li>
@@ -120,11 +300,11 @@ footer b{color:var(--ink)}
     <li><b>Запуск</b><span>После оплаты — полная версия с вашими товарами, ценами и номером.</span></li>
     <li><b>Поддержка</b><span>Обновляю цены, фото и товары каждый месяц.</span></li>
   </ol>
-  <div class="price">
-    <div><div class="p">от 15 000 ₸</div><p>разово, стартовая цена до 31 декабря. Обновления — 5 000 ₸ в месяц. Можно частями.</p></div>
+  <div class="pw"><div class="price">
+    <div><div class="p">от <span data-count="15000">15 000</span> ₸</div><p>разово, стартовая цена до 31 декабря. Обновления — 5 000 ₸ в месяц. Можно частями.</p></div>
     <div><ul><li>Ссылка для WhatsApp, Instagram и 2ГИС</li><li>Заявки приходят на ваш номер</li><li>Работает на телефоне и компьютере</li></ul>
     <a class="cta" id="waPrice" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
-  </div>
+  </div></div>
 </div></section>
 </main>
 
@@ -151,7 +331,186 @@ document.getElementById("gc").innerHTML=CAT.map(card).join("");
 const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
 document.getElementById("waTop").href=wa("Здравствуйте! Посмотрел ваши работы на dflowkz.com/studio.");
 document.getElementById("waHero").href=wa("Здравствуйте! Хочу бесплатный пример на своих товарах. Я продаю: ");
+document.getElementById("waHv").href=wa("Здравствуйте! Посмотрел ваши работы, хочу обсудить сайт для своего бизнеса.");
 document.getElementById("waPrice").href=wa("Здравствуйте! Посмотрел ваши работы, хочу обсудить сайт для своего бизнеса.");
+
+/* живой фон первого экрана: свой маленький шейдер, низкое разрешение, ~30 кадров, пауза вне экрана */
+(function(){
+const cv=document.querySelector(".hv .lb");if(!cv)return;
+const gl=cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"});if(!gl)return;
+const vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+const fs="precision mediump float;uniform vec2 r;uniform float t;void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv;p.x*=r.x/r.y;"+
+"float a=sin(p.x*1.7+t*.23)+sin(p.y*2.3-t*.19)+sin((p.x+p.y)*1.3+t*.15);"+
+"float b=sin(p.x*2.9-t*.17+sin(p.y*1.5+t*.11))+sin(p.y*3.1+t*.21);"+
+"vec3 c=mix(vec3(.05,.07,.12),vec3(.10,.16,.30),smoothstep(-1.5,1.5,a));"+
+"c=mix(c,vec3(.23,.16,.31),smoothstep(.3,1.8,b)*.6);"+
+"c=mix(c,vec3(.78,.42,.17),smoothstep(.7,2.3,a+b*.5)*.5);"+
+"gl_FragColor=vec4(c,1.);}";
+const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const ur=gl.getUniformLocation(pr,"r"),ut=gl.getUniformLocation(pr,"t");
+const size=()=>{const w=Math.max(64,Math.min(360,Math.round(cv.clientWidth*.3))),h=Math.max(48,Math.round(w*cv.clientHeight/Math.max(1,cv.clientWidth)));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}gl.uniform2f(ur,w,h)};
+const draw=s=>{size();gl.uniform1f(ut,s);gl.drawArrays(gl.TRIANGLES,0,3)};
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+draw(12);if(still)return;
+let on=true,raf=0,last=0;const t0=performance.now()-7200;
+const loop=n=>{raf=0;if(!on)return;if(n-last>33){last=n;draw((n-t0)/600)}raf=requestAnimationFrame(loop)};
+const go=()=>{if(on&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)};
+new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe(cv);
+document.addEventListener("visibilitychange",go);const rd=()=>draw((performance.now()-t0)/600);addEventListener("resize",rd);if(window.ResizeObserver)new ResizeObserver(rd).observe(cv);
+go();
+})();
+
+/* было / стало: двигаем черту пальцем или мышью */
+(function(){
+const c=document.getElementById("cmp");if(!c)return;const r=c.querySelector("input");
+const set=v=>{v=Math.max(0,Math.min(100,v));c.style.setProperty("--x",v+"%");r.value=Math.round(v)};
+let drag=false,sx=0,sy=0,lock=null;
+const pos=e=>{const b=c.getBoundingClientRect();return (e.clientX-b.left)/b.width*100};
+c.addEventListener("pointerdown",e=>{drag=true;lock=e.pointerType==="mouse"?"x":null;sx=e.clientX;sy=e.clientY;if(lock){set(pos(e));c.setPointerCapture(e.pointerId)}});
+c.addEventListener("pointermove",e=>{if(!drag)return;if(!lock){const dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dx<6&&dy<6)return;lock=dx>dy?"x":"y";if(lock==="x")c.setPointerCapture(e.pointerId)}if(lock==="x"){set(pos(e));e.preventDefault()}});
+const up=()=>{drag=false;lock=null};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+c.addEventListener("click",e=>{if(e.pointerType!=="mouse")set(pos(e))});
+r.addEventListener("input",()=>set(+r.value));
+c.tabIndex=-1;
+})();
+
+/* жидкий логотип DIGITAL·FLOW: буквы как ртуть, течёт медленно */
+(function(){
+const box=document.querySelector(".ll");if(!box)return;
+const cv=box.querySelector("canvas"),span=box.querySelector("span");
+const gl=cv.getContext("webgl",{premultipliedAlpha:true,alpha:true,antialias:true});if(!gl)return;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vs="attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
+const fs=`precision highp float;varying vec2 v;uniform sampler2D m;uniform float t;uniform vec2 px;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float A(vec2 u){return texture2D(m,u).a;}
+void main(){
+ vec2 u=vec2(v.x,1.-v.y);
+ vec2 w=vec2(n(u*vec2(7.,3.)+t*.35),n(u*vec2(6.,3.)-t*.3+4.))-.5;
+ u+=w*vec2(.006,.035);
+ float a=A(u);
+ if(a<.01){gl_FragColor=vec4(0.);return;}
+ vec2 e=px*3.;
+ float gx=A(u+vec2(e.x,0.))-A(u-vec2(e.x,0.)),gy=A(u+vec2(0.,e.y))-A(u-vec2(0.,e.y));
+ float b=(A(u+vec2(e.x*2.,e.y*2.))+A(u-vec2(e.x*2.,e.y*2.))+A(u+vec2(e.x*2.,-e.y*2.))+A(u-vec2(e.x*2.,-e.y*2.)))*.25;
+ vec3 N=normalize(vec3(gx*2.2,gy*2.2,.55+b*.6));
+ float f=u.y*5.+N.y*2.+N.x*1.2+sin(u.x*4.+t*.7)*.6+n(u*vec2(4.,3.)+t*.3)*2.4;
+ float s=.5+.5*sin(f*2.4);
+ s=pow(s,1.6);
+ float c=mix(.32,1.,s);
+ c+=pow(max(0.,dot(N,normalize(vec3(-.4,-.6,.7)))),18.)*.6;
+ c*=.82+.18*b;
+ gl_FragColor=vec4(vec3(c*.97,c*.985,c)*a,a);
+}`;
+const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+gl.useProgram(pr);
+const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
+[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+const ut=gl.getUniformLocation(pr,"t"),up=gl.getUniformLocation(pr,"px");
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+let W=0,H=0;
+function mask(){
+ const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+ W=Math.max(2,Math.round(r.width*d));H=Math.max(2,Math.round(r.height*d));cv.width=W;cv.height=H;gl.viewport(0,0,W,H);
+ const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ const cs=getComputedStyle(span),sr=span.getBoundingClientRect();
+ x.font=`700 ${parseFloat(cs.fontSize)*d}px "Inter Tight",sans-serif`;x.textBaseline="alphabetic";x.fillStyle="#fff";
+ const mt=x.measureText(span.textContent),asc=mt.actualBoundingBoxAscent||parseFloat(cs.fontSize)*d*.72;
+ const ox=(sr.left-r.left)*d,oy=(sr.top-r.top)*d+((sr.height*d)+asc)/2-asc*.04;
+ x.fillText(span.textContent,ox,oy);
+ gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+ gl.uniform2f(up,1/W,1/H);
+}
+let on=true,last=0,t0=performance.now();
+function draw(ms){gl.uniform1f(ut,(ms-t0)/1000);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function loop(ms){if(!on)return;if(ms-last>33){last=ms;draw(ms)}requestAnimationFrame(loop)}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+ box.classList.add("gl");mask();draw(performance.now()+4000);
+ if(still)return;
+ new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)requestAnimationFrame(loop)}).observe(box);
+ let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{mask();draw(performance.now())},150)});
+});
+})();
+
+/* появление блоков и бегущие цифры */
+(function(){
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const els=[...document.querySelectorAll("main > section:not(.hv) > .wrap")];
+document.querySelectorAll(".grid .card,.more > div,.steps li").forEach(e=>els.push(e));
+const fmt=n=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0");
+const count=e=>{const to=+e.dataset.count;if(still||!to){return}const t0=performance.now(),d=1100;e.textContent=fmt(0);const f=n=>{const k=Math.max(0,Math.min(1,(n-t0)/d)),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=fmt(v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+if(still||!("IntersectionObserver" in window))return;
+document.documentElement.classList.add("js-rv");
+els.forEach(e=>{e.classList.add("rv");const p=e.parentElement;if(e.matches(".card,.more > div,.steps li")){const i=[...p.children].indexOf(e);e.style.setProperty("--d",(i%4)*0.08+"s")}});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");x.target.querySelectorAll("[data-count]").forEach(count);io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});
+els.forEach(e=>io.observe(e));
+setTimeout(()=>els.forEach(e=>e.classList.add("in")),6000);
+})();
+/* 3D-ворота: грузим three.js только когда блок виден */
+(function(){
+const box=document.getElementById("g3box");if(!box)return;
+const ok=(()=>{try{const c=document.createElement("canvas");return !!(c.getContext("webgl")||c.getContext("experimental-webgl"))}catch(e){return false}})();
+if(!ok||!("IntersectionObserver" in window))return;
+let started=false;
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;io.disconnect();go()}},{rootMargin:"200px"});io.observe(box);
+async function go(){
+ let T;try{T=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js")}catch(e){return}
+ const R=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:"low-power"});
+ R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setClearColor(0xeef1f4);
+ if(T.SRGBColorSpace)R.outputColorSpace=T.SRGBColorSpace;
+ const S=new T.Scene();S.fog=new T.Fog(0xeef1f4,14,26);
+ const C=new T.PerspectiveCamera(34,1,.1,60);
+ S.add(new T.HemisphereLight(0xffffff,0x8a8f86,1.1));
+ const sun=new T.DirectionalLight(0xffffff,1.6);sun.position.set(4,7,6);S.add(sun);
+ const M=(c,m,r)=>new T.MeshStandardMaterial({color:c,metalness:m||0,roughness:r==null?.8:r});
+ const graph=M(0x3b3f42,.55,.42),frame=M(0x25282b,.6,.4),plaster=M(0xe6e2db,0,.95),cap=M(0x4a4e52,.3,.6),rail=M(0x6b7075,.7,.35);
+ const mk=(geo,mat,x,y,z,rx)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);if(rx)m.rotation.x=rx;return m};
+ const B=(w,h,d,mat,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);S.add(m);return m};
+ const ground=new T.Mesh(new T.PlaneGeometry(40,40),M(0xd9dcd6,0,1));ground.rotation.x=-Math.PI/2;S.add(ground);
+ B(6,.02,1.2,M(0xc9ccc6,0,1),0,.01,.6);
+ // столбы
+ [-2.25,2.25].forEach(x=>{B(.42,2.15,.42,plaster,x,1.075,0);B(.52,.08,.52,cap,x,2.19,0)});
+ // секции забора слева и справа
+ const louv=(g,w,h,y0,mat)=>{const n=Math.floor(h/.11);for(let i=0;i<n;i++){const s=new T.Mesh(new T.BoxGeometry(w,.1,.018),mat);s.position.set(0,y0+.06+i*.11,0);s.rotation.x=.5;g.add(s)}};
+ const fenceL=new T.Group();louv(fenceL,2.6,1.7,.15,graph);fenceL.add(mk(new T.BoxGeometry(2.6,.05,.05),frame,0,1.9,0));fenceL.position.set(-3.76,0,0);S.add(fenceL);
+ const fenceR=fenceL.clone();fenceR.position.set(3.76,0,0);S.add(fenceR);
+ // рельс и откатные ворота
+ B(8.6,.06,.08,rail,-2.1,.05,-.18);
+ const gate=new T.Group();
+ const gw=4.08,gh=1.8;
+ [[gw,.07,0,gh+.15],[gw,.07,0,.15],[.07,gh,-gw/2,.15+gh/2],[.07,gh,gw/2,.15+gh/2]].forEach(([w,h,x,y])=>gate.add(mk(new T.BoxGeometry(w,h,.06),frame,x,y,0)));
+ const lv=new T.Group();louv(lv,gw-.1,gh-.1,.15,graph);gate.add(lv);
+ [-1.2,1.2].forEach(x=>gate.add(mk(new T.CylinderGeometry(.06,.06,.04,16),rail,x,.08,0,Math.PI/2)));
+ gate.position.set(0,0,-.18);S.add(gate);
+ // кадр, вращение и анимация
+ const cv=R.domElement;box.insertBefore(cv,box.querySelector(".hint"));
+ let ang=-.35,auto=true,open=0,target=0,vis=true,raf=0,last=performance.now(),drag=false,sx=0,sy=0,lock=null,a0=0;
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
+ const place=()=>{const r=10.5;C.position.set(Math.sin(ang)*r,2.4,Math.cos(ang)*r);C.lookAt(0,1,0)};
+ const frameF=n=>{raf=0;const dt=Math.min(.05,(n-last)/1000);last=n;let moving=false;
+  if(auto){ang=-.35+Math.sin(n/2600)*.45;moving=true}
+  if(Math.abs(target-open)>.001){open+=(target-open)*Math.min(1,dt*2.2);moving=true}
+  gate.position.x=-open*4.35;place();R.render(S,C);if(vis&&(moving||drag))raf=requestAnimationFrame(frameF)};
+ const kick=()=>{if(!raf&&vis){last=performance.now();raf=requestAnimationFrame(frameF)}};
+ size();place();R.render(S,C);box.classList.add("on");kick();
+ if(window.ResizeObserver)new ResizeObserver(()=>{size();R.render(S,C)}).observe(box);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(box);
+ box.addEventListener("pointerdown",e=>{if(e.target.closest(".tg"))return;drag=true;sx=e.clientX;sy=e.clientY;a0=ang;lock=e.pointerType==="mouse"?"x":null;if(lock){auto=false;box.setPointerCapture(e.pointerId)}kick()});
+ box.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!lock){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;lock=Math.abs(dx)>Math.abs(dy)?"x":"y";if(lock==="x"){auto=false;box.setPointerCapture(e.pointerId)}}if(lock==="x"){ang=Math.max(-1.2,Math.min(1.2,a0-dx*.008));kick()}});
+ const up=()=>{drag=false;lock=null};box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
+ const tg=box.querySelector(".tg");tg.addEventListener("click",()=>{target=target?0:1;tg.textContent=target?"Закрыть ворота":"Открыть ворота";kick()});
+}
+})();
 /* счётчик открытий (без личных данных), свои заходы не считаем */
 const NS="dflow-kz",SL="studio",DT=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
 let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
