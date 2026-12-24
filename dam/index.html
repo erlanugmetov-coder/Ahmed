@@ -84,6 +84,19 @@ footer{max-width:1100px;margin:10px auto 0;padding:0 16px 20px;font-size:12.5px;
 .hint{font-size:12.5px;color:var(--mute);padding:4px 18px 0}
 .send{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 18px calc(14px + env(safe-area-inset-bottom));height:56px;border-radius:16px;background:var(--wa);color:#fff;font-size:17px;font-weight:800;text-decoration:none}
 .clear{font-size:14px;color:var(--mute);text-decoration:underline;margin:0 auto 6px;display:block}
+.pv{position:fixed;inset:0;z-index:50;background:#fff;display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pv.open{display:flex}
+.pv .x2{position:fixed;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:20px}
+.pv .big{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f7f0e8;display:block}
+.pv .bige{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:120px;background:#f7f0e8}
+.pv .bd{padding:18px 18px 110px;max-width:640px;margin:0 auto;width:100%}
+.pv h3{font-size:24px;line-height:1.25;margin:0 0 8px}
+.pv .sb2{color:var(--mute);font-size:16px;line-height:1.5}
+.pv .pr2{font-size:26px;font-weight:800;margin:14px 0 6px;color:var(--red)}
+.pv .ds{font-size:15px;color:var(--mute)}
+.pv .ft{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.pv .ft .add,.pv .ft .step{max-width:640px;margin:0 auto;height:52px;font-size:17px;width:100%}
+.ph,.nm{cursor:pointer}.more{font-size:13px;color:var(--red);font-weight:700;margin-top:2px;display:inline-block;cursor:pointer}
 </style>
 </head>
 <body>
@@ -111,6 +124,7 @@ footer{max-width:1100px;margin:10px auto 0;padding:0 16px 20px;font-size:12.5px;
 </div>
 <main id="main"></main>
 <footer>Цены из меню и могут меняться — точную цену и наличие подтвердит пироговая. Для позиций «за кг» сумма примерная.<br>Телефон / WhatsApp: <a href="tel:+77017218562">8 701 721 85 62</a> · с 8:00 до 21:00</footer>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Товар"><button class="x2" id="pvClose" aria-label="Закрыть">✕</button><div id="pvBody"></div></div>
 <div class="cartbar" id="cartbar"><button id="openCart"><span id="cbCount">Корзина</span><span id="cbSum"></span></button></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Корзина">
   <div class="panel">
@@ -149,10 +163,10 @@ function stepper(p,qv){return `<div class="step"><button data-a="-" data-id="${p
 function card(p){
   const qv=cart[p.id];
   return `<div class="card" id="c${p.id}">${p.note?`<div class="tag">${esc(p.note)}</div>`:""}
-  <div class="ph">${p.img?`<img loading="lazy" src="${p.img}" alt="${esc(p.name)}">`:`<div class="none">${p.e||"🥧"}</div>`}</div>
-  <div class="info">${p.brand?`<div class="br">${esc(p.brand)}</div>`:""}<div class="nm">${esc(p.name)}</div>
+  <div class="ph" data-open="${p.id}">${p.img?`<img loading="lazy" src="${p.img}" alt="${esc(p.name)}">`:`<div class="none">${p.e||"🥧"}</div>`}</div>
+  <div class="info">${p.brand?`<div class="br">${esc(p.brand)}</div>`:""}<div class="nm" data-open="${p.id}">${esc(p.name)}</div>
   ${(p.sub||p.w)?`<div class="sb">${esc([p.sub,p.w?p.w:""].filter(Boolean).join(" · "))}</div>`:""}
-  <div class="pr">${fmt(p.price)} <small>/ ${p.unit}</small></div>
+  <span class="more" data-open="${p.id}">Подробнее ›</span><div class="pr">${fmt(p.price)} <small>/ ${p.unit}</small></div>
   ${qv?stepper(p,qv):`<button class="add" data-add="${p.id}">В корзину</button>`}</div></div>`;
 }
 function render(){
@@ -162,7 +176,20 @@ function render(){
   $("main").innerHTML=ORDER.map(c=>{const it=list.filter(p=>p.cat===c);if(!it.length)return"";
     return `<h2>${esc(c)} <small>${it.length}</small></h2>${NOTE[c]?`<div class="sec-note">${NOTE[c]}</div>`:""}<div class="grid">${it.map(card).join("")}</div>`}).join("");
 }
-function rerender(id){const p=P.find(x=>x.id==id),el=$("c"+id);if(p&&el){const t=document.createElement("div");t.innerHTML=card(p);el.replaceWith(t.firstChild)}bar();if($("sheet").classList.contains("open"))drawCart()}
+let pvId=null;
+function drawPv(){const p=P.find(x=>x.id==pvId);if(!p)return;const qv=cart[p.id];
+  $("pvBody").innerHTML=`${p.img?`<img class="big" src="${p.img}" alt="${esc(p.name)}">`:`<div class="bige">${p.e||"🥧"}</div>`}<div class="bd"><h3>${esc(p.name)}</h3>${p.sub?`<div class="sb2">${esc(p.sub)}</div>`:""}
+  <div class="pr2">${fmt(p.price)} <small style="font-size:15px;color:var(--mute)">/ ${p.unit}</small></div>${p.w?`<div class="ds">${esc(p.w)}</div>`:""}<div class="ds" style="margin-top:6px">${esc(p.cat)}</div></div>
+  <div class="ft">${qv?stepper(p,qv):`<button class="add" data-add="${p.id}">В корзину</button>`}</div>`}
+function openPv(id){pvId=id;drawPv();$("pv").classList.add("open");$("pv").scrollTop=0;document.body.style.overflow="hidden";try{history.pushState({pv:1},"")}catch(e){}}
+function closePv(back){if(!$("pv").classList.contains("open"))return;$("pv").classList.remove("open");pvId=null;document.body.style.overflow="";if(back!==false){try{if(history.state&&history.state.pv)history.back()}catch(e){}}}
+window.addEventListener("popstate",()=>closePv(false));
+document.addEventListener("click",e=>{
+  if(e.target.closest("#pvClose")){closePv();return}
+  if(e.target.closest("[data-add],[data-a]"))return;
+  const o=e.target.closest("[data-open]");if(o)openPv(o.dataset.open);
+},true);
+function rerender(id){const p=P.find(x=>x.id==id),el=$("c"+id);if(p&&el){const t=document.createElement("div");t.innerHTML=card(p);el.replaceWith(t.firstChild)}bar();if(pvId)drawPv();if($("sheet").classList.contains("open"))drawCart()}
 function setQ(id,v){v=Math.round(v*10)/10;if(!(v>0))delete cart[id];else cart[id]=v;save();rerender(id)}
 const num=s=>parseFloat(String(s).replace(",","."));
 function totals(){let n=0,s=0,kg=false;for(const id in cart){const p=P.find(x=>x.id==id);if(!p)continue;n++;s+=p.price*cart[id];if(p.unit==="кг")kg=true}return{n,s,kg}}
