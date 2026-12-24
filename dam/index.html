@@ -43,8 +43,8 @@ h2 small{font-size:13px;color:var(--mute);font-weight:500}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.06);position:relative}
-.ph{aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px}
-.ph img{max-width:100%;max-height:100%;object-fit:contain}
+.ph{aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
 .ph .none{font-size:64px}
 .tag{position:absolute;top:8px;left:8px;background:var(--gold);color:#3a2a00;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:8px;text-transform:uppercase}
 .info{padding:8px 10px 10px;display:flex;flex-direction:column;flex:1}
@@ -130,9 +130,9 @@ footer{max-width:1100px;margin:10px auto 0;padding:0 16px 20px;font-size:12.5px;
 <script>
 const PHONE="77017218562";
 const LOGOS=[];
-const ORDER=["Горячие пироги","Сладкие пироги","Торты","Штучная выпечка","Хлеб","Десерты"];
-const SHORT={"Горячие пироги":"🥧 Горячие пироги","Сладкие пироги":"🍰 Сладкие пироги","Торты":"🎂 Торты","Штучная выпечка":"🥐 Выпечка","Хлеб":"🍞 Хлеб","Десерты":"🧁 Десерты"};
-const NOTE={"Горячие пироги":"Цена за целый пирог (вес и цена за кг — под названием).","Сладкие пироги":"Цена за целый пирог (вес и цена за кг — под названием).","Торты":"Цена за целый торт. Фисташковый рулет — за кг."};
+const ORDER=["Новогодние торты","Горячие пироги","Сладкие пироги","Торты","Штучная выпечка","Хлеб","Десерты"];
+const SHORT={"Новогодние торты":"🎄 Новогодние","Горячие пироги":"🥧 Горячие пироги","Сладкие пироги":"🍰 Сладкие пироги","Торты":"🎂 Торты","Штучная выпечка":"🥐 Выпечка","Хлеб":"🍞 Хлеб","Десерты":"🧁 Десерты"};
+const NOTE={"Новогодние торты":"Праздничное оформление. Цена за целый торт.","Горячие пироги":"Цена за целый пирог (вес и цена за кг — под названием).","Сладкие пироги":"Цена за целый пирог (вес и цена за кг — под названием).","Торты":"Цена за целый торт. Фисташковый рулет — за кг."};
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
 let P=[],cart={},cat="all",q="";
