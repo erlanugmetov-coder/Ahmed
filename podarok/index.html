@@ -10,13 +10,13 @@
 <meta property="og:image" content="https://dflowkz.com/podarok/img/p-hello.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Golos+Text:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* Голос: тёплое личное письмо от Ерлана. Идея: книжка-путешествие по главам, ведёт робот-помощник.
    Картинка: кадры из ролика (комната с горами, робот) и персонаж Ерлана. Цвета: из кадра — тёплый белый, терракота занавески, графит.
    Шрифты: Inter Tight + Golos Text. Раскладка: одна глава = один экран, внизу «Назад / Дальше», прогресс сверху. */
 :root{
-  --bg:#fbfaf7; --paper:#ffffff; --soft:#f2efe8; --ink:#1f2330; --muted:#5d6170; --line:#e4e0d6;
+  --bg:#f8f1e5; --paper:#fffaf2; --soft:#efe5d4; --ink:#1f2330; --muted:#625f66; --line:#e6dac6;
   --accent:#b8492f; --accent-soft:#f6e3dc; --wa:#1f9d55;
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -29,7 +29,7 @@ h2{font-size:clamp(26px,6.6vw,36px)}
 h3{font-size:20px;margin-top:1.4em}
 p{margin:0 0 1em;text-wrap:pretty}
 a{color:var(--accent)}
-.top{position:sticky;top:0;z-index:5;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:rgba(248,241,229,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top-in{max-width:640px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .top b{font:600 14px "Golos Text",system-ui,sans-serif;white-space:nowrap}
 .bar{flex:1;height:6px;border-radius:6px;background:var(--soft);overflow:hidden}
@@ -80,8 +80,8 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 .phr button{appearance:none;border:1px solid var(--line);background:var(--paper);font:15.5px "Golos Text",system-ui,sans-serif;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;color:var(--ink);min-height:44px}
 .phr button.done{border-color:var(--wa);color:var(--wa)}
 .letter{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 18px}
-.sign{font-family:"Inter Tight";font-weight:700;font-size:20px;margin-top:8px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(251,250,247,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.sign{font:700 34px "Caveat",cursive;margin-top:4px;color:var(--accent)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(248,241,229,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .nav-in{max-width:640px;margin:0 auto;display:flex;gap:10px}
 .nav .back{flex:0 0 auto;width:auto;background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
 .nav .next{flex:1;background:var(--accent);color:#fff}
@@ -90,6 +90,18 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 .welcome button{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:9}
 .toast.on{opacity:1;transform:translateX(-50%)}
+.say{display:flex;gap:10px;align-items:flex-end;margin:18px 0}
+.say img{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 1px 0 var(--line)}
+.say>div{background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px;max-width:84%}
+.say.bot{justify-content:flex-end}
+.say.bot>div{background:#eef3fb;border-color:#d8e2f1;border-radius:18px 18px 4px 18px}
+.say b{display:block;font:700 19px "Caveat",cursive;color:var(--accent);line-height:1}
+.say.bot b{color:#3d6fb0}
+.say p{margin:4px 0 0;font-size:16.5px}
+.say.pop{animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:none}}
+.hand{font:700 clamp(26px,7vw,34px)/1.15 "Caveat",cursive;color:var(--ink);background:#fbe7a6;padding:12px 16px;border-radius:6px;transform:rotate(-1.2deg);margin:22px 4px;box-shadow:0 2px 0 rgba(0,0,0,.06);text-wrap:balance}
+.letter{background:var(--paper)}
 .foot{margin-top:24px;font-size:14px;color:var(--muted);text-align:center}
 </style>
 </head>
@@ -107,6 +119,7 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
   <p class="lead">Возможно, сейчас самое время начать. Ваш личный учитель теперь может быть у вас в телефоне.</p>
   <div class="who"><img src="img/smile.jpg" alt=""><p>Бесплатное руководство от Ерлана.<br>Займёт 10 минут. Можно уходить и возвращаться — страница запомнит, где вы остановились.</p></div>
 
+  <div class="say er"><img src="img/smile.jpg" alt=""><div><b>Ерлан</b><p>Знаете, я сам всю жизнь чему-нибудь учусь. Осваиваю новые программы, пробую создавать что-то необычное. Иногда получается, иногда нет. Но именно это и делает жизнь интересной.</p></div></div>
   <h3>Давайте на минуту остановимся…</h3>
   <p>Вспомните себя несколько лет назад.</p>
   <p>Может быть, вы мечтали научиться играть на пианино или гитаре. Рисовать, выучить иностранный язык, написать книгу или создать что-нибудь своими руками.</p>
@@ -116,6 +129,7 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
   <p>А что, если попробовать ещё раз? Что, если у вас появится помощник, который терпеливо объяснит непонятное, подготовит уроки и проверит задания?</p>
   <p class="big">Неважно, сколько вам лет. Возможно, ещё не поздно научиться тому, о чём вы когда-то мечтали.</p>
   <p>Я покажу, как это сделать.</p>
+  <p class="hand">Не обязательно уметь. Достаточно захотеть попробовать.</p>
   <figure class="pic"><img src="img/q-stairs.jpg" alt="Лестница к вершине — шаг за шагом" loading="lazy"></figure>
 </section>
 
@@ -123,7 +137,8 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 <section class="ch" data-t="Помощник">
   <figure class="pic"><img src="img/p-install.jpg" alt="Телефон с приложением Claude и робот-помощник" loading="lazy"></figure>
   <h2>Познакомьтесь со своим новым помощником</h2>
-  <div class="robot"><img src="img/robot.jpg" alt=""><p>Привет! Я помощник Ерлана. Не человек — зато без обеда работаю. Сейчас найдём такого же и для вас.</p></div>
+  <div class="say bot"><div><b>Робот</b><p>Привет! Я помощник Ерлана. Не человек — зато без обеда работаю 🙂</p></div><img src="img/robot.jpg" alt=""></div>
+  <div class="say er"><img src="img/smile.jpg" alt=""><div><b>Ерлан</b><p>Сейчас найдём такого же помощника и для вас. Начнём с простого — установим приложение.</p></div></div>
   <p>Мы установим приложение <b>Claude</b>. Это нейросеть, с которой можно разговаривать обычным языком: задавать вопросы, просить объяснить сложное, создавать уроки и упражнения.</p>
 
   <div class="stack" id="stores">
@@ -155,6 +170,8 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 <section class="ch" data-t="О себе">
   <figure class="pic"><img src="img/p-about.jpg" alt="Ерлан рассказывает помощнику о себе" loading="lazy"></figure>
   <h2>Расскажите помощнику о себе</h2>
+  <div class="say er"><img src="img/smile.jpg" alt=""><div><b>Ерлан</b><p>Помощнику, как и человеку, нужно с вами познакомиться. Один раз — и дальше он будет говорить с вами на вашем языке.</p></div></div>
+  <div class="say bot"><div><b>Робот</b><p>Расскажите о себе — и я буду объяснять так, как удобно именно вам.</p></div><img src="img/robot.jpg" alt=""></div>
   <p>Представьте, что вы познакомились с человеком, который теперь будет вам помогать. Ему нужно немного узнать о вас: как вас зовут, чем вы занимаетесь, как вам удобнее получать объяснения.</p>
   <p>В Claude есть настройки, где это можно сохранить один раз — и помощник будет учитывать это в каждом разговоре.</p>
 
@@ -197,6 +214,8 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 <section class="ch" data-t="Мечта">
   <figure class="pic"><img src="img/p-dream.jpg" alt="Ерлан вспоминает, чему мечтал научиться" loading="lazy"></figure>
   <h2>Вспомните свою мечту</h2>
+  <div class="say er"><img src="img/smile.jpg" alt=""><div><b>Ерлан</b><p>А если человек никогда раньше не учился, например, музыке?</p></div></div>
+  <div class="say bot"><div><b>Робот</b><p>Ничего страшного! Начнём с самых простых уроков. Я буду помогать на каждом шаге.</p></div><img src="img/robot.jpg" alt=""></div>
   <p>Не думайте о том, получится или нет. Не оценивайте свои способности. Просто вспомните, чему вам всегда хотелось научиться. Нажмите на то, что откликается, — или напишите своё.</p>
 
   <div id="dreams">
@@ -210,6 +229,7 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
     <div class="chips"><button class="chip">написать свою книгу</button><button class="chip">создать своё приложение</button><button class="chip">выступать перед людьми</button><button class="chip">освоить новую профессию</button></div>
   </div>
 
+  <div class="say bot" id="react"><div><b>Робот</b><p>Нажмите на мечту — я отвечу 🙂</p></div><img src="img/robot.jpg" alt=""></div>
   <p><b>Или напишите своё:</b></p>
   <input type="text" id="dream" placeholder="Например: печь хлеб, вязать, понимать вино…" autocomplete="off">
   <p class="mini" style="margin-top:10px">Не обязательно знать, как этому научиться. Для этого у вас теперь есть помощник.</p>
@@ -220,6 +240,7 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 <section class="ch" data-t="Школа">
   <figure class="pic"><img src="img/p-school.jpg" alt="Свой курс с уроками и проверкой" loading="lazy"></figure>
   <h2>Создаём вашу личную школу</h2>
+  <div class="say er"><img src="img/smile.jpg" alt=""><div><b>Ерлан</b><p>Мне хочется, чтобы вы испытали это чувство — когда впервые получается то, что раньше казалось невозможным.</p></div></div>
   <p>Сейчас мы попросим Claude стать вашим личным преподавателем. Он сначала узнает, что вы уже умеете, а потом построит обучение с самого начала.</p>
   <p>Мы уже вписали вашу мечту. Скопируйте и отправьте Claude:</p>
 
@@ -250,13 +271,14 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
   </div>
   <a class="btn btn-acc" href="https://claude.ai/new" target="_blank" rel="noopener">Открыть Claude и вставить</a>
   <figure class="pic"><img src="img/q-mycourse.jpg" alt="Моя личная школа: уроки, задания, проверка, поддержка" loading="lazy"></figure>
-  <div class="robot"><img src="img/robot.jpg" alt=""><p>Отправили? Вот и всё. Теперь начинается ваше собственное обучение. Возвращайтесь — покажу ещё несколько идей.</p></div>
+  <div class="say bot"><div><b>Робот</b><p>Отправили? Вот и всё. Теперь начинается ваше собственное обучение. Возвращайтесь — покажу ещё несколько идей.</p></div><img src="img/robot.jpg" alt=""></div>
 </section>
 
 <!-- 6 -->
 <section class="ch" data-t="Идеи">
   <figure class="pic"><img src="img/p-try.jpg" alt="Попробуйте — возможно, сейчас самое время начать" loading="lazy"></figure>
   <h2>Попробуйте! Вот что можно создать</h2>
+  <div class="say bot"><div><b>Робот</b><p>Выберите любую идею — или придумайте свою. Я не устаю и не тороплю.</p></div><img src="img/robot.jpg" alt=""></div>
 
   <div class="ex"><h3>Играть на пианино</h3>
   <p id="e1">«Я давно мечтаю научиться играть на пианино, но никогда не занимался музыкой. Создай для меня курс с самого нуля. Объясняй расположение нот, давай небольшие упражнения и постепенно научи меня играть простые мелодии».</p>
@@ -286,6 +308,8 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 <section class="ch" data-t="Спрашивайте">
   <figure class="pic"><img src="img/q-idea.jpg" alt="Ерлан радуется идее" loading="lazy"></figure>
   <h2>Не стесняйтесь спрашивать и переспрашивать</h2>
+  <div class="say bot"><div><b>Робот</b><p>Переспрашивайте сколько угодно. Я не обижаюсь и объясню ещё раз — по-другому.</p></div><img src="img/robot.jpg" alt=""></div>
+  <div class="say er"><img src="img/smile.jpg" alt=""><div><b>Ерлан</b><p>Ошибаться можно. Так учатся все. Главное — не останавливаться.</p></div></div>
   <p>Нажмите на фразу — она скопируется. Вставьте её в чат с Claude, когда понадобится.</p>
   <div class="phr" id="phr">
     <button>Объясни ещё проще, я пока не понял.</button>
@@ -316,6 +340,7 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
     <p>Возможно, вы не станете профессиональным музыкантом или художником. Но однажды сыграете любимую мелодию, нарисуете первую картину или напишете рассказ.</p>
     <p class="big">И разве это не прекрасно?</p>
     <p>Не позволяйте возрасту, страху или сомнениям решать за вас, чему вы можете научиться.</p>
+    <p class="hand">Не обязательно уметь. Достаточно захотеть попробовать.</p>
     <p class="sign">Ерлан</p>
   </div>
 
@@ -364,7 +389,7 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
   var toast=document.getElementById('toast'), tt;
   function flash(msg){toast.textContent=msg||'Скопировано';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800)}
   function copy(text,done){
-    function ok(){flash('Скопировано — теперь вставьте в Claude');done&&done()}
+    function ok(){flash('Скопировано! Теперь вставьте в Claude — я подожду 🙂');done&&done()}
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,fallback)} else fallback();
     function fallback(){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){flash('Выделите текст пальцем и скопируйте')}document.body.removeChild(t)}
   }
@@ -385,9 +410,12 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
     out.textContent=all.length?all.join(', '):'[напишите, чему хотите научиться]';
     S.set('pod_dreams',JSON.stringify(picked)); S.set('pod_own',own);
   }
+  var R={'играть на пианино':'Пианино! Ерлан — музыкант, он одобряет 🎹','играть на гитаре':'Гитара! Ерлан — музыкант, он одобряет 🎸','петь':'Петь можно начать прямо сегодня. Я буду слушать 🎶','рисовать':'Даже я научился рисовать улыбку на своём экране 🙂','фотографировать':'Отлично! Ваш телефон уже готов к первому уроку 📷','говорить по-английски':"Let's go! Начнём с самых простых фраз.",'говорить по-казахски':'Тамаша! Начнём с самых простых слов.','сделать свой сайт':'Сайты — это наше с Ерланом любимое дело!','написать свою книгу':'Я буду вашим первым читателем 📖','программировать':'О, это мой родной язык 🤖','выступать перед людьми':'Начнём с маленькой речи. Я буду вашим первым слушателем.'};
+  var react=document.querySelector('#react p');
+  function say(t){ if(!react)return; react.textContent=t; var b=react.parentNode.parentNode; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
   inp.value=S.get('pod_own')||'';
-  chips.forEach(function(c){c.onclick=function(){var i=picked.indexOf(c.textContent); if(i>-1)picked.splice(i,1); else picked.push(c.textContent); render()}});
-  inp.addEventListener('input',render); render();
+  chips.forEach(function(c){c.onclick=function(){var i=picked.indexOf(c.textContent); if(i>-1){picked.splice(i,1)} else {picked.push(c.textContent); say(R[c.textContent]||'Отличный выбор! Я уже готовлю первый урок.')} render()}});
+  inp.addEventListener('input',render); inp.addEventListener('change',function(){ if(inp.value.trim()) say('«'+inp.value.trim()+'» — прекрасная мечта. Начнём!') }); render();
 })();
 </script>
 </body>
