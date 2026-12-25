@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>А вы давно мечтали чему-нибудь научиться?</title>
+<meta name="description" content="Бесплатное руководство от Ерлана: ваш личный учитель теперь может быть у вас в телефоне.">
+<meta property="og:title" content="А вы давно мечтали чему-нибудь научиться?">
+<meta property="og:description" content="Ваш личный учитель теперь может быть у вас в телефоне. Бесплатное руководство от Ерлана.">
+<meta property="og:image" content="https://dflowkz.com/podarok/img/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Голос: тёплое личное письмо от Ерлана. Идея: книжка-путешествие по главам, ведёт робот-помощник.
+   Картинка: кадры из ролика (комната с горами, робот) и персонаж Ерлана. Цвета: из кадра — тёплый белый, терракота занавески, графит.
+   Шрифты: Inter Tight + Golos Text. Раскладка: одна глава = один экран, внизу «Назад / Дальше», прогресс сверху. */
+:root{
+  --bg:#fbfaf7; --paper:#ffffff; --soft:#f2efe8; --ink:#1f2330; --muted:#5d6170; --line:#e4e0d6;
+  --accent:#b8492f; --accent-soft:#f6e3dc; --wa:#1f9d55;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight","Golos Text",sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,8vw,46px)}
+h2{font-size:clamp(26px,6.6vw,36px)}
+h3{font-size:20px;margin-top:1.4em}
+p{margin:0 0 1em;text-wrap:pretty}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:5;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:640px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.top b{font:600 14px "Golos Text",system-ui,sans-serif;white-space:nowrap}
+.bar{flex:1;height:6px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s var(--ease)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 120px}
+.ch{display:none;animation:in .5s var(--ease)}
+.ch.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ch{animation:none}.bar i{transition:none}}
+.cover{margin:-20px -16px 22px;position:relative}
+.cover img{display:block;width:100%;aspect-ratio:624/600;object-fit:cover}
+.lead{font-size:19px}
+.big{font-size:21px;font-weight:600}
+.who{display:flex;gap:14px;align-items:center;margin:4px 0 18px}
+.who img{width:76px;height:76px;border-radius:18px;object-fit:cover;flex:none}
+.who p{margin:0;color:var(--muted);font-size:15px}
+.robot{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:18px 0}
+.robot img{width:52px;height:64px;object-fit:cover;border-radius:12px;flex:none}
+.robot p{margin:0;font-size:16px}
+.steps{margin:0 0 1em;padding-left:1.3em}
+.steps li{margin:.35em 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.note{background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:15.5px;margin:14px 0}
+.copybox{background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;margin:16px 0;overflow:hidden}
+.copybox pre{margin:0;padding:14px 16px;white-space:pre-wrap;font:16px/1.55 "Golos Text",sans-serif;max-height:none}
+.copybox .act{display:flex;border-top:1px solid var(--line)}
+.btn{appearance:none;border:0;cursor:pointer;font:600 17px "Golos Text",sans-serif;min-height:52px;padding:12px 18px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-main{background:var(--ink);color:#fff;width:100%}
+.btn-acc{background:var(--accent);color:#fff;width:100%}
+.btn-wa{background:var(--wa);color:#fff;width:100%}
+.btn-line{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);width:100%}
+.copybox .btn{border-radius:0;width:100%;background:var(--ink);color:#fff}
+.copybox .btn.done{background:var(--wa)}
+.stack{display:grid;gap:10px;margin:16px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{appearance:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 15.5px "Golos Text",system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.chip.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.grp{font-weight:600;margin:14px 0 2px;color:var(--muted);font-size:15px}
+input[type=text]{width:100%;font:17px "Golos Text",system-ui,sans-serif;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);min-height:52px}
+input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
+.ex{border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0}
+.ex h3{margin:0 0 6px}
+.mini{font-size:15px;color:var(--muted)}
+.phr{display:flex;flex-wrap:wrap;gap:8px}
+.phr button{appearance:none;border:1px solid var(--line);background:var(--paper);font:15.5px "Golos Text",system-ui,sans-serif;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;color:var(--ink);min-height:44px}
+.phr button.done{border-color:var(--wa);color:var(--wa)}
+.letter{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 18px}
+.sign{font-family:"Inter Tight";font-weight:700;font-size:20px;margin-top:8px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(251,250,247,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nav-in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.nav .back{flex:0 0 auto;width:auto;background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+.nav .next{flex:1;background:var(--accent);color:#fff}
+.welcome{display:none;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15.5px}
+.welcome.on{display:block}
+.welcome button{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.foot{margin-top:24px;font-size:14px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in"><b id="cnt">1 из 8</b><div class="bar"><i id="bar"></i></div></div></div>
+
+<main>
+<div class="welcome" id="welcome">С возвращением! Вы остановились на главе <span id="wn"></span>. <button id="restart">Начать сначала</button></div>
+
+<!-- 1 -->
+<section class="ch" data-t="Начало">
+  <div class="cover"><img src="img/cover.jpg" alt="Ерлан и его помощник-робот в комнате с видом на горы"></div>
+  <h1>А вы давно мечтали чему-нибудь научиться?</h1>
+  <p class="lead">Возможно, сейчас самое время начать. Ваш личный учитель теперь может быть у вас в телефоне.</p>
+  <div class="who"><img src="img/smile.jpg" alt=""><p>Бесплатное руководство от Ерлана.<br>Займёт 10 минут. Можно уходить и возвращаться — страница запомнит, где вы остановились.</p></div>
+
+  <h3>Давайте на минуту остановимся…</h3>
+  <p>Вспомните себя несколько лет назад.</p>
+  <p>Может быть, вы мечтали научиться играть на пианино или гитаре. Рисовать, выучить иностранный язык, написать книгу или создать что-нибудь своими руками.</p>
+  <p>Но жизнь шла своим чередом. Работа, семья, заботы. На себя оставалось всё меньше времени.</p>
+  <p>Мы привыкли говорить себе: «Когда-нибудь потом», «Уже поздно», «Это слишком сложно».</p>
+  <p>А что, если попробовать ещё раз? Что, если у вас появится помощник, который терпеливо объяснит непонятное, подготовит уроки и проверит задания?</p>
+  <p class="big">Неважно, сколько вам лет. Возможно, ещё не поздно научиться тому, о чём вы когда-то мечтали.</p>
+  <p>Я покажу, как это сделать.</p>
+</section>
+
+<!-- 2 -->
+<section class="ch" data-t="Помощник">
+  <h2>Познакомьтесь со своим новым помощником</h2>
+  <div class="robot"><img src="img/robot.jpg" alt=""><p>Привет! Я помощник Ерлана. Не человек — зато без обеда работаю. Сейчас найдём такого же и для вас.</p></div>
+  <p>Мы установим приложение <b>Claude</b>. Это нейросеть, с которой можно разговаривать обычным языком: задавать вопросы, просить объяснить сложное, создавать уроки и упражнения.</p>
+
+  <div class="stack" id="stores">
+    <a class="btn btn-main" data-os="android" href="https://play.google.com/store/apps/details?id=com.anthropic.claude" target="_blank" rel="noopener">Скачать Claude — Android</a>
+    <a class="btn btn-main" data-os="ios" href="https://claude.com/download" target="_blank" rel="noopener">Скачать Claude — iPhone</a>
+  </div>
+
+  <div class="card">
+    <b>Если кнопка не сработала:</b>
+    <ol class="steps">
+      <li>Откройте <b>Play Маркет</b> (Android) или <b>App Store</b> (iPhone).</li>
+      <li>В поиске напишите <b>Claude</b>.</li>
+      <li>Выберите официальное приложение от разработчика <b>Anthropic</b> — не похожие программы.</li>
+      <li>Нажмите «Установить» или «Загрузить», затем «Открыть».</li>
+    </ol>
+  </div>
+
+  <h3>Как войти</h3>
+  <ol class="steps">
+    <li>Откройте Claude.</li>
+    <li>Войдите через Google или электронную почту.</li>
+    <li>Следуйте подсказкам на экране — и вы увидите окно чата.</li>
+  </ol>
+  <p>Всё! Теперь у вас есть личный помощник. Бесплатной версии для начала вполне достаточно, подписку покупать не обязательно.</p>
+  <div class="note">Установили? Вернитесь сюда, в Telegram, и нажмите «Дальше». Если страница закрылась — откройте подарок в боте ещё раз, она продолжит с этого места.</div>
+</section>
+
+<!-- 3 -->
+<section class="ch" data-t="О себе">
+  <h2>Расскажите помощнику о себе</h2>
+  <p>Представьте, что вы познакомились с человеком, который теперь будет вам помогать. Ему нужно немного узнать о вас: как вас зовут, чем вы занимаетесь, как вам удобнее получать объяснения.</p>
+  <p>В Claude есть настройки, где это можно сохранить один раз — и помощник будет учитывать это в каждом разговоре.</p>
+
+  <p><b>Сначала скопируйте текст ниже</b> — он сохранится в памяти телефона. Потом откройте Claude и вставьте.</p>
+
+  <div class="copybox">
+<pre id="about">ОБО МНЕ
+Меня зовут: ___
+Я живу в городе: ___
+Я занимаюсь: ___
+Мне интересно: ___
+Я хочу научиться: ___
+Мне нужна помощь в: ___
+
+Как со мной общаться:
+— Пиши по-русски.
+— Объясняй простыми словами.
+— Не используй сложные термины без объяснения.
+— Если я чего-то не понимаю, объясняй ещё раз другими словами.
+— Давай пошаговые инструкции.
+— Не перегружай меня информацией.
+— Если не знаешь ответа, честно скажи об этом. Не выдумывай.</pre>
+    <div class="act"><button class="btn" data-copy="about">Скопировать текст</button></div>
+  </div>
+
+  <h3>Куда вставить на телефоне</h3>
+  <ol class="steps">
+    <li>Откройте приложение Claude.</li>
+    <li>Нажмите на значок меню или на свой профиль.</li>
+    <li>Откройте <b>Settings</b> (Настройки).</li>
+    <li>Найдите раздел <b>Profile</b>, <b>Your Claude</b> или личные инструкции.</li>
+    <li>Нажмите на поле <b>Instructions</b> — туда, где пишут, как Claude должен с вами общаться.</li>
+    <li>Вставьте текст, замените «___» на свои ответы и сохраните.</li>
+  </ol>
+  <p class="mini">Названия пунктов могут немного отличаться в разных версиях приложения. Ищите раздел с личными настройками.</p>
+  <div class="note">Вставили? Вернитесь сюда и нажмите «Дальше». Самое интересное — впереди.</div>
+</section>
+
+<!-- 4 -->
+<section class="ch" data-t="Мечта">
+  <div class="who"><img src="img/dream.jpg" alt=""><p>А теперь самое интересное.</p></div>
+  <h2>Вспомните свою мечту</h2>
+  <p>Не думайте о том, получится или нет. Не оценивайте свои способности. Просто вспомните, чему вам всегда хотелось научиться. Нажмите на то, что откликается, — или напишите своё.</p>
+
+  <div id="dreams">
+    <div class="grp">Музыка и творчество</div>
+    <div class="chips"><button class="chip">играть на пианино</button><button class="chip">играть на гитаре</button><button class="chip">петь</button><button class="chip">рисовать</button><button class="chip">фотографировать</button><button class="chip">писать стихи и рассказы</button></div>
+    <div class="grp">Новые знания</div>
+    <div class="chips"><button class="chip">говорить по-английски</button><button class="chip">говорить по-казахски</button><button class="chip">разбираться в истории</button><button class="chip">понимать современные технологии</button><button class="chip">программировать</button></div>
+    <div class="grp">Практические навыки</div>
+    <div class="chips"><button class="chip">сделать свой сайт</button><button class="chip">монтировать видео</button><button class="chip">дизайну</button><button class="chip">работать с таблицами</button><button class="chip">разбираться в финансах</button></div>
+    <div class="grp">Личные мечты</div>
+    <div class="chips"><button class="chip">написать свою книгу</button><button class="chip">создать своё приложение</button><button class="chip">выступать перед людьми</button><button class="chip">освоить новую профессию</button></div>
+  </div>
+
+  <p><b>Или напишите своё:</b></p>
+  <input type="text" id="dream" placeholder="Например: печь хлеб, вязать, понимать вино…" autocomplete="off">
+  <p class="mini" style="margin-top:10px">Не обязательно знать, как этому научиться. Для этого у вас теперь есть помощник.</p>
+</section>
+
+<!-- 5 -->
+<section class="ch" data-t="Школа">
+  <h2>Создаём вашу личную школу</h2>
+  <p>Сейчас мы попросим Claude стать вашим личным преподавателем. Он сначала узнает, что вы уже умеете, а потом построит обучение с самого начала.</p>
+  <p>Мы уже вписали вашу мечту. Скопируйте и отправьте Claude:</p>
+
+  <div class="copybox">
+<pre id="school">МОЯ ЛИЧНАЯ ШКОЛА
+Я хочу научиться чему-то новому, в чём пока совершенно не разбираюсь.
+Я давно хочу научиться: <span id="dreamOut">[напишите, чему хотите научиться]</span>.
+
+Представь, что ты мой личный преподаватель и наставник.
+Сначала задай мне несколько вопросов, чтобы понять, что я уже знаю.
+Затем создай для меня курс с самого нуля.
+
+Мои пожелания:
+1. Объясняй простыми словами, как человеку, который впервые сталкивается с этой темой.
+2. Раздели обучение на небольшие понятные уроки.
+3. Не перегружай меня информацией.
+4. Используй примеры из обычной жизни.
+5. После каждого урока давай практическое задание.
+6. Проверяй мои ответы и объясняй ошибки.
+7. Если я не понимаю — объясни по-другому.
+8. Усложняй задания, когда я буду готов.
+
+По возможности сделай интерактивный материал: с кнопками, тестами, вариантами ответов. Если можешь создать интерактивную страницу прямо в чате — сделай. Если нет, предложи другой удобный формат для телефона.
+
+Моя цель — не просто прочитать, а действительно научиться.
+Давай начнём с первого урока!</pre>
+    <div class="act"><button class="btn" data-copy="school">Скопировать текст</button></div>
+  </div>
+  <a class="btn btn-acc" href="https://claude.ai/new" target="_blank" rel="noopener">Открыть Claude и вставить</a>
+  <div class="robot"><img src="img/robot.jpg" alt=""><p>Отправили? Вот и всё. Теперь начинается ваше собственное обучение. Возвращайтесь — покажу ещё несколько идей.</p></div>
+</section>
+
+<!-- 6 -->
+<section class="ch" data-t="Идеи">
+  <div class="who"><img src="img/wow.jpg" alt=""><p>Чтобы почувствовать, на что способен помощник.</p></div>
+  <h2>Попробуйте! Вот что можно создать</h2>
+
+  <div class="ex"><h3>Играть на пианино</h3>
+  <p id="e1">«Я давно мечтаю научиться играть на пианино, но никогда не занимался музыкой. Создай для меня курс с самого нуля. Объясняй расположение нот, давай небольшие упражнения и постепенно научи меня играть простые мелодии».</p>
+  <button class="btn btn-line" data-copy="e1">Скопировать</button></div>
+
+  <div class="ex"><h3>Выучить английский</h3>
+  <p id="e2">«Я практически не знаю английского. Хочу научиться разговаривать. Создай для меня личный курс: короткие уроки, диалоги, упражнения. Проверяй мои ответы. Представь, что ты мой терпеливый преподаватель».</p>
+  <button class="btn btn-line" data-copy="e2">Скопировать</button></div>
+
+  <div class="ex"><h3>Научиться рисовать</h3>
+  <p id="e3">«Я всегда хотел научиться рисовать, но думаю, что у меня нет таланта. Научи меня с самого начала. Давай простые упражнения и помогай постепенно развивать навык».</p>
+  <button class="btn btn-line" data-copy="e3">Скопировать</button></div>
+
+  <div class="ex"><h3>Сделать свой сайт</h3>
+  <p id="e4">«Я ничего не знаю о создании сайтов, но давно хочу сделать свой. Научи меня с нуля. Объясняй каждый шаг простыми словами и помоги создать мой первый сайт».</p>
+  <button class="btn btn-line" data-copy="e4">Скопировать</button></div>
+
+  <div class="ex"><h3>Написать книгу</h3>
+  <p id="e5">«Я хочу написать свою книгу, но не знаю, с чего начать. Помоги придумать идею, составить план, разработать героев и постепенно написать её вместе со мной».</p>
+  <button class="btn btn-line" data-copy="e5">Скопировать</button></div>
+
+  <p>Это только несколько примеров. Можно выбрать почти любую тему.</p>
+</section>
+
+<!-- 7 -->
+<section class="ch" data-t="Спрашивайте">
+  <div class="who"><img src="img/think.jpg" alt=""><p>Ошибаться можно. Переспрашивать — нужно.</p></div>
+  <h2>Не стесняйтесь спрашивать и переспрашивать</h2>
+  <p>Нажмите на фразу — она скопируется. Вставьте её в чат с Claude, когда понадобится.</p>
+  <div class="phr" id="phr">
+    <button>Объясни ещё проще, я пока не понял.</button>
+    <button>Покажи на конкретном примере.</button>
+    <button>Давай попробуем вместе.</button>
+    <button>Проверь, правильно ли я выполнил задание.</button>
+    <button>Придумай для меня небольшое упражнение.</button>
+    <button>Сделай тест из пяти вопросов.</button>
+    <button>Давай повторим предыдущий урок.</button>
+    <button>Покажи, где я ошибся, и объясни почему.</button>
+  </div>
+  <p style="margin-top:16px">Учитесь в своём темпе. Возвращайтесь к прошлым урокам. Просите повторить.</p>
+  <div class="note">Нейросеть может ошибаться, поэтому важную информацию проверяйте. Особенно если речь о здоровье, деньгах, безопасности или юридических вопросах.</div>
+</section>
+
+<!-- 8 -->
+<section class="ch" data-t="От меня">
+  <div class="letter">
+    <div class="who" style="margin-top:0"><img src="img/ok.jpg" alt=""><p>Несколько слов от себя</p></div>
+    <p>Меня зовут Ерлан. Мне 50 лет. Я из Алматы.</p>
+    <p>По образованию я музыкант и дизайнер. Работал в рекламе и маркетинге. Всю жизнь меня интересовали творчество, новые знания и возможности человека.</p>
+    <p>Нейросетями я занимаюсь с 2022 года, с появления первого ChatGPT. Каждый день учусь и нахожу новые способы применять их в жизни и работе.</p>
+    <p>И знаете, что меня впечатляет больше всего? Не то, что нейросеть умеет писать тексты. А то, сколько возможностей она открывает обычному человеку. Без специального образования. Без программирования.</p>
+    <p>Теперь можно просто задать вопрос. Попросить объяснить. Попробовать. Ошибиться. Начать заново.</p>
+    <p>Я хочу, чтобы вы вспомнили что-нибудь своё. Давнюю мечту — может быть, даже ту, о которой давно забыли. И сделали первый шаг.</p>
+    <p>Возможно, вы не станете профессиональным музыкантом или художником. Но однажды сыграете любимую мелодию, нарисуете первую картину или напишете рассказ.</p>
+    <p class="big">И разве это не прекрасно?</p>
+    <p>Не позволяйте возрасту, страху или сомнениям решать за вас, чему вы можете научиться.</p>
+    <p class="sign">Ерлан</p>
+  </div>
+
+  <h3>Давайте учиться вместе</h3>
+  <p>В Telegram-канале «Ерлан | Нейросети для бизнеса» я делюсь экспериментами и показываю, как использовать нейросети в работе, бизнесе и обычной жизни.</p>
+  <div class="stack">
+    <a class="btn btn-acc" href="https://t.me/erlan_ai_kz" target="_blank" rel="noopener">Открыть канал в Telegram</a>
+    <a class="btn btn-wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD!%20%D0%9F%D1%80%D0%BE%D1%88%D1%91%D0%BB%20%D0%B2%D0%B0%D1%88%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D0%BA." target="_blank" rel="noopener">Написать Ерлану в WhatsApp</a>
+  </div>
+  <p class="foot"><i>Не переставайте мечтать. Не переставайте учиться. И не бойтесь начинать сначала.</i><br><br>Ерлан · t.me/erlan_ai_kz · +7 777 366 62 65</p>
+</section>
+</main>
+
+<div class="nav"><div class="nav-in"><button class="btn back" id="back">Назад</button><button class="btn next" id="next">Начать</button></div></div>
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+(function(){
+  var S={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var ch=[].slice.call(document.querySelectorAll('.ch')), n=ch.length, cur=0;
+  var nextLabels=['Начать','Дальше','Готово — дальше','Дальше','Я отправил — дальше','Дальше','Дальше','Пройти заново'];
+  function show(i,scroll){
+    cur=Math.max(0,Math.min(n-1,i));
+    ch.forEach(function(c,k){c.classList.toggle('on',k===cur)});
+    document.getElementById('cnt').textContent=(cur+1)+' из '+n;
+    document.getElementById('bar').style.width=((cur+1)/n*100)+'%';
+    document.getElementById('back').style.display=cur?'':'none';
+    document.getElementById('next').textContent=nextLabels[cur]||'Дальше';
+    S.set('pod_ch',cur);
+    if(scroll!==false)window.scrollTo(0,0);
+  }
+  document.getElementById('next').onclick=function(){ if(cur===n-1){show(0)} else show(cur+1) };
+  document.getElementById('back').onclick=function(){ show(cur-1) };
+
+  // Возвращение
+  var saved=parseInt(S.get('pod_ch')||'0',10);
+  if(saved>0&&saved<n){ var w=document.getElementById('welcome'); document.getElementById('wn').textContent='«'+ch[saved].dataset.t+'»'; w.classList.add('on'); show(saved,false);
+    document.getElementById('restart').onclick=function(){w.classList.remove('on');show(0)} } else show(0,false);
+
+  // Магазин по телефону
+  var ua=navigator.userAgent||'', ios=/iPhone|iPad|iPod/i.test(ua), andr=/Android/i.test(ua);
+  if(ios||andr){ [].forEach.call(document.querySelectorAll('#stores a'),function(a){ if((a.dataset.os==='ios')!==ios) a.style.display='none'; else a.textContent='Скачать Claude'; }); }
+
+  // Копирование
+  var toast=document.getElementById('toast'), tt;
+  function flash(msg){toast.textContent=msg||'Скопировано';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800)}
+  function copy(text,done){
+    function ok(){flash('Скопировано — теперь вставьте в Claude');done&&done()}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,fallback)} else fallback();
+    function fallback(){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){flash('Выделите текст пальцем и скопируйте')}document.body.removeChild(t)}
+  }
+  [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.copy);
+      copy(el.innerText.trim(),function(){b.classList.add('done'); b.textContent='Скопировано ✓'});
+    });
+  });
+  [].forEach.call(document.querySelectorAll('#phr button'),function(b){b.onclick=function(){copy(b.textContent,function(){b.classList.add('done')})}});
+
+  // Мечта → в текст школы
+  var inp=document.getElementById('dream'), out=document.getElementById('dreamOut'), chips=[].slice.call(document.querySelectorAll('#dreams .chip'));
+  var picked=[]; try{picked=JSON.parse(S.get('pod_dreams')||'[]')}catch(e){}
+  function render(){
+    chips.forEach(function(c){c.classList.toggle('sel',picked.indexOf(c.textContent)>-1)});
+    var own=inp.value.trim(), all=picked.slice(); if(own)all.push(own);
+    out.textContent=all.length?all.join(', '):'[напишите, чему хотите научиться]';
+    S.set('pod_dreams',JSON.stringify(picked)); S.set('pod_own',own);
+  }
+  inp.value=S.get('pod_own')||'';
+  chips.forEach(function(c){c.onclick=function(){var i=picked.indexOf(c.textContent); if(i>-1)picked.splice(i,1); else picked.push(c.textContent); render()}});
+  inp.addEventListener('input',render); render();
+})();
+</script>
+</body>
+</html>
