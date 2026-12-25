@@ -102,6 +102,14 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 @keyframes pop{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:none}}
 .hand{font:700 clamp(26px,7vw,34px)/1.15 "Caveat",cursive;color:var(--ink);background:#fbe7a6;padding:12px 16px;border-radius:6px;transform:rotate(-1.2deg);margin:22px 4px;box-shadow:0 2px 0 rgba(0,0,0,.06);text-wrap:balance}
 .letter{background:var(--paper)}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -16px 6px;padding:4px 16px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 78%;margin:0;scroll-snap-align:center}
+.gal img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px}
+.gal figcaption{font:700 22px/1.1 "Caveat",cursive;margin-top:6px;color:var(--ink)}
+.swipe{font-size:14px;color:var(--muted);margin:0}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 16px}
+.trio img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
 .foot{margin-top:24px;font-size:14px;color:var(--muted);text-align:center}
 </style>
 </head>
@@ -233,7 +241,9 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
   <p><b>Или напишите своё:</b></p>
   <input type="text" id="dream" placeholder="Например: печь хлеб, вязать, понимать вино…" autocomplete="off">
   <p class="mini" style="margin-top:10px">Не обязательно знать, как этому научиться. Для этого у вас теперь есть помощник.</p>
-  <figure class="pic"><img src="img/q-collage.jpg" alt="Ерлан играет на гитаре, рисует, программирует, пишет, учит английский" loading="lazy"></figure>
+  <p class="hand">Представьте, что это уже происходит…</p>
+  <div class="gal"><figure><img src="img/m-guitar.jpg" alt="сыграть любимую песню" loading="lazy"><figcaption>сыграть любимую песню</figcaption></figure><figure><img src="img/l-manty.jpg" alt="приготовить манты, как в детстве" loading="lazy"><figcaption>приготовить манты, как в детстве</figcaption></figure><figure><img src="img/m-paint.jpg" alt="нарисовать горы из окна" loading="lazy"><figcaption>нарисовать горы из окна</figcaption></figure><figure><img src="img/m-garden.jpg" alt="вырастить свои помидоры" loading="lazy"><figcaption>вырастить свои помидоры</figcaption></figure><figure><img src="img/l-english.jpg" alt="заговорить по-английски" loading="lazy"><figcaption>заговорить по-английски</figcaption></figure><figure><img src="img/l-peak.jpg" alt="подняться в горы" loading="lazy"><figcaption>подняться в горы</figcaption></figure><figure><img src="img/l-gym.jpg" alt="прийти в форму" loading="lazy"><figcaption>прийти в форму</figcaption></figure><figure><img src="img/m-lego.jpg" alt="построить с ребёнком целый город" loading="lazy"><figcaption>построить с ребёнком целый город</figcaption></figure></div>
+  <p class="swipe">Листайте вправо →</p>
 </section>
 
 <!-- 5 -->
@@ -322,6 +332,8 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
     <button>Покажи, где я ошибся, и объясни почему.</button>
   </div>
   <p style="margin-top:16px">Учитесь в своём темпе. Возвращайтесь к прошлым урокам. Просите повторить.</p>
+  <figure class="pic"><img src="img/m-sleep.jpg" alt="Ерлан и робот задремали над учёбой" loading="lazy"></figure>
+  <div class="say bot"><div><b>Робот</b><p>Устали? Сделайте перерыв — я тоже иногда дремлю 🙂 Вернётесь, и продолжим с того же места.</p></div><img src="img/robot.jpg" alt=""></div>
   <div class="note">Нейросеть может ошибаться, поэтому важную информацию проверяйте. Особенно если речь о здоровье, деньгах, безопасности или юридических вопросах.</div>
   <figure class="pic"><img src="img/q-forward.jpg" alt="Мечтать, учиться, пробовать, ошибаться, двигаться вперёд" loading="lazy"></figure>
 </section>
@@ -338,6 +350,7 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
     <p>Теперь можно просто задать вопрос. Попросить объяснить. Попробовать. Ошибиться. Начать заново.</p>
     <p>Я хочу, чтобы вы вспомнили что-нибудь своё. Давнюю мечту — может быть, даже ту, о которой давно забыли. И сделали первый шаг.</p>
     <p>Возможно, вы не станете профессиональным музыкантом или художником. Но однажды сыграете любимую мелодию, нарисуете первую картину или напишете рассказ.</p>
+    <div class="trio"><img src="img/l-guitar.jpg" alt="Мелодия" loading="lazy"><img src="img/l-paint.jpg" alt="Первая картина" loading="lazy"><img src="img/m-cook.jpg" alt="Своё блюдо" loading="lazy"></div>
     <p class="big">И разве это не прекрасно?</p>
     <p>Не позволяйте возрасту, страху или сомнениям решать за вас, чему вы можете научиться.</p>
     <p class="hand">Не обязательно уметь. Достаточно захотеть попробовать.</p>
@@ -351,6 +364,7 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
     <a class="btn btn-acc" href="https://t.me/erlan_ai_kz" target="_blank" rel="noopener">Открыть канал в Telegram</a>
     <a class="btn btn-wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD!%20%D0%9F%D1%80%D0%BE%D1%88%D1%91%D0%BB%20%D0%B2%D0%B0%D1%88%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D0%BA." target="_blank" rel="noopener">Написать Ерлану в WhatsApp</a>
   </div>
+  <figure class="pic" style="margin-top:22px"><img src="img/l-night.jpg" alt="Ерлан и робот смотрят на ночной Алматы" loading="lazy"></figure>
   <p class="foot"><i>Не переставайте мечтать. Не переставайте учиться. И не бойтесь начинать сначала.</i><br><br>Ерлан · t.me/erlan_ai_kz · +7 777 366 62 65</p>
 </section>
 </main>
