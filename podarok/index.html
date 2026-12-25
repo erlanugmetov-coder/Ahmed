@@ -110,11 +110,54 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 .swipe{font-size:14px;color:var(--muted);margin:0}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 16px}
 .trio img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+
+/* Открытие подарка */
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;
+  background:radial-gradient(120% 80% at 50% 100%,#f7b267 0%,#e0806a 35%,#7a5a9e 70%,#3b3566 100%);color:#fff;transition:opacity .7s var(--ease),visibility .7s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .t1{font:700 clamp(30px,9vw,44px)/1.05 "Caveat",cursive;text-shadow:0 2px 10px rgba(0,0,0,.25);margin:0}
+#intro .t2{font-size:17px;opacity:.92;margin:0;max-width:320px}
+.gift{position:relative;width:170px;height:170px;animation:wob 2.2s ease-in-out infinite;cursor:pointer}
+.gift .box{position:absolute;left:12px;right:12px;bottom:0;height:110px;background:#c8553d;border-radius:10px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+.gift .lid{position:absolute;left:0;right:0;top:34px;height:34px;background:#d9674c;border-radius:9px;box-shadow:0 6px 0 rgba(0,0,0,.08);transform-origin:20% 100%}
+.gift .rib{position:absolute;left:50%;width:22px;margin-left:-11px;background:#ffd166}
+.gift .box .rib{top:0;bottom:0}
+.gift .lid .rib{top:0;bottom:0}
+.gift .bow{position:absolute;left:50%;top:-30px;width:80px;height:40px;margin-left:-40px}
+.gift .bow i{position:absolute;top:6px;width:38px;height:30px;border:9px solid #ffd166;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.gift .bow i:first-child{left:0;transform:rotate(-20deg)}
+.gift .bow i:last-child{right:0;transform:rotate(20deg)}
+.gift .glow{position:absolute;left:50%;top:60%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff6c8;box-shadow:0 0 0 0 rgba(255,240,180,.9);opacity:0}
+@keyframes wob{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}85%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
+.gift .peek{position:absolute;left:50%;bottom:40px;width:70px;margin-left:-35px;border-radius:14px;opacity:0;transform:translateY(30px) scale(.6);z-index:-1}
+.gift.open .peek{animation:peek .7s var(--ease) .25s forwards}
+@keyframes peek{to{opacity:1;transform:translateY(-70px) scale(1)}}
+.gift.open{animation:none}
+.gift.open .lid{animation:lidoff .8s var(--ease) forwards}
+.gift.open .glow{animation:glow 1s ease-out .15s forwards}
+@keyframes lidoff{to{transform:translate(40px,-150px) rotate(-35deg);opacity:0}}
+@keyframes glow{0%{opacity:1;box-shadow:0 0 0 0 rgba(255,240,180,.95)}100%{opacity:0;box-shadow:0 0 0 160px rgba(255,240,180,0)}}
+.conf{position:fixed;left:50%;top:50%;width:10px;height:14px;border-radius:2px;z-index:51;pointer-events:none;animation:fly 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fly{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+#intro .btn{background:#fff;color:#3b3566;min-width:240px}
+.ch.on.reveal .cover img{animation:zoomin 1.6s var(--ease)}
+.ch.on.reveal h1,.ch.on.reveal .lead{animation:up .9s var(--ease) both}
+.ch.on.reveal .lead{animation-delay:.15s}
+@keyframes zoomin{from{transform:scale(1.12);filter:brightness(1.25)}to{transform:none;filter:none}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.cover{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.gift,.gift.open .lid,.gift.open .glow,.conf,.ch.on.reveal *{animation:none!important}}
 .foot{margin-top:24px;font-size:14px;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
 
+<div id="intro" role="dialog" aria-label="Подарок">
+  <p class="t1">Для вас подарок от Ерлана</p>
+  <div class="gift" id="gift" aria-hidden="true"><div class="lid"><div class="rib"></div><div class="bow"><i></i><i></i></div></div><div class="box"><div class="rib"></div></div><div class="glow"></div><img class="peek" src="img/robot.jpg" alt=""></div>
+  <p class="t2">Маленькое путешествие о мечтах и о том, что учиться никогда не поздно.</p>
+  <button class="btn" id="openGift">Открыть подарок</button>
+</div>
 <div class="top"><div class="top-in"><b id="cnt">1 из 8</b><div class="bar"><i id="bar"></i></div></div></div>
 
 <main>
@@ -395,6 +438,18 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
   if(saved>0&&saved<n){ var w=document.getElementById('welcome'); document.getElementById('wn').textContent='«'+ch[saved].dataset.t+'»'; w.classList.add('on'); show(saved,false);
     document.getElementById('restart').onclick=function(){w.classList.remove('on');show(0)} } else show(0,false);
 
+
+  // Открытие подарка
+  var intro=document.getElementById('intro'), gift=document.getElementById('gift');
+  function boom(){ var cols=['#ffd166','#ef476f','#06d6a0','#118ab2','#fff','#f78c6b'];
+    for(var i=0;i<60;i++){ var c=document.createElement('i'); c.className='conf'; var a=Math.random()*Math.PI*2, d=140+Math.random()*260;
+      c.style.setProperty('--x',(Math.cos(a)*d)+'px'); c.style.setProperty('--y',(Math.sin(a)*d-80)+'px'); c.style.setProperty('--r',(Math.random()*720-360)+'deg');
+      c.style.background=cols[i%cols.length]; c.style.animationDelay=(Math.random()*.15)+'s'; document.body.appendChild(c); setTimeout(function(x){return function(){x.remove()}}(c),1700); } }
+  function openGift(){ if(gift.classList.contains('open'))return; gift.classList.add('open'); setTimeout(boom,250);
+    setTimeout(function(){ intro.classList.add('gone'); var c1=ch[cur]; c1.classList.add('reveal'); setTimeout(function(){c1.classList.remove('reveal')},1800); },1000);
+    S.set('pod_opened','1'); }
+  if(S.get('pod_opened')){ intro.classList.add('gone'); intro.style.display='none'; }
+  document.getElementById('openGift').onclick=openGift; gift.onclick=openGift;
   // Магазин по телефону
   var ua=navigator.userAgent||'', ios=/iPhone|iPad|iPod/i.test(ua), andr=/Android/i.test(ua);
   if(ios||andr){ [].forEach.call(document.querySelectorAll('#stores a'),function(a){ if((a.dataset.os==='ios')!==ios) a.style.display='none'; else a.textContent='Скачать Claude'; }); }
