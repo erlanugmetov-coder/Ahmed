@@ -615,12 +615,18 @@ window.mkClip = (A, battle, api) => {
   // страницу открыли внутри TikTok, Instagram и подобных: там сохранять файлы нельзя, поэтому сразу подсказываем про браузер
   const UA = navigator.userAgent || "", INAPP = /musical_ly|bytedance|bytelocale|tiktok|trill|instagram|FBAN|FBAV|; wv\)/i.test(UA) && !window.claude, IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 
+  // внутри TikTok: умеет ли страница отдать файл системе (айфон иногда умеет); если нет, сохранить можно только в браузере
+  const NOSAVE = INAPP && !(() => { try { return navigator.share && navigator.canShare && navigator.canShare({ files: [new File(["x"], "a.png", { type: "image/png" })] }); } catch (e) { return false; } })();
+  // в ссылке только герой, уровень и время победы; имени в ней нет, оно остаётся на странице
+  const winHash = () => (S.scr === "cert" || S.scr === "clip" ? `#w=${Math.floor(Date.now() / 6e4).toString(36)}&h=${S.hero}&l=${S.lvl}` : "");
+  const gameUrl = () => `${SHARE_URL}?lang=${S.lang}${winHash()}`;
+
   // ---------- тексты ----------
   const TX = {
-    kk: { t1: "Сенің атың", t2: "бар ма?", play: "ОЙНАУ!", name: ["Атыңды", "жаз!"], ph: "Аты...", ok: "ДАЙЫН", pick: ["Батырыңды", "таңда!"], boss: ["Сенің", "атың", "ЖОҚ!"], boss2: "Атыңның әріптерімен ат!", wave: (n) => `${n}-толқын`, big: "Бас жау!", power: "КҮШ:", won: "ЖЕҢДІҢ!", toCert: "ГРАМОТА АЛУ", praise: ["КҮШТІ!", "ЖАРАЙСЫҢ!", "КЕРЕМЕТ!"], lvl2: "2-деңгей: тағы 5 сөз", go: "АЛҒА!", ask: "ағылшынша қалай?", right: "Дұрысы:", tap: "Соны бас!", cert: ["Грамотаңды", "анаңа", "көрсет!"], gr: "ГРАМОТА", know: (n) => `${n} ағылшын сөзін біледі!`, save: "Сақтау", share: "Бөлісу", again: "Қайта", shareT: "Мен ЖОҚ-ты жеңдім! Ал сен ше?", shot: "Скриншот жасап, досыңа жібер!", saveQ: "Сақталмаса, суретті басып тұр", hold: "Суретті басып тұрып сақта", saved: "Сақталды!", vid: "Видеоңды ал!", vidT: ["Сенің", "видеоң!"], other: "Басқа ойындар", vidP: ["Сен мықтысың! Видеоңды", "достарыңа жібер, ата-анаңа көрсет!"], vidW: "Видео дайындалып жатыр...", vidQ: "Галереядан тауып, TikTok-қа сал!", vidF: "Видео шықпады. Грамотаңды сақта!", inapp: "Видео сақталуы үшін ойынды браузерде аш", vidB: "Ойынды браузерде аш, сонда сақталады", vidS: "Алдымен «Сақтау», сосын досыңа жібер!", vidN: "Сақталмады. Қайта басып көр!", more: "Тағы көру", back: "Артқа", tease: ["Сенің атың", "ЖОҚ!"], ask2: "Ал сен ше?", game: "Менің атым ЖОҚ-қа қарсы", mom: "Ата-анаға", momT: (n) => [`Балаңыз осы ойында ${n} ағылшын сөзін`, "үйренді. Қиналатын тақырыбы бойынша", "дәл осындай ойын жасап беремін."], price: "5 000 ₸-ден басталады", wa: "WhatsApp", waN: "Батырма сайтта іске қосылады", bad: "Бұл есімге ұқсамайды. Басқаша жаз!", zh: "«ЖОҚ» деген есім жоқ!", del: "Өшіру", snd: "Дыбыс", lang: "Русский", pickOne: "Батыр", bar: "Бар!" },
-    ru: { t1: "Твоё имя", t2: "есть?", play: "ИГРАТЬ!", name: ["Напиши", "имя!"], ph: "Имя...", ok: "ГОТОВО", pick: ["Выбери", "героя!"], boss: ["Твоего", "имени", "ЖОҚ!"], boss2: "Стреляй буквами своего имени!", wave: (n) => `Волна ${n}`, big: "Босс!", power: "СИЛА:", won: "ПОБЕДА!", toCert: "ПОЛУЧИТЬ ГРАМОТУ", praise: ["КРУТО!", "МОЛОДЕЦ!", "СУПЕР!"], lvl2: "Уровень 2: ещё 5 слов", go: "ВПЕРЁД!", ask: "как по-английски?", right: "Правильно:", tap: "Нажми!", cert: ["Покажи", "грамоту", "маме!"], gr: "ГРАМОТА", know: (n) => `знает ${n} английских слов!`, save: "Сохранить", share: "Поделиться", again: "Ещё раз", shareT: "ЖОҚ побеждён! А ты сможешь?", shot: "Сделай скриншот и отправь друзьям!", saveQ: "Не сохранилось? Держи палец на картинке", hold: "Нажми на картинку и держи", saved: "Сохранено!", vid: "Получи видео!", vidT: ["Твоё", "видео!"], other: "Другие игры", vidP: ["Ты молодец! Отправь видео", "друзьям, покажи родителям!"], vidW: "Готовлю видео...", vidQ: "Найди в галерее и выложи в TikTok!", vidF: "Видео не вышло. Сохрани грамоту!", inapp: "Чтобы сохранить видео, открой игру в браузере", vidB: "Открой игру в браузере, там сохранится", vidS: "Сначала «Сохранить», потом отправь другу!", vidN: "Не сохранилось. Нажми ещё раз!", more: "Ещё раз", back: "Назад", tease: ["Твоего имени", "ЖОҚ!"], ask2: "А ты сможешь?", game: "Моё имя против ЖОҚ", mom: "Для мамы", momT: (n) => [`Ваш ребёнок только что выучил ${n} слов`, "в игре. Сделаю такую же по теме,", "которая ему трудно даётся."], price: "От 5 000 ₸", wa: "WhatsApp", waN: "Кнопка заработает на сайте", bad: "Это не похоже на имя. Напиши иначе!", zh: "Имени «ЖОҚ» не бывает!", del: "Стереть", snd: "Звук", lang: "Қазақша", pickOne: "Герой", bar: "Бар!" },
+    kk: { t1: "Сенің атың", t2: "бар ма?", play: "ОЙНАУ!", name: ["Атыңды", "жаз!"], ph: "Аты...", ok: "ДАЙЫН", pick: ["Батырыңды", "таңда!"], boss: ["Сенің", "атың", "ЖОҚ!"], boss2: "Атыңның әріптерімен ат!", wave: (n) => `${n}-толқын`, big: "Бас жау!", power: "КҮШ:", won: "ЖЕҢДІҢ!", toCert: "ГРАМОТА АЛУ", praise: ["КҮШТІ!", "ЖАРАЙСЫҢ!", "КЕРЕМЕТ!"], lvl2: "2-деңгей: тағы 5 сөз", go: "АЛҒА!", ask: "ағылшынша қалай?", right: "Дұрысы:", tap: "Соны бас!", cert: ["Грамотаңды", "анаңа", "көрсет!"], gr: "ГРАМОТА", know: (n) => `${n} ағылшын сөзін біледі!`, save: "Сақтау", share: "Бөлісу", again: "Қайта", shareT: "Мен ЖОҚ-ты жеңдім! Ал сен ше?", shot: "Скриншот жасап, досыңа жібер!", saveQ: "Сақталмаса, суретті басып тұр", hold: "Суретті басып тұрып сақта", saved: "Сақталды!", vid: "Видеоңды ал!", vidT: ["Сенің", "видеоң!"], other: "Басқа ойындар", vidP: ["Сен мықтысың! Видеоңды", "достарыңа жібер, ата-анаңа көрсет!"], vidW: "Видео дайындалып жатыр...", vidQ: "Галереядан тауып, TikTok-қа сал!", vidF: "Видео шықпады. Грамотаңды сақта!", winN: "Сен жеңдің! Атыңды қайта жаз", brow: "Браузерде ашу", browS: "Браузерде ашу: видео сақталады", browV: ["Видеоңды сақтау үшін", "ойынды браузерде аш!"], tipT: "Браузерде аш!", tip: ["Оң жақ жоғарыда", "басып,", "сілтемені көшір", "Браузерді ашып, сілтемені қой"], tipB: "Немесе осы батырманы бас:", copy: "Сілтемені көшіру", copied: "Көшірілді! Браузерге қой", copyN: "Сілтеме:", close: "Жабу", vidB: "Ойынды браузерде аш, сонда сақталады", vidS: "Алдымен «Сақтау», сосын досыңа жібер!", vidN: "Сақталмады. Қайта басып көр!", more: "Тағы көру", back: "Артқа", tease: ["Сенің атың", "ЖОҚ!"], ask2: "Ал сен ше?", game: "Менің атым ЖОҚ-қа қарсы", mom: "Ата-анаға", momT: (n) => [`Балаңыз осы ойында ${n} ағылшын сөзін`, "үйренді. Қиналатын тақырыбы бойынша", "дәл осындай ойын жасап беремін."], price: "5 000 ₸-ден басталады", wa: "WhatsApp", waN: "Батырма сайтта іске қосылады", bad: "Бұл есімге ұқсамайды. Басқаша жаз!", zh: "«ЖОҚ» деген есім жоқ!", del: "Өшіру", snd: "Дыбыс", lang: "Русский", pickOne: "Батыр", bar: "Бар!" },
+    ru: { t1: "Твоё имя", t2: "есть?", play: "ИГРАТЬ!", name: ["Напиши", "имя!"], ph: "Имя...", ok: "ГОТОВО", pick: ["Выбери", "героя!"], boss: ["Твоего", "имени", "ЖОҚ!"], boss2: "Стреляй буквами своего имени!", wave: (n) => `Волна ${n}`, big: "Босс!", power: "СИЛА:", won: "ПОБЕДА!", toCert: "ПОЛУЧИТЬ ГРАМОТУ", praise: ["КРУТО!", "МОЛОДЕЦ!", "СУПЕР!"], lvl2: "Уровень 2: ещё 5 слов", go: "ВПЕРЁД!", ask: "как по-английски?", right: "Правильно:", tap: "Нажми!", cert: ["Покажи", "грамоту", "маме!"], gr: "ГРАМОТА", know: (n) => `знает ${n} английских слов!`, save: "Сохранить", share: "Поделиться", again: "Ещё раз", shareT: "ЖОҚ побеждён! А ты сможешь?", shot: "Сделай скриншот и отправь друзьям!", saveQ: "Не сохранилось? Держи палец на картинке", hold: "Нажми на картинку и держи", saved: "Сохранено!", vid: "Получи видео!", vidT: ["Твоё", "видео!"], other: "Другие игры", vidP: ["Ты молодец! Отправь видео", "друзьям, покажи родителям!"], vidW: "Готовлю видео...", vidQ: "Найди в галерее и выложи в TikTok!", vidF: "Видео не вышло. Сохрани грамоту!", winN: "Победа! Впиши имя ещё раз", brow: "Открыть в браузере", browS: "Открыть в браузере: видео сохранится", browV: ["Чтобы сохранить видео,", "открой игру в браузере!"], tipT: "Открой в браузере!", tip: ["Вверху справа нажми", "", "и скопируй ссылку", "Открой браузер и вставь ссылку"], tipB: "Или нажми эту кнопку:", copy: "Скопировать ссылку", copied: "Готово! Вставь в браузер", copyN: "Адрес:", close: "Закрыть", vidB: "Открой игру в браузере, там сохранится", vidS: "Сначала «Сохранить», потом отправь другу!", vidN: "Не сохранилось. Нажми ещё раз!", more: "Ещё раз", back: "Назад", tease: ["Твоего имени", "ЖОҚ!"], ask2: "А ты сможешь?", game: "Моё имя против ЖОҚ", mom: "Для мамы", momT: (n) => [`Ваш ребёнок только что выучил ${n} слов`, "в игре. Сделаю такую же по теме,", "которая ему трудно даётся."], price: "От 5 000 ₸", wa: "WhatsApp", waN: "Кнопка заработает на сайте", bad: "Это не похоже на имя. Напиши иначе!", zh: "Имени «ЖОҚ» не бывает!", del: "Стереть", snd: "Звук", lang: "Қазақша", pickOne: "Герой", bar: "Бар!" },
   };
-  const S = { scr: "start", t0: 0, step: 0, power: null, kind: "wave", n: 0, bar: -1, lvl: 1, q0: 0, lang: /[?&]lang=ru\b/.test(location.search) ? "ru" : "kk", snd: true, name: "", hero: 0, hits: 0, queue: [], word: null, opts: [], phase: "", p0: 0, wrong: -1, msg: "", msgT: -9, note: "", used: [], rec: "" };
+  const S = { scr: "start", t0: 0, step: 0, power: null, kind: "wave", n: 0, bar: -1, lvl: 1, q0: 0, lang: /[?&]lang=ru\b/.test(location.search) ? "ru" : "kk", snd: true, name: "", hero: 0, hits: 0, queue: [], word: null, opts: [], phase: "", p0: 0, wrong: -1, msg: "", msgT: -9, note: "", used: [], rec: "", tip: 0, copied: 0 };
   const T = () => TX[S.lang];
   // первая игра: 5 лёгких слов; остальные 5 — второй уровень по желанию
   const LV = [["RUN", "JUMP", "FLY", "SWIM", "DANCE"], ["SING", "SMILE", "DRAW", "CLIMB", "GROW"]].map((l) => l.map((en) => WORDS.find((w) => w.en === en)));
@@ -628,14 +634,14 @@ window.mkClip = (A, battle, api) => {
 
   // ---------- звук: всё из ролика ----------
   const snd = (() => {
-    let ctx, buf, out1, bus, mus, mg, cm = null, cs = null; const D = window.SND;
+    let ctx, buf, out1, bus, mus, mg, cm = null, cs = null, bad = false; const D = window.SND;
     const boot = () => {
       if (ctx) { if (ctx.state !== "running" && ctx.resume) ctx.resume(); return; }
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       try {
         ctx = new AC(); out1 = ctx.createGain(); out1.gain.value = S.snd ? 1 : 0; out1.connect(ctx.destination); bus = ctx.createGain(); bus.connect(out1); if (ctx.resume) ctx.resume();
         const b = atob(D.b64), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
-        ctx.decodeAudioData(u.buffer, (x) => { buf = x; music(); }, () => {});
+        ctx.decodeAudioData(u.buffer, (x) => { buf = x; music(); }, () => { bad = true; });
       } catch (e) { ctx = null; }
     };
     const music = () => { if (mus || !buf) return; const [a, l] = D.idx.music; mus = ctx.createBufferSource(); mus.buffer = buf; mus.loop = true; mus.loopStart = a; mus.loopEnd = a + l; mg = ctx.createGain(); mg.gain.value = 0.2; mus.connect(mg); mg.connect(bus); mus.start(0, a); };
@@ -650,7 +656,7 @@ window.mkClip = (A, battle, api) => {
     const prime = () => { const y = window.speechSynthesis; if (primed || !y || !window.SpeechSynthesisUtterance) return; primed = true; try { y.getVoices(); const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.lang = "en-US"; y.speak(u); } catch (e) {} };
     const say = (w) => { const y = window.speechSynthesis; if (!S.snd || !y || !window.SpeechSynthesisUtterance) return; try { const v = voice(); if (!v && y.getVoices().length) return; const u = new SpeechSynthesisUtterance(w.toLowerCase()); u.lang = "en-US"; if (v) u.voice = v; u.rate = 0.8; y.cancel(); y.speak(u); duck(1.1); } catch (e) {} };
     document.addEventListener("visibilitychange", () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
-    return { boot, play, duck, mute, say, prime, clipMusic, tapRec };
+    return { ready: () => !ctx || !!buf || bad, boot, play, duck, mute, say, prime, clipMusic, tapRec };
   })();
 
   // ---------- время и очередь событий ----------
@@ -666,8 +672,42 @@ window.mkClip = (A, battle, api) => {
 
   const setBtns = (list) => { bl = list; btns.textContent = ""; list.forEach(([id, x, y, w, h, label, off]) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", label); b.dataset.a = id; if (off) b.disabled = true; b.style.cssText = `left:${((x - (1080 - VW) / 2) / VW) * 100}%;top:${((y + (H - 1920) / 2) / H) * 100}%;width:${(w / VW) * 100}%;height:${(h / H) * 100}%`; btns.appendChild(b); }); };
   btns.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && !b.disabled) tap(b.dataset.a); });
-  const tap = (id) => { snd.boot(); snd.prime(); const [k, v] = id.split(":"); if (k === "snd") { S.snd = !S.snd; snd.mute(); wake(0.1); return; } if (k === "lang") { S.lang = S.lang === "kk" ? "ru" : "kk"; document.documentElement.lang = S.lang; snd.play("pop"); ENTER[S.scr](true); wake(0.1); return; } DO[S.scr](k, v); };
+  const tap = (id) => { snd.boot(); snd.prime(); const [k, v] = id.split(":"); if (k === "snd") { S.snd = !S.snd; snd.mute(); wake(0.1); return; } if (k === "lang") { S.lang = S.lang === "kk" ? "ru" : "kk"; if (S.win && S.msg) S.msg = T().winN; document.documentElement.lang = S.lang; snd.play("pop"); ENTER[S.scr](true); wake(0.1); return; } if (k === "brow") return openBrowser(); if (k === "tcopy") return copyLink(); if (k === "tclose") return closeTip(); DO[S.scr](k, v); };
   const say = (s) => { live.textContent = s; };
+
+  // ---------- выход из встроенного браузера TikTok ----------
+  // На Android ссылка intent открывает браузер по умолчанию. Пробуем в невидимой рамке: если TikTok не пустит, игра остаётся на месте, без страницы ошибки
+  const openBrowser = () => {
+    snd.play("pop"); if (IOS) return openTip(); /* на айфоне выхода кнопкой нет, сразу шаги */ let left = false; const gone = () => { if (document.hidden) left = true; }, out = () => { left = true; }; document.addEventListener("visibilitychange", gone); addEventListener("pagehide", out);
+    const u = gameUrl().replace(/^https:\/\//, "");
+    try {
+      { const f = document.createElement("iframe"); f.style.display = "none"; f.src = `intent://${u}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`; document.body.appendChild(f); setTimeout(() => f.remove(), 4000); }
+    } catch (e) {}
+    setTimeout(() => { document.removeEventListener("visibilitychange", gone); removeEventListener("pagehide", out); if (!left && !document.hidden && ["start", "cert", "clip"].includes(S.scr)) openTip(); }, 1500);
+  };
+  const openTip = () => { S.tip = 1; S.copied = 0; pic.hidden = true; vid.style.visibility = cvc.style.visibility = "hidden"; tipBtns(); say(`${T().tipT} ${T().tip.join(" ")}`); snd.play("ok"); wake(600); };
+  const tipBtns = () => setBtns([["tcopy", 130, TY + 640, 820, 170, T().copy], ["tclose", 340, TY + 850, 400, 130, T().close]]);
+  const closeTip = () => { S.tip = 0; vid.style.visibility = cvc.style.visibility = ""; snd.play("pop"); uiTill = 0; wake(1); if (S.scr === "clip") clipBtns(); else ENTER[S.scr](true); };
+  const copyLink = async () => {
+    const u = gameUrl(); let ok = false; snd.play("pop");
+    try { await navigator.clipboard.writeText(u); ok = true; } catch (e) {}
+    if (!ok) { try { const a = document.createElement("textarea"); a.value = u; a.readOnly = true; a.style.cssText = "position:fixed;left:0;top:0;opacity:0;-webkit-user-select:text;user-select:text"; document.body.appendChild(a); a.select(); a.setSelectionRange(0, u.length); ok = document.execCommand("copy"); a.remove(); } catch (e) {} }
+    S.copied = ok ? 1 : 2; say(ok ? T().copied : `${T().copyN} ${HOST}/skills/atym`); if (ok) snd.play("ok"); wake(600);
+  };
+  const TY = 440; // верх карточки с подсказкой
+  const dots = (x, y, c = INK) => [0, 1, 2].map((i) => `<circle cx="${x + i * 30}" cy="${y}" r="10" fill="${c}"/>`).join("");
+  const tipSvg = () => {
+    const c = T(), top = -(H - 1920) / 2, b = 16 * Math.sin(now * 6), n = (i, y) => `<circle cx="150" cy="${y}" r="40" fill="${RED}" stroke="${INK}" stroke-width="8"/>` + txt(String(i), 150, y + 19, 54, "#fff");
+    const w = (s, sz) => A.wid(s, sz), z = fit(c.tip[0] + "   000 " + c.tip[1], 760, 50), x1 = 215 + w(c.tip[0], z) + 34, k = z / 50;
+    return `<rect x="-120" y="-400" width="1320" height="2900" fill="#1B1230" opacity=".82"/>` +
+      `<g transform="translate(${(980 - b * 0.4).toFixed(1)} ${(top + 40 + Math.abs(b)).toFixed(1)})"><path d="M 0 0 L 66 86 H 28 C 26 190 -30 262 -150 300 C -76 236 -44 176 -42 86 H -80 Z" fill="#FFD23F" stroke="${INK}" stroke-width="11" stroke-linejoin="round" transform="translate(0 0)"/></g>` +
+      `<rect x="60" y="${TY}" width="960" height="1020" rx="60" fill="${INK}" transform="translate(8 16)"/><rect x="60" y="${TY}" width="960" height="1020" rx="60" fill="#FFFDF6" stroke="${INK}" stroke-width="12"/>` +
+      txt(c.tipT, 540, TY + 128, fit(c.tipT, 860, 88), RED) +
+      n(1, TY + 226) + txt(c.tip[0], 215, TY + 244, z, INK, { a: "start" }) + `<rect x="${x1 - 26}" y="${TY + 196}" width="112" height="62" rx="31" fill="#FFE9A8"/>` + dots(x1, TY + 227) + (c.tip[1] ? txt(c.tip[1], x1 + 104, TY + 244, z, INK, { a: "start" }) : "") + txt(c.tip[2], 215, TY + 318, fit(c.tip[2], 760, 50), INK, { a: "start" }) +
+      n(2, TY + 424) + txt(c.tip[3], 215, TY + 442, fit(c.tip[3], 760, 50), INK, { a: "start" }) +
+      txt(S.copied === 2 ? c.copyN : c.tipB, 540, TY + 590, 46, "#6B625C") + (S.copied === 2 ? `<rect x="130" y="${TY + 640}" width="820" height="150" rx="48" fill="#fff" stroke="${INK}" stroke-width="10"/>` + txt(HOST + "/skills/atym", 540, TY + 733, fit(HOST + "/skills/atym", 740, 60), INK) : pill(130, TY + 640, 820, 150, S.copied ? c.copied : c.copy, S.copied ? "#2FAE62" : "#1457E0", { tc: "#fff", tw: 1, fs: 60 })) +
+      pill(340, TY + 850, 400, 114, c.close, "#fff", { fs: 50 });
+  };
   const TOP = () => [["snd", 30, 30 + UP, 120, 120, T().snd]], TOPL = () => TOP().concat([["lang", 740, 34 + UP, 310, 112, T().lang]]);
 
   // ---------- рисунок кнопок ----------
@@ -689,7 +729,7 @@ window.mkClip = (A, battle, api) => {
 
   // ---------- вход на экран ----------
   const ENTER = {
-    start: () => { setBtns(TOPL().concat([["play", 220, 1560 + DN, 640, 210, T().play]])); say(`${T().t1} ${T().t2}`); },
+    start: () => { setBtns(TOPL().concat([["play", 220, 1560 + DN, 640, 210, T().play]], INAPP ? [["brow", 60, 1784 + DN, 960, 116, T().browS]] : [])); say(`${T().t1} ${T().t2}`); },
     name: (l) => { setBtns(TOPL().concat(keys().map(([c, x, y, w, h]) => ["k:" + c, x, y + DN, w, h, c]), [["del", 20, KY + 4 * KH + 16 + DN, 230, 160, T().del], ["k:-", 274, KY + 4 * KH + 16 + DN, 130, 160, "-"], ["ok", 430, KY + 4 * KH + 16 + DN, 624, 160, T().ok]])); say(T().name.join(" ")); if (!l) { after(0.05, () => snd.play("n0")); after(0.14, () => snd.play("n2")); after(0.25, () => snd.play("pop")); } },
     pick: (l) => { setBtns(TOPL().concat(HEROES.map((_, i) => ["h:" + i, ...CARD(i), 316, 640, `${T().pickOne} ${i + 1}`]))); say(T().pick.join(" ")); if (!l) HEROES.forEach((_, i) => after(0.12 + i * 0.07, () => snd.play("n" + i))); },
     boss: (l) => { prepBattle(); setBtns(TOP().concat([["go", 220, 1600 + DN, 640, 200, T().go]])); say(T().boss.join(" ")); if (l) return; const n = S.name.length; for (let i = 0; i < n; i++) after(0.12 + (i * 0.2) / Math.max(1, n - 1), () => snd.play("n" + (i % 8))); after(0.75, () => snd.play("growl")); after(0.85, () => snd.play("thud", 1.2)); after(1.5, () => snd.play("laugh", 0.9)); },
@@ -699,7 +739,7 @@ window.mkClip = (A, battle, api) => {
     party: () => { setBtns(TOP()); battle.startParty(S.hero); snd.duck(2.5); snd.play("cheer", 1.1); snd.play("win"); after(1.9, () => snd.play("cheer", 0.8)); after(4.2, () => snd.play("cheer", 0.6)); say(`${S.name}! ${T().won}`); for (let i = 0; i < 8; i++) after(0.2 + i * 0.09, () => snd.play("n" + i)); after(1.6, () => { snd.play("pop"); setBtns(TOP().concat([CERTB()])); }); after(14, () => go("cert", 4)); wake(3); },
     final: () => { setBtns(TOP()); after(0.02, () => { snd.play("bar1", 1.2); snd.play("hit0", 1.3); snd.play("crash", 1.4); snd.play("boom", 1); snd.duck(1.2); say(`${S.name}: ${T().bar}`); }); after(0.7, () => snd.play("win")); after(2.5, () => go("party", 1)); },
     clip: (l) => { clipBtns(); if (l) return; say(T().vidT.join(" ")); beginClip(); },
-    cert: (l) => { setBtns(TOPL().concat([["save", 40, 1268 + DN, 320, 140, T().save], ["share", 380, 1268 + DN, 390, 140, T().share], ["again", 790, 1268 + DN, 250, 140, T().again], ...ROW2().map(([id, x, w, l]) => [id, x, 1412 + DN, w, 136, l])].concat(MORE ? [["more", 180, 34 + UP, 530, 106, T().other]] : []).concat(HOST ? [] : [["wa", 80, 1782 + DN, 380, 100, `${T().wa}. ${T().waN}`, 1]]))); say(`${T().cert.join(" ")} ${S.name}: ${T().know(known())}`); S.note = ""; makePic(); if (!l) { after(0.1, () => snd.play("n4")); after(0.5, () => snd.play("thud")); } },
+    cert: (l) => { if (INAPP) { try { history.replaceState(null, "", winHash()); } catch (e) {} } setBtns(TOPL().concat([["save", 40, 1268 + DN, 320, 140, T().save], ["share", 380, 1268 + DN, 390, 140, T().share], ["again", 790, 1268 + DN, 250, 140, T().again], ...ROW2().map(([id, x, w, l]) => [id, x, 1412 + DN, w, 136, l])].concat(MORE ? [["more", 180, 34 + UP, 530, 106, T().other]] : []).concat(HOST ? [] : [["wa", 80, 1782 + DN, 380, 100, `${T().wa}. ${T().waN}`, 1]]))); say(`${T().cert.join(" ")} ${S.name}: ${T().know(known())}`); S.note = ""; makePic(); if (!l) { after(0.1, () => snd.play("n4")); after(0.5, () => snd.play("thud")); } },
   };
   const CERTB = () => ["cert", 140, 1690 + DN, 800, 190, T().toCert];
   const ROW2 = () => (S.lvl < 2 ? [["vid", 40, 440, T().vid, "#7A35EA"], ["lvl", 500, 540, T().lvl2, "#FFD23F"]] : [["vid", 40, 1000, T().vid, "#7A35EA"]]);
@@ -728,7 +768,7 @@ window.mkClip = (A, battle, api) => {
     name: (k, v) => {
       if (k === "k") type(v);
       if (k === "del" && S.name) { S.name = S.name.slice(0, -1); S.msg = ""; snd.play("key0"); wake(0.1); }
-      if (k === "ok") { const n = clean(), q = n.replace(/-/g, ""); if (!ready()) return; if (q === "ЖОҚ" || q === "ЖОК") return note(T().zh); if (BAD.some((b) => q.includes(b))) { S.name = ""; return note(T().bad); } S.name = n; go("pick", 1); }
+      if (k === "ok") { const n = clean(), q = n.replace(/-/g, ""); if (!ready()) return; if (q === "ЖОҚ" || q === "ЖОК") return note(T().zh); if (BAD.some((b) => q.includes(b))) { S.name = ""; return note(T().bad); } S.name = n; if (S.win) { S.win = 0; return go("cert", 4); } go("pick", 1); }
     },
     pick: (k, v) => { if (k === "h" && !S.phase) { S.hero = +v; S.phase = "chosen"; S.p0 = now; setBtns([]); snd.play("bar" + (v % 4)); snd.play("hit" + (v % 4), 0.7, 0.1); snd.duck(0.8); wake(1); after(0.75, () => go("boss", 3)); } },
     boss: (k) => { if (k === "go") { if (S.phase) return; S.phase = "wait"; snd.play("ok"); S.hits = 0; S.step = 0; S.power = null; S.used = []; S.queue = shuffle(LV[S.lvl - 1].slice()); const w = () => (battle.ready() ? next() : after(0.1, w)); w(); } },
@@ -743,7 +783,7 @@ window.mkClip = (A, battle, api) => {
         after(0.3, () => snd.play("ok")); after(0.6, () => snd.say(S.word.en)); wake(600);
       }
     },
-    fight: () => {}, final: () => {}, party: (k) => { if (k === "cert") go("cert", 4); }, cert: (k) => { if (k === "save") save(); if (k === "share") share(); if (k === "again") { S.lvl = 1; go("name", 2); } if (k === "vid") go("clip", 1); if (k === "more") { snd.play("pop"); goMore(); } if (k === "lvl") { S.lvl = 2; go("boss", 1); } },
+    fight: () => {}, final: () => {}, party: (k) => { if (k === "cert") go("cert", 4); }, cert: (k) => { if (k === "save") save(); if (k === "share") share(); if (k === "again") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} S.lvl = 1; go("name", 2); } if (k === "vid") go("clip", 1); if (k === "more") { snd.play("pop"); goMore(); } if (k === "lvl") { S.lvl = 2; go("boss", 1); } },
     clip: (k) => { if (k === "back") { leaveClip(); go("cert", 3); } if (k === "vmore") beginClip(); if (k === "vsave") saveClip(); if (k === "vshare") shareClip(); if (k === "vplay") { const v = $("#vid"); v.muted = !v.muted; v.play().catch(() => {}); } },
   };
   const pt = (e) => { const b = stage.getBoundingClientRect(); return (1080 - VW) / 2 + ((e.clientX - b.left) / b.width) * VW; };
@@ -790,7 +830,7 @@ window.mkClip = (A, battle, api) => {
   // ---------- ролик победы: собирается на самом телефоне, никуда не отправляется ----------
   const CV = [270, 300, 540, 960], cvc = $("#clip"), vid = $("#vid"); let vctx = null, vb = null, vurl = "", vext = "mp4", rid = 0, recr = null, recA = null, vOn = false;
   const TYPES = ["video/mp4;codecs=avc1.42E01F,mp4a.40.2", "video/mp4;codecs=avc1.4D401F,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4", "video/webm;codecs=h264,opus", "video/webm;codecs=vp8,opus", "video/webm"];
-  const clipBtns = () => { const y = 1590 + DN; setBtns(TOP().concat(S.rec === "ok" ? [["vplay", CV[0], CV[1], CV[2], CV[3], T().snd], ["vsave", 40, y, 380, 150, T().save], ["vshare", 440, y, 360, 150, T().share], ["back", 820, y, 220, 150, T().back]] : S.rec === "fail" ? [["vmore", 140, y, 440, 150, T().more], ["back", 620, y, 320, 150, T().gr]] : [["back", 400, y + 40, 280, 130, T().back]])); };
+  const clipBtns = () => { const y = 1590 + DN; setBtns(TOP().concat(S.rec === "ok" && NOSAVE ? [["vplay", CV[0], CV[1], CV[2], CV[3], T().snd], ["brow", 40, y, 700, 150, T().brow], ["back", 770, y, 270, 150, T().back]] : S.rec === "ok" ? [["vplay", CV[0], CV[1], CV[2], CV[3], T().snd], ["vsave", 40, y, 380, 150, T().save], ["vshare", 440, y, 360, 150, T().share], ["back", 820, y, 220, 150, T().back]] : S.rec === "fail" ? [["vmore", 140, y, 440, 150, T().more], ["back", 620, y, 320, 150, T().gr]] : [["back", 400, y + 40, 280, 130, T().back]])); };
   const placeClip = () => { const h = Math.min(1500, 1130 + DN - UP * 0.5), w = (h * 9) / 16; CV.splice(0, 4, 540 - w / 2, 300 + UP * 0.5, w, h); [cvc, vid].forEach((e) => { e.style.left = `${((CV[0] - (1080 - VW) / 2) / VW) * 100}%`; e.style.top = `${((CV[1] + (H - 1920) / 2) / H) * 100}%`; e.style.width = `${(w / VW) * 100}%`; e.style.height = `${(h / H) * 100}%`; }); };
   const stopRec = () => { rid++; vOn = false; if (recr) { const r = recr; recr = null; r.ondataavailable = r.onstop = r.onerror = null; try { if (r.state !== "inactive") r.stop(); } catch (e) {} } if (recA) { recA.off(); recA = null; } snd.clipMusic(false); };
   const leaveClip = () => { stopRec(); S.rec = ""; cvc.hidden = vid.hidden = true; vid.pause && vid.pause(); vid.removeAttribute("src"); if (vurl) URL.revokeObjectURL(vurl); vurl = ""; vb = null; };
@@ -798,7 +838,7 @@ window.mkClip = (A, battle, api) => {
   const beginClip = () => {
     leaveClip(); placeClip(); const my = ++rid, u = S.used.length > 2 ? S.used : LV[S.lvl - 1], wd = MIR[S.lvl - 1]; setRec("prep"); vctx = vctx || cvc.getContext("2d");
     clip.prep({ name: S.name, hero: S.hero, words: u.slice(0, 3), lang: S.lang, worlds: [wd[1], wd[2]], tease: T().tease, ask: T().ask2, game: T().game, url: SHARE_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""), K: KC });
-    const w = () => { if (my !== rid || S.scr !== "clip") return; if (!clip.ready()) return after(0.1, w); rollClip(my); }; after(0.3, w);
+    const w = () => { if (my !== rid || S.scr !== "clip") return; if (!clip.ready() || !snd.ready()) return after(0.1, w); rollClip(my); }; after(0.3, w);
   };
   const rollClip = (my) => {
     clip.start(); clip.step(0); clip.draw(vctx); cvc.hidden = false; setRec("rec"); let chunks = [], began = false;
@@ -817,7 +857,7 @@ window.mkClip = (A, battle, api) => {
   const showClip = (my) => { // запись есть: показываем её же и проверяем, что в ней не чёрный экран
     if (!vb || vb.size < 60000) return failClip(); vurl = URL.createObjectURL(vb); vid.onerror = () => { if (my === rid && S.rec === "ok" && vext === "mp4") failClip(); }; let seen = false;
     vid.ontimeupdate = () => { if (seen || vid.currentTime < 0.25) return; seen = true; cvc.hidden = true; try { const c = document.createElement("canvas"); c.width = c.height = 12; const x = c.getContext("2d"); x.drawImage(vid, 0, 0, 12, 12); const d = x.getImageData(0, 0, 12, 12).data; let m = 0; for (let i = 0; i < d.length; i += 4) m = Math.max(m, d[i], d[i + 1], d[i + 2]); if (m < 16 && my === rid) failClip(); } catch (e) {} };
-    vid.muted = true; vid.src = vurl; vid.hidden = false; setRec("ok"); say(T().vidP.join(" ")); snd.play("ok"); snd.play("win", 0.7); const p = vid.play(); if (p && p.catch) p.catch(() => {});
+    vid.muted = true; vid.src = vurl; vid.hidden = false; setRec("ok"); say((NOSAVE ? T().browV : T().vidP).join(" ")); snd.play("ok"); snd.play("win", 0.7); const p = vid.play(); if (p && p.catch) p.catch(() => {});
   };
   const clipName = () => "video-bar." + vext;
   const saveClip = async () => { snd.play("pop"); if (!vb) return; try {
@@ -839,9 +879,9 @@ window.mkClip = (A, battle, api) => {
   let calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   const DRAW = {
     start: { bg: (t) => W.purple.back(t), act: (t) => { const e = pr(t, 0, 0.3), y = lerp(-300, 1410, e * e), z = t > 0.3 ? Math.exp(-(t - 0.3) * 11) : 0; return shake(zhoq(540, y, 1.12, t, { sq: z * 1.4 }), t - 0.3, 40); },
-      ui: (t) => topbar(1) + title(t, [[[T().t1, "#fff"]], [[T().t2, "#FFD23F"]]], 330, 176, { st: INK, sw: 34, at: 0.15 }) + dn(pill(220, 1570, 640, 190, T().play, "#FFD23F", { k: back(pr(t, 0.5, 0.75)) })) + (S.lang === "ru" ? txt("ЖОҚ = НЕТ", 540, 1505, 46, "#FFE9D2", { op: pr(t, 0.6, 0.8) }) : "") + (INAPP ? dn(`<rect x="50" y="1800" width="980" height="78" rx="39" fill="${INK}" opacity=".8"/>` + txt(T().inapp, 540, 1853, fit(T().inapp, 900, 42), "#fff")) : "") },
+      ui: (t) => topbar(1) + title(t, [[[T().t1, "#fff"]], [[T().t2, "#FFD23F"]]], 330, 176, { st: INK, sw: 34, at: 0.15 }) + dn(pill(220, 1570, 640, 190, T().play, "#FFD23F", { k: back(pr(t, 0.5, 0.75)) })) + (S.lang === "ru" ? `<g opacity="${pr(t, 0.6, 0.8)}"><rect x="385" y="${(1478 + DN * 0.45).toFixed(1)}" width="310" height="72" rx="36" fill="#fff" stroke="${INK}" stroke-width="8"/>${txt("ЖОҚ = НЕТ", 540, 1530 + DN * 0.45, 46, INK)}</g>` : "") + (INAPP ? dn(pill(60, 1788, 960, 96, T().browS, "#fff", { fs: 46 })) : "") },
     name: { bg: (t) => W.yellow.back(t), act: (t) => { const hop = 22 * Math.abs(Math.sin(Math.PI * t * 1.5)), u = 500 * (1 - out(pr(t, 0.05, 0.3))); return dn(window.dad({ x: 780, y: 1030 - hop * 0.4 + u, s: 0.6, look: [-6, -5], turn: -0.4, tilt: 3 * Math.sin(t * 3.1), smile: 1, mouth: 0.35, browUp: 6, blink: A.blinkAt(t), armL: [-250, 210], armR: [232, -210], thumbR: true }) + window.kid({ x: 330, y: 1450 - hop + u, s: 0.62, armL: [-178, -110 + 20 * Math.sin(t * 12)], armR: [178 + 26 * Math.sin(t * 12), -110], open: true, look: [4, -10], mouth: 0.4 + 0.3 * Math.sin(t * 9), smile: 1, browUp: 7, tilt: 5 * Math.sin(t * 3.4), t, blink: A.blinkAt(t + 1) })) + field(570, back(pr(t, 0.12, 0.38), 1.4), S.name, T().ph); },
-      ui: (t) => topbar(1) + title(t, [[T().name[0]], [[T().name[1], RED]]], 236, 146, { at: 0.02 }) + (S.msg && now - S.msgT < 3 ? G(540, 740, back(pr(now, S.msgT, S.msgT + 0.25)), `<rect x="-490" y="-62" width="980" height="124" rx="40" fill="${RED}" stroke="${INK}" stroke-width="10"/>` + txt(S.msg, 0, 18, fit(S.msg, 900, 54), "#fff")) : "") + dn(kbd()) },
+      ui: (t) => topbar(1) + title(t, [[T().name[0]], [[T().name[1], RED]]], 236, 146, { at: 0.02 }) + (S.msg && (S.msg === T().winN || now - S.msgT < 3) ? G(540, 740, back(pr(now, S.msgT, S.msgT + 0.25)), `<rect x="-490" y="-62" width="980" height="124" rx="40" fill="${S.msg === T().winN ? "#2FAE62" : RED}" stroke="${INK}" stroke-width="10"/>` + txt(S.msg, 0, 18, fit(S.msg, 900, 54), "#fff")) : "") + dn(kbd()) },
     pick: { bg: (t) => W.yellow.back(t), act: () => "", every: 1,
       ui: (t) => { let s = topbar(1) + title(t, [[T().pick[0], [T().pick[1], RED]]], 300, 130, { at: 0 }), q = S.phase ? now - S.p0 : -1; HEROES.forEach((g, i) => { const [x, y] = CARD(i), k = back(pr(t, 0.06 + i * 0.07, 0.3 + i * 0.07), 1.6), on = q >= 0 && i === S.hero, id = "cd" + i; if (k <= 0) return; const kk = k * (on ? 1 + 0.12 * Math.sin(pr(q, 0, 0.35) * Math.PI) : 1), op = q >= 0 && !on ? 0.35 : 1;
         s += `<g opacity="${op}">` + G(x + 158, y + 320, kk, `<rect x="-150" y="-306" width="316" height="640" rx="50" fill="${INK}" opacity=".22"/><clipPath id="${id}"><rect x="-158" y="-320" width="316" height="640" rx="50"/></clipPath><g clip-path="url(#${id})"><rect x="-158" y="-320" width="316" height="640" fill="#4FB3F2"/>${A.rays(0, 0, 420, t * 0.2, "#8FD6FF", 1, 10)}${hero(g, { x: 0, y: 296, s: 0.5, t: t + i, wind: 0.12, ...(on ? { ...PB[i % 5], mouth: 0.95 } : { armL: [-190, 180], armR: i % 2 ? [178, -110] : [190, 180], openR: i % 2 > 0, mouth: 0.3 }), smile: 1, browUp: 6 })}</g><rect x="-158" y="-320" width="316" height="640" rx="50" fill="none" stroke="${on ? "#FFD23F" : INK}" stroke-width="13"/>`) + "</g>"; if (on) s += burst(x + 158, y + 280, q, 31, 16, 1); }); return s; } },
@@ -899,7 +939,8 @@ window.mkClip = (A, battle, api) => {
       ui: (t) => { const hit = t - FHIT; return topbar(0) + nameBlocks(S.name, 9, 9 - hit, 0, 380 + UP * 0.5) + barWord(hit, 540, 1560, 360) + (hit > 0 ? [0, 1, 2, 3, 4, 5, 6].map((i) => { const k = back(pr(hit, 0.5 + i * 0.09, 0.75 + i * 0.09)); return k > 0 ? star(120 + i * 140, 200 - 34 * Math.sin((i / 6) * Math.PI), 44 * k, 0.3 * Math.sin(t * 4 + i)) : ""; }).join("") : ""); } },
     clip: { still: 1, bg: () => W.yellow.back(1), act: () => "",
       ui: () => { const c = T(), y = 1590 + DN, [x, v, w, h] = CV, p = S.rec === "rec" ? clip.time() / clip.LEN : 0; return topbar() + title(9, [[c.vidT[0], [c.vidT[1], RED]]], 220 + UP * 0.5, 84, { at: 0, sw: 20 }) + `<rect x="${x - 14}" y="${v - 14}" width="${w + 28}" height="${h + 28}" rx="38" fill="${INK}"/>` +
-        (S.rec === "ok" ? pill(40, y, 380, 130, c.save, "#2FAE62", { tc: "#fff", tw: 1, fs: 60 }) + pill(440, y, 360, 130, c.share, "#1457E0", { tc: "#fff", tw: 1, fs: 54 }) + pill(820, y, 220, 130, c.back, "#FFD23F", { fs: 46 }) + c.vidP.map((l, i) => txt(l, 540, y + 204 + i * 58, fit(c.vidP[1].length > c.vidP[0].length ? c.vidP[1] : c.vidP[0], 980, 54), INK)).join("")
+        (S.rec === "ok" && NOSAVE ? pill(40, y, 700, 130, c.brow, "#2FAE62", { tc: "#fff", tw: 1, fs: 58 }) + pill(770, y, 270, 130, c.back, "#FFD23F", { fs: 50 }) + c.browV.map((l, i) => txt(l, 540, y + 204 + i * 58, fit(l, 980, 54), INK)).join("")
+        : S.rec === "ok" ? pill(40, y, 380, 130, c.save, "#2FAE62", { tc: "#fff", tw: 1, fs: 60 }) + pill(440, y, 360, 130, c.share, "#1457E0", { tc: "#fff", tw: 1, fs: 54 }) + pill(820, y, 220, 130, c.back, "#FFD23F", { fs: 46 }) + c.vidP.map((l, i) => txt(l, 540, y + 204 + i * 58, fit(c.vidP[1].length > c.vidP[0].length ? c.vidP[1] : c.vidP[0], 980, 54), INK)).join("")
         : S.rec === "fail" ? pill(140, y, 440, 130, c.more, "#FFD23F", { fs: 54 }) + pill(620, y, 320, 130, c.gr, "#fff", { fs: 50 })
         : txt(c.vidW, 540, y - 62, fit(c.vidW, 900, 54), INK) + `<rect x="140" y="${y - 34}" width="800" height="52" rx="26" fill="#fff" stroke="${INK}" stroke-width="9"/><rect x="149" y="${y - 25}" width="${(782 * Math.max(0.04, p)).toFixed(0)}" height="34" rx="17" fill="#2FAE62"/>` + pill(400, y + 44, 280, 104, c.back, "#fff", { fs: 46 })) +
         (S.rec === "fail" || S.note ? ((s) => `<rect x="60" y="${y - 112}" width="960" height="84" rx="42" fill="${INK}"/>` + txt(s, 540, y - 54, fit(s, 890, 46), "#fff"))(S.rec === "fail" ? c.vidF : S.note) : ""); } },
@@ -911,7 +952,7 @@ window.mkClip = (A, battle, api) => {
 
   // ---------- кадр ----------
   const size = () => { const w = innerWidth, h = innerHeight; let sw = w, sh = h; const r = h / w; if (r >= 16 / 9) { VW = 1080; H = Math.min(2400, 1080 * r); sh = (w * H) / 1080; } else { H = 1920; VW = Math.min(1240, 1920 / r); sw = (h * VW) / 1920; } UP = (-(H - 1920) / 2) * 0.62; DN = ((H - 1920) / 2) * 0.72; SH = -130 + DN * 0.4; { const h = Math.min(1180, 850 + DN - UP * 0.5), w = h * 0.8; CP.splice(0, 4, 540 - w / 2, 336 + UP * 0.5, w, h); } KC = Math.min(0.75, (sw / VW) * Math.min(2, window.devicePixelRatio || 1)); cvs.width = Math.ceil(VW * KC); cvs.height = Math.ceil(H * KC); cx2 = cx2 || cvs.getContext("2d"); battle.env.up = UP; battle.env.dn = DN; if (S.scr === "fight" || S.scr === "party" || S.scr === "q") prepBattle(); stage.style.width = sw + "px"; stage.style.height = sh + "px"; const vb = `${(1080 - VW) / 2} ${-(H - 1920) / 2} ${VW} ${H}`; Object.values(L).forEach((e) => e.setAttribute("viewBox", vb)); if (S.word || S.scr !== "q") relay(); place(); wake(0.1); };
-  const relay = () => { if (S.scr === "clip") { placeClip(); clipBtns(); } else if (S.scr === "fight" || S.scr === "final") setBtns(TOP()); else if (S.scr === "party") setBtns(now - S.t0 < 1.6 ? TOP() : TOP().concat([CERTB()])); else if (S.scr === "q") { if (S.phase === "") ask(); else if (S.phase === "show") setBtns(TOP()); else if (S.phase === "miss") { const j = S.opts.indexOf(S.word); setBtns(TOP().concat([["a:" + j, ANS[j] - AW / 2, 1580 + DN, AW + 24, 280, S.word.en]])); } else setBtns(TOP()); } else if (!S.phase) ENTER[S.scr](true); };
+  const relay = () => { if (S.tip) { placeClip(); tipBtns(); wake(600); } else if (S.scr === "clip") { placeClip(); clipBtns(); } else if (S.scr === "fight" || S.scr === "final") setBtns(TOP()); else if (S.scr === "party") setBtns(now - S.t0 < 1.6 ? TOP() : TOP().concat([CERTB()])); else if (S.scr === "q") { if (S.phase === "") ask(); else if (S.phase === "show") setBtns(TOP()); else if (S.phase === "miss") { const j = S.opts.indexOf(S.word); setBtns(TOP().concat([["a:" + j, ANS[j] - AW / 2, 1580 + DN, AW + 24, 280, S.word.en]])); } else setBtns(TOP()); } else if (!S.phase) ENTER[S.scr](true); };
   const paint = (dt, dt0) => {
     const d = DRAW[S.scr], t = now - S.t0, bgEvery = slow > 1 ? 1e9 : slow > 0 ? 4 : 2;
     if ((!d.still && frameN % (d.every > 1 && !slow ? d.every : bgEvery) === 0) || t < 0.05 || (S.scr === "final" && Math.abs(t - FHIT) < 0.08)) L.bg.innerHTML = d.bg(t); // still: фон боя рисуется один раз
@@ -919,7 +960,7 @@ window.mkClip = (A, battle, api) => {
     if (cv) { battle.step(dt); if (S.scr === "party") uiTill = Math.max(uiTill, now + 0.1); if (cvs.hidden === false && (S.scr === "fight" || S.scr === "party")) battle.draw(cx2, KC, (1080 - VW) / 2, -(H - 1920) / 2, VW, H); const q = Math.round(battle.progress() * 24); if (q !== S.bar) { S.bar = q; wake(0.06); } }
     if (S.scr === "clip" && vOn) { for (let d = Math.min(dt0, 0.25); d > 0.0005; d -= 0.034) clip.step(Math.min(d, 0.034)); clip.draw(vctx); const q = Math.round((clip.time() / clip.LEN) * 40); if (q !== S.bar) { S.bar = q; wake(0.05); } if (clip.time() >= clip.LEN) endClip(); }
     if (cv ? t < 0.05 : 1) L.act.innerHTML = d.act(t);
-    if (now <= uiTill || S.scr === "final" || t < 0.05) L.ui.innerHTML = d.ui(t);
+    if (now <= uiTill || S.scr === "final" || t < 0.05) L.ui.innerHTML = d.ui(t) + (S.tip ? tipSvg() : "");
     if (slide >= 0) { const k = pr(now, slide, slide + 0.18), q = 100 * (1 - out(k)), m = slideDir; cur.style.transform = calm || k >= 1 ? "none" : m === 1 ? `translateX(${q}%)` : m === 3 ? `translateX(${-q}%)` : m === 2 ? `translateY(${q}%)` : `translateY(${-q}%)`; if (k >= 1) { slide = -1; L.old.innerHTML = ""; } }
     frameN++;
   };
@@ -931,7 +972,12 @@ window.mkClip = (A, battle, api) => {
     const due = jobs.filter((j) => j[0] <= now); if (due.length) { jobs = jobs.filter((j) => j[0] > now); due.forEach((j) => { if (j[2] === S.scr + S.t0) j[1](); }); }
     paint(Math.min(dt, 0.05), dt);
   };
-  addEventListener("resize", size); size(); wake(1.2); requestAnimationFrame(frame);
+  const fromLink = () => { // пришли из TikTok после победы: имя впиши ещё раз, и сразу грамота и видео, без нового боя. Ссылка живёт 3 часа, имени в ней нет
+    const m = /^#w=([0-9a-z]{4,7})&h=([0-5])&l=([12])$/.exec(location.hash); if (!m) return; const d = Date.now() / 6e4 - parseInt(m[1], 36);
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    if (d < -5 || d > 180) return; S.hero = +m[2]; S.lvl = +m[3]; S.win = 1; S.scr = "name"; S.msg = T().winN; S.msgT = 0;
+  };
+  fromLink(); addEventListener("resize", size); size(); wake(1.2); requestAnimationFrame(frame);
 })();
 </script>
 </body>
