@@ -536,8 +536,8 @@ window.mkBattle = (A, api) => {
   const party = (dt) => { B.fw -= dt; if (B.fw <= 0 && B.t < 30) { B.fw = 0.55 + 0.35 * R(); const x = [220, 860, 540, 330, 760][B.fi % 5], y = 520 + env.up * 0.5 + 330 * R(); B.fi++; bits(x, y, api.slow() ? 12 : 24, 1.25); ring(x, y, COL[B.fi % 7], 330, 0.6); if (B.t < 9) api.play("fw", 0.55); } };
   const drawParty = (part) => { const t = B.t, base = 1560 + env.dn; if (part !== 2) B.rings.forEach((q) => { const u = q.t / q.life; cx.strokeStyle = q.c; cx.globalAlpha = 1 - u; cx.lineWidth = 34 * (1 - u) + 2; cx.beginPath(); cx.arc(q.x, q.y, 40 + q.r * out(u), 0, TAU); cx.stroke(); cx.globalAlpha = 1; });
     if (part === 1) return; B.parts.forEach((q) => put(q.k, q.x, q.y, 1.2 * q.s * (1 - pr(q.t, q.life * 0.6, q.life)), q.r)); if (part) return;
-    const row = (r, n, y, s) => { for (let i = 0; i < n; i++) { const j = (i * 5 + r * 6) % 12, k = back(pr(t, 0.15 + 0.06 * ((i * 3) % n), 0.5 + 0.06 * ((i * 3) % n)), 1.3), b = Math.abs(Math.sin(t * 5.2 + i * 1.3 + r)); put("c" + j, 540 + (i - (n - 1) / 2) * (1080 / n) * 1.02, y + 700 * (1 - k) - 46 * b, s, 0.06 * Math.sin(t * 6 + i), 1, 1, 0.97 + 0.05 * b); } };
-    row(0, 6, base + 40, 0.86); const k = back(pr(t, 0, 0.35), 1.6), b = Math.abs(Math.sin(t * 5.2)); put("h" + B.hi + "w", 540, base - 60 - 40 * b, 1.55 * k, 0.05 * Math.sin(t * 5), 1, 1, 0.97 + 0.04 * b); for (let i = 0; i < 5; i++) put("sk", 540 + 210 * Math.cos(i * 1.3 + 0.4), base - 830 + 130 * Math.sin(i * 2.2), 1.3 * Math.max(0, Math.sin(t * 4 - i * 1.4))); row(1, 6, base + 330, 0.98); };
+    const row = (r, n, y, s) => { for (let i = 0; i < n; i++) { const j = (i * 5 + r * 6) % 12, k = back(pr(t, 0.15 + 0.06 * ((i * 3) % n), 0.5 + 0.06 * ((i * 3) % n)), 1.3), b = Math.abs(Math.sin(t * 5.2 + i * 1.3 + r)); put("c" + j, 540 + (i - (n - 1) / 2) * ((1080 * (B.wide || 1)) / n) * 1.02, y + 700 * (1 - k) - 46 * b, s, 0.06 * Math.sin(t * 6 + i), 1, 1, 0.97 + 0.05 * b); } };
+    const N = B.wide ? 8 : 6; row(0, N, base + 40, 0.86); const k = back(pr(t, 0, 0.35), 1.6), b = Math.abs(Math.sin(t * 5.2)); put("h" + B.hi + "w", 540, base - 60 - 40 * b, 1.55 * k, 0.05 * Math.sin(t * 5), 1, 1, 0.97 + 0.04 * b); for (let i = 0; i < 5; i++) put("sk", 540 + 210 * Math.cos(i * 1.3 + 0.4), base - 830 + 130 * Math.sin(i * 2.2), 1.3 * Math.max(0, Math.sin(t * 4 - i * 1.4))); row(1, N, base + 330, 0.98); };
   const progress = () => !B ? 0 : B.kind === "wave" ? (B.phase === "go" ? Math.max(B.kills / B.total, B.t / 15.5) : 1) : B.boss ? (B.n * B.boss.max + (B.boss.max - Math.max(0, B.boss.hp))) / (3 * B.boss.max) : 0;
   return { prep, ready, start: (o) => { start(o); B.hi = o.hi; }, startParty: (hi) => { startParty(); B.hi = hi; }, step, draw, point, nudge, launch, canLaunch, progress, env, state: () => B, def, put, bits, ring, use: (c) => { cx = c; }, scale: () => K, finish: () => { if (B && B.boss && B.phase === "go") { B.boss.y = bossY(); B.boss.hp = 0.01; hitBoss(1); } }, assist: () => assist };
 };
@@ -546,28 +546,29 @@ window.mkBattle = (A, api) => {
 window.mkClip = (A, battle, api) => {
   const { INK, COL, cl, pr, out, back, lerp, txt, fit, barWord, W } = A;
   const VW = 720, VH = 1280, K = VW / 1080, LEN = 14.6;
+  const UPS = 168, Q = 0.68; // UPS: на сколько поднята картинка, чтобы внизу встала надпись канала; Q: масштаб толпы в финале
   const CUT = [0, 2.3, 4.4, 6.5, 9.95, 12.05]; // дразнит, сила 1, сила 2, босс, «БАР!», «Ал сен ше?»
   let o = null, t = 0, sc = -1, done = {}, quiet = false, cx = null;
   const label = (key, s, size, c, w = 1040) => { const f = fit(s, w - 90, size); battle.def(key, barWord(9, 0, f * 0.35, f, 0, s, c), -w / 2, -f * 0.8, w, f * 1.7); };
   // o: { name, hero, words: [слово, сила босса…], lang, worlds: [..], tease, ask, game, url }
   const prep = (q) => {
     o = q; battle.prep(o.name, o.hero, Math.max(K, q.K || 0), o.words.map((w) => w.en));
-    ["purple", o.worlds[0], o.worlds[1], "moon", "lights"].forEach((k) => { let s = W[k].back(1, 1); if (k === "lights") s = s.replace(/<rect x="-100" y="1430"[^]*$/, ""); battle.def("bg_" + k, `<g transform="translate(0 ${k === "moon" ? 0 : k === "lights" ? 0 : k === "purple" ? 110 : 90})">${s}</g>`, 0, 0, 1080, 1920, K / battle.scale()); });
+    ["purple", o.worlds[0], o.worlds[1], "moon", "lights"].forEach((k) => { let s = W[k].back(1, 1); if (k === "lights") s = s.replace(/<rect x="-100" y="1430"[^]*$/, ""); battle.def("bg_" + k, `<g transform="translate(0 ${k === "moon" ? -120 : k === "lights" ? 0 : (k === "purple" ? 110 : 90) - UPS})">${s}</g>`, 0, 0, 1080, 1920, K / battle.scale()); });
     label("cl_t1" + o.lang, o.tease[0], 150, "#fff"); label("cl_t2" + o.lang, o.tease[1], 210, "#FF6B5E"); label("cl_ask" + o.lang, o.ask, 190, "#FFD23F");
     o.words.forEach((w) => { label("cl_" + w.en, w.en + "!", 200, "#fff"); const s = "= " + w[o.lang]; battle.def("cl2_" + w.en + o.lang, `<rect x="-300" y="-56" width="600" height="112" rx="56" fill="#fff" stroke="${INK}" stroke-width="10"/>` + txt(s, 0, 24, fit(s, 520, 68), "#0E7F49"), -310, -66, 620, 132); });
-    // надпись канала: ник и сайт видны с первой секунды до последней. Место под вкладками TikTok; снизу и справа её закрыли бы кнопки
+    // надпись канала: ник и сайт видны с первой секунды до последней. Место под ногами героя (выбор Ерлана): ниже TikTok закрывает ником и подписью автора
     if (o.ad) { const two = (p, y, m) => { const f = fit(p[0] + " " + p[1], 985, m), a = A.wid(p[0] + " ", f), x = -(a + A.wid(p[1], f)) / 2; return txt(p[0], x, y, f, "#fff", { a: "start" }) + txt(p[1], x + a, y, f, "#FFD23F", { a: "start" }); }; battle.def("cl_ad" + o.lang, `<rect x="-522" y="-78" width="1044" height="156" rx="40" fill="${INK}" opacity=".92"/>` + two(o.ad[0], -12, 60) + two(o.ad[1], 54, 60), -532, -88, 1064, 176); }
     const g = o.game; battle.def("cl_g" + o.lang, `<rect x="-440" y="-58" width="880" height="116" rx="58" fill="#fff" stroke="${INK}" stroke-width="10"/>` + txt(g, 0, 22, fit(g, 780, 60), INK), -450, -68, 900, 136);
   };
   const once = (k, at, fn) => { if (!done[k] && t >= at) { done[k] = 1; fn(); } };
   const auto = () => { const B = battle.state(), h = B.hero; if (B.phase !== "go") return; let x; if (B.boss) x = 540 + 260 * Math.sin(t * 2.3); else { const f = B.foes.filter((e) => e.y < h.y - 260).sort((a, b) => b.y - a.y)[0]; x = f ? f.x : 540; } battle.point(lerp(h.tx, x, 0.14)); };
-  const fight = (kind, n, w, pre) => { battle.env.up = kind === "boss" ? 110 : 300; battle.env.dn = 0; battle.start({ kind, n, power: w ? w.en : "", hint: false, hi: o.hero, safe: 1 }); quiet = true; for (let i = 0; i < pre * 30; i++) { auto(); const B = battle.state(); if (B.boss) B.boss.hp = Math.max(4, B.boss.hp); battle.step(1 / 30); } quiet = false; battle.state().shake = 0; };
+  const fight = (kind, n, w, pre) => { battle.env.up = kind === "boss" ? -60 : 170; battle.env.dn = -UPS / 0.7; battle.start({ kind, n, power: w ? w.en : "", hint: false, hi: o.hero, safe: 1 }); quiet = true; for (let i = 0; i < pre * 30; i++) { auto(); const B = battle.state(); if (B.boss) B.boss.hp = Math.max(4, B.boss.hp); battle.step(1 / 30); } quiet = false; battle.state().shake = 0; };
   const start = () => { t = 0; sc = -1; done = {}; };
   const enter = (n) => {
     if (n) api.play("whoosh2");
     if (n === 1) fight("wave", 1, o.words[0], 2.2); if (n === 2) fight("wave", 2, o.words[1], 2.6); if (n === 3) fight("boss", 2, o.words[2], 1.5);
     if (n === 4) { battle.startParty(o.hero); const B = battle.state(); B.fw = 99; B.crowd = 0; api.duck(1.2); api.play("bar1", 1.25); api.play("hit0", 1.2); api.play("crash", 1.2); api.play("boom", 1); battle.bits(540, 900, 46, 1.9, "s"); battle.bits(540, 900, 40, 1.8); battle.ring(540, 900, "#fff", 1100); }
-    if (n === 5) { battle.startParty(o.hero); api.play("cheer", 1); api.play("fw", 0.7); }
+    if (n === 5) { battle.env.up = -150; battle.env.dn = 0; battle.startParty(o.hero); battle.state().wide = 1 / Q; api.play("cheer", 1); api.play("fw", 0.7); }
   };
   const step = (dt) => {
     t = Math.min(LEN, t + dt); let n = 0; while (n < 5 && t >= CUT[n + 1]) n++; if (n !== sc) { sc = n; enter(n); }
@@ -578,7 +579,7 @@ window.mkClip = (A, battle, api) => {
     if (n === 5) { once("ask", CUT[5] + 0.3, () => { api.play("pop"); api.play("clap"); }); once("g", CUT[5] + 0.9, () => api.play("ok", 0.8)); once("ch", CUT[5] + 1.3, () => api.play("cheer", 0.6)); }
     battle.step(dt);
   };
-  const row = (y, w, at, dy = 0) => { const L = [...o.name].filter((c) => c !== "-"), P = Math.min(200, w / L.length), s = (P - 6) / 92; L.forEach((c, i) => { const a = at < 0 ? 1 : pr(t, at + (i * 0.35) / L.length, at + 0.16 + (i * 0.35) / L.length); battle.put("L" + i + c, 540 + (i - (L.length - 1) / 2) * P, y + dy * Math.sin(t * 6 + i * 0.8), s * back(a, 1.6)); }); };
+  const row = (y, w, at, dy = 0, cap = 190) => { const L = [...o.name].filter((c) => c !== "-"), P = Math.min(cap, w / L.length), s = (P - 6) / 92; L.forEach((c, i) => { const a = at < 0 ? 1 : pr(t, at + (i * 0.35) / L.length, at + 0.16 + (i * 0.35) / L.length); battle.put("L" + i + c, 540 + (i - (L.length - 1) / 2) * P, y + dy * Math.sin(t * 6 + i * 0.8), s * back(a, 1.6)); }); };
   const pop = (key, x, y, at, s = 1, wob = 0.03) => battle.put(key, x, y, s * back(pr(t, at, at + 0.2), 2.2), wob * Math.sin(t * 7));
   const draw = (c) => {
     cx = c; const u = t - CUT[Math.max(0, sc)], z = sc > 0 ? 1 + 0.12 * (1 - out(pr(u, 0, 0.16))) : 1; battle.use(c); const base = () => c.setTransform(K * z, 0, 0, K * z, (VW * (1 - z)) / 2, (VH * (1 - z)) / 2);
@@ -586,19 +587,19 @@ window.mkClip = (A, battle, api) => {
     c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#54488A"; c.fillRect(0, 0, VW, VH);
     if (sc <= 0) {
       bg("purple"); const e = pr(t, 0.4, 0.72), q = t - 0.72, sh = q > 0 && !api.calm() ? 26 * Math.exp(-q * 7) * Math.sin(q * 90) : 0; c.translate(sh, sh * 0.6);
-      row(735, 900, -0.25, q > 0 ? 9 : 0); battle.put("h" + o.hero + (q > 0 ? "d" : "a"), 235, 1545 - (q > 0 ? 90 * Math.sin(cl(q / 0.45, 0, 1) * Math.PI) : 0), 1.3);
-      battle.put(t > 1.2 ? "b2" : "b0", 700, lerp(-300, 1535, e * e) - (t > 1.2 ? 16 * Math.abs(Math.sin(t * 11)) : 0), 0.82, 0, 1, 1, q > 0 ? 1 - 0.3 * Math.exp(-q * 9) : 1);
-      pop("cl_t1" + o.lang, 540, 352, 0.9, 0.88); pop("cl_t2" + o.lang, 540, 490, 1.05, 0.82, 0.05);
+      row(618, 940, -0.25, q > 0 ? 9 : 0); battle.put("h" + o.hero + (q > 0 ? "d" : "a"), 235, 1545 - UPS - (q > 0 ? 90 * Math.sin(cl(q / 0.45, 0, 1) * Math.PI) : 0), 1.3);
+      battle.put(t > 1.2 ? "b2" : "b0", 700, lerp(-300, 1535, e * e) - UPS - (t > 1.2 ? 16 * Math.abs(Math.sin(t * 11)) : 0), 0.82, 0, 1, 1, q > 0 ? 1 - 0.3 * Math.exp(-q * 9) : 1);
+      pop("cl_t1" + o.lang, 540, 225, 0.9, 0.88); pop("cl_t2" + o.lang, 540, 372, 1.05, 0.84, 0.05);
     } else if (sc < 4) {
       bg(sc === 3 ? "purple" : o.worlds[sc - 1]); battle.draw(c, K * z, 540 - 540 / z, 960 - 960 / z, 1080, 1920, 1); base(); const w = o.words[sc - 1];
-      if (sc < 3) { pop("cl_" + w.en, 540, 366, CUT[sc] + 0.06, 0.8, 0.04); pop("cl2_" + w.en + o.lang, 540, 486, CUT[sc] + 0.3, 0.92); } else if (battle.state().phase === "go") pop("cl_" + w.en, 540, 332, CUT[3] + 0.06, 0.52);
+      if (sc < 3) { pop("cl_" + w.en, 540, 250, CUT[sc] + 0.06, 0.92, 0.04); pop("cl2_" + w.en + o.lang, 540, 392, CUT[sc] + 0.3, 0.96); } else if (battle.state().phase === "go") pop("cl_" + w.en, 540, 200, CUT[3] + 0.06, 0.52);
     } else if (sc === 4) {
       bg("moon"); battle.draw(c, K * z, 540 - 540 / z, 960 - 960 / z, 1080, 1920, 1, 1); base(); const b = Math.abs(Math.sin(t * 5.2));
-      battle.put("h" + o.hero + "w", 540, 1440 - 40 * b, 2 * back(pr(u, 0, 0.25), 1.4), 0.04 * Math.sin(t * 5)); battle.draw(c, K * z, 540 - 540 / z, 960 - 960 / z, 1080, 1920, 1, 2); base(); row(402, 900, CUT[4] - 0.3, 8); pop("barb", 540, 1400, CUT[4] + 0.02, 1.5, 0.05);
+      battle.put("h" + o.hero + "w", 540, 1310 - 34 * b, 1.72 * back(pr(u, 0, 0.25), 1.4), 0.04 * Math.sin(t * 5)); battle.draw(c, K * z, 540 - 540 / z, 960 - 960 / z, 1080, 1920, 1, 2); base(); row(320, 940, CUT[4] - 0.3, 8, 180); pop("barb", 540, 1245, CUT[4] + 0.02, 1.4, 0.05);
     } else {
-      bg("lights"); battle.draw(c, K * z, 540 - 540 / z, 960 - 960 / z, 1080, 1920, 1); base(); row(382, 800, -9, 6); pop("cl_ask" + o.lang, 540, 552, CUT[5] + 0.3, 0.92, 0.05); pop("cl_g" + o.lang, 540, 684, CUT[5] + 0.9, 0.86);
+      bg("lights"); battle.draw(c, K * z * Q, 540 - 540 / (z * Q), 1890 - 1400 / Q + 960 / Q - 960 / (z * Q), 1080 / Q, 1920 / Q, 1); base(); row(232, 860, -9, 5, 150); pop("cl_ask" + o.lang, 540, 398, CUT[5] + 0.3, 0.84, 0.05); pop("cl_g" + o.lang, 540, 535, CUT[5] + 0.9, 0.78);
     }
-    if (o.ad) { c.setTransform(K, 0, 0, K, 0, 0); battle.put("cl_ad" + o.lang, 540, 198); }
+    if (o.ad) { c.setTransform(K, 0, 0, K, 0, 0); battle.put("cl_ad" + o.lang, 540, 1507); }
   };
   return { prep, ready: () => battle.ready(), start, step, draw, LEN, W: VW, H: VH, quiet: () => quiet, time: () => t };
 };
