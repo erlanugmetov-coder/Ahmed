@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ерлан | Нейросети</title>
+<meta name="description" content="Подарок от Ерлана: как начать с нейросетью, даже если вы никогда не пробовали.">
+<meta property="og:title" content="Ерлан | Нейросети">
+<meta property="og:description" content="Подарок в Telegram: как начать с нейросетью, даже если вы никогда не пробовали.">
+<meta property="og:image" content="https://dflowkz.com/podarok/img/hero.jpg">
+<meta name="theme-color" content="#f8f1e5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Golos+Text:wght@400;500;600&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f1e5;--paper:#fffaf2;--ink:#1f2330;--muted:#625f66;--line:#e6dac6;--accent:#b8492f;--wa:#1f9d55;--tg:#2a9fd8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
+.head b{display:block;font:700 22px "Inter Tight",sans-serif}
+.head span{color:var(--muted);font-size:15px}
+.main{background:var(--paper);border:2px solid var(--accent);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(184,73,47,.12)}
+.main img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.main .in{padding:18px}
+.tag{font:600 13px "Golos Text";letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(28px,8vw,36px)/1.1 "Inter Tight",sans-serif;margin:6px 0 10px;text-wrap:balance}
+.main p{margin:0 0 12px;color:#3a3d48}
+.main ul{margin:0 0 16px;padding-left:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:16px;background:var(--accent);color:#fff;text-decoration:none;font:600 18px "Golos Text";text-align:center;padding:10px 14px}
+.note{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+/* подсказка для браузера внутри TikTok / Instagram */
+.help{display:none;margin-top:16px;border:2px dashed var(--accent);border-radius:16px;padding:14px 16px;background:#fff3ec;transition:box-shadow .3s}
+.inapp .help{display:block}
+.help b{display:block;font-size:17px;margin-bottom:8px}
+.help ol{margin:0;padding:0;list-style:none}
+.help li{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:17px}
+.help li i{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font:700 16px/28px "Golos Text";font-style:normal;text-align:center}
+.dots{display:inline-block;border:1.5px solid var(--ink);border-radius:8px;padding:0 7px;font-weight:700;letter-spacing:1px}
+.help.flash{animation:flash 1.2s 2}
+@keyframes flash{50%{box-shadow:0 0 0 6px rgba(184,73,47,.35)}}
+.arrow{display:none;position:fixed;top:6px;right:8px;z-index:9;pointer-events:none;text-align:right}
+.inapp .arrow{display:block}
+.arrow svg{width:120px;height:120px}
+.arrow span{display:block;background:var(--accent);color:#fff;font:600 14px "Golos Text";padding:5px 10px;border-radius:10px;margin:-14px 34px 0 0}
+.arrow svg path{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(4px,-4px)}}
+.hand{font:700 26px/1.1 "Caveat",cursive;text-align:center;margin:26px 0 10px;color:var(--ink)}
+h2{font:600 13px "Golos Text";letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
+.link{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:var(--ink)}
+.link i{flex:0 0 46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;color:#fff}
+.link b{display:block;font-weight:600}
+.link span{font-size:14.5px;color:var(--muted)}
+.link:after{content:"›";margin-left:auto;font-size:26px;color:var(--muted)}
+.foot{text-align:center;font-size:14px;color:var(--muted);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="arrow" aria-hidden="true">
+  <svg viewBox="0 0 120 120"><path d="M20 112 C 40 70, 70 50, 104 16 M104 16 L 82 20 M104 16 L 100 38" fill="none" stroke="#b8492f" stroke-width="6" stroke-linecap="round"/></svg>
+  <span>Нажмите •••</span>
+</div>
+<main>
+  <div class="head"><img src="../podarok/img/smile.jpg" alt="Ерлан"><div><b>Ерлан</b><span>Мне 50, учу нейросетям · Алматы</span></div></div>
+
+  <div class="main">
+    <img src="../podarok/img/hero.jpg" alt="Ерлан и робот-помощник на закате, горы Алматы">
+    <div class="in">
+      <div class="tag">🎁 Бесплатный подарок</div>
+      <h1>Ваш первый помощник-нейросеть за 10 минут</h1>
+      <p>Маленькое путешествие о мечтах и о том, что учиться никогда не поздно. Без сложных слов, всё с телефона.</p>
+      <ul>
+        <li>как поставить помощника и с чего начать</li>
+        <li>готовые фразы: скопировал и попробовал</li>
+        <li>подсказка именно под ваше дело</li>
+      </ul>
+      <a class="btn go" data-s="" href="https://t.me/erlan_ai_kz_bot">✈️ Забрать подарок в Telegram</a>
+      <div class="note">Откроется бот «Помощник Ерлана»</div>
+      <div class="help" id="help">
+        <b id="helpTitle">Отсюда Telegram не открывается. Два касания:</b>
+        <ol>
+          <li><i>1</i><span>Нажмите <span class="dots">•••</span> справа вверху</span></li>
+          <li><i>2</i><span id="helpStep2">«Открыть в браузере» — и нажмите кнопку ещё раз</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <p class="hand">Не обязательно уметь. Достаточно захотеть попробовать.</p>
+
+  <h2>Ещё ссылки</h2>
+  <a class="link go" data-s="kurs" href="https://t.me/erlan_ai_kz_bot?start=v_kurs"><i style="background:var(--accent)">🎓</i><div><b>Курс «Нейросеть с нуля»</b><span>10 уроков в Telegram · 4 990 ₸</span></div></a>
+  <a class="link go" data-s="kanal" href="https://t.me/erlan_ai_kz"><i style="background:var(--tg)">📢</i><div><b>Telegram-канал</b><span>Опыты, советы, готовые фразы</span></div></a>
+  <a class="link" href="https://dflowkz.com/vitrina/"><i style="background:#3b3566">✨</i><div><b>Что мы делаем с помощником</b><span>Сайты, каталоги, боты, игры — примеры</span></div></a>
+  <a class="link" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD!"><i style="background:var(--wa)">💬</i><div><b>Написать Ерлану</b><span>WhatsApp · отвечаю сам</span></div></a>
+
+  <p class="foot">Ерлан · Алматы · +7 777 366 62 65</p>
+</main>
+<script>
+(function(){
+  var ua=navigator.userAgent||'';
+  var tt=/musical_ly|Bytedance|BytedanceWebview|TikTok|trill/i.test(ua);
+  var ig=/Instagram/i.test(ua), fb=/FBAN|FBAV|FB_IAB/i.test(ua), th=/Barcelona/i.test(ua);
+  var inapp=tt||ig||fb||th;
+  // Метка источника: dflowkz.com/ai?s=tt (TikTok), ?s=ig (Instagram). Без метки — по браузеру.
+  var s='';try{s=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,10)}catch(e){}
+  if(!s)s=tt?'tt':(ig?'ig':(fb?'fb':(th?'th':'ai')));
+  [].forEach.call(document.querySelectorAll('a.go'),function(a){
+    var d=a.dataset.s;
+    if(a.href.indexOf('erlan_ai_kz_bot')>-1){ a.href='https://t.me/erlan_ai_kz_bot?start='+(d==='kurs'?'v_kurs':'a_'+s); }
+  });
+  if(!inapp)return;
+  document.documentElement.classList.add('inapp');
+  if(ig||fb||th){ document.getElementById('helpTitle').textContent='Из Instagram Telegram не открывается. Два касания:';
+    document.getElementById('helpStep2').textContent='«Открыть во внешнем браузере» — и нажмите кнопку ещё раз'; }
+  else document.getElementById('helpTitle').textContent='TikTok не пускает в Telegram. Два касания:';
+  var help=document.getElementById('help');
+  [].forEach.call(document.querySelectorAll('a.go'),function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      help.scrollIntoView({block:'center'});
+      help.classList.remove('flash');void help.offsetWidth;help.classList.add('flash');
+    });
+  });
+})();
+</script>
+</body>
+</html>
