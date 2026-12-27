@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Курс «Нейросеть с нуля»</title>
+<meta name="description" content="10 коротких уроков в Telegram, по одному в день. Для тех, кто только начинает. 4 990 ₸.">
+<meta property="og:title" content="Курс «Нейросеть с нуля» — вместе с Ерланом">
+<meta property="og:description" content="10 коротких уроков в Telegram, по одному в день. Всё с телефона, без сложных слов.">
+<meta property="og:image" content="https://dflowkz.com/podarok/img/q-stairs.jpg">
+<meta name="theme-color" content="#f8f1e5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Golos+Text:wght@400;500;600&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f1e5;--paper:#fffaf2;--ink:#1f2330;--muted:#625f66;--line:#e6dac6;--accent:#b8492f;--soft:#f6e3dc;--wa:#1f9d55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:0 16px 130px}
+.hero{margin:0 -16px;position:relative}
+.hero img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.badge{display:inline-block;background:var(--soft);color:var(--accent);font:600 13px "Golos Text";letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:99px;margin-top:20px}
+h1{font:700 clamp(32px,9vw,44px)/1.08 "Inter Tight",sans-serif;margin:10px 0 10px;text-wrap:balance}
+h2{font:700 clamp(24px,6.5vw,30px)/1.15 "Inter Tight",sans-serif;margin:34px 0 12px;text-wrap:balance}
+.lead{font-size:18.5px;color:#3a3d48;margin:0 0 16px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
+.facts b{display:block;font:700 22px "Inter Tight",sans-serif}
+.facts span{font-size:14.5px;color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0}
+.lesson{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lesson:last-child{border-bottom:0}
+.lesson .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font:700 16px/34px "Golos Text";text-align:center}
+.lesson b{display:block}
+.lesson span{display:block;font-size:15.5px;color:#3a3d48;margin-top:2px}
+.free{display:inline-block;font-size:12.5px;font-weight:600;color:var(--wa);margin-top:4px}
+.two{display:grid;gap:12px}
+.yes li,.no li{margin:6px 0}
+.yes{border-left:4px solid var(--wa)}.no{border-left:4px solid #c9b9a3}
+.card h3{margin:0 0 6px;font-size:18px}
+.card ul{margin:0;padding-left:20px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:flex;gap:12px;margin:12px 0}
+.steps li:before{content:counter(s);flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);font:700 15px/26px "Golos Text";text-align:center}
+.price{background:var(--ink);color:#fff;border-radius:20px;padding:20px 18px;margin:22px 0;text-align:center}
+.price b{display:block;font:700 44px/1 "Inter Tight",sans-serif;margin:6px 0}
+.price p{margin:6px 0;color:#d9d6de;font-size:15.5px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0;color:#3a3d48}
+.hand{font:700 30px/1.15 "Caveat",cursive;text-align:center;margin:30px 0 8px}
+.sign{font:700 30px "Caveat",cursive;color:var(--accent)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(248,241,229,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:600px;margin:0 auto;min-height:56px;border-radius:16px;background:var(--accent);color:#fff;text-decoration:none;font:600 18px "Golos Text";text-align:center;padding:8px 14px}
+.btn small{font-weight:400;font-size:13.5px;opacity:.9}
+.inline{margin:14px 0}
+.note{font-size:14px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero"><img src="../../podarok/img/q-stairs.jpg" alt="Ерлан и робот смотрят на лестницу из десяти ступеней к вершине"></div>
+
+  <span class="badge">🎓 Курс в Telegram</span>
+  <h1>Нейросеть с нуля — вместе с Ерланом</h1>
+  <p class="lead">Десять коротких уроков, чтобы перестать бояться нейросети и начать пользоваться ею каждый день. Простыми словами, всё с телефона.</p>
+
+  <div class="facts">
+    <div><b>10 уроков</b><span>по одному в день</span></div>
+    <div><b>10–15 минут</b><span>в день, не больше</span></div>
+    <div><b>В Telegram</b><span>уроки приходят в бот</span></div>
+    <div><b>С поддержкой</b><span>застряли — пишете Ерлану</span></div>
+  </div>
+
+  <h2>Подарок и курс — в чём разница</h2>
+  <div class="card">
+    <p style="margin:0 0 8px"><b>🎁 Подарок — бесплатно.</b> Первый шаг: поставить помощника, рассказать ему о себе и попробовать.</p>
+    <p style="margin:0"><b>🎓 Курс — 4 990 ₸.</b> Десять уроков подряд, чтобы нейросеть стала привычкой: голос, фото, картинки, тёплые слова, быт, языки, работа и бизнес.</p>
+  </div>
+
+  <h2>Программа</h2>
+  <p style="margin:0 0 4px;color:var(--muted)">Под каждым уроком — один совет бесплатно 🔓</p>
+  <div class="card">
+    <div class="lesson"><div class="n">1</div><div><b>Знакомство</b><span>Что такое нейросеть и какую выбрать. Первый разговор.</span><span class="free">🔓 Сломать нейросеть вопросом нельзя — спрашивайте смело.</span></div></div>
+    <div class="lesson"><div class="n">2</div><div><b>Как спрашивать</b><span>Почему один вопрос даёт пустой ответ, а другой — точный.</span><span class="free">🔓 Скажите три вещи: кто вы, что нужно, каким должен быть ответ.</span></div></div>
+    <div class="lesson"><div class="n">3</div><div><b>Говорим голосом</b><span>Микрофон и живой разговор — без печатания.</span><span class="free">🔓 Не любите печатать? Нажмите микрофон и просто говорите.</span></div></div>
+    <div class="lesson"><div class="n">4</div><div><b>Покажите ей фото</b><span>Растение, надпись на коробке, незнакомая кнопка.</span><span class="free">🔓 Не подбирайте слова: сфотографируйте и спросите.</span></div></div>
+    <div class="lesson"><div class="n">5</div><div><b>Тёплые слова</b><span>Поздравление, которое подойдёт только этому человеку.</span><span class="free">🔓 Сначала вспомните сами, за что благодарны, потом просите помочь.</span></div></div>
+    <div class="lesson"><div class="n">6</div><div><b>Создаём картинки</b><span>Открытка, обложка для поста — словами.</span><span class="free">🔓 Описывайте, как художнику: что, где, время суток, настроение, цвета.</span></div></div>
+    <div class="lesson"><div class="n">7</div><div><b>Помощник в быту</b><span>Меню, покупки, квитанции, обои, выходные с внуками.</span><span class="free">🔓 Меню на неделю и список покупок — за минуту.</span></div></div>
+    <div class="lesson"><div class="n">8</div><div><b>Перевод и языки</b><span>Объявление на казахском, письмо на английском, практика языка.</span><span class="free">🔓 Просите переводить по смыслу и объяснять, почему так.</span></div></div>
+    <div class="lesson"><div class="n">9</div><div><b>На работе и в бизнесе</b><span>Ответы клиентам, посты, письма, разбор договора.</span><span class="free">🔓 Сначала расскажите ей о своём деле — тогда ответы точнее.</span></div></div>
+    <div class="lesson"><div class="n">10</div><div><b>Когда нейросети нельзя верить</b><span>Цифры, здоровье, деньги, законы — где проверять.</span><span class="free">🔓 Добавляйте: «Если не уверен — так и скажи».</span></div></div>
+  </div>
+  <p class="note">В каждом уроке — готовая фраза: скопировал, вставил, попробовал.</p>
+
+  <h2>Кому подойдёт</h2>
+  <div class="two">
+    <div class="card yes"><h3>Для вас, если</h3><ul>
+      <li>вы только начинаете и боитесь «сломать»</li>
+      <li>у вас своё дело, а на технику нет времени</li>
+      <li>хочется, чтобы кто-то объяснил спокойно и по шагам</li>
+    </ul></div>
+    <div class="card no"><h3>Не подойдёт, если</h3><ul>
+      <li>вы ждёте «одну кнопку», которая всё сделает сама</li>
+      <li>нужна гарантия заработка — её нет</li>
+      <li>вы уже каждый день уверенно пользуетесь нейросетями</li>
+    </ul></div>
+  </div>
+
+  <h2>Как это работает</h2>
+  <div class="card"><ol class="steps">
+    <li><span>Нажимаете кнопку — открывается бот «Помощник Ерлана» в Telegram.</span></li>
+    <li><span>Оплачиваете: переводом Kaspi (присылаете чек) или звёздами Telegram.</span></li>
+    <li><span>Сразу приходит урок 1. Дальше — по уроку в день, прямо в чат.</span></li>
+    <li><span>Застряли — пишете в тот же бот. Ерлан отвечает сам.</span></li>
+  </ol></div>
+
+  <div class="price">
+    Курс целиком
+    <b>4 990 ₸</b>
+    <p>Оплата один раз, без подписок. Уроки остаются у вас.</p>
+    <p>Kaspi или звёзды Telegram · не подойдёт — в течение 3 дней верну деньги</p>
+  </div>
+
+  <h2>Частые вопросы</h2>
+  <details><summary>Нужно ли платить за саму нейросеть?</summary><p>Нет. Для начала хватит бесплатной версии ChatGPT, Claude или Gemini.</p></details>
+  <details><summary>Я совсем не разбираюсь в технике. Справлюсь?</summary><p>Да. Курс для тех, кто начинает с нуля. Всё с телефона, по шагам. Застрянете — напишите Ерлану.</p></details>
+  <details><summary>У меня ChatGPT, а не Claude. Подойдёт?</summary><p>Да. Уроки подходят для любой нейросети.</p></details>
+  <details><summary>Сколько времени нужно?</summary><p>10–15 минут в день. Один урок — одно маленькое дело.</p></details>
+  <details><summary>Что если не получится?</summary><p>Напишите в бот — разберёмся. Если курс совсем не подойдёт, напишите в течение 3 дней после оплаты: вернём деньги.</p></details>
+  <details><summary>Курс обещает заработок?</summary><p>Нет. Курс не сделает за вас работу и не обещает доход. Он поможет перестать бояться и начать пользоваться.</p></details>
+
+  <div class="card" style="margin-top:26px">
+    <p style="margin:0 0 8px">Меня зовут Ерлан, мне 50. Я музыкант и дизайнер, не программист. С нейросетями — с 2022 года. Этот курс — то, что я хотел бы услышать сам, когда только начинал.</p>
+    <p class="sign" style="margin:0">Ерлан</p>
+  </div>
+
+  <p class="hand">Не обязательно уметь. Достаточно захотеть попробовать.</p>
+  <a class="btn inline" href="https://t.me/erlan_ai_kz_bot?start=k_podarok" style="background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)">Сначала бесплатный подарок<small>начните с него, если ещё не пробовали</small></a>
+</main>
+<div class="bar"><a class="btn" href="https://t.me/erlan_ai_kz_bot?start=v_kurs">🎓 Начать курс — 4 990 ₸<small>откроется бот в Telegram</small></a></div>
+</body>
+</html>
