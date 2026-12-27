@@ -34,7 +34,7 @@ a{color:var(--accent)}
 .top b{font:600 14px "Golos Text",system-ui,sans-serif;white-space:nowrap}
 .bar{flex:1;height:6px;border-radius:6px;background:var(--soft);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s var(--ease)}
-main{max-width:640px;margin:0 auto;padding:20px 16px 120px}
+main{max-width:640px;margin:0 auto;padding:20px 16px 170px}
 .ch{display:none;animation:in .5s var(--ease)}
 .ch.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -148,7 +148,15 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 .cover{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.gift,.gift.open .lid,.gift.open .glow,.conf,.ch.on.reveal *{animation:none!important}}
 .foot{margin-top:24px;font-size:14px;color:var(--muted);text-align:center}
+.kurs-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:640px;margin:0 auto 8px;padding:9px 12px;border-radius:12px;background:#fbe7a6;color:var(--ink);text-decoration:none;font:600 15px "Golos Text",sans-serif}
+.kurs-strip b{color:var(--accent);white-space:nowrap}
+.kurs-card{background:var(--paper);border:2px solid var(--accent);border-radius:18px;padding:18px;margin:24px 0}
+.kurs-card h3{margin-top:0}
+.kurs-card ul{padding-left:20px;margin:10px 0 14px}
+.hi{font:700 30px "Caveat",cursive;color:var(--accent);margin:0 0 4px;display:none}
+.hi.on{display:block}
 </style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 
@@ -166,6 +174,7 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 <!-- 1 -->
 <section class="ch" data-t="Начало">
   <div class="cover"><img src="img/hero.jpg" alt="Ерлан и робот-помощник мечтают на закате, за окном горы Алматы" style="aspect-ratio:auto"></div>
+  <p class="hi" id="hi"></p>
   <h1>А вы давно мечтали чему-нибудь научиться?</h1>
   <p class="lead">Возможно, сейчас самое время начать. Ваш личный учитель теперь может быть у вас в телефоне.</p>
   <div class="who"><img src="img/smile.jpg" alt=""><p>Бесплатное руководство от Ерлана.<br>Займёт 10 минут. Можно уходить и возвращаться — страница запомнит, где вы остановились.</p></div>
@@ -400,6 +409,18 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
     <p class="sign">Ерлан</p>
   </div>
 
+  <div class="kurs-card">
+    <h3>Хотите пройти дальше — вместе со мной?</h3>
+    <p>Подарок — это первый шаг. Если хочется, чтобы нейросеть стала привычкой, я собрал курс «Нейросеть с нуля»:</p>
+    <ul>
+      <li>10 коротких уроков, по одному в день, прямо в Telegram</li>
+      <li>в каждом — готовая фраза: скопировал и попробовал</li>
+      <li>застряли — пишете мне, я отвечаю сам</li>
+    </ul>
+    <p>4 990 ₸, один раз. Kaspi или звёзды Telegram. Если не подойдёт — в течение 3 дней верну деньги.</p>
+    <a class="btn btn-acc kurs-go" href="https://t.me/erlan_ai_kz_bot?start=v_kurs" target="_blank" rel="noopener">🎓 Посмотреть курс в боте</a>
+  </div>
+
   <figure class="pic"><img src="img/q-together.jpg" alt="Давайте учиться и открывать новые возможности вместе" loading="lazy"></figure>
   <h3>Давайте учиться вместе</h3>
   <p>В Telegram-канале «Ерлан | Нейросети для бизнеса» я делюсь экспериментами и показываю, как использовать нейросети в работе, бизнесе и обычной жизни.</p>
@@ -412,7 +433,7 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
 </section>
 </main>
 
-<div class="nav"><div class="nav-in"><button class="btn back" id="back">Назад</button><button class="btn next" id="next">Начать</button></div></div>
+<div class="nav"><a class="kurs-strip kurs-go" href="https://t.me/erlan_ai_kz_bot?start=v_kurs" target="_blank" rel="noopener"><span>🎓 Курс «Нейросеть с нуля»</span><b>4 990 ₸ →</b></a><div class="nav-in"><button class="btn back" id="back">Назад</button><button class="btn next" id="next">Начать</button></div></div>
 <div class="toast" id="toast">Скопировано</div>
 
 <script>
@@ -485,6 +506,14 @@ input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
   inp.value=S.get('pod_own')||'';
   chips.forEach(function(c){c.onclick=function(){var i=picked.indexOf(c.textContent); if(i>-1){picked.splice(i,1)} else {picked.push(c.textContent); say(R[c.textContent]||'Отличный выбор! Я уже готовлю первый урок.')} render()}});
   inp.addEventListener('input',render); inp.addEventListener('change',function(){ if(inp.value.trim()) say('«'+inp.value.trim()+'» — прекрасная мечта. Начнём!') }); render();
+
+  // Внутри Telegram: здороваемся по имени, ссылки в бота открываем без браузера
+  var TG=window.Telegram&&window.Telegram.WebApp;
+  if(TG&&TG.initData){ try{TG.ready();TG.expand()}catch(e){}
+    var u=TG.initDataUnsafe&&TG.initDataUnsafe.user;
+    if(u&&u.first_name){var hi=document.getElementById('hi');hi.textContent='Здравствуйте, '+u.first_name+'! 👋';hi.classList.add('on')}
+    [].forEach.call(document.querySelectorAll('a[href^="https://t.me/"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();try{TG.openTelegramLink(a.href)}catch(x){location.href=a.href}})});
+  }
 })();
 </script>
 </body>
