@@ -113,8 +113,9 @@ h2{font:600 13px "Golos Text";letter-spacing:.14em;text-transform:uppercase;colo
 <script>
 (function(){
   var ua=navigator.userAgent||'';
-  var tt=/musical_ly|Bytedance|BytedanceWebview|TikTok|trill/i.test(ua);
-  var ig=/Instagram/i.test(ua), fb=/FBAN|FBAV|FB_IAB/i.test(ua), th=/Barcelona/i.test(ua);
+  var view='';try{view=new URLSearchParams(location.search).get('view')||''}catch(e){}
+  var tt=view==='tt'||/musical_ly|Bytedance|BytedanceWebview|TikTok|trill/i.test(ua);
+  var ig=view==='ig'||/Instagram/i.test(ua), fb=/FBAN|FBAV|FB_IAB/i.test(ua), th=/Barcelona/i.test(ua);
   var inapp=tt||ig||fb||th;
   // Метка источника: dflowkz.com/ai?s=tt (TikTok), ?s=ig (Instagram). Без метки — по браузеру.
   var s='';try{s=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,10)}catch(e){}
