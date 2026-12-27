@@ -616,6 +616,11 @@ window.mkClip = (A, battle, api) => {
   const HOST = SHARE_URL.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
   // «Другие игры»: список игр на сайте. Метка skills-intro та же, что ставит сам сайт: новичок попадает сразу к списку, а не на приветствие
   const MORE = !!HOST && !window.claude, goMore = () => { try { localStorage.setItem("skills-intro", "1"); } catch (e) {} location.href = `../?lang=${S.lang}&ref=atym#games`; };
+  // честное время для карточки в списке игр (кнопка «5 мин»), как в остальных играх сайта: секунды идут, пока игра на экране и её трогали за последнюю минуту. Пишем только секунды, имени здесь нет
+  if (MORE && location.hostname) { let last = Date.now(); const day = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    ["pointerdown", "keydown", "touchstart"].forEach((e) => document.addEventListener(e, () => { last = Date.now(); }, { capture: true, passive: true }));
+    setInterval(() => { if (document.hidden || Date.now() - last >= 60000) return; try { const a = JSON.parse(localStorage.getItem("skills-active") || "{}") || {}, k = day(new Date()); a[k] = a[k] || {}; a[k].atym = (a[k].atym || 0) + 1; const old = day(new Date(Date.now() - 30 * 864e5)); for (const x in a) if (x < old) delete a[x]; localStorage.setItem("skills-active", JSON.stringify(a)); } catch (e) {} }, 1000); }
+
   // страницу открыли внутри TikTok, Instagram и подобных: там сохранять файлы нельзя, поэтому сразу подсказываем про браузер
   const UA = navigator.userAgent || "", INAPP = /musical_ly|bytedance|bytelocale|tiktok|trill|instagram|FBAN|FBAV|; wv\)/i.test(UA) && !window.claude, IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 

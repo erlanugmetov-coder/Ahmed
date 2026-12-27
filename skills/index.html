@@ -501,6 +501,8 @@ html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color
 
 <script>
 const SKILLS=[
+  {id:"atym",name:"Игра с твоим именем",sub:"Победи «ЖОҚ» и выучи 5 английских слов",kk:"Өз атыңмен ойна",ksub:"«ЖОҚ»-ты жең, 5 ағылшын сөзін үйрен",c:"#f2387e",get url(){return "atym/?lang="+LANG},
+   icon:'<path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6z"/>'},
   {id:"tilashar",name:"Тілашар",sub:"Казахский язык",kk:"Тілашар",ksub:"Қазақ тілі",c:"#2ec4d6",url:"tilashar/",
    icon:'<path fill="currentColor" d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3V5Zm2 2v9a1 1 0 0 0 1 1h9V8a1 1 0 0 0-1-1H6Zm2 2h6v2H8V9Zm0 4h4v2H8v-2Zm12-6h1v13a1 1 0 0 1-1 1H8v-1h11V7h1Z"/>'},
   {id:"eng",name:"Английский · Курс 1",sub:"am, is, are · Present Simple",kk:"Ағылшын · 1-курс",ksub:"am, is, are · Present Simple",c:"#1f6fe5",url:"eng/",
@@ -634,7 +636,7 @@ function render(){
   }
 
   const t=todayKey(), box=document.getElementById("skills"); box.innerHTML="";
-  const CAT={eng:"en",tilashar:"kz",drob1:"math",drobi:"math",line:"math",units:"math",area:"math",stolbik:"math",soroban:"math",gorod:"math",les:"math"};
+  const CAT={atym:"en",eng:"en",tilashar:"kz",drob1:"math",drobi:"math",line:"math",units:"math",area:"math",stolbik:"math",soroban:"math",gorod:"math",les:"math"};
   let TAB="all";try{TAB=localStorage.getItem("skills-tab")||"all"}catch(e){}
   const tb=document.getElementById("tabs");
   tb.innerHTML=[["all","Все","Барлығы"],["kz","Казахский","Қазақ тілі"],["math","Математика","Математика"],["en","Английский","Ағылшын"]].map(x=>`<button type="button" role="tab" data-tab="${x[0]}" aria-selected="${TAB===x[0]}">${L(x[1],x[2])}</button>`).join("");
