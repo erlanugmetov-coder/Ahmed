@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Что я сделал вместе с нейросетью — Ерлан</title>
+<meta name="description" content="Мне 50, я композитор и дизайнер, не программист. Настоящие работы, сделанные вместе с помощником-нейросетью.">
+<meta property="og:title" content="Что я сделал вместе с нейросетью">
+<meta property="og:description" content="Настоящие работы: сайты, каталоги, бот, игры, 3D-двор. Всё можно открыть и потрогать.">
+<meta property="og:image" content="https://dflowkz.com/podarok/img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Golos+Text:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Голос: Ерлан показывает свои настоящие работы — тепло, без хвастовства. Идея: витрина-портфолио, как у Антона, с кнопкой внизу.
+   Картинка: скриншоты живых страниц и кадры его иллюстраций. Цвета: тёплый кремовый, терракота, графит (как в подарке).
+   Шрифты: Inter Tight + Golos Text + Caveat для рукописных акцентов. Раскладка: шапка, карточки работ в столбик, липкая кнопка снизу. */
+:root{--bg:#f8f1e5;--paper:#fffaf2;--ink:#1f2330;--muted:#625f66;--line:#e6dac6;--accent:#b8492f;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif}
+h1,h2{font-family:"Inter Tight","Golos Text",system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,8vw,44px)}
+h2{font-size:22px}
+p{margin:0 0 .8em;text-wrap:pretty}
+main{max-width:640px;margin:0 auto;padding:0 16px 120px}
+.hero{margin:0 -16px 18px;position:relative}
+.hero img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+.lead{font-size:18px}
+.hand{font:700 clamp(24px,6.5vw,30px)/1.15 "Caveat",cursive;background:#fbe7a6;padding:10px 14px;border-radius:6px;transform:rotate(-1deg);margin:18px 4px 22px;display:inline-block}
+.work{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:16px 0;overflow:hidden}
+.work .pic{display:block;background:#efe5d4}
+.work .pic img{display:block;width:100%;height:auto}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#efe5d4}
+.duo figure{margin:0;position:relative}
+.duo img{display:block;width:100%;aspect-ratio:5/3;object-fit:cover}
+.duo figcaption{position:absolute;left:8px;top:8px;background:rgba(31,35,48,.8);color:#fff;font-size:13px;padding:3px 8px;border-radius:8px}
+.shot{display:flex;justify-content:center;padding:18px 0 0;background:linear-gradient(#efe5d4,#e8dcc6)}
+.shot img{width:62%;max-width:250px;border-radius:22px 22px 0 0;box-shadow:0 -1px 0 rgba(0,0,0,.06)}
+.body{padding:14px 16px 16px}
+.tag{display:inline-block;font-size:13px;color:var(--accent);background:#f6e3dc;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{appearance:none;border:0;text-decoration:none;cursor:pointer;font:600 16px "Golos Text",system-ui,sans-serif;min-height:46px;padding:10px 16px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}
+.btn-line{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
+.btn-acc{background:var(--accent);color:#fff}
+.note{font-size:14px;color:var(--muted)}
+.letter{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:22px 0}
+.sign{font:700 30px "Caveat",cursive;color:var(--accent);margin:0}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(248,241,229,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.sticky a{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:640px;margin:0 auto;background:var(--accent);color:#fff;text-decoration:none;border-radius:14px;padding:10px 14px;min-height:56px}
+.sticky b{font:600 17px "Golos Text",system-ui,sans-serif}
+.sticky span{font-size:13px;opacity:.9}
+.work{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.work.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.work{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero"><img src="../podarok/img/hero.jpg" alt="Ерлан и робот-помощник на закате, горы Алматы"></div>
+  <h1>Что я сделал вместе с помощником-нейросетью</h1>
+  <p class="lead">Мне 50. Я композитор и дизайнер, не программист. Всё, что ниже, — настоящие работы. Их можно открыть и потрогать.</p>
+  <p class="hand">Не обязательно уметь. Достаточно захотеть попробовать.</p>
+
+  <article class="work">
+    <a class="pic" href="../podarok/"><img src="../podarok/img/p-dream.jpg" alt="Подарок-книжка о мечтах"></a>
+    <div class="body">
+      <span class="tag">Страница-подарок</span>
+      <h2>Подарок-книжка «А вы давно мечтали чему-нибудь научиться?»</h2>
+      <p>Открывается коробкой с конфетти, ведёт по главам, запоминает, где вы остановились. Учит поставить нейросеть и сделать себе личного учителя.</p>
+      <div class="acts"><a class="btn btn-line" href="../podarok/">Открыть</a><a class="btn btn-acc" href="https://t.me/erlan_ai_kz_bot?start=v_podarok">Хочу так же</a></div>
+    </div>
+  </article>
+
+  <article class="work">
+    <a class="pic" href="https://t.me/erlan_ai_kz_bot?start=vitrina"><img src="../bot/img/start_big.jpg" alt="Бот-помощник в Telegram"></a>
+    <div class="body">
+      <span class="tag">Telegram-бот</span>
+      <h2>Бот, который встречает людей</h2>
+      <p>Здоровается, дарит подарок, в три нажатия узнаёт, кто человек и что ему нужно, и присылает мне уведомление. Я отвечаю лично.</p>
+      <div class="acts"><a class="btn btn-line" href="https://t.me/erlan_ai_kz_bot?start=vitrina">Открыть бота</a><a class="btn btn-acc" href="https://t.me/erlan_ai_kz_bot?start=v_bot">Хочу так же</a></div>
+    </div>
+  </article>
+
+  <article class="work">
+    <a class="shot" href="../samal/"><img src="img/samal.jpg" alt="Онлайн-каталог с заказом в WhatsApp"></a>
+    <div class="body">
+      <span class="tag">Каталог для бизнеса</span>
+      <h2>Онлайн-каталог с заказом в WhatsApp</h2>
+      <p>Покупатель выбирает товары, а заказ приходит продавцу в WhatsApp готовым списком. За такие каталоги мне уже платили. Здесь — демо-пример для домашних заготовок.</p>
+      <div class="acts"><a class="btn btn-line" href="../samal/">Посмотреть пример</a><a class="btn btn-acc" href="https://t.me/erlan_ai_kz_bot?start=v_katalog">Хочу так же</a></div>
+    </div>
+  </article>
+
+  <article class="work">
+    <div class="duo">
+      <figure><img src="img/dvor_zima.jpg" alt="Пустой двор зимой"><figcaption>Было: зима, пусто</figcaption></figure>
+      <figure><img src="img/dvor_leto.jpg" alt="Тот же двор летом с беседкой"><figcaption>Станет: летом</figcaption></figure>
+    </div>
+    <div class="body">
+      <span class="tag">3D-проект двора</span>
+      <h2>Двор 6 соток — до первого саженца</h2>
+      <p>Я раньше проектировал сады. Самое трудное было объяснить человеку, как всё будет выглядеть. Теперь можно показать: дорожка, яблони, беседка, вечерний свет.</p>
+      <div class="acts"><a class="btn btn-acc" href="https://t.me/erlan_ai_kz_bot?start=v_dvor">Хочу свой двор</a></div>
+    </div>
+  </article>
+
+  <article class="work">
+    <a class="shot" href="../shaqyru/"><img src="img/shaqyru.jpg" alt="Онлайн-приглашения Тойға кел"></a>
+    <div class="body">
+      <span class="tag">Мой сервис</span>
+      <h2>«Тойға кел» — онлайн-приглашения на той</h2>
+      <p>Выбираешь дизайн, добавляешь фото, дату и место. Гости открывают на телефоне красивый конверт, находят дорогу в 2ГИС и отвечают, придут ли.</p>
+      <div class="acts"><a class="btn btn-line" href="../shaqyru/">Открыть</a><a class="btn btn-acc" href="https://t.me/erlan_ai_kz_bot?start=v_toi">Хочу так же</a></div>
+    </div>
+  </article>
+
+  <article class="work">
+    <a class="shot" href="../kz/"><img src="img/kz.jpg" alt="Игры для школьников"></a>
+    <div class="body">
+      <span class="tag">Игры для детей</span>
+      <h2>Игры для школьников: казахский и математика</h2>
+      <p>Пять минут в день, с телефона, без регистрации. Учиться — как играть.</p>
+      <div class="acts"><a class="btn btn-line" href="../kz/">Открыть</a><a class="btn btn-acc" href="https://t.me/erlan_ai_kz_bot?start=v_igry">Хочу так же</a></div>
+    </div>
+  </article>
+
+  <article class="work">
+    <div class="pic"><img src="../podarok/img/cover.jpg" alt="Кадр из ролика: Ерлан и робот"></div>
+    <div class="body">
+      <span class="tag">Ролики и персонаж</span>
+      <h2>Мой персонаж и робот-помощник</h2>
+      <p>Мультяшный я, робот, комната с горами за окном — для роликов в TikTok, картинок и этой страницы. Всё вместе с нейросетью.</p>
+      <div class="acts"><a class="btn btn-acc" href="https://t.me/erlan_ai_kz_bot?start=v_rolik">Хочу так же</a></div>
+    </div>
+  </article>
+
+  <div class="letter">
+    <p>Я не родился с этим умением. Я учился — каждый день, понемногу. Ошибался, переделывал, пробовал снова.</p>
+    <p>Если хотите так же — начните с бесплатного подарка в боте. Застрянете — напишите мне, помогу.</p>
+    <p class="sign">Ерлан</p>
+  </div>
+  <p class="note">Telegram-канал: t.me/erlan_ai_kz · WhatsApp: +7 777 366 62 65</p>
+</main>
+
+<div class="sticky"><a href="https://t.me/erlan_ai_kz_bot?start=v_kurs"><b>🎓 Хочу научиться так же</b><span>начните с бесплатного подарка — в боте</span></a></div>
+
+<script>
+(function(){var els=document.querySelectorAll('.work');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)})})();
+</script>
+</body>
+</html>
