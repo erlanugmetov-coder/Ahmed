@@ -341,7 +341,7 @@ html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color
     <div class="jhero"><img src="img/hero-b1.webp" width="800" height="450" alt=""></div>
     <h1 class="jh1" data-kk="Оқу —<br><span>ойын сияқты!</span> 🎮">Учёба —<br><span>как игра!</span> 🎮</h1>
     <p class="jsub" data-kk="Қазақ тілі мен математика — күніне 5 минут">Казахский и математика — по 5 минут в день</p>
-    <div class="jchips"><b data-kk="🎁 15 ойын тегін">🎁 15 игр бесплатно</b><b data-kk="📱 телефоннан">📱 с телефона</b><b data-kk="🔓 тіркелусіз">🔓 без регистрации</b></div>
+    <div class="jchips"><b data-kk="🎁 16 ойын тегін">🎁 16 игр бесплатно</b><b data-kk="📱 телефоннан">📱 с телефона</b><b data-kk="🔓 тіркелусіз">🔓 без регистрации</b></div>
     <button class="jcta" type="button" data-open data-kk="Тегін бастау ▶">Начать бесплатно ▶</button>
     <div class="jcol">
       <figure class="r1"><img src="img/g-tilashar.webp" width="240" height="240" alt="Тілашар"><figcaption>Тілашар</figcaption></figure>
@@ -503,6 +503,8 @@ html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color
 const SKILLS=[
   {id:"janajyl",name:"Спаси Новый год!",sub:"Верни подарки и выучи 5 английских слов",kk:"Жаңа жылды құтқар!",ksub:"Сыйлықтарды қайтар, 5 ағылшын сөзін үйрен",c:"#1f8a4c",get url(){return "jana-jyl/?lang="+LANG},
    icon:'<path fill="currentColor" d="M12 2 6.5 9H9l-4 5h3l-4 5h7v3h2v-3h7l-4-5h3l-4-5h2.5z"/>'},
+  {id:"asyk",name:"Поединок в асыки",sub:"Против «ЖОҚ» или вдвоём с другом",kk:"Асық ату",ksub:"«ЖОҚ»-қа қарсы немесе досыңмен бірге",c:"#2f6bff",get url(){return "asyk/?lang="+LANG},
+   icon:'<path fill="currentColor" d="M8 5C5.500 3.600 3 5 3 7.500c0 1.700 1.200 2.300 1.200 4.500S3 14.800 3 16.500C3 19 5.500 20.400 8 19c2.500-1 5.500-1 8 0 2.500 1.400 5-.1 5-2.500 0-1.700-1.200-2.300-1.200-4.500S21 9.200 21 7.500C21 5 18.500 3.600 16 5c-2.500 1-5.500 1-8 0Z"/>'},
   {id:"atym",name:"Игра с твоим именем",sub:"Победи «ЖОҚ» и выучи 5 английских слов",kk:"Өз атыңмен ойна",ksub:"«ЖОҚ»-ты жең, 5 ағылшын сөзін үйрен",c:"#f2387e",get url(){return "atym/?lang="+LANG},
    icon:'<path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6z"/>'},
   {id:"tilashar",name:"Тілашар",sub:"Казахский язык",kk:"Тілашар",ksub:"Қазақ тілі",c:"#2ec4d6",url:"tilashar/",
