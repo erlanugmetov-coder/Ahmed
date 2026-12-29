@@ -341,7 +341,7 @@ html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color
     <div class="jhero"><img src="img/hero-b1.webp" width="800" height="450" alt=""></div>
     <h1 class="jh1" data-kk="Оқу —<br><span>ойын сияқты!</span> 🎮">Учёба —<br><span>как игра!</span> 🎮</h1>
     <p class="jsub" data-kk="Қазақ тілі мен математика — күніне 5 минут">Казахский и математика — по 5 минут в день</p>
-    <div class="jchips"><b data-kk="🎁 14 ойын тегін">🎁 14 игр бесплатно</b><b data-kk="📱 телефоннан">📱 с телефона</b><b data-kk="🔓 тіркелусіз">🔓 без регистрации</b></div>
+    <div class="jchips"><b data-kk="🎁 15 ойын тегін">🎁 15 игр бесплатно</b><b data-kk="📱 телефоннан">📱 с телефона</b><b data-kk="🔓 тіркелусіз">🔓 без регистрации</b></div>
     <button class="jcta" type="button" data-open data-kk="Тегін бастау ▶">Начать бесплатно ▶</button>
     <div class="jcol">
       <figure class="r1"><img src="img/g-tilashar.webp" width="240" height="240" alt="Тілашар"><figcaption>Тілашар</figcaption></figure>
@@ -501,6 +501,8 @@ html.joy .stat{background:#f1f7ff!important;border-color:#d7e9f8!important;color
 
 <script>
 const SKILLS=[
+  {id:"janajyl",name:"Спаси Новый год!",sub:"Верни подарки и выучи 5 английских слов",kk:"Жаңа жылды құтқар!",ksub:"Сыйлықтарды қайтар, 5 ағылшын сөзін үйрен",c:"#1f8a4c",get url(){return "jana-jyl/?lang="+LANG},
+   icon:'<path fill="currentColor" d="M12 2 6.5 9H9l-4 5h3l-4 5h7v3h2v-3h7l-4-5h3l-4-5h2.5z"/>'},
   {id:"atym",name:"Игра с твоим именем",sub:"Победи «ЖОҚ» и выучи 5 английских слов",kk:"Өз атыңмен ойна",ksub:"«ЖОҚ»-ты жең, 5 ағылшын сөзін үйрен",c:"#f2387e",get url(){return "atym/?lang="+LANG},
    icon:'<path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6z"/>'},
   {id:"tilashar",name:"Тілашар",sub:"Казахский язык",kk:"Тілашар",ksub:"Қазақ тілі",c:"#2ec4d6",url:"tilashar/",
@@ -636,7 +638,7 @@ function render(){
   }
 
   const t=todayKey(), box=document.getElementById("skills"); box.innerHTML="";
-  const CAT={atym:"en",eng:"en",tilashar:"kz",drob1:"math",drobi:"math",line:"math",units:"math",area:"math",stolbik:"math",soroban:"math",gorod:"math",les:"math"};
+  const CAT={atym:"en",janajyl:"en",eng:"en",tilashar:"kz",drob1:"math",drobi:"math",line:"math",units:"math",area:"math",stolbik:"math",soroban:"math",gorod:"math",les:"math"};
   let TAB="all";try{TAB=localStorage.getItem("skills-tab")||"all"}catch(e){}
   const tb=document.getElementById("tabs");
   tb.innerHTML=[["all","Все","Барлығы"],["kz","Казахский","Қазақ тілі"],["math","Математика","Математика"],["en","Английский","Ағылшын"]].map(x=>`<button type="button" role="tab" data-tab="${x[0]}" aria-selected="${TAB===x[0]}">${L(x[1],x[2])}</button>`).join("");
