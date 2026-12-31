@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тендеры и сайт для строительной компании — DIGITAL FLOW</title>
+<meta name="description" content="Подборка госзакупок под вашу работу три раза в неделю и сайт с вашими объектами. Первая подборка бесплатно.">
+<meta property="og:title" content="Тендеры и сайт для строительной компании">
+<meta property="og:description" content="Подборка госзакупок под вашу работу и сайт с вашими объектами. Первая подборка бесплатно.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dflowkz.com/stroy/">
+<meta property="og:image" content="https://dflowkz.com/stroy/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* План:
+   голос — спокойный, по-деловому, как мастер говорит с мастером;
+   идея — «смета»: чистые линии, цена справа, как в прайсе строителя;
+   картинка — без стоков и ИИ-фото, только текст и линии;
+   цвета — белый, графит фасадной панели, акцент кирпич для цен, зелёный только WhatsApp;
+   шрифты — Inter Tight (заголовки) + Golos Text (текст);
+   раскладка — шапка, первый экран, две карточки, как начинаем, вопросы, тёмный подвал. */
+:root{--ink:#24292e;--muted:#5b636b;--line:#e3e6e9;--grey:#f4f5f6;--brick:#b4532a;--wa:#1faa59;--wa-d:#178a48}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:16px/1.55 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Inter Tight","Golos Text",system-ui,sans-serif;line-height:1.15;text-wrap:balance;letter-spacing:-.01em}
+p,li{text-wrap:pretty}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--wa);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s cubic-bezier(.22,1,.36,1)}
+.wa:hover{background:var(--wa-d)}
+.wa svg{width:20px;height:20px;flex:none}
+/* шапка */
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:18px;text-decoration:none}
+header .wa{min-height:42px;padding:0 14px;font-size:15px;flex:none}
+/* первый экран */
+.hero{padding:48px 0 52px}
+.hero h1{font-size:clamp(32px,6.4vw,56px);max-width:14ch}
+.hero p{margin-top:16px;font-size:18px;color:var(--muted);max-width:34ch}
+.hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+.hero .free{font-weight:600;color:var(--brick)}
+/* карточки */
+.offers{background:var(--grey);padding:48px 0}
+.grid{display:grid;gap:18px}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px;display:flex;flex-direction:column}
+.card h2{font-size:clamp(24px,3.4vw,30px)}
+.card .lead{margin-top:10px;color:var(--muted)}
+.card ul{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+.card li{padding:11px 0;border-bottom:1px solid var(--line)}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px;padding-top:2px}
+.price span{color:var(--muted)}
+.price b{font-family:"Inter Tight",sans-serif;font-size:20px;color:var(--brick);white-space:nowrap}
+.card .wa{margin-top:20px;width:100%}
+.card .more{margin-top:14px;text-align:center;color:var(--muted);font-size:15px}
+.card .more a{color:var(--ink)}
+.spacer{flex:1}
+/* как начинаем */
+.how{padding:48px 0}
+.how h2,.faq h2{font-size:clamp(26px,4vw,36px)}
+.steps{margin-top:22px;display:grid;gap:0;max-width:640px}
+.step{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.step i{font-style:normal;color:var(--brick);font-weight:600}
+/* вопросы */
+.faq{background:var(--grey);padding:48px 0}
+.qs{margin-top:22px;display:grid;gap:14px}
+@media(min-width:820px){.qs{grid-template-columns:1fr 1fr}}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.q h3{font-size:18px}
+.q p{margin-top:6px;color:var(--muted)}
+/* подвал */
+footer{background:var(--ink);color:#fff;padding:48px 0 56px}
+footer h2{font-size:clamp(26px,4vw,36px);max-width:18ch}
+footer p{margin-top:10px;color:#c9ced3}
+footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:24px}
+footer .tel{font-size:18px;font-weight:600;text-decoration:none;color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="/studio/">DIGITAL FLOW</a>
+    <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD!%20%D0%AF%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9." aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Тендеры и сайт для строительной компании</h1>
+      <p>Ремонт, кровля, фасады, окна. Работаем по всему Казахстану.</p>
+      <div class="row">
+        <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD!%20%D0%AF%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>Написать в WhatsApp</a>
+        <span class="free">Первая подборка тендеров — бесплатно</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="offers">
+    <div class="wrap grid">
+      <article class="card">
+        <h2>Тендеры под вашу работу</h2>
+        <p class="lead">Три раза в неделю присылаю открытые госзакупки по вашему профилю и региону.</p>
+        <ul>
+          <li>Только то, что подходит именно вам</li>
+          <li>Пометка у каждого лота: выгодно, на грани или мимо</li>
+          <li>Заявку подаёте сами — ЭЦП и пароли мне не нужны</li>
+        </ul>
+        <div class="spacer"></div>
+        <div class="price"><span>Первая подборка</span><b>бесплатно</b></div>
+        <div class="price"><span>Дальше</span><b>30 000 ₸ / мес</b></div>
+        <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D1%83%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%D0%BE%D0%B2.%20%D0%A7%D0%B5%D0%BC%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%D1%81%D1%8F%20%D0%B8%20%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%3A%20">Получить бесплатную подборку</a>
+      </article>
+
+      <article class="card">
+        <h2>Сайт с вашими объектами</h2>
+        <p class="lead">Клиент видит ваши работы и сразу пишет вам.</p>
+        <ul>
+          <li>Фото объектов: было и стало</li>
+          <li>Цены и что входит в работу</li>
+          <li>Кнопка WhatsApp — заявка приходит прямо вам</li>
+        </ul>
+        <div class="spacer"></div>
+        <div class="price"><span>Черновик на ваших фото</span><b>бесплатно</b></div>
+        <div class="price"><span>Сайт</span><b>от 30 000 ₸</b></div>
+        <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D1%81%20%D0%BD%D0%B0%D1%88%D0%B8%D0%BC%D0%B8%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8.">Хочу такой сайт</a>
+        <p class="more"><a href="/studio/">Посмотреть наши сайты →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>Как начинаем</h2>
+      <div class="steps">
+        <div class="step"><i>→</i><span>Пишете в WhatsApp, чем занимаетесь и в каком регионе.</span></div>
+        <div class="step"><i>→</i><span>Я присылаю бесплатный пример: подборку тендеров или черновик сайта.</span></div>
+        <div class="step"><i>→</i><span>Понравилось — работаем дальше. Нет — вы ничего не должны.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>Вопросы</h2>
+      <div class="qs">
+        <div class="q"><h3>Гарантируете победу в тендере?</h3><p>Нет. Я нахожу подходящие лоты и честно считаю, где есть смысл участвовать. Решаете и подаёте вы.</p></div>
+        <div class="q"><h3>Можно только сайт или только тендеры?</h3><p>Да, это две отдельные услуги. Берёте то, что нужно.</p></div>
+        <div class="q"><h3>Какие регионы?</h3><p>Весь Казахстан. В подборку попадает только ваш регион и ваша работа.</p></div>
+        <div class="q"><h3>Как оплатить?</h3><p>Переводом на Kaspi.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Начнём с бесплатного примера</h2>
+    <p>Ерлан, DIGITAL FLOW</p>
+    <div class="row">
+      <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD!%20%D0%AF%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>Написать в WhatsApp</a>
+      <a class="tel" href="tel:+77773666265">+7 777 366 62 65</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
