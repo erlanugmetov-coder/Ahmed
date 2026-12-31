@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Тендеры и сайт для строительной компании — DIGITAL FLOW</title>
+<title>Тендеры, сайт и нейросеть для строительной компании — DIGITAL FLOW</title>
 <meta name="description" content="Подборка госзакупок под вашу работу три раза в неделю и сайт с вашими объектами. Первая подборка бесплатно.">
 <meta property="og:title" content="Тендеры и сайт для строительной компании">
 <meta property="og:description" content="Подборка госзакупок под вашу работу и сайт с вашими объектами. Первая подборка бесплатно.">
@@ -59,14 +59,28 @@ header .wa{min-height:42px;padding:0 14px;font-size:15px;flex:none}
 .card .more{margin-top:14px;text-align:center;color:var(--muted);font-size:15px}
 .card .more a{color:var(--ink)}
 .spacer{flex:1}
+/* нейросеть и кейсы */
+.ai{padding:48px 0}
+.ai h2,.cases h2{font-size:clamp(26px,4vw,36px)}
+.ai .sub{margin-top:12px;color:var(--muted);max-width:52ch}
+.list{margin-top:20px;display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:820px){.list{grid-template-columns:1fr 1fr;column-gap:32px}}
+.it{padding:14px 0;border-bottom:1px solid var(--line)}
+.it h3{font-size:18px}
+.it p{margin-top:4px;color:var(--muted)}
+.ai .note{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.ai .note p{max-width:46ch}
+.cases{background:var(--grey);padding:48px 0}
+.q .lnk{margin-top:10px}
+.q .lnk a{color:var(--ink);font-weight:500}
 /* как начинаем */
-.how{padding:48px 0}
+.how{padding:48px 0;background:#fff}
 .how h2,.faq h2{font-size:clamp(26px,4vw,36px)}
 .steps{margin-top:22px;display:grid;gap:0;max-width:640px}
 .step{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .step i{font-style:normal;color:var(--brick);font-weight:600}
 /* вопросы */
-.faq{background:var(--grey);padding:48px 0}
+.faq{background:#fff;padding:48px 0}
 .qs{margin-top:22px;display:grid;gap:14px}
 @media(min-width:820px){.qs{grid-template-columns:1fr 1fr}}
 .q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
@@ -93,7 +107,7 @@ footer .tel{font-size:18px;font-weight:600;text-decoration:none;color:#fff}
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Тендеры и сайт для строительной компании</h1>
+      <h1>Тендеры, сайт и нейросеть для строительной компании</h1>
       <p>Ремонт, кровля, фасады, окна. Работаем по всему Казахстану.</p>
       <div class="row">
         <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD!%20%D0%AF%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>Написать в WhatsApp</a>
@@ -135,6 +149,34 @@ footer .tel{font-size:18px;font-weight:600;text-decoration:none;color:#fff}
     </div>
   </section>
 
+
+  <section class="ai">
+    <div class="wrap">
+      <h2>Нейросеть в вашей компании</h2>
+      <p class="sub">Настраиваю помощников под вашу работу и показываю сотрудникам, как ими пользоваться. Всё с телефона, без программирования.</p>
+      <div class="list">
+        <div class="it"><h3>Сметы и КП</h3><p>По описанию объекта и размерам готовит коммерческое предложение. Вы проверяете цены и отправляете.</p></div>
+        <div class="it"><h3>Техзадание тендера</h3><p>Читает документы и выписывает требования, сроки и риски — не нужно листать 50 страниц.</p></div>
+        <div class="it"><h3>Договоры</h3><p>Находит сроки, штрафы и пункты, на которые стоит обратить внимание.</p></div>
+        <div class="it"><h3>Ответы клиентам</h3><p>Отвечает в WhatsApp на частые вопросы: цены, сроки, запись на замер.</p></div>
+      </div>
+      <div class="note"><p>Первая встреча 20 минут — бесплатно. Разберём, что подойдёт именно вам. Цену называю после: она зависит от задач.</p>
+      <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%20%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BD%D0%B0%D1%88%D0%B5%D0%B9%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B8.">Записаться на встречу</a></div>
+    </div>
+  </section>
+
+  <section class="cases">
+    <div class="wrap">
+      <h2>Что мы уже сделали</h2>
+      <div class="qs">
+        <div class="q"><h3>Сайт заборов Tumar, Актобе</h3><p>Фото работ, прайс и 3D-расчёт забора по размерам участка клиента.</p><p class="lnk"><a href="/tumar/">Посмотреть сайт →</a></p></div>
+        <div class="q"><h3>Каталог поставщика вентиляции, Астана</h3><p>1 453 позиции. Клиент собирает заказ и отправляет его одной кнопкой в WhatsApp.</p></div>
+        <div class="q"><h3>Тендеры для охранной фирмы, Алматы</h3><p>Подборки три раза в неделю, расчёт по каждому лоту: сколько остаётся с поста после зарплат.</p></div>
+        <div class="q"><h3>3D под размер</h3><p>Навесы, ворота, брусчатка, вывески — клиент вводит размеры и видит результат.</p><p class="lnk"><a href="/studio/">Посмотреть примеры →</a></p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="how">
     <div class="wrap">
       <h2>Как начинаем</h2>
@@ -153,6 +195,7 @@ footer .tel{font-size:18px;font-weight:600;text-decoration:none;color:#fff}
         <div class="q"><h3>Гарантируете победу в тендере?</h3><p>Нет. Я нахожу подходящие лоты и честно считаю, где есть смысл участвовать. Решаете и подаёте вы.</p></div>
         <div class="q"><h3>Можно только сайт или только тендеры?</h3><p>Да, это две отдельные услуги. Берёте то, что нужно.</p></div>
         <div class="q"><h3>Какие регионы?</h3><p>Весь Казахстан. В подборку попадает только ваш регион и ваша работа.</p></div>
+        <div class="q"><h3>Нужно уметь программировать?</h3><p>Нет. Всё работает с телефона, я показываю каждый шаг.</p></div>
         <div class="q"><h3>Как оплатить?</h3><p>Переводом на Kaspi.</p></div>
       </div>
     </div>
