@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Тендеры, сайт и нейросеть для строительной компании — DIGITAL FLOW</title>
+<title>Тендеры, сайт и ИИ-агенты для строительной компании — DIGITAL FLOW</title>
 <meta name="description" content="Подборка госзакупок под вашу работу три раза в неделю и сайт с вашими объектами. Первая подборка бесплатно.">
 <meta property="og:title" content="Тендеры и сайт для строительной компании">
 <meta property="og:description" content="Подборка госзакупок под вашу работу и сайт с вашими объектами. Первая подборка бесплатно.">
@@ -43,6 +43,11 @@ header .wa{min-height:42px;padding:0 14px;font-size:15px;flex:none}
 .hero p{margin-top:16px;font-size:18px;color:var(--muted);max-width:34ch}
 .hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
 .hero .free{font-weight:600;color:var(--brick)}
+.dirs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.dirs a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:500}
+.dirs a:hover{border-color:var(--ink)}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* карточки */
 .offers{background:var(--grey);padding:48px 0}
 .grid{display:grid;gap:18px}
@@ -107,23 +112,27 @@ footer .tel{font-size:18px;font-weight:600;text-decoration:none;color:#fff}
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Тендеры, сайт и нейросеть для строительной компании</h1>
+      <h1>Тендеры, сайт и ИИ-агенты для строительной компании</h1>
       <p>Ремонт, кровля, фасады, окна. Работаем по всему Казахстану.</p>
       <div class="row">
         <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD!%20%D0%AF%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>Написать в WhatsApp</a>
         <span class="free">Первая подборка тендеров — бесплатно</span>
       </div>
+      <nav class="dirs" aria-label="Что предлагаем">
+        <a href="#tendery">Тендеры</a><a href="#sait">Сайт</a><a href="#neiroset">ИИ-агенты</a>
+      </nav>
     </div>
   </section>
 
   <section class="offers">
     <div class="wrap grid">
-      <article class="card">
+      <article class="card" id="tendery">
         <h2>Тендеры под вашу работу</h2>
-        <p class="lead">Три раза в неделю присылаю открытые госзакупки по вашему профилю и региону.</p>
+        <p class="lead">Три раза в неделю присылаю открытые госзакупки — не просто список, а с оценкой каждого лота.</p>
         <ul>
-          <li>Только то, что подходит именно вам</li>
-          <li>Пометка у каждого лота: выгодно, на грани или мимо</li>
+          <li>Только ваш профиль и ваш регион</li>
+          <li>Оценка лота: выгодно, на грани или не стоит</li>
+          <li>Коротко: объект, требования, сроки</li>
           <li>Заявку подаёте сами — ЭЦП и пароли мне не нужны</li>
         </ul>
         <div class="spacer"></div>
@@ -132,7 +141,7 @@ footer .tel{font-size:18px;font-weight:600;text-decoration:none;color:#fff}
         <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D1%83%20%D1%82%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%D0%BE%D0%B2.%20%D0%A7%D0%B5%D0%BC%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%D1%81%D1%8F%20%D0%B8%20%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%3A%20">Получить бесплатную подборку</a>
       </article>
 
-      <article class="card">
+      <article class="card" id="sait">
         <h2>Сайт с вашими объектами</h2>
         <p class="lead">Клиент видит ваши работы и сразу пишет вам.</p>
         <ul>
@@ -150,10 +159,10 @@ footer .tel{font-size:18px;font-weight:600;text-decoration:none;color:#fff}
   </section>
 
 
-  <section class="ai">
+  <section class="ai" id="neiroset">
     <div class="wrap">
-      <h2>Нейросеть в вашей компании</h2>
-      <p class="sub">Настраиваю помощников под вашу работу и показываю сотрудникам, как ими пользоваться. Всё с телефона, без программирования.</p>
+      <h2>ИИ-агенты для вашей компании</h2>
+      <p class="sub">ИИ-агент — это помощник-нейросеть, который делает часть работы за сотрудника. Настраиваю агентов под вашу работу и показываю сотрудникам, как ими пользоваться. Всё с телефона, без программирования.</p>
       <div class="list">
         <div class="it"><h3>Сметы и КП</h3><p>По описанию объекта и размерам готовит коммерческое предложение. Вы проверяете цены и отправляете.</p></div>
         <div class="it"><h3>Техзадание тендера</h3><p>Читает документы и выписывает требования, сроки и риски — не нужно листать 50 страниц.</p></div>
@@ -161,7 +170,7 @@ footer .tel{font-size:18px;font-weight:600;text-decoration:none;color:#fff}
         <div class="it"><h3>Ответы клиентам</h3><p>Отвечает в WhatsApp на частые вопросы: цены, сроки, запись на замер.</p></div>
       </div>
       <div class="note"><p>Первая встреча 20 минут — бесплатно. Разберём, что подойдёт именно вам. Цену называю после: она зависит от задач.</p>
-      <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%20%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BD%D0%B0%D1%88%D0%B5%D0%B9%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B8.">Записаться на встречу</a></div>
+      <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%20%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BD%D0%B0%D1%88%D0%B5%D0%B9%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B8.">Обсудить на бесплатной встрече</a></div>
     </div>
   </section>
 
@@ -205,6 +214,7 @@ footer .tel{font-size:18px;font-weight:600;text-decoration:none;color:#fff}
 <footer>
   <div class="wrap">
     <h2>Начнём с бесплатного примера</h2>
+    <p>Напишите, чем занимается компания, — покажу на примере, где найти заказы и как сэкономить время.</p>
     <p>Ерлан, DIGITAL FLOW</p>
     <div class="row">
       <a class="wa" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD!%20%D0%AF%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>Написать в WhatsApp</a>
