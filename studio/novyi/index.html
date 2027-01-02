@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DIGITAL FLOW — сайты, каталоги и ИИ-помощники для бизнеса</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Сайты, каталоги с заказом в WhatsApp, 3D под размер и ИИ-помощники для бизнеса. Алматы, по всему Казахстану.">
+<meta name="theme-color" content="#0d1020">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1020;--ink:#0d1020;--lime:#c8ff3d;--pink:#ff5fa2;--blue:#4d7cff;--cream:#f6f3ee;--mute:#8d93ad;--wa:#1fa855}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Golos Text",system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.big{font-family:Unbounded,"Arial Black",system-ui,sans-serif;font-weight:900;letter-spacing:-.025em;line-height:.92}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 26px;border-radius:18px;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 8px 24px rgba(31,168,85,.35)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+section{padding:80px 0}
+h2.big{font-size:clamp(32px,8vw,68px)}
+.lead{font-size:17px;color:#5c6178;margin-top:14px;max-width:580px;line-height:1.5}
+
+/* 1. Первый экран */
+.hero{position:relative;min-height:100svh;background:var(--bg);color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:16px 16px 34px}
+.top{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1100px;z-index:5;position:relative}
+.top b{font-size:14px;letter-spacing:.14em}
+.top a{font-size:14px;font-weight:800;text-decoration:none;background:var(--wa);padding:10px 14px;border-radius:12px}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 14s ease-in-out infinite}
+.g1{width:60vw;height:60vw;max-width:520px;max-height:520px;background:var(--blue);top:8%;left:-20%}
+.g2{width:50vw;height:50vw;max-width:440px;max-height:440px;background:var(--pink);bottom:6%;right:-18%;animation-delay:-5s}
+@keyframes float{50%{transform:translate(30px,-30px) scale(1.1)}}
+.stage{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding-top:10px}
+.word{font-size:19vw;text-align:center;white-space:nowrap;margin-bottom:5vw;position:relative;z-index:1}
+.word .l1{display:block;color:var(--lime)}
+.word .l2{display:block;color:#fff;-webkit-text-stroke:0}
+.word span{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.word .l2 span{animation-delay:.12s}
+@keyframes up{from{transform:translateY(50px);opacity:0}}
+@media(min-width:800px){.word{font-size:min(9vw,104px);margin-bottom:22px}.phone{width:220px}}
+.phone{position:relative;z-index:2;width:min(58vw,270px);aspect-ratio:9/19;border-radius:38px;background:#05060d;padding:9px;box-shadow:0 0 0 2px #2a2f4a,0 40px 80px -20px rgba(0,0,0,.8),0 0 80px rgba(200,255,61,.15);animation:tilt 7s ease-in-out infinite}
+@keyframes tilt{50%{transform:rotate(-3deg) translateY(-8px)}}
+.screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#fff}
+.screen img{position:absolute;inset:0;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .8s}
+.screen img.on{opacity:1;animation:scroll 3.6s ease-in-out .4s forwards}
+@keyframes scroll{to{transform:translateY(-14%)}}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:34%;height:20px;background:#05060d;border-radius:12px;z-index:3}
+.cap{position:absolute;left:50%;bottom:-44px;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:var(--mute);font-weight:600}
+.sub{position:relative;z-index:4;text-align:center;margin-top:64px}
+.sub p{font-size:17px;color:#c9cde0;line-height:1.45;max-width:520px}
+.sub .btn{margin-top:18px}
+#dots{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#dots i{position:absolute;bottom:-10px;border-radius:50%;animation:rise linear infinite}
+@keyframes rise{to{transform:translate(var(--dx),-110svh);opacity:0}}
+
+/* 2. Боль: калькулятор */
+.pain{background:var(--lime)}
+.pain .lead{color:#2c3310}
+.calc{margin-top:28px;background:#fff;border-radius:26px;padding:22px;max-width:620px;box-shadow:0 14px 40px rgba(40,60,0,.15)}
+.calc label{font-weight:800;font-size:17px;display:block}
+.calc input[type=range]{width:100%;margin:18px 0 6px;accent-color:var(--ink);height:32px}
+.calc .n{font-family:Unbounded,system-ui,sans-serif;font-weight:900;font-size:clamp(44px,12vw,72px);line-height:1}
+.calc .res{margin-top:16px;font-size:17px;line-height:1.5}
+.calc .res b{font-size:22px}
+.calc small{display:block;margin-top:10px;color:#777;font-size:13px}
+
+/* 3. Что делаем */
+.what{background:var(--bg);color:#fff}
+.what .lead{color:#aab0c8}
+.cards{display:grid;gap:14px;margin-top:34px}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.cd{border-radius:26px;padding:24px;position:relative;overflow:hidden;min-height:190px}
+.cd:nth-child(1){background:#1a2040}.cd:nth-child(2){background:#2a1430}.cd:nth-child(3){background:#102a26}.cd:nth-child(4){background:#2b2810}
+.cd .ic{font-size:34px}
+.cd h3{font-size:21px;margin-top:12px}
+.cd p{font-size:15.5px;color:#c5c9dc;margin-top:8px;line-height:1.5}
+.cd .pr{display:inline-block;margin-top:14px;font-weight:800;color:var(--lime);font-size:16px}
+.cd:nth-child(2){transition-delay:.1s}.cd:nth-child(3){transition-delay:.15s}.cd:nth-child(4){transition-delay:.2s}
+
+/* 4. Работы */
+.works{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 16px 14px;margin:0 -16px;-webkit-overflow-scrolling:touch}
+.works::-webkit-scrollbar{display:none}
+.wk{flex:0 0 74%;max-width:300px;scroll-snap-align:center;text-decoration:none}
+.wk .ph{aspect-ratio:9/16;border-radius:26px;overflow:hidden;box-shadow:0 0 0 6px #fff,0 18px 40px rgba(13,16,32,.18);background:#ddd center top/cover}
+.wk b{display:block;margin-top:14px;font-size:17px}
+.wk span{font-size:14px;color:#6a6f86}
+
+/* 5. Как работаем */
+.steps{display:grid;gap:12px;margin-top:30px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.st{background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 20px rgba(13,16,32,.06)}
+.st .k{font-family:Unbounded,system-ui,sans-serif;font-weight:900;font-size:34px;color:var(--pink)}
+.st b{display:block;margin-top:6px;font-size:17px}
+.st p{font-size:15px;color:#6a6f86;margin-top:4px;line-height:1.45}
+
+.cta{background:var(--bg);color:#fff;text-align:center;padding:90px 0 100px;position:relative;overflow:hidden}
+.cta h2.big{color:var(--lime)}
+.cta p{font-size:17px;color:#c9cde0;margin-top:14px;line-height:1.5}
+.cta .btn{margin-top:26px}
+footer{background:var(--bg);color:var(--mute);text-align:center;font-size:13px;padding:0 16px 30px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.screen img:first-child{opacity:1}}
+</style>
+</head>
+<body>
+
+<section class="hero" style="padding-top:16px">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div id="dots" aria-hidden="true"></div>
+  <div class="top"><b>ЕРЛАН НУГМЕТОВ</b><a href="#go">WhatsApp</a></div>
+  <div class="stage">
+    <div class="word big" aria-label="DIGITAL FLOW"><span class="l1"><span>DIGITAL</span></span><span class="l2"><span>FLOW</span></span></div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen" id="screen">
+        <img src="tumar.webp" alt="Сайт заборов Tumar" class="on">
+        <img src="daniyar.webp" alt="Каталог продуктов с заказом в WhatsApp" loading="lazy">
+        <img src="stroy.webp" alt="Страница для строительных компаний" loading="lazy">
+      </div>
+      <div class="cap" id="cap">Сайт заборов Tumar</div>
+    </div>
+  </div>
+  <div class="sub">
+    <p>Сайты, каталоги с заказом в WhatsApp и ИИ-помощники для бизнеса. Алматы, работаю по всему Казахстану.</p>
+    <a class="btn wa" href="#go">Обсудить мой бизнес</a>
+  </div>
+</section>
+
+<section class="pain">
+  <div class="wrap">
+    <h2 class="big rv">«Сколько стоит?»</h2>
+    <p class="lead rv">Посчитайте, сколько времени уходит на одни и те же вопросы.</p>
+    <div class="calc rv">
+      <label for="q">Сколько раз в день вас спрашивают цену или наличие?</label>
+      <input type="range" id="q" min="1" max="60" value="15">
+      <div class="n" id="qn">15</div>
+      <div class="res" id="res"></div>
+      <small>Считаем примерно: 2 минуты на один ответ, 26 рабочих дней в месяц.</small>
+    </div>
+  </div>
+</section>
+
+<section class="what">
+  <div class="wrap">
+    <h2 class="big rv">Что <span style="color:var(--lime)">делаем</span></h2>
+    <p class="lead rv">Делаю под ваш бизнес, а не по шаблону. Начинаем с бесплатного примера.</p>
+    <div class="cards">
+      <div class="cd rv"><div class="ic">🛒</div><h3>Каталог с заказом в WhatsApp</h3><p>Товары с фото и ценами, поиск и корзина. Клиент собирает заказ — вам приходит готовый список.</p><span class="pr">от 15 000 ₸</span></div>
+      <div class="cd rv"><div class="ic">🖼</div><h3>Сайт с вашими работами</h3><p>Фото объектов, цены, кнопка WhatsApp. Ссылку ставите в Instagram, 2ГИС и статус.</p><span class="pr">от 30 000 ₸</span></div>
+      <div class="cd rv"><div class="ic">📐</div><h3>3D под размер</h3><p>Клиент вводит размеры и видит изделие: забор, ворота, шкаф. Заявка приходит уже с размерами.</p><span class="pr">пример — бесплатно</span></div>
+      <div class="cd rv"><div class="ic">🤖</div><h3>ИИ-помощник</h3><p>Отвечает клиентам по вашему прайсу днём и ночью, а сложное передаёт вам.</p><span class="pr">2 недели — бесплатно</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="big rv">Уже <span style="color:var(--pink)">сделали</span></h2>
+    <p class="lead rv">Листайте вбок →</p>
+    <div class="works">
+      <a class="wk" href="/tumar/"><div class="ph" style="background-image:url(tumar.webp)"></div><b>Заборы Tumar</b><span>Сайт с видами заборов и 3D</span></a>
+      <a class="wk" href="/daniyar/"><div class="ph" style="background-image:url(daniyar.webp)"></div><b>Каталог продуктов</b><span>Заказ в WhatsApp в 3 шага</span></a>
+      <a class="wk" href="/stroy/"><div class="ph" style="background-image:url(stroy.webp)"></div><b>Для строительных компаний</b><span>Тендеры, сайт и ИИ-агенты</span></a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2 class="big rv">Как <span style="color:var(--blue)">работаем</span></h2>
+    <div class="steps">
+      <div class="st rv"><div class="k">1</div><b>Пишете в WhatsApp</b><p>Что продаёте и кому.</p></div>
+      <div class="st rv"><div class="k">2</div><b>Бесплатный пример</b><p>На 10–15 ваших товарах или 1–2 моделях.</p></div>
+      <div class="st rv"><div class="k">3</div><b>Запуск</b><p>После оплаты — полная версия с вашими ценами и номером.</p></div>
+      <div class="st rv"><div class="k">4</div><b>Поддержка</b><p>Обновляю цены и товары — 5 000 ₸ в месяц.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="go">
+  <div class="wrap">
+    <h2 class="big rv">Покажу на ваших товарах</h2>
+    <p class="rv">Напишите, чем занимаетесь, — сделаю бесплатный пример.</p>
+    <a class="btn lime rv" href="https://wa.me/77773666265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%95%D1%80%D0%BB%D0%B0%D0%BD!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener">Написать в WhatsApp</a>
+  </div>
+</section>
+<footer>DIGITAL FLOW · Ерлан Нугметов · Алматы · <a href="https://wa.me/77773666265" style="white-space:nowrap">+7 777 366 62 65</a></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+// экран телефона: наши работы по очереди
+(()=>{const im=[...document.querySelectorAll("#screen img")],cap=document.getElementById("cap");let i=0;
+setInterval(()=>{im[i].classList.remove("on");i=(i+1)%im.length;void im[i].offsetWidth;im[i].classList.add("on");cap.textContent=im[i].alt},4200)})();
+// калькулятор
+const q=document.getElementById("q");
+function calc(){const n=+q.value,h=n*2*26/60;document.getElementById("qn").textContent=n;
+document.getElementById("res").innerHTML=`Это примерно <b>${h<10?h.toFixed(1).replace(".",","):Math.round(h)} часов в месяц</b> на одинаковые ответы.<br>Каталог с ценами и ИИ-помощник отвечают на них сами.`}
+q.addEventListener("input",calc);calc();
+// светящиеся точки (без холста)
+(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const d=document.getElementById("dots"),c=["#c8ff3d","#ff5fa2","#4d7cff","#fff"],N=innerWidth<700?18:36;let h="";
+for(let k=0;k<N;k++){const r=(2+Math.random()*4).toFixed(1);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${r}px;height:${r}px;background:${c[k%4]};--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s"></i>`}d.innerHTML=h})();
+</script>
+</body>
+</html>
