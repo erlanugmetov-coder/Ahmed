@@ -75,7 +75,9 @@ h2.big{font-size:clamp(32px,8vw,68px)}
 .cards{display:grid;gap:14px;margin-top:34px}
 @media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
 .cd{border-radius:26px;padding:24px;position:relative;overflow:hidden;min-height:190px}
-.cd:nth-child(1){background:#1a2040}.cd:nth-child(2){background:#2a1430}.cd:nth-child(3){background:#102a26}.cd:nth-child(4){background:#2b2810}
+.cd:nth-child(1){background:#1a2040}.cd:nth-child(2){background:#2a1430}.cd:nth-child(3){background:#102a26}.cd:nth-child(4){background:#2b2810}.cd:nth-child(5){background:#301c12}
+@media(min-width:760px){.cd:nth-child(5){grid-column:1/-1}}
+.cd .more{display:inline-flex;align-items:center;margin-top:16px;height:46px;padding:0 18px;border-radius:14px;background:var(--lime);color:var(--ink);font-weight:800;font-size:15px;text-decoration:none}
 .cd .ic{font-size:34px}
 .cd h3{font-size:21px;margin-top:12px}
 .cd p{font-size:15.5px;color:#c5c9dc;margin-top:8px;line-height:1.5}
@@ -153,6 +155,7 @@ footer{background:var(--bg);color:var(--mute);text-align:center;font-size:13px;p
       <div class="cd rv"><div class="ic">🖼</div><h3>Сайт с вашими работами</h3><p>Фото объектов, цены, кнопка WhatsApp. Ссылку ставите в Instagram, 2ГИС и статус.</p><span class="pr">от 30 000 ₸</span></div>
       <div class="cd rv"><div class="ic">📐</div><h3>3D под размер</h3><p>Клиент вводит размеры и видит изделие: забор, ворота, шкаф. Заявка приходит уже с размерами.</p><span class="pr">пример — бесплатно</span></div>
       <div class="cd rv"><div class="ic">🤖</div><h3>ИИ-помощник</h3><p>Отвечает клиентам по вашему прайсу днём и ночью, а сложное передаёт вам.</p><span class="pr">2 недели — бесплатно</span></div>
+      <div class="cd rv"><div class="ic">📋</div><h3>Тендеры под вашу работу</h3><p>Три раза в неделю присылаю подходящие лоты — не просто список, а с оценкой каждого: стоит ли участвовать и что нужно.</p><span class="pr">30 000 ₸ в месяц · первая подборка бесплатно</span><br><a class="more" href="/stroy/#tendery">Подробнее для строителей →</a></div>
     </div>
   </div>
 </section>
