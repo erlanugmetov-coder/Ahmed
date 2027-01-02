@@ -7,6 +7,10 @@
 <link rel="preload" as="image" href="img/hero.jpg">
 <meta name="description" content="Горячие и сладкие пироги, киши, торты, выпечка, хлеб и десерты. Выберите и отправьте заказ в WhatsApp."><meta property="og:title" content="Дәм — пироговая · меню"><meta property="og:description" content="Пироги, торты, выпечка и десерты — заказ в WhatsApp">
 <meta name="theme-color" content="#c2541b">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Дәм">
 <style>
 :root{--red:#c2541b;--red2:#e8772e;--ink:#1d1a19;--mute:#77706c;--line:#ece6e2;--bg:#f7f4f1;--card:#fff;--wa:#1fa855;--gold:#f6c343}
 *{box-sizing:border-box;margin:0}
@@ -102,6 +106,15 @@ footer{max-width:1100px;margin:10px auto 0;padding:0 16px 20px;font-size:12.5px;
 .pv .ft{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
 .pv .ft .add,.pv .ft .step{max-width:640px;margin:0 auto;height:52px;font-size:17px;width:100%}
 .ph,.nm{cursor:pointer}.more{font-size:13px;color:var(--red);font-weight:700;margin-top:2px;display:inline-block;cursor:pointer}
+.inst{display:none;margin-top:12px;background:none;border:0;color:#fff;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.inst.show{display:block}
+.ihint{display:none;position:fixed;left:12px;right:12px;bottom:16px;z-index:60;background:#fff;color:var(--ink);border-radius:18px;padding:16px 16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-size:15px;line-height:1.45;max-width:520px;margin:0 auto}
+.ihint.show{display:block}.ihint b{font-size:17px}.ihint button{margin-top:10px;width:100%;height:44px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:16px;border:0}
+.again{max-width:1100px;margin:14px auto 0;padding:0 16px;display:none}.again.show{display:block}
+.again>div{background:#fff7f0;border:1.5px solid #f3d3bd;border-radius:16px;padding:14px}
+.again b{display:block;font-size:16px}.again p{font-size:14px;color:var(--mute);margin-top:4px;line-height:1.4}
+.again .ab{display:flex;gap:8px;margin-top:10px}.again .ab button{height:44px;border-radius:12px;font-weight:700;font-size:15px;border:0}
+.again .ab .y{flex:1;background:var(--red);color:#fff}.again .ab .n{padding:0 14px;background:#f0e8e3;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -118,6 +131,7 @@ footer{max-width:1100px;margin:10px auto 0;padding:0 16px 20px;font-size:12.5px;
     <p>Горячие и сладкие пироги, киши, торты, круассаны, самса, хлеб и десерты. Instagram: @dam_pirogovaya</p>
     <div class="steps"><span>1. Выберите товары</span><span>2. Укажите количество</span><span>3. Отправьте в WhatsApp</span></div>
     <a class="go" href="#menu">Смотреть меню ↓</a>
+    <button class="inst" id="inst">📲 Поставить «Дәм» на экран телефона</button>
   </div>
 </header>
 <div class="brands" id="brands" style="display:none"></div>
@@ -125,7 +139,9 @@ footer{max-width:1100px;margin:10px auto 0;padding:0 16px 20px;font-size:12.5px;
   <div class="search"><input id="q" type="search" placeholder="Найти: киш, медовик…" autocomplete="off"></div>
   <div class="chips" id="chips"></div>
 </div>
+<div class="again" id="again"><div><b>🔁 Повторить прошлый заказ?</b><p id="againTxt"></p><div class="ab"><button class="y" id="againYes">Повторить</button><button class="n" id="againNo">Скрыть</button></div></div></div>
 <main id="main"></main>
+<div class="ihint" id="ihint"><b>Как поставить «Дәм» на экран</b><br>1. Внизу нажмите кнопку «Поделиться» <span style="font-size:18px">⎋</span><br>2. Выберите «На экран „Домой“»<br>3. Нажмите «Добавить»<button id="ihintOk">Понятно</button></div>
 <footer>Цены из меню и могут меняться — точную цену и наличие подтвердит пироговая. Для позиций по весу сумма примерная — точную скажем после взвешивания.<br>Самовывоз: Алматы, ул. Садуакасулы, 74 · с 8:00 до 21:00<br>Телефон / WhatsApp: <a href="tel:+77017218562">8 701 721 85 62</a></footer>
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Товар"><button class="x2" id="pvClose" aria-label="Закрыть">✕</button><div id="pvBody"></div></div>
 <div class="cartbar" id="cartbar"><button id="openCart"><span id="cbCount">Корзина</span><span id="cbSum"></span></button></div>
@@ -231,10 +247,33 @@ $("close").addEventListener("click",()=>$("sheet").classList.remove("open"));
 $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").classList.remove("open")});
 ["fName","fAddr","fNote"].forEach(id=>$(id).addEventListener("input",()=>{$("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg());try{localStorage.setItem("dam-"+id,$(id).value)}catch(e){}}));
 ["fName","fAddr"].forEach(id=>{try{$(id).value=localStorage.getItem("dam-"+id)||""}catch(e){}});
-$("send").addEventListener("click",e=>{if(!Object.keys(cart).length){e.preventDefault();return}$("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg())});
+$("send").addEventListener("click",e=>{if(!Object.keys(cart).length){e.preventDefault();return}try{localStorage.setItem("dam-last",JSON.stringify({d:Date.now(),c:cart}))}catch(_){}$("send").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg())});
 $("clear").addEventListener("click",()=>{cart={};save();render();bar();drawCart()});
-fetch("products.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{P=d;for(const id in cart){const p=P.find(x=>x.id==id);if(!p)delete cart[id];else if(isG(p)&&cart[id]<50)cart[id]=Math.round(cart[id]*p.g)}save();chips();render();bar()});
+fetch("products.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{P=d;for(const id in cart){const p=P.find(x=>x.id==id);if(!p)delete cart[id];else if(isG(p)&&cart[id]<50)cart[id]=Math.round(cart[id]*p.g)}save();chips();render();bar();showAgain()});
+function showAgain(){let L=null;try{L=JSON.parse(localStorage.getItem("dam-last")||"null")}catch(e){}
+  if(!L||!L.c||Object.keys(cart).length||sessionStorage.getItem("dam-again-off")){$("again").classList.remove("show");return}
+  const it=Object.keys(L.c).map(id=>{const p=P.find(x=>x.id==id);if(!p)return null;return p.name+" — "+(isG(p)?gfmt(L.c[id]):String(L.c[id]).replace(".",",")+" "+unitWord(p.unit))}).filter(Boolean);
+  if(!it.length)return;
+  $("againTxt").textContent=new Date(L.d).toLocaleDateString("ru-RU",{day:"numeric",month:"long"})+": "+it.join(", ");
+  $("again").classList.add("show")}
+$("againYes").addEventListener("click",()=>{let L=null;try{L=JSON.parse(localStorage.getItem("dam-last")||"null")}catch(e){}if(!L)return;
+  cart={};for(const id in L.c)if(P.some(p=>p.id==id))cart[id]=L.c[id];save();render();bar();$("again").classList.remove("show");drawCart();$("sheet").classList.add("open")});
+$("againNo").addEventListener("click",()=>{try{sessionStorage.setItem("dam-again-off","1")}catch(e){}$("again").classList.remove("show")});
 </script>
+<script>{
+const $=id=>document.getElementById(id);
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+let dp=null;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!standalone){
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").classList.add("show")});
+  if(ios)$("inst").classList.add("show");
+}
+$("inst").addEventListener("click",async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("inst").classList.remove("show")}else $("ihint").classList.add("show")});
+$("ihintOk").addEventListener("click",()=>$("ihint").classList.remove("show"));
+window.addEventListener("appinstalled",()=>$("inst").classList.remove("show"));
+}</script>
 <script>{/* счётчик DIGITAL FLOW: открытия и нажатия «Отправить заказ» (без личных данных) */
 const NS="dflow-kz",SL="dam",D=new Date().toLocaleDateString("sv",{timeZone:"Asia/Almaty"}).replace(/-/g,"");
 let me=false;try{me=localStorage.getItem("df-me")==="1"}catch(e){}
